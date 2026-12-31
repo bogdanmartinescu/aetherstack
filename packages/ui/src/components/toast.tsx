@@ -272,26 +272,62 @@ function useToast() {
 // Toaster — drop-in convenience component for app layouts
 // ---------------------------------------------------------------------------
 
-function Toaster() {
+export type ToastPosition =
+  | "top-left"
+  | "top-center"
+  | "top-right"
+  | "bottom-left"
+  | "bottom-center"
+  | "bottom-right"
+
+const TOAST_POSITION: Record<ToastPosition, string> = {
+  "top-left": "bottom-auto left-0 right-auto top-0",
+  "top-center": "bottom-auto left-1/2 right-auto top-0 -translate-x-1/2",
+  "top-right": "bottom-auto top-0",
+  "bottom-left": "left-0 right-auto",
+  "bottom-center": "left-1/2 right-auto -translate-x-1/2",
+  "bottom-right": "",
+}
+
+export interface ToasterProps {
+  /** Corner or edge of the screen where toasts appear. */
+  position?: ToastPosition
+  /** Milliseconds before a toast closes. A toast's own `duration` wins. */
+  duration?: number
+  /** Name of the X for screen readers. */
+  closeLabel?: string
+}
+
+function Toaster({
+  position = "bottom-right",
+  duration = 5000,
+  closeLabel = "Close",
+}: ToasterProps = {}) {
   const { toasts } = useToast()
+  const fromLeft = position.endsWith("left")
+  // Enter and leave through the nearest edge.
+  const motion = {
+    ...(position.startsWith("top") ? { "--tw-enter-translate-y": "-100%" } : {}),
+    ...(fromLeft ? { "--tw-exit-translate-x": "-100%" } : {}),
+  } as React.CSSProperties
 
   return (
-    <ToastProvider>
-      {toasts.map(({ id, title, description, action, variant, ...props }) => {
+    <ToastProvider duration={duration} swipeDirection={fromLeft ? "left" : "right"}>
+      {toasts.map(({ id, title, description, action, variant, style, ...props }) => {
         const icon = variant ? VARIANT_ICONS[variant] : null
         return (
-          <Toast key={id} variant={variant} {...props}>
+          <Toast key={id} variant={variant} style={{ ...motion, ...style }} {...props}>
             {icon}
             <div className="flex-1 space-y-0.5">
               {title && <ToastTitle>{title}</ToastTitle>}
               {description && <ToastDescription>{description}</ToastDescription>}
             </div>
             {action}
-            <ToastClose />
+            <ToastClose aria-label={closeLabel} />
           </Toast>
         )
       })}
-      <ToastViewport />
+      <ToastViewport className={TOAST_POSITION[position]} />
     </ToastProvider>
   )
 }

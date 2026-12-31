@@ -1,37 +1,7 @@
+import { Button, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@aetherstack/ui"
 import { ComponentPage } from "@/components/component-page"
+import { TOOLTIP_SOURCE } from "@/lib/registry-source"
 import { TooltipPreview } from "@/components/previews/interactive-previews"
-
-const MANUAL_SOURCE = `import * as React from "react"
-import * as TooltipPrimitive from "@radix-ui/react-tooltip"
-import { cn } from "@/lib/utils"
-
-const TooltipProvider = TooltipPrimitive.Provider
-const Tooltip = TooltipPrimitive.Root
-const TooltipTrigger = TooltipPrimitive.Trigger
-
-const TooltipContent = React.forwardRef<
-  React.ElementRef<typeof TooltipPrimitive.Content>,
-  React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Content>
->(({ className, sideOffset = 4, ...props }, ref) => (
-  <TooltipPrimitive.Portal>
-    <TooltipPrimitive.Content
-      ref={ref}
-      sideOffset={sideOffset}
-      className={cn(
-        "z-50 overflow-hidden rounded-md border border-border bg-popover px-3 py-1.5 text-sm text-popover-foreground shadow-md",
-        "animate-in fade-in-0 zoom-in-95",
-        "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
-        "data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2",
-        "data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
-        className,
-      )}
-      {...props}
-    />
-  </TooltipPrimitive.Portal>
-))
-TooltipContent.displayName = TooltipPrimitive.Content.displayName
-
-export { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider }`
 
 export default function TooltipPage() {
   return (
@@ -71,7 +41,7 @@ export function TooltipDemo() {
   )
 }`}
       cliInstall={`npx @aetherstack/cli add tooltip`}
-      manualInstallCode={MANUAL_SOURCE}
+      manualInstallCode={TOOLTIP_SOURCE}
       manualSteps={[
         {
           title: "Install dependencies",
@@ -159,6 +129,35 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   </TooltipContent>
 </Tooltip>`,
         },
+        {
+          title: "With an arrow",
+          description: "Long text wraps at 320px.",
+          preview: (
+            <div className="w-full max-w-sm">
+              <TooltipProvider>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button variant="outline">Archive</Button>
+                  </TooltipTrigger>
+                  <TooltipContent showArrow>
+                    Archived projects stay searchable, but nobody can change them until you restore
+                    them.
+                  </TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
+            </div>
+          ),
+          code: `<TooltipProvider>
+  <Tooltip>
+    <TooltipTrigger asChild>
+      <Button variant="outline">Archive</Button>
+    </TooltipTrigger>
+    <TooltipContent showArrow>
+      Archived projects stay searchable, but nobody can change them until you restore them.
+    </TooltipContent>
+  </Tooltip>
+</TooltipProvider>`,
+        },
       ]}
       props={[]}
       propGroups={[
@@ -212,6 +211,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {
           title: "TooltipContent",
           props: [
+            {
+              name: "showArrow",
+              type: "boolean",
+              default: "false",
+              description: "Points a small arrow at the trigger.",
+            },
+
             {
               name: "side",
               type: '"top" | "right" | "bottom" | "left"',

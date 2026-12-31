@@ -1,5 +1,13 @@
 "use client"
 
+import {
+  Button,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@aetherstack/ui"
 import { ComponentPage } from "@/components/component-page"
 import { DROPDOWN_MENU_SOURCE } from "@/lib/registry-source"
 import {
@@ -153,6 +161,36 @@ export function ViewOptions() {
   </DropdownMenuContent>
 </DropdownMenu>`,
         },
+        {
+          title: "Destructive item",
+          description: "Keep it last, after a separator.",
+          preview: (
+            <div className="w-full max-w-sm">
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="outline">Project</Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent>
+                  <DropdownMenuItem>Rename</DropdownMenuItem>
+                  <DropdownMenuItem>Duplicate</DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem variant="destructive">Delete</DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </div>
+          ),
+          code: `<DropdownMenu>
+  <DropdownMenuTrigger asChild>
+    <Button variant="outline">Project</Button>
+  </DropdownMenuTrigger>
+  <DropdownMenuContent>
+    <DropdownMenuItem>Rename</DropdownMenuItem>
+    <DropdownMenuItem>Duplicate</DropdownMenuItem>
+    <DropdownMenuSeparator />
+    <DropdownMenuItem variant="destructive">Delete</DropdownMenuItem>
+  </DropdownMenuContent>
+</DropdownMenu>`,
+        },
       ]}
       props={[]}
       propGroups={[
@@ -194,6 +232,13 @@ export function ViewOptions() {
         {
           title: "DropdownMenuItem",
           props: [
+            {
+              name: "variant",
+              type: '"default" | "destructive"',
+              default: '"default"',
+              description: "Use destructive for actions such as Delete.",
+            },
+
             {
               name: "inset",
               type: "boolean",

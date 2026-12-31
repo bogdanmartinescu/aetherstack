@@ -22,6 +22,7 @@ function Toaster({ className, style, toastOptions, ...props }: ToasterProps) {
       className={cn(className)}
       style={{ ...themeVariables, ...style }}
       toastOptions={{
+        ...toastOptions,
         classNames: {
           toast: "border shadow-lg",
           title: "font-medium text-sm",
@@ -33,8 +34,8 @@ function Toaster({ className, style, toastOptions, ...props }: ToasterProps) {
           success: "!border-success/40 [&_[data-icon]]:text-success",
           warning: "!border-warning/40 [&_[data-icon]]:text-warning",
           info: "!border-info/40 [&_[data-icon]]:text-info",
+          ...toastOptions?.classNames,
         },
-        ...toastOptions,
       }}
       {...props}
     />

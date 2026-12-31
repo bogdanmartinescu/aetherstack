@@ -2,35 +2,7 @@
 
 import { SonnerToaster, sonnerToast, Button } from "@aetherstack/ui"
 import { ComponentPage } from "@/components/component-page"
-
-const MANUAL_SOURCE = `"use client"
-
-import { Toaster as SonnerToaster, toast } from "sonner"
-import type { ToasterProps } from "sonner"
-import { cn } from "@/lib/utils"
-
-function Toaster({ className, toastOptions, ...props }: ToasterProps) {
-  return (
-    <SonnerToaster
-      className={cn(className)}
-      toastOptions={{
-        classNames: {
-          toast: "bg-background text-foreground border border-border shadow-md",
-          title: "font-medium text-sm",
-          description: "text-muted-foreground text-sm",
-          actionButton: "bg-primary text-primary-foreground",
-          cancelButton: "bg-muted text-muted-foreground",
-          closeButton: "border-border",
-          error: "text-destructive border-destructive/50",
-        },
-        ...toastOptions,
-      }}
-      {...props}
-    />
-  )
-}
-
-export { Toaster, toast }`
+import { SONNER_SOURCE } from "@/lib/registry-source"
 
 export default function SonnerPage() {
   return (
@@ -83,7 +55,7 @@ export function SonnerDemo() {
   )
 }`}
       cliInstall={`npx @aetherstack/cli add sonner`}
-      manualInstallCode={MANUAL_SOURCE}
+      manualInstallCode={SONNER_SOURCE}
       manualSteps={[
         {
           title: "Install dependencies",

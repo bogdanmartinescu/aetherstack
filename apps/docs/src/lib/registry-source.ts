@@ -44,6 +44,10 @@ import combobox from "../../../registry-public/public/r/combobox.json"
 import toggle from "../../../registry-public/public/r/toggle.json"
 import toggleGroup from "../../../registry-public/public/r/toggle-group.json"
 import calendar from "../../../registry-public/public/r/calendar.json"
+import tooltip from "../../../registry-public/public/r/tooltip.json"
+import hoverCard from "../../../registry-public/public/r/hover-card.json"
+import contextMenu from "../../../registry-public/public/r/context-menu.json"
+import sonner from "../../../registry-public/public/r/sonner.json"
 
 interface RegistryItemJson {
   files: { content: string }[]
@@ -137,3 +141,11 @@ export const TOGGLE_SOURCE = toManualSource(toggle)
 export const TOGGLE_GROUP_SOURCE = toManualSource(toggleGroup)
 
 export const CALENDAR_SOURCE = toManualSource(calendar)
+
+export const TOOLTIP_SOURCE = toManualSource(tooltip)
+
+export const HOVER_CARD_SOURCE = toManualSource(hoverCard)
+
+export const CONTEXT_MENU_SOURCE = toManualSource(contextMenu)
+
+export const SONNER_SOURCE = toManualSource(sonner)
