@@ -60,6 +60,8 @@ describe("installItem", () => {
     ["components/ui", "components/patterns/table.tsx", "components/patterns/table.tsx"],
     ["ui", "components/patterns/table.tsx", "patterns/table.tsx"],
     ["./src/ui/", "components/ui/button.tsx", "src/ui/button.tsx"],
+    ["src\\components\\ui", "components/ui/button.tsx", "src/components/ui/button.tsx"],
+    ["src\\components\\ui", "components/blocks/hero.tsx", "src/components/blocks/hero.tsx"],
   ])("with components alias %s, installs %s to %s", async (components, target, expected) => {
     const item = inlineItem({
       files: [{ path: "file.tsx", type: "registry:ui", target, content: "x" }],
