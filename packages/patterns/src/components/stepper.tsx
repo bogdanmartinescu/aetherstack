@@ -78,7 +78,10 @@ export function StepperStep({
     const rightFilled = !isLast && index < currentStep
 
     return (
-      <li className="flex flex-1 flex-col items-center gap-2">
+      <li
+        className="flex flex-1 flex-col items-center gap-2"
+        aria-current={isCurrent ? "step" : undefined}
+      >
         {/* Circle row */}
         <div className="flex w-full items-center">
           <div
@@ -88,7 +91,7 @@ export function StepperStep({
             )}
             aria-hidden="true"
           />
-          <div className={circleClass} aria-current={isCurrent ? "step" : undefined}>
+          <div className={circleClass}>
             {isCompleted ? <CheckIcon /> : <span>{index + 1}</span>}
           </div>
           <div
@@ -102,7 +105,10 @@ export function StepperStep({
 
         {/* Label */}
         <div className="text-center">
-          <p className={labelClass}>{item.label}</p>
+          <p className={labelClass}>
+            {item.label}
+            {isCompleted && <span className="sr-only"> (completed)</span>}
+          </p>
           {item.description && (
             <p className="text-muted-foreground mt-0.5 text-xs">{item.description}</p>
           )}
@@ -113,12 +119,10 @@ export function StepperStep({
 
   // ── Vertical ────────────────────────────────────────────────────────────────
   return (
-    <li className="flex gap-4">
+    <li className="flex gap-4" aria-current={isCurrent ? "step" : undefined}>
       {/* Circle + connector column */}
       <div className="flex flex-col items-center">
-        <div className={circleClass} aria-current={isCurrent ? "step" : undefined}>
-          {isCompleted ? <CheckIcon /> : <span>{index + 1}</span>}
-        </div>
+        <div className={circleClass}>{isCompleted ? <CheckIcon /> : <span>{index + 1}</span>}</div>
         {!isLast && (
           <div
             className={cn(
@@ -132,7 +136,10 @@ export function StepperStep({
 
       {/* Label + description */}
       <div className={cn("min-w-0 pt-1", !isLast && "pb-8")}>
-        <p className={labelClass}>{item.label}</p>
+        <p className={labelClass}>
+          {item.label}
+          {isCompleted && <span className="sr-only"> (completed)</span>}
+        </p>
         {item.description && (
           <p className="text-muted-foreground mt-0.5 text-sm">{item.description}</p>
         )}

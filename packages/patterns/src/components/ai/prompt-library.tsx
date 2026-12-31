@@ -59,6 +59,7 @@ function PromptLibrary({
     <div className={cn("flex flex-col gap-4", className)}>
       <div className="flex flex-col gap-3">
         <Input
+          aria-label="Search prompts"
           placeholder="Search prompts…"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
@@ -66,6 +67,8 @@ function PromptLibrary({
         {allCategories.length > 0 && (
           <div className="flex flex-wrap gap-2">
             <button
+              type="button"
+              aria-pressed={activeCategory === null}
               onClick={() => setActiveCategory(null)}
               className={cn(
                 "rounded-full border px-3 py-1 text-xs transition-colors",
@@ -79,6 +82,8 @@ function PromptLibrary({
             {allCategories.map((cat) => (
               <button
                 key={cat}
+                type="button"
+                aria-pressed={activeCategory === cat}
                 onClick={() => setActiveCategory(cat === activeCategory ? null : cat)}
                 className={cn(
                   "rounded-full border px-3 py-1 text-xs transition-colors",

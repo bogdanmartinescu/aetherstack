@@ -41,7 +41,12 @@ export function LoadingState({
 }: LoadingStateProps) {
   if (variant === "skeleton") {
     return (
-      <div className={cn("space-y-3 p-4", className)} aria-busy="true" aria-label={text}>
+      <div
+        className={cn("space-y-3 p-4", className)}
+        role="status"
+        aria-busy="true"
+        aria-label={text}
+      >
         {Array.from({ length: rows }).map((_, i) => (
           <div key={i} className="flex items-center gap-3">
             {i === 0 && <Skeleton className="h-9 w-9 shrink-0 rounded-full" />}
@@ -60,6 +65,7 @@ export function LoadingState({
   return (
     <div
       className={cn("flex flex-col items-center justify-center gap-3 py-16 text-center", className)}
+      role="status"
       aria-busy="true"
       aria-label={text}
     >

@@ -222,9 +222,9 @@ describe("ThemeSwitcher", () => {
     const user = userEvent.setup()
     render(<ThemeSwitcher />)
     await user.click(screen.getByRole("button"))
-    expect(screen.getByRole("menuitem", { name: /light/i })).toBeInTheDocument()
-    expect(screen.getByRole("menuitem", { name: /dark/i })).toBeInTheDocument()
-    expect(screen.getByRole("menuitem", { name: /system/i })).toBeInTheDocument()
+    expect(screen.getByRole("menuitemradio", { name: /light/i })).toBeInTheDocument()
+    expect(screen.getByRole("menuitemradio", { name: /dark/i })).toBeInTheDocument()
+    expect(screen.getByRole("menuitemradio", { name: /system/i })).toBeInTheDocument()
   })
 })
 

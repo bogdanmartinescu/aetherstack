@@ -21,6 +21,8 @@ export interface AccountSettingsData {
 
 export interface AccountSettingsProps {
   defaultValues?: AccountSettingsData
+  /** Called by the "Change avatar" button. Without it the button is not shown. */
+  onChangeAvatar?: () => void
   onSave?: (data: AccountSettingsData) => void | Promise<void>
   className?: string
 }
@@ -35,7 +37,12 @@ function getInitials(name: string): string {
     .toUpperCase()
 }
 
-export function AccountSettings({ defaultValues, onSave, className }: AccountSettingsProps) {
+export function AccountSettings({
+  defaultValues,
+  onChangeAvatar,
+  onSave,
+  className,
+}: AccountSettingsProps) {
   const [name, setName] = React.useState(defaultValues?.name ?? "")
   const [email, setEmail] = React.useState(defaultValues?.email ?? "")
   const [bio, setBio] = React.useState(defaultValues?.bio ?? "")
@@ -63,18 +70,14 @@ export function AccountSettings({ defaultValues, onSave, className }: AccountSet
           <AvatarImage src={avatarUrl} alt={name} />
           <AvatarFallback className="text-lg">{getInitials(name) || "?"}</AvatarFallback>
         </Avatar>
-        <div>
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            disabled
-            title="Avatar upload not available in this demo"
-          >
-            Change avatar
-          </Button>
-          <p className="text-muted-foreground mt-1.5 text-xs">JPG, PNG or GIF. Max 2 MB.</p>
-        </div>
+        {onChangeAvatar && (
+          <div>
+            <Button type="button" variant="outline" size="sm" onClick={onChangeAvatar}>
+              Change avatar
+            </Button>
+            <p className="text-muted-foreground mt-1.5 text-xs">JPG, PNG or GIF. Max 2 MB.</p>
+          </div>
+        )}
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-5">

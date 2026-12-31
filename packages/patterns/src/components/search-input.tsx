@@ -24,6 +24,7 @@ export function SearchInput({
   className,
   defaultValue,
 }: SearchInputProps) {
+  const inputRef = React.useRef<HTMLInputElement>(null)
   const isControlled = value !== undefined
   const [internalValue, setInternalValue] = React.useState(defaultValue ?? "")
   const displayValue = isControlled ? value : internalValue
@@ -37,6 +38,8 @@ export function SearchInput({
   const handleClear = () => {
     if (!isControlled) setInternalValue("")
     onValueChange?.("")
+    // The button that had focus goes away.
+    inputRef.current?.focus()
   }
 
   const showClear = !loading && Boolean(displayValue)
@@ -49,6 +52,7 @@ export function SearchInput({
         aria-hidden="true"
       />
       <Input
+        ref={inputRef}
         type="search"
         role="searchbox"
         placeholder={placeholder}

@@ -99,11 +99,15 @@ function ConversationThread({
   const bottomRef = React.useRef<HTMLDivElement>(null)
 
   React.useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" })
+    bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" })
   }, [messages, isThinking])
 
   return (
-    <div className={cn("flex flex-col gap-4 overflow-y-auto py-4", className)}>
+    <div
+      role="log"
+      aria-label="Conversation"
+      className={cn("flex flex-col gap-4 overflow-y-auto py-4", className)}
+    >
       {messages.map((msg) =>
         renderMessage ? (
           <div key={msg.id}>{renderMessage(msg)}</div>

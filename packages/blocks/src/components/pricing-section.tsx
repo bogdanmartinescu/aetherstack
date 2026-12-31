@@ -114,6 +114,7 @@ function PricingCard({ tier }: { tier: PricingTier }) {
                   feature.included ? "text-foreground" : "text-muted-foreground line-through",
                 )}
               >
+                {!feature.included && <span className="sr-only">Not included: </span>}
                 {feature.text}
               </span>
             </li>

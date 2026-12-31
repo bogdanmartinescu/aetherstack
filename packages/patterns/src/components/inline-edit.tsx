@@ -27,6 +27,8 @@ export function InlineEdit({
   const [editing, setEditing] = React.useState(false)
   const [draft, setDraft] = React.useState(value)
   const inputRef = React.useRef<HTMLInputElement>(null)
+  const displayRef = React.useRef<HTMLDivElement>(null)
+  const returnFocusRef = React.useRef(false)
 
   React.useEffect(() => {
     if (editing) {
@@ -34,6 +36,13 @@ export function InlineEdit({
       requestAnimationFrame(() => inputRef.current?.focus())
     }
   }, [editing, value])
+
+  // The field had focus and is gone, so keyboard users would start again at the top of the page.
+  React.useEffect(() => {
+    if (editing || !returnFocusRef.current) return
+    returnFocusRef.current = false
+    displayRef.current?.focus()
+  }, [editing])
 
   const commit = () => {
     setEditing(false)
@@ -48,9 +57,11 @@ export function InlineEdit({
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") {
       e.preventDefault()
+      returnFocusRef.current = true
       commit()
     } else if (e.key === "Escape") {
       e.preventDefault()
+      returnFocusRef.current = true
       cancel()
     }
   }
@@ -72,6 +83,7 @@ export function InlineEdit({
 
   return (
     <div
+      ref={displayRef}
       role="button"
       tabIndex={disabled ? -1 : 0}
       aria-label={`Edit: ${value || placeholder}`}

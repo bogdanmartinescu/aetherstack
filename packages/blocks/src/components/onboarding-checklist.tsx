@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@aetherstack/utils"
-import { Checkbox } from "@aetherstack/ui"
+import { Checkbox, Progress } from "@aetherstack/ui"
 
 export interface OnboardingStep {
   id: string
@@ -27,6 +27,7 @@ export function OnboardingChecklist({
   onStepToggle,
   className,
 }: OnboardingChecklistProps) {
+  const checklistId = React.useId()
   const [localSteps, setLocalSteps] = React.useState<OnboardingStep[]>(steps)
   const [hideCompleted, setHideCompleted] = React.useState(false)
 
@@ -60,12 +61,7 @@ export function OnboardingChecklist({
       </div>
 
       {/* Progress bar */}
-      <div className="bg-muted mb-5 h-1.5 w-full overflow-hidden rounded-full">
-        <div
-          className="bg-primary h-1.5 rounded-full transition-all duration-500"
-          style={{ width: `${progressPct}%` }}
-        />
-      </div>
+      <Progress value={progressPct} aria-label={title} className="mb-5 h-1.5" />
 
       {/* Steps */}
       <ol className="space-y-3">
@@ -78,14 +74,14 @@ export function OnboardingChecklist({
             )}
           >
             <Checkbox
-              id={`step-${step.id}`}
+              id={`${checklistId}-${step.id}`}
               checked={Boolean(step.completed)}
               onCheckedChange={() => handleToggle(step.id)}
               className="mt-0.5 shrink-0"
             />
             <div className="min-w-0 flex-1">
               <label
-                htmlFor={`step-${step.id}`}
+                htmlFor={`${checklistId}-${step.id}`}
                 className={cn(
                   "block cursor-pointer text-sm font-medium",
                   step.completed ? "text-muted-foreground line-through" : "text-foreground",
@@ -103,7 +99,8 @@ export function OnboardingChecklist({
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Learn more →
+                  Learn more <span className="sr-only">about {step.title} </span>
+                  <span aria-hidden>→</span>
                 </a>
               )}
             </div>
@@ -116,7 +113,7 @@ export function OnboardingChecklist({
         <button
           type="button"
           onClick={() => setHideCompleted((v) => !v)}
-          className="text-muted-foreground mt-4 text-xs underline-offset-4 hover:underline focus-visible:outline-none"
+          className="text-muted-foreground focus-visible:ring-ring mt-4 rounded text-xs underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2"
         >
           {hideCompleted ? "Show completed steps" : "Hide completed steps"}
         </button>

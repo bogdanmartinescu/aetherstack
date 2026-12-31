@@ -52,6 +52,8 @@ function StepItem({ step, index }: { step: AgentStep; index: number }) {
   return (
     <div className="border-border overflow-hidden rounded-lg border">
       <button
+        type="button"
+        aria-expanded={hasDetails ? open : undefined}
         className="hover:bg-accent/50 flex w-full items-center gap-3 px-4 py-3 text-sm transition-colors"
         onClick={() => hasDetails && setOpen((o) => !o)}
         disabled={!hasDetails}
@@ -155,6 +157,8 @@ function AgentWorkspace({
             <Card>
               <CardHeader className="pb-2">
                 <button
+                  type="button"
+                  aria-expanded={reasoningOpen}
                   className="text-muted-foreground hover:text-foreground flex w-full items-center gap-2 text-sm font-medium transition-colors"
                   onClick={() => setReasoningOpen((o) => !o)}
                 >

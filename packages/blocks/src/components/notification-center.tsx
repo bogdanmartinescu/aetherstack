@@ -25,9 +25,10 @@ export interface NotificationCenterProps {
 }
 
 function relativeTime(timestamp: Date | string): string {
-  const now = Date.now()
   const ts = typeof timestamp === "string" ? new Date(timestamp).getTime() : timestamp.getTime()
-  const diffMs = now - ts
+  // Not a date, so already worded by the caller ("Yesterday").
+  if (Number.isNaN(ts)) return typeof timestamp === "string" ? timestamp : ""
+  const diffMs = Date.now() - ts
   const diffSec = Math.floor(diffMs / 1000)
   const diffMin = Math.floor(diffSec / 60)
   const diffHr = Math.floor(diffMin / 60)
@@ -150,6 +151,7 @@ export function NotificationItem({
             notification.read ? "text-muted-foreground font-normal" : "text-foreground font-medium",
           )}
         >
+          {!notification.read && <span className="sr-only">Unread: </span>}
           {notification.title}
         </p>
         {notification.description && (
@@ -167,7 +169,7 @@ export function NotificationItem({
             type="button"
             onClick={() => onMarkRead(notification.id)}
             className="text-muted-foreground hover:text-foreground focus-visible:ring-ring flex h-6 w-6 items-center justify-center rounded focus-visible:outline-none focus-visible:ring-2"
-            aria-label="Mark as read"
+            aria-label={`Mark as read: ${notification.title}`}
             title="Mark as read"
           >
             <svg
@@ -191,7 +193,7 @@ export function NotificationItem({
             type="button"
             onClick={() => onDismiss(notification.id)}
             className="text-muted-foreground hover:text-destructive focus-visible:ring-ring flex h-6 w-6 items-center justify-center rounded focus-visible:outline-none focus-visible:ring-2"
-            aria-label="Dismiss notification"
+            aria-label={`Dismiss: ${notification.title}`}
             title="Dismiss"
           >
             <svg
@@ -272,16 +274,17 @@ export function NotificationCenter({
           <p className="text-muted-foreground mt-1 text-xs">No new notifications.</p>
         </div>
       ) : (
-        <div className="divide-border/50 divide-y p-2">
+        <ul className="divide-border/50 divide-y p-2">
           {notifications.map((notification) => (
-            <NotificationItem
-              key={notification.id}
-              notification={notification}
-              {...(onMarkRead && { onMarkRead })}
-              {...(onDismiss && { onDismiss })}
-            />
+            <li key={notification.id}>
+              <NotificationItem
+                notification={notification}
+                {...(onMarkRead && { onMarkRead })}
+                {...(onDismiss && { onDismiss })}
+              />
+            </li>
           ))}
-        </div>
+        </ul>
       )}
     </div>
   )

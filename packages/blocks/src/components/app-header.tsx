@@ -3,7 +3,7 @@
 import * as React from "react"
 import { Menu } from "lucide-react"
 import { cn } from "@aetherstack/utils"
-import { Button, Sheet, SheetContent, SheetTrigger } from "@aetherstack/ui"
+import { Button, Sheet, SheetContent, SheetTitle, SheetTrigger } from "@aetherstack/ui"
 
 export interface AppHeaderNavItem {
   label: string
@@ -66,13 +66,13 @@ export function AppHeader({
         )}
 
         {/* Spacer when no nav */}
-        {navItems.length === 0 && <div className="flex-1" />}
+        {navItems.length === 0 && <div className="hidden flex-1 md:block" />}
 
         {/* Desktop actions */}
         {actions && <div className="hidden items-center gap-2 md:flex">{actions}</div>}
 
-        {/* Mobile hamburger */}
-        {navItems.length > 0 && (
+        {/* Mobile hamburger. Also holds the actions, which the bar hides on phones. */}
+        {(navItems.length > 0 || actions) && (
           <div className="flex flex-1 justify-end md:hidden">
             <Sheet>
               <SheetTrigger asChild>
@@ -80,33 +80,36 @@ export function AppHeader({
                   <Menu className="h-5 w-5" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="left" className="w-64">
+              <SheetContent side="left" className="w-64" aria-describedby={undefined}>
+                <SheetTitle className="sr-only">Navigation</SheetTitle>
                 <div className="flex items-center gap-2 pb-4">
                   {logo}
                   {appName && (
                     <span className="text-foreground text-sm font-semibold">{appName}</span>
                   )}
                 </div>
-                <nav aria-label="Mobile navigation">
-                  <ul className="space-y-1">
-                    {navItems.map((item, index) => (
-                      <li key={`${index}-${item.href}`}>
-                        <a
-                          href={item.href}
-                          aria-current={item.active ? "page" : undefined}
-                          className={cn(
-                            "flex w-full items-center rounded-md px-3 py-2 text-sm transition-colors",
-                            item.active
-                              ? "bg-accent text-accent-foreground font-medium"
-                              : "text-muted-foreground hover:bg-accent hover:text-accent-foreground",
-                          )}
-                        >
-                          {item.label}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
+                {navItems.length > 0 && (
+                  <nav aria-label="Mobile navigation">
+                    <ul className="space-y-1">
+                      {navItems.map((item, index) => (
+                        <li key={`${index}-${item.href}`}>
+                          <a
+                            href={item.href}
+                            aria-current={item.active ? "page" : undefined}
+                            className={cn(
+                              "flex w-full items-center rounded-md px-3 py-2 text-sm transition-colors",
+                              item.active
+                                ? "bg-accent text-accent-foreground font-medium"
+                                : "text-muted-foreground hover:bg-accent hover:text-accent-foreground",
+                            )}
+                          >
+                            {item.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </nav>
+                )}
                 {actions && <div className="mt-4 flex flex-col gap-2">{actions}</div>}
               </SheetContent>
             </Sheet>
