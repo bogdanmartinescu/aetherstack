@@ -138,6 +138,7 @@ export function ThemeToggle() {
           key={id}
           onClick={() => setTheme(id)}
           aria-label={label}
+          aria-pressed={theme === id}
           title={label}
           className={cn(
             "flex h-7 w-7 items-center justify-center rounded transition-colors",
@@ -155,7 +156,7 @@ export function ThemeToggle() {
 
 // ── Font picker ──────────────────────────────────────────────────────────────
 
-export function FontPicker() {
+export function FontPicker({ side = "bottom" }: { side?: "top" | "bottom" }) {
   const [activeFont, setActiveFont] = useState<FontId>("inter")
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
@@ -212,7 +213,10 @@ export function FontPicker() {
 
       {open && (
         <div
-          className="border-border bg-popover absolute right-0 top-full z-50 mt-1.5 min-w-[180px] overflow-hidden rounded-lg border shadow-md"
+          className={cn(
+            "border-border bg-popover absolute right-0 z-50 min-w-[180px] overflow-hidden rounded-lg border shadow-md",
+            side === "top" ? "bottom-full mb-1.5" : "top-full mt-1.5",
+          )}
           role="listbox"
           aria-label="Font options"
         >

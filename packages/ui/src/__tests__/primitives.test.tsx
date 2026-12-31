@@ -1100,6 +1100,22 @@ describe("useToast", () => {
 // ─── Combobox ─────────────────────────────────────────────────────────────────
 
 describe("Combobox", () => {
+  it("only applies disabled styles to disabled items", () => {
+    render(
+      <Combobox open>
+        <ComboboxTrigger asChild>
+          <button>Pick</button>
+        </ComboboxTrigger>
+        <ComboboxContent>
+          <ComboboxList>
+            <ComboboxItem value="react">React</ComboboxItem>
+          </ComboboxList>
+        </ComboboxContent>
+      </Combobox>,
+    )
+    expect(screen.getByText("React").className).not.toContain("data-[disabled]:")
+  })
+
   it("renders trigger without crash", () => {
     render(
       <Combobox>

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react"
 import { DocTabs } from "./doc-tabs"
 import { CodeBlock } from "./code-block"
+import { InstallCommand } from "./landing/install-command"
 import type { PropDef } from "./props-table"
 import { PropsTable } from "./props-table"
 
@@ -52,6 +53,9 @@ export function ComponentPage({
   propGroups,
   a11yNotes,
 }: ComponentPageProps) {
+  // The registry name is also the file name the CLI writes ("alert-dialog", not "Alert Dialog")
+  const fileName = cliInstall.trim().split(/\s+/).at(-1) ?? name.toLowerCase()
+
   return (
     <div className="max-w-3xl">
       {/* ── Header ─────────────────────────────────────────────────────── */}
@@ -72,16 +76,7 @@ export function ComponentPage({
             .
           </p>
         )}
-        {features && features.length > 0 && (
-          <ul className="mt-4 space-y-1">
-            {features.map((f) => (
-              <li key={f} className="text-muted-foreground flex items-start gap-2 text-sm">
-                <span className="text-primary mt-0.5">✓</span>
-                {f}
-              </li>
-            ))}
-          </ul>
-        )}
+        <InstallCommand command={cliInstall} className="mt-5 flex" />
       </div>
 
       {/* ── Top-level tabs: Preview | Installation ───────────────────── */}
@@ -94,18 +89,13 @@ export function ComponentPage({
               <div className="space-y-4">
                 {/* Hero preview */}
                 <div className="border-border bg-card overflow-hidden rounded-lg border">
-                  <div className="bg-background/60 flex min-h-[180px] items-center justify-center p-8">
+                  <div className="bg-background/60 flex min-h-[180px] items-center justify-center overflow-x-auto p-4 [justify-content:safe_center] sm:p-8">
                     {preview}
-                  </div>
-                  <div className="border-border bg-muted/50 border-t px-4 py-3">
-                    <p className="text-muted-foreground font-mono text-xs">
-                      import {"{"} {name} {"}"} from &quot;@aetherstack/ui&quot;
-                    </p>
                   </div>
                 </div>
 
                 {/* Hero code */}
-                <CodeBlock code={previewCode} filename={`${name.toLowerCase()}.tsx`} />
+                <CodeBlock code={previewCode} filename={`${fileName}.tsx`} />
               </div>
             ),
           },
@@ -140,13 +130,13 @@ export function ComponentPage({
                           <p className="text-muted-foreground mb-3 text-sm">
                             Create{" "}
                             <code className="bg-muted rounded px-1 font-mono text-xs">
-                              components/ui/{name.toLowerCase()}.tsx
+                              components/ui/{fileName}.tsx
                             </code>{" "}
                             in your project and paste the following:
                           </p>
                           <CodeBlock
                             code={manualInstallCode}
-                            filename={`components/ui/${name.toLowerCase()}.tsx`}
+                            filename={`components/ui/${fileName}.tsx`}
                           />
                         </div>
                         {manualSteps?.map((step, i) => (
@@ -167,6 +157,23 @@ export function ComponentPage({
         ]}
       />
 
+      {/* ── Features ────────────────────────────────────────────────────── */}
+      {features && features.length > 0 && (
+        <section className="mt-14">
+          <h2 className="text-foreground mb-4 text-2xl font-semibold tracking-tight">Features</h2>
+          <ul className="space-y-2">
+            {features.map((f) => (
+              <li key={f} className="text-muted-foreground flex items-start gap-2 text-sm">
+                <span className="text-primary shrink-0" aria-hidden="true">
+                  ✓
+                </span>
+                {f}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {/* ── Usage examples ──────────────────────────────────────────────── */}
       {examples.length > 0 && (
         <section className="mt-14">
@@ -184,7 +191,7 @@ export function ComponentPage({
                       id: "preview",
                       label: "Preview",
                       content: (
-                        <div className="border-border bg-background flex flex-wrap items-center justify-center gap-3 rounded-lg border p-8">
+                        <div className="border-border bg-background flex flex-wrap items-center justify-center gap-3 overflow-x-auto rounded-lg border p-4 [justify-content:safe_center] sm:p-8">
                           {ex.preview}
                         </div>
                       ),

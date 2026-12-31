@@ -16,7 +16,7 @@ export default function FormFieldPage() {
 
       {/* Preview */}
       <section className="mb-10">
-        <div className="border-border overflow-hidden rounded-lg border">
+        <div data-doc-preview className="border-border overflow-hidden rounded-lg border">
           <div className="bg-background/60 flex min-h-[220px] items-center justify-center p-8">
             <FormFieldPreview />
           </div>
@@ -72,7 +72,7 @@ import { Input } from "@aetherstack/ui"
       {/* Props */}
       <section className="mb-10">
         <h2 className="text-foreground mb-4 text-2xl font-semibold tracking-tight">Props</h2>
-        <div className="border-border overflow-hidden rounded-lg border text-sm">
+        <div className="border-border overflow-x-auto rounded-lg border text-sm">
           <table className="w-full">
             <thead className="border-border bg-muted/50 border-b">
               <tr>

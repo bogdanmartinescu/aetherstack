@@ -15,7 +15,6 @@ export default function MarkdownRendererPage() {
     <PatternPage
       name="MarkdownRenderer"
       description="Renders a markdown string as styled HTML — headings, lists, bold, italic, inline code and more."
-      packageName="@aetherstack/ui"
       preview={<MarkdownRenderer content={SAMPLE} />}
       importCode={`import { MarkdownRenderer } from "@aetherstack/ui"`}
       usageCode={`const response = \`## Result

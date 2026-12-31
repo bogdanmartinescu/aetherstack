@@ -3,6 +3,7 @@
  * apps/registry-public/public/r so the code shown can never drift from what
  * `aether-ui add` installs. Rebuild the registry after changing a component.
  */
+import alertDialog from "../../../registry-public/public/r/alert-dialog.json"
 import animatedNumber from "../../../registry-public/public/r/animated-number.json"
 import button from "../../../registry-public/public/r/button.json"
 import floatingDock from "../../../registry-public/public/r/floating-dock.json"
@@ -41,6 +42,8 @@ function toManualSource(item: RegistryItemJson): string {
     .join("\n")
     .replaceAll('"@aetherstack/utils"', '"@/lib/utils"')
 }
+
+export const ALERT_DIALOG_SOURCE = toManualSource(alertDialog)
 
 export const ANIMATED_NUMBER_SOURCE = toManualSource(animatedNumber)
 

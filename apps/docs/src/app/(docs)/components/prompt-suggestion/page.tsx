@@ -8,7 +8,6 @@ export default function PromptSuggestionPage() {
     <PatternPage
       name="PromptSuggestion"
       description="A pill-shaped suggestion chip that populates the prompt input when clicked — ideal for empty-state starter prompts."
-      packageName="@aetherstack/ui"
       preview={<PromptSuggestionPreview />}
       importCode={`import { PromptSuggestion } from "@aetherstack/ui"`}
       usageCode={`import { Sparkles } from "lucide-react"

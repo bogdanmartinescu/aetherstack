@@ -4,7 +4,8 @@ import Link from "next/link"
 import { ArrowRight, Check, LayoutTemplate } from "lucide-react"
 import { Badge, Button, CodeBlock, Switch } from "@aetherstack/ui"
 import { MetricCard } from "@aetherstack/patterns"
-import { GitHubIcon } from "@/components/docs-sidebar"
+import { DocsSearch } from "@/components/docs-search"
+import { GitHubIcon, MobileNav } from "@/components/docs-sidebar"
 import { ThemeToggle } from "@/components/theme-font-controls"
 import { HeroChatDemo } from "@/components/landing/hero-chat-demo"
 import { InstallCommand } from "@/components/landing/install-command"
@@ -113,7 +114,7 @@ function SiteHeader() {
   return (
     <header className="border-border bg-background/95 supports-[backdrop-filter]:bg-background/80 sticky top-0 z-40 border-b backdrop-blur">
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-6 px-4 sm:px-6">
-        <Link href="/" className="flex items-center gap-2 font-semibold">
+        <Link href="/" className="flex shrink-0 items-center gap-2 font-semibold">
           <span
             aria-hidden="true"
             className="bg-primary text-primary-foreground flex h-6 w-6 items-center justify-center rounded text-[10px] font-bold"
@@ -133,16 +134,20 @@ function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <div className="ml-auto flex items-center gap-1">
-          <ThemeToggle />
-          <Button variant="ghost" size="icon-sm" asChild>
-            <a href={GITHUB_URL} aria-label="Aether UI on GitHub">
-              <GitHubIcon className="h-4 w-4" />
-            </a>
-          </Button>
-          <Button size="sm" asChild className="ml-2">
+        <div className="ml-auto flex items-center gap-2">
+          <DocsSearch />
+          <div className="hidden items-center gap-1 md:flex">
+            <ThemeToggle />
+            <Button variant="ghost" size="icon-sm" asChild>
+              <a href={GITHUB_URL} aria-label="Aether UI on GitHub">
+                <GitHubIcon className="h-4 w-4" />
+              </a>
+            </Button>
+          </div>
+          <Button size="sm" asChild className="hidden md:inline-flex">
             <Link href="/introduction">Get started</Link>
           </Button>
+          <MobileNav className="md:hidden" />
         </div>
       </div>
     </header>

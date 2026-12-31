@@ -1,19 +1,14 @@
 import type { ReactNode } from "react"
 import { CodeBlock } from "./code-block"
+import { InstallCommand } from "./landing/install-command"
+import { PropsTable, type PropDef } from "./props-table"
 
-export interface BlockPropDef {
-  name: string
-  type: string
-  default?: string
-  description: string
-  required?: boolean
-}
+export type BlockPropDef = PropDef
 
 export interface BlockPageProps {
   name: string
   description: string
   category: string
-  packageName?: string
   preview: ReactNode
   /** Scale factor for the preview (default 1 = full-size, 0.5 = 50% scaled) */
   previewScale?: number
@@ -30,7 +25,6 @@ export function BlockPage({
   name,
   description,
   category,
-  packageName = "@aetherstack/blocks",
   preview,
   previewScale = 1,
   previewHeight = "420px",
@@ -51,11 +45,12 @@ export function BlockPage({
         </div>
         <h1 className="text-foreground mb-3 text-4xl font-bold tracking-tight">{name}</h1>
         <p className="text-muted-foreground text-lg">{description}</p>
+        {cliInstall && <InstallCommand command={cliInstall} className="mt-5 flex" />}
       </div>
 
       {/* Preview */}
       <section className="mb-10">
-        <div className="border-border overflow-hidden rounded-lg border">
+        <div data-doc-preview className="border-border overflow-hidden rounded-lg border">
           <div className="bg-muted/20 relative overflow-hidden" style={{ height: previewHeight }}>
             {previewScale !== 1 ? (
               <div
@@ -72,23 +67,8 @@ export function BlockPage({
               <div className="h-full w-full overflow-auto">{preview}</div>
             )}
           </div>
-          <div className="border-border bg-muted/50 border-t px-4 py-3">
-            <p className="text-muted-foreground font-mono text-xs">
-              import {"{"} {name.replace(/\s/g, "")} {"}"} from &quot;{packageName}&quot;
-            </p>
-          </div>
         </div>
       </section>
-
-      {/* Installation */}
-      {cliInstall && (
-        <section className="mb-10">
-          <h2 className="text-foreground mb-4 text-2xl font-semibold tracking-tight">
-            Installation
-          </h2>
-          <CodeBlock code={cliInstall} filename="terminal" />
-        </section>
-      )}
 
       {/* Import */}
       <section className="mb-10">
@@ -105,34 +85,7 @@ export function BlockPage({
       {/* Props */}
       <section className="mb-10">
         <h2 className="text-foreground mb-4 text-2xl font-semibold tracking-tight">Props</h2>
-        <div className="border-border overflow-hidden rounded-lg border text-sm">
-          <table className="w-full">
-            <thead className="border-border bg-muted/50 border-b">
-              <tr>
-                {["Prop", "Type", "Default", "Description"].map((h) => (
-                  <th key={h} className="text-foreground px-4 py-2.5 text-left font-medium">
-                    {h}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="divide-border divide-y">
-              {props.map((p) => (
-                <tr key={p.name} className="hover:bg-muted/20 transition-colors">
-                  <td className="text-foreground px-4 py-2.5 font-mono text-xs">
-                    {p.name}
-                    {p.required && <span className="text-destructive ml-0.5">*</span>}
-                  </td>
-                  <td className="text-muted-foreground px-4 py-2.5 font-mono text-xs">{p.type}</td>
-                  <td className="text-muted-foreground px-4 py-2.5 font-mono text-xs">
-                    {p.default ?? "—"}
-                  </td>
-                  <td className="text-muted-foreground px-4 py-2.5 text-xs">{p.description}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <PropsTable props={props} />
         <p className="text-muted-foreground mt-2 text-xs">
           <span className="text-destructive">*</span> Required
         </p>
