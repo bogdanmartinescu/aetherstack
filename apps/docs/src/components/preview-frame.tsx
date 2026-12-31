@@ -61,7 +61,7 @@ export function PreviewFrame({
               "focus-visible:ring-ring overflow-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset",
               height
                 ? "absolute start-0 top-0 h-full w-full"
-                : "flex min-h-[180px] items-center justify-center p-4 [justify-content:safe_center] sm:p-8",
+                : "flex min-h-[180px] items-center justify-center px-1 py-4 [justify-content:safe_center] min-[360px]:px-4 sm:p-8",
             )}
             style={
               zoom === 1

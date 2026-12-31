@@ -148,7 +148,7 @@ Aether UI uses a four-layer architecture:
 - Install: aether-ui add chart
 - Source: https://registry.aether-ui.dev/r/chart.json
 - Intent: Render a token-styled chart for dashboard metrics
-  Slots: data, series, valueFormatter, aria-label
+  Slots: data, series, valueFormatter, aria-label, emptyMessage, variant
   Prompts: add a chart | add a bar chart | add a line chart
 
 ## Chat Bubble
@@ -462,7 +462,7 @@ Aether UI uses a four-layer architecture:
 - Source: https://registry.aether-ui.dev/r/separator.json
 - Intent: Visually separate groups of content with a thin divider line
   Slots: orientation
-  Often used with: dropdown-menu, card, sidebar-nav
+  Often used with: dropdown-menu, card, nav
   Prompts: add a divider | add a separator | separate content sections
 
 ## Sheet
@@ -632,7 +632,7 @@ Aether UI uses a four-layer architecture:
 - Source: https://registry.aether-ui.dev/r/toggle.json
 - Intent: A pressable button that toggles between active and inactive states
   Slots: pressed, onPressedChange, variant, size
-  Often used with: toggle-group, toolbar
+  Often used with: toggle-group, table-toolbar
   Prompts: add a toggle button | add a press-to-activate button | add a bold/italic toggle
 
 ## Toggle Group
@@ -1086,7 +1086,7 @@ Aether UI uses a four-layer architecture:
 - Install: aether-ui add announcement-bar
 - Source: https://registry.aether-ui.dev/r/announcement-bar.json
 - Intent: Display a site-wide update and an optional link to the details.
-  Slots: children, action
+  Slots: children, action, variant
   Often used with: feature-tabs, how-it-works
   Prompts: add an announcement bar | build a product landing page | show a shipping announcement
 
@@ -1178,7 +1178,7 @@ Aether UI uses a four-layer architecture:
 - Install: aether-ui add feature-tabs
 - Source: https://registry.aether-ui.dev/r/feature-tabs.json
 - Intent: Switch between product features and interactive previews with keyboard navigation.
-  Slots: label, features
+  Slots: label, features, variant
   Often used with: announcement-bar, how-it-works
   Prompts: add feature tabs | build a product landing page | compare features in a tabbed demo
 
@@ -1210,7 +1210,9 @@ Aether UI uses a four-layer architecture:
 - Install: aether-ui add landing-hero
 - Source: https://registry.aether-ui.dev/r/landing-hero.json
 - Intent: A hero section with headline, subheading, dual CTAs, and an optional media slot.
-  Prompts: add a landing hero
+  Slots: headline, eyebrow, subheading, primaryCta, secondaryCta, media, layout
+  Often used with: feature-tabs, announcement-bar, how-it-works
+  Prompts: add a landing hero | build a split landing hero
 
 ## Login
 - Name: login-block
@@ -1283,7 +1285,7 @@ Aether UI uses a four-layer architecture:
 - Install: aether-ui add product-card
 - Source: https://registry.aether-ui.dev/r/product-card.json
 - Intent: Show a product link, price, media and availability with separate purchase controls.
-  Slots: name, href, price, media, description, availability, actions
+  Slots: name, href, price, media, description, availability, actions, layout
   Often used with: variant-picker, order-summary
   Prompts: add a product card | build an e-commerce storefront | display a product in a shop grid
 

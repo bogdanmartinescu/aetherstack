@@ -10,6 +10,7 @@ export interface BlockPageProps {
   name: string
   description: string
   category: string
+  variations?: { title: string; example: ReactNode; code: string }[]
   preview: ReactNode
   /** Scale factor for the preview (default 1 = full-size, 0.5 = 50% scaled) */
   previewScale?: number
@@ -26,6 +27,7 @@ export function BlockPage({
   name,
   description,
   category,
+  variations,
   preview,
   previewScale = 1,
   previewHeight = "420px",
@@ -69,6 +71,14 @@ export function BlockPage({
         <h2 className="text-foreground mb-4 text-2xl font-semibold tracking-tight">Usage</h2>
         <CodeBlock code={usageCode} filename={`${name.toLowerCase().replace(/\s/g, "-")}.tsx`} />
       </section>
+
+      {variations?.map(({ title, example, code }) => (
+        <section data-doc-variation key={title} className="mb-10 min-w-0 space-y-4">
+          <h2 className="text-foreground text-2xl font-semibold tracking-tight">{title}</h2>
+          <div className="bg-card border-border overflow-auto rounded-xl border">{example}</div>
+          <CodeBlock code={code} filename="variation.tsx" />
+        </section>
+      ))}
 
       {/* Props */}
       <section className="mb-10">

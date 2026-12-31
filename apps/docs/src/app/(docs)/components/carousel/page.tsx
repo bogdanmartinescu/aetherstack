@@ -23,7 +23,7 @@ export default function CarouselPage() {
         "Built on embla-carousel-react",
       ]}
       preview={
-        <div className="w-full max-w-xs px-10">
+        <div className="w-full max-w-xs px-12">
           <Carousel>
             <CarouselContent>
               {[1, 2, 3].map((n) => (
@@ -49,7 +49,7 @@ export default function CarouselPage() {
 
 export function CarouselDemo() {
   return (
-    <div className="w-full max-w-xs px-10">
+    <div className="w-full max-w-xs px-12">
       <Carousel>
         <CarouselContent>
           {[1, 2, 3].map((n) => (
@@ -80,7 +80,7 @@ export function CarouselDemo() {
           title: "Multi-item per view",
           description: "Show multiple slides at once using basis classes on CarouselItem.",
           preview: (
-            <div className="w-full max-w-sm px-10">
+            <div className="w-full max-w-sm px-12">
               <Carousel>
                 <CarouselContent>
                   {[1, 2, 3, 4, 5].map((n) => (
@@ -112,7 +112,7 @@ export function CarouselDemo() {
           title: "Loop mode",
           description: "Pass opts to Embla to enable infinite loop scrolling.",
           preview: (
-            <div className="w-full max-w-xs px-10">
+            <div className="w-full max-w-xs px-12">
               <Carousel opts={{ loop: true }}>
                 <CarouselContent>
                   {["A", "B", "C"].map((s) => (

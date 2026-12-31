@@ -43,7 +43,10 @@ server.tool(
       .describe(
         'Filter by category. "primitives" = registry:ui, "patterns" = registry:pattern, "blocks" = registry:block.',
       ),
-    query: z.string().optional().describe("Optional keyword to filter by name, title, or intent."),
+    query: z
+      .string()
+      .optional()
+      .describe("Search by name, title, description, intent, prompt or prop."),
   },
   async ({ type, query }) => {
     const registry = await loadRegistry()
@@ -61,7 +64,11 @@ server.tool(
     }
 
     if (query) {
-      const terms = query.toLowerCase().trim().split(/\s+/)
+      const terms = query
+        .toLowerCase()
+        .trim()
+        .split(/[\s_-]+/)
+        .filter(Boolean)
       items = items.filter((item) => {
         const text = [
           item.name,
@@ -69,6 +76,7 @@ server.tool(
           item.description,
           item.ai?.intent,
           ...(item.ai?.prompts ?? []),
+          ...(item.ai?.slots ?? []),
         ]
           .join(" ")
           .toLowerCase()
@@ -207,7 +215,7 @@ server.tool(
 
     const lines: string[] = []
 
-    if (found.length > 0) {
+    if (notFound.length === 0) {
       lines.push(
         `## Install`,
         "",
@@ -229,7 +237,7 @@ server.tool(
     }
 
     return {
-      isError: found.length === 0,
+      isError: notFound.length > 0,
       content: [{ type: "text" as const, text: lines.join("\n") }],
     }
   },

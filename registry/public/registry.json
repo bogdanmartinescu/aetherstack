@@ -910,7 +910,7 @@
       "name": "chart",
       "type": "registry:ui",
       "title": "Chart",
-      "description": "Plot trends, category comparisons and proportions with line, bar, area, pie, donut, sparkline and horizontal bar charts.",
+      "description": "Plot trends, distributions, ranges and cumulative changes with ten responsive chart types.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/utils",
@@ -931,14 +931,19 @@
           "add a line chart",
           "add a pie chart",
           "show a sparkline",
-          "compare categories with a horizontal bar chart"
+          "compare categories with a horizontal bar chart",
+          "show a distribution chart",
+          "plot a range chart",
+          "build a waterfall chart"
         ],
         "composition": [],
         "slots": [
           "data",
           "series",
           "valueFormatter",
-          "aria-label"
+          "aria-label",
+          "emptyMessage",
+          "variant"
         ]
       }
     },
@@ -2464,10 +2469,23 @@
       "ai": {
         "intent": "A hero section with headline, subheading, dual CTAs, and an optional media slot.",
         "prompts": [
-          "add a landing hero"
+          "add a landing hero",
+          "build a split landing hero"
         ],
-        "composition": [],
-        "slots": []
+        "composition": [
+          "feature-tabs",
+          "announcement-bar",
+          "how-it-works"
+        ],
+        "slots": [
+          "headline",
+          "eyebrow",
+          "subheading",
+          "primaryCta",
+          "secondaryCta",
+          "media",
+          "layout"
+        ]
       }
     },
     {
@@ -3778,7 +3796,7 @@
         "composition": [
           "dropdown-menu",
           "card",
-          "sidebar-nav"
+          "nav"
         ],
         "slots": [
           "orientation"
@@ -4774,7 +4792,7 @@
         ],
         "composition": [
           "toggle-group",
-          "toolbar"
+          "table-toolbar"
         ],
         "slots": [
           "pressed",
@@ -5355,7 +5373,8 @@
         ],
         "slots": [
           "children",
-          "action"
+          "action",
+          "variant"
         ],
         "composition": [
           "feature-tabs",
@@ -5390,7 +5409,8 @@
         ],
         "slots": [
           "label",
-          "features"
+          "features",
+          "variant"
         ],
         "composition": [
           "announcement-bar",
@@ -5463,7 +5483,8 @@
           "media",
           "description",
           "availability",
-          "actions"
+          "actions",
+          "layout"
         ],
         "composition": [
           "variant-picker",

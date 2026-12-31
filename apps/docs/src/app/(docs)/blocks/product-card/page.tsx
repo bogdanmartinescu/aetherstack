@@ -30,7 +30,48 @@ export default function ProductCardPage() {
           />
         </div>
       }
+      variations={[
+        {
+          title: "Compact row",
+          example: (
+            <ProductCard
+              layout="row"
+              name="Studio journal"
+              price="$24.00"
+              href="#details"
+              media={
+                <div
+                  aria-hidden
+                  className="bg-accent text-accent-foreground grid h-full min-h-32 place-items-center"
+                >
+                  <div className="bg-primary text-primary-foreground -rotate-6 rounded-r p-3 font-serif shadow-md">
+                    Notes
+                  </div>
+                </div>
+              }
+              description="Dotted paper · A5"
+              availability="Ships in two days"
+            />
+          ),
+          code: `import { ProductCard } from "@aetherstack/blocks"
+
+export function Example() {
+  return (
+    <ProductCard layout="row" name="Studio journal" price="$24.00" href="#details"
+      media={<div aria-hidden className="bg-accent text-accent-foreground grid h-full min-h-32 place-items-center"><div className="bg-primary text-primary-foreground -rotate-6 rounded-r p-3 font-serif shadow-md">Notes</div></div>}
+      description="Dotted paper · A5" availability="Ships in two days"
+    />
+  )
+}`,
+        },
+      ]}
       props={[
+        {
+          name: "layout",
+          type: '"stacked" | "row"',
+          default: '"stacked"',
+          description: "Show the media beside the product text in carts and lists.",
+        },
         { name: "name", type: "string", required: true, description: "Linked product name." },
         { name: "href", type: "string", required: true, description: "Product destination." },
         {

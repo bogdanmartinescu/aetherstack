@@ -294,6 +294,9 @@ export {
   DonutChart,
   Sparkline,
   HorizontalBarChart,
+  DistributionChart,
+  RangeChart,
+  WaterfallChart,
   ChartContainer,
 } from "./components/chart"
 export type {
@@ -305,6 +308,8 @@ export type {
   AreaChartProps,
   DonutChartProps,
   CompactChartProps,
+  RangeChartProps,
+  SparklineProps,
 } from "./components/chart"
 
 export { DatePicker } from "./components/date-picker"

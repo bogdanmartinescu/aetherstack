@@ -1,12 +1,13 @@
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
 import Link from "next/link"
-import { ArrowRight, Check, LayoutTemplate } from "lucide-react"
+import { ArrowRight, LayoutTemplate } from "lucide-react"
 import { Badge, Button, CodeBlock, Switch } from "@aetherstack/ui"
 import { MetricCard } from "@aetherstack/patterns"
 import { DocsSearch } from "@/components/docs-search"
 import { GitHubIcon, MobileNav } from "@/components/docs-sidebar"
 import { ThemeToggle } from "@/components/theme-font-controls"
+import { AccentPicker } from "@/components/accent-picker"
 import { ProductDemo } from "@/components/landing/product-demo"
 import { InstallCommand } from "@/components/landing/install-command"
 import { JsonLd } from "@/components/json-ld"
@@ -158,20 +159,19 @@ function SiteHeader() {
 // ── Hero ──────────────────────────────────────────────────────────────────────
 
 function Hero() {
-  const facts = [
-    `${REGISTRY_STATS.primitives} primitives`,
-    `${REGISTRY_STATS.patterns} patterns`,
-    `${REGISTRY_STATS.blocks} blocks`,
-    "MIT licensed",
+  const sections = [
+    { count: REGISTRY_STATS.primitives, label: "Components", href: "/components" },
+    { count: REGISTRY_STATS.patterns, label: "Patterns", href: "/patterns" },
+    { count: REGISTRY_STATS.blocks, label: "Blocks", href: "/blocks" },
+    { count: 10, label: "Charts", href: "/charts" },
   ]
-
   return (
     <section className="border-border relative overflow-hidden border-b">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 inset-y-0 top-0 bg-[radial-gradient(ellipse_at_80%_50%,hsl(var(--primary)/0.09),transparent_55%)]"
       />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-10 sm:px-6 sm:py-16 lg:min-h-[700px] lg:grid-cols-[minmax(0,1fr)_minmax(0,500px)]">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-10 sm:px-6 sm:py-12 lg:min-h-[650px] lg:grid-cols-[minmax(0,1fr)_minmax(0,500px)]">
         <div className="min-w-0">
           <Link
             className="text-primary mb-6 inline-flex items-center gap-2 text-sm font-medium underline-offset-4 hover:underline"
@@ -179,13 +179,12 @@ function Hero() {
           >
             Explore the registry with MCP <ArrowRight className="size-4" aria-hidden />
           </Link>
-          <h1 className="max-w-xl text-balance text-[clamp(2.6rem,5vw,4.4rem)] font-semibold leading-[1.04] tracking-[-0.05em]">
+          <h1 className="max-w-xl text-balance text-[clamp(2.45rem,4.1vw,3.8rem)] font-semibold leading-[1.04] tracking-[-0.05em]">
             React components <span className="text-primary">you can edit.</span>
           </h1>
           <p className="text-muted-foreground mt-6 max-w-lg text-lg leading-relaxed">
-            Build dashboards, storefronts and AI interfaces with {REGISTRY_STATS.total} components,
-            patterns and blocks. Copy TypeScript into your project with one command and style it
-            with Tailwind.
+            Start with {REGISTRY_STATS.total} open-source components, patterns and blocks. Copy the
+            TypeScript into your project and customize it with Tailwind.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <Button size="lg" asChild iconRight={<ArrowRight />}>
@@ -193,19 +192,39 @@ function Hero() {
             </Button>
             <InstallCommand command="npx @aetherstack/cli init" />
           </div>
-          <ul className="text-muted-foreground mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-            {facts.map((fact) => (
-              <li key={fact} className="flex items-center gap-1.5">
-                <Check className="text-primary h-3.5 w-3.5" aria-hidden="true" />
-                {fact}
-              </li>
-            ))}
-          </ul>
+          <div className="mt-8 space-y-2">
+            <p className="text-muted-foreground text-xs font-medium">Try an accent color</p>
+            <AccentPicker inline />
+          </div>
         </div>
         <div className="min-w-0">
           <ProductDemo />
         </div>
       </div>
+      <nav aria-label="Explore the library" className="border-border bg-card relative border-t">
+        <div className="divide-border mx-auto grid max-w-6xl grid-cols-2 sm:grid-cols-4 sm:divide-x">
+          {sections.map(({ label, count, href }) => (
+            <Link
+              className="hover:bg-accent focus-visible:ring-ring group flex flex-wrap items-center justify-between gap-1 px-4 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset sm:px-6 sm:py-6"
+              href={href}
+              key={href}
+            >
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span className="text-xl font-semibold tabular-nums tracking-tight sm:text-2xl">
+                  {count}
+                </span>
+                <span className="text-muted-foreground group-hover:text-accent-foreground text-sm">
+                  {label}
+                </span>
+              </div>
+              <ArrowRight
+                className="text-muted-foreground hidden size-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-1 lg:block"
+                aria-hidden
+              />
+            </Link>
+          ))}
+        </div>
+      </nav>
     </section>
   )
 }
@@ -218,8 +237,8 @@ function Layers() {
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
         <SectionHeading
           eyebrow="Architecture"
-          title="One system, four layers. Use as much as you need."
-          description="Every layer builds only on the ones below it, so you can drop in a single button or a whole settings page without pulling in the rest."
+          title="From theme tokens to complete pages"
+          description="Start with a button, combine it with a form pattern, or install a whole settings page."
         />
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <LayerCard
@@ -251,7 +270,7 @@ function Layers() {
           <LayerCard
             step="02"
             title="Primitives"
-            description={`${REGISTRY_STATS.primitives} accessible building blocks on Radix, with every state handled.`}
+            description={`${REGISTRY_STATS.primitives} accessible building blocks on Radix, with keyboard support and focus styles.`}
             href="/components"
             linkLabel="Browse primitives"
           >

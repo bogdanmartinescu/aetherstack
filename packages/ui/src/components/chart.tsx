@@ -534,23 +534,38 @@ export interface CompactChartProps {
   emptyMessage?: string
 }
 
+export interface SparklineProps extends CompactChartProps {
+  variant?: "line" | "area"
+}
+
+// Halving preserves the ratio when subtracting opposite finite extremes would overflow.
+function chartScale(low: number, high: number) {
+  const divisor = Number.isFinite(high - low) ? 1 : 2
+  const range = high / divisor - low / divisor
+  const position = (value: number) => (range ? (value / divisor - low / divisor) / range : 0.5)
+  const width = (value: number) => (range ? Math.abs(value / divisor) / range : 0)
+  return { position, width }
+}
+
 /** Equal intervals, in input order. The text equivalent includes every point. */
 export function Sparkline({
+  variant = "line",
   "aria-label": label,
   data,
   className,
   valueFormatter = String,
   emptyMessage = "No data",
-}: CompactChartProps) {
+}: SparklineProps) {
   const points = data.filter((point) => Number.isFinite(point.value))
   if (!points.length)
     return <p className={cn("text-muted-foreground text-sm", className)}>{emptyMessage}</p>
   const low = points.reduce((min, p) => Math.min(min, p.value), Infinity)
   const high = points.reduce((max, p) => Math.max(max, p.value), -Infinity)
+  const { position } = chartScale(low, high)
   const path = points
     .map(({ value }, index) => {
       const x = points.length === 1 ? 50 : 1 + (index * 98) / (points.length - 1)
-      const y = high === low ? 16 : 30 - 28 * ((value - low) / (high - low))
+      const y = 30 - 28 * position(value)
       return x + "," + y
     })
     .join(" ")
@@ -562,6 +577,9 @@ export function Sparkline({
         preserveAspectRatio="none"
         className="h-full w-full"
       >
+        {variant === "area" && points.length > 1 && (
+          <polygon points={`1,32 ${path} 99,32`} fill="currentColor" fillOpacity={0.14} />
+        )}
         {points.length === 1 ? (
           <circle cx="50" cy="16" r="1.5" fill="currentColor" />
         ) : (
@@ -596,7 +614,7 @@ export function HorizontalBarChart({
     return <p className={cn("text-muted-foreground text-sm", className)}>{emptyMessage}</p>
   const low = points.reduce((min, p) => Math.min(min, p.value), 0)
   const high = points.reduce((max, p) => Math.max(max, p.value), 0)
-  const range = high - low || 1
+  const { position, width } = chartScale(low, high)
   return (
     <figure aria-label={label} className={cn("w-full", className)}>
       <dl className="space-y-4">
@@ -619,14 +637,14 @@ export function HorizontalBarChart({
                   value < 0 ? "bg-destructive" : "bg-primary",
                 )}
                 style={{
-                  insetInlineStart: ((Math.min(0, value) - low) / range) * 100 + "%",
-                  width: (Math.abs(value) / range) * 100 + "%",
+                  insetInlineStart: position(Math.min(0, value)) * 100 + "%",
+                  width: width(value) * 100 + "%",
                 }}
               />
               {low < 0 && high > 0 && (
                 <span
                   className="bg-foreground absolute inset-y-0 w-px"
-                  style={{ insetInlineStart: (-low / range) * 100 + "%" }}
+                  style={{ insetInlineStart: position(0) * 100 + "%" }}
                 />
               )}
             </dd>
@@ -635,4 +653,165 @@ export function HorizontalBarChart({
       </dl>
     </figure>
   )
+}
+
+/** One proportional strip plus a text key. Zero categories stay in the key. */
+export function DistributionChart({
+  "aria-label": label,
+  data,
+  className,
+  valueFormatter = String,
+  emptyMessage = "No data",
+}: CompactChartProps) {
+  const points = data.filter(({ value }) => Number.isFinite(value) && value >= 0)
+  const largest = points.reduce((max, p) => Math.max(max, p.value), 0)
+  if (!largest)
+    return <p className={cn("text-muted-foreground text-sm", className)}>{emptyMessage}</p>
+  const total = points.reduce((sum, p) => sum + p.value / largest, 0)
+  const shares = points.map(({ label: name, value }, i) => ({
+    name,
+    value,
+    portion: value / largest / total,
+    color: CHART_COLORS[i % CHART_COLORS.length],
+  }))
+  return (
+    <figure aria-label={label} className={cn("w-full space-y-4", className)}>
+      <div aria-hidden className="flex h-4 overflow-hidden rounded-md">
+        {shares.map(({ portion, color }, i) => (
+          <span key={i} style={{ width: portion * 100 + "%", backgroundColor: color }} />
+        ))}
+      </div>
+      <dl className="space-y-2 text-sm">
+        {shares.map(({ name, value, color, portion }, i) => (
+          <div
+            key={i}
+            className="flex flex-wrap items-baseline justify-between gap-x-3 [overflow-wrap:anywhere]"
+          >
+            <dt className="flex items-center gap-2">
+              <span
+                aria-hidden
+                className="size-2.5 shrink-0 rounded-sm"
+                style={{ backgroundColor: color }}
+              />
+              {name}
+            </dt>
+            <dd className="ms-auto font-medium tabular-nums">
+              {valueFormatter(value)}{" "}
+              <span className="text-muted-foreground text-xs">
+                ({Math.round(portion * 1000) / 10}%)
+              </span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </figure>
+  )
+}
+
+interface Interval {
+  name: string
+  start: number
+  end: number
+  text: string
+}
+function Intervals({
+  label,
+  rows,
+  className,
+  emptyMessage = "No data",
+}: {
+  label: string
+  rows: Interval[]
+  className?: string | undefined
+  emptyMessage?: string | undefined
+}) {
+  if (!rows.length)
+    return <p className={cn("text-muted-foreground text-sm", className)}>{emptyMessage}</p>
+  const low = rows.reduce((n, r) => Math.min(n, r.start, r.end), Infinity)
+  const high = rows.reduce((n, r) => Math.max(n, r.start, r.end), -Infinity)
+  const scale = chartScale(low, high)
+  const position = (value: number) => scale.position(value) * 100
+  return (
+    <figure aria-label={label} className={cn("w-full", className)}>
+      <dl className="space-y-4">
+        {rows.map(({ name, start, end, text }, index) => {
+          const from = position(Math.min(start, end)),
+            to = position(Math.max(start, end))
+          return (
+            <div
+              key={index}
+              className="flex flex-wrap justify-between gap-x-3 gap-y-1.5 text-sm [overflow-wrap:anywhere]"
+            >
+              <dt className="text-muted-foreground">{name}</dt>
+              <dd className="ms-auto text-end font-medium tabular-nums">{text}</dd>
+              <dd aria-hidden className="bg-muted relative h-2.5 w-full overflow-hidden rounded-sm">
+                <span
+                  className={cn(
+                    "absolute inset-y-0 min-w-px rounded-sm",
+                    end < start ? "bg-destructive" : "bg-primary",
+                  )}
+                  style={{
+                    insetInlineStart: "min(" + from + "%, calc(100% - 1px))",
+                    width: to - from + "%",
+                  }}
+                />
+                {low < 0 && high > 0 && (
+                  <span
+                    className="bg-foreground absolute inset-y-0 w-px"
+                    style={{ insetInlineStart: position(0) + "%" }}
+                  />
+                )}
+              </dd>
+            </div>
+          )
+        })}
+      </dl>
+    </figure>
+  )
+}
+
+export interface RangeChartProps extends Omit<CompactChartProps, "data"> {
+  data: readonly { label: string; low: number; high: number }[]
+}
+
+/** Compare intervals on a single scale. Equal endpoints render as a marker. */
+export function RangeChart({
+  "aria-label": label,
+  data,
+  valueFormatter = String,
+  ...rest
+}: RangeChartProps) {
+  const rows = data
+    .filter((p) => Number.isFinite(p.low) && Number.isFinite(p.high) && p.low <= p.high)
+    .map((p) => ({
+      name: p.label,
+      start: p.low,
+      end: p.high,
+      text: valueFormatter(p.low) + " – " + valueFormatter(p.high),
+    }))
+  return <Intervals label={label} rows={rows} {...rest} />
+}
+
+/** Signed changes start at the previous balance. Each row states the new balance. */
+export function WaterfallChart({
+  "aria-label": label,
+  data,
+  valueFormatter = String,
+  ...rest
+}: CompactChartProps) {
+  let balance = 0
+  const rows: Interval[] = []
+  for (const { label: name, value } of data) {
+    if (!Number.isFinite(value)) continue
+    const next = balance + value
+    if (!Number.isFinite(next)) return <Intervals label={label} rows={[]} {...rest} />
+    rows.push({
+      name,
+      start: balance,
+      end: next,
+      text: (value > 0 ? "+" : "") + valueFormatter(value) + " → " + valueFormatter(next),
+    })
+    balance = next
+  }
+  return <Intervals label={label} rows={rows} {...rest} />
 }

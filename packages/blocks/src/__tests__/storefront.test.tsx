@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event"
 import { describe, it, expect, vi } from "vitest"
 import {
   AnnouncementBar,
+  LandingHero,
   FeatureTabs,
   HowItWorks,
   OrderSummary,
@@ -84,5 +85,45 @@ describe("Storefront", () => {
     expect(screen.queryByRole("tablist")).toBeNull()
     expect(screen.queryByText("Tasks")).toBeNull()
     expect(screen.getByRole("link", { name: "Learn more" })).toHaveAttribute("href", "/docs")
+  })
+})
+
+describe("marketing and store variants", () => {
+  it("adapts a hero with media and falls back without it", () => {
+    const { container, rerender } = render(
+      <LandingHero headline="Notes" layout="split" media={<span>Media</span>} />,
+    )
+    expect(container.querySelector("section > div")).toHaveClass("grid")
+    rerender(<LandingHero headline="Notes" layout="split" />)
+    expect(container.querySelector("section > div")).not.toHaveClass("grid")
+  })
+  it("keeps the row card link and banner action independently reachable", () => {
+    render(
+      <>
+        <ProductCard name="Book" href="/book" layout="row" price="$12" media="Cover" />
+        <AnnouncementBar variant="soft" action={{ label: "Terms", href: "/terms" }}>
+          Offer
+        </AnnouncementBar>
+      </>,
+    )
+    expect(screen.getByRole("article")).toHaveClass("grid")
+    expect(screen.getByRole("link", { name: "Terms" })).toHaveAttribute("href", "/terms")
+    expect(screen.getByRole("link", { name: "Book" })).toHaveAttribute("href", "/book")
+  })
+  it.each(["pills", "outline"] as const)("keeps %s tabs keyboard accessible", async (variant) => {
+    const user = userEvent.setup()
+    render(
+      <FeatureTabs
+        variant={variant}
+        label="Modes"
+        features={[
+          { id: "one", label: "One", content: "First" },
+          { id: "two", label: "Two", content: "Second" },
+        ]}
+      />,
+    )
+    await user.tab()
+    await user.keyboard("{ArrowRight}")
+    expect(screen.getByRole("tab", { name: "Two" })).toHaveAttribute("aria-selected", "true")
   })
 })

@@ -72,3 +72,7 @@ it("renders chart values and updates the price from a radio group", async () => 
   await userEvent.setup().click(screen.getByText("Team"))
   expect(screen.getByText("$68")).toBeTruthy()
 })
+
+it("renders channel shares using the installed UI package", () => {
+  expect(screen.getByRole("figure", { name: "Channels" }).textContent).toContain("(75%)")
+})

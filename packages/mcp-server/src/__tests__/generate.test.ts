@@ -106,3 +106,16 @@ describe("resolveGenerate — edge cases", () => {
     }
   })
 })
+
+describe("catalog-aware composition", () => {
+  it("does not suggest starter imports missing from a custom registry", () => {
+    expect(
+      resolveGenerate("settings page", { ...MOCK_REGISTRY, items: MOCK_REGISTRY.items.slice(0, 3) })
+        .starterCode,
+    ).toBeUndefined()
+  })
+  it("honors exact multi-word registry names and ignores blank requests", () => {
+    expect(resolveGenerate("  metric-card  ", MOCK_REGISTRY).components).toEqual(["metric-card"])
+    expect(resolveGenerate("   ", MOCK_REGISTRY).components).toEqual([])
+  })
+})

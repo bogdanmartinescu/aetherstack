@@ -9,10 +9,37 @@ const sections = {
   "registry:pattern": "patterns",
   "registry:block": "blocks",
 }
-const screens = [
-  { width: 390, height: 844, theme: "light" },
-  { width: 1366, height: 900, theme: "dark" },
+// Cover both sides of the Tailwind breakpoints, short landscape windows and UHD.
+const sizes = [
+  [320, 568],
+  [360, 800],
+  [375, 667],
+  [390, 844],
+  [430, 932],
+  [568, 320],
+  [639, 800],
+  [640, 800],
+  [767, 1024],
+  [768, 1024],
+  [844, 390],
+  [1023, 768],
+  [1024, 768],
+  [1279, 720],
+  [1280, 720],
+  [1366, 900],
+  [1440, 900],
+  [1535, 864],
+  [1536, 864],
+  [1920, 1080],
+  [2560, 1440],
+  [3840, 2160],
 ]
+const screens = sizes.map(([width, height]) => ({
+  width,
+  height,
+  theme: width < 1024 ? "light" : "dark",
+  audit: width === 390 || width === 1366,
+}))
 
 async function inspect(page, item) {
   const path = sections[item.type] + "/" + item.name + "/"
@@ -21,29 +48,114 @@ async function inspect(page, item) {
   await preview.waitFor()
   await page.addScriptTag({ path: require.resolve("axe-core/axe.min.js") })
   const findings = []
-  for (const { width, height, theme } of screens) {
+  for (const { width, height, theme, audit } of screens) {
     await page.setViewportSize({ width, height })
-    await page.emulateMedia({ colorScheme: theme })
+    if (width === 320 || width === 1024) await page.emulateMedia({ colorScheme: theme })
     await page.waitForFunction((mode) => document.documentElement.classList.contains(mode), theme)
     await page.evaluate(() => document.fonts.ready)
-    const result = await preview.evaluate(async (frame) => {
+    const result = await preview.evaluate(async (frame, runAxe) => {
       const area = frame.querySelector("[dir]")?.firstElementChild
-      const { violations } = await window.axe.run(frame, {
-        runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
-        resultTypes: ["violations"],
-      })
-      const problems = violations.map((v) => v.id + " " + v.nodes[0].target.join(" "))
+      const examples = document.querySelectorAll("[data-doc-variation] > div:first-of-type")
+      const problems = []
+      if (runAxe) {
+        for (const region of [frame, ...examples]) {
+          const { violations } = await window.axe.run(region, {
+            runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
+            resultTypes: ["violations"],
+          })
+          for (const v of violations) problems.push(v.id + " " + v.nodes[0].target.join(" "))
+        }
+      }
       if (document.documentElement.scrollWidth > innerWidth) problems.push("Document overflows")
+      for (const example of examples) {
+        if (example.scrollWidth > example.clientWidth + 1)
+          problems.push("Variation scrolls horizontally")
+      }
       if (!area?.childElementCount) problems.push("Empty preview")
       if (area && area.scrollWidth > area.clientWidth + 1)
         problems.push("Preview scrolls horizontally")
       if (frame.querySelectorAll('[aria-label="Preview controls"] button').length !== 3)
         problems.push("Missing preview controls")
       return problems
-    })
+    }, audit)
     for (const issue of result) findings.push(path + " " + width + " " + issue)
   }
   return findings
+}
+
+async function checkLanding(browser) {
+  const page = await browser.newPage({ reducedMotion: "reduce" })
+  const errors = []
+  page.setDefaultTimeout(15000)
+  page.on("pageerror", (error) => errors.push(error.message))
+  const button = (name) => page.getByRole("button", { name, exact: true })
+  const tab = (name) => page.getByRole("tab", { name, exact: true })
+  await page.addInitScript(() =>
+    Object.defineProperty(navigator, "clipboard", { value: undefined }),
+  )
+  await page.goto(base)
+  for (const { width, height, theme } of screens) {
+    await page.setViewportSize({ width, height })
+    await page.emulateMedia({ colorScheme: theme })
+    await page.waitForFunction((mode) => document.documentElement.classList.contains(mode), theme)
+    await page.evaluate(() => document.fonts.ready)
+    assert.ok(
+      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+      "Landing overflow at " + width,
+    )
+  }
+  await page.setViewportSize({ width: 320, height: 568 })
+  await button("Jade").click()
+  await button("Accent color, Jade").click()
+  const picker = page.getByRole("group", { name: "Accent colors", exact: true })
+  const colors = await picker
+    .locator("button > span")
+    .evaluateAll((nodes) => nodes.map((node) => getComputedStyle(node).backgroundColor))
+  assert.equal(new Set(colors).size, 16)
+  await picker.getByRole("button", { name: "Plum" }).click()
+  await page.keyboard.press("Escape")
+  await page.reload()
+  await button("Accent color, Plum").click()
+  await button("Use default").click()
+  await page.keyboard.press("Escape")
+  assert.equal(await page.locator("html").getAttribute("data-accent"), null)
+  await page
+    .getByRole("button", { name: /Copy .*cli init/ })
+    .first()
+    .click()
+  await page
+    .getByText(/Copy unavailable/)
+    .first()
+    .waitFor()
+  await button("7 days").click()
+  await page.getByText("$6,940", { exact: true }).waitFor()
+  await button("Show share").click()
+  const channels = page.getByRole("figure", { name: "Sales by channel" })
+  assert.match(await channels.innerText(), /%/)
+  await button("Show bars").click()
+  assert.doesNotMatch(await channels.innerText(), /%/)
+  await tab("Analytics").focus()
+  await page.keyboard.press("ArrowRight")
+  await page.getByText("Team", { exact: true }).first().click()
+  await page.getByText("$68", { exact: true }).first().waitFor()
+  await button("Add to cart").click()
+  await page.getByText(/Field notes · Team/).waitFor()
+  await button("Remove from cart").click()
+  assert.ok(await page.getByRole("radio", { name: "Team" }).isChecked())
+  await tab("AI chat").click()
+  await page.getByText("Show the flaky test", { exact: true }).waitFor()
+  await page.goto(base + "blocks/variant-picker/")
+  const controls = page.getByRole("group", { name: "Preview controls" })
+  await controls.getByText("Narrow").click()
+  await controls.getByText("RTL").click()
+  await page.locator("[data-doc-preview] [dir=rtl]").first().waitFor()
+  await page.getByText("A6", { exact: true }).first().click()
+  assert.ok(await page.getByRole("radio", { name: "A6" }).isChecked())
+  await controls.getByText("Reset").click()
+  assert.ok(await page.getByRole("radio", { name: "A5" }).isChecked())
+  assert.deepEqual(errors, [])
+  await page.close()
+  console.log("Landing, accent and preview controls passed.")
 }
 
 async function run() {
@@ -57,16 +169,26 @@ async function run() {
     while (pending.length) {
       const item = pending.shift()
       try {
-        failures.push(...(await inspect(page, item)))
+        const findings = await inspect(page, item)
+        if (findings.length) console.log(findings.join("\n"))
+        failures.push(...findings)
       } catch (error) {
         failures.push(item.name + " " + error.message)
       }
-      if (pending.length % 20 === 0) console.log(pending.length + " remaining")
+      if (pending.length && pending.length % 20 === 0) console.log(pending.length + " remaining")
     }
     await page.close()
   }
   try {
-    await Promise.all([worker(), worker(), worker()])
+    await Promise.all([
+      worker(),
+      worker(),
+      worker(),
+      checkLanding(browser).catch((error) => {
+        console.error(error)
+        failures.push(error.message)
+      }),
+    ])
     console.log("Inspected " + items.length + " previews at " + screens.length + " sizes.")
     assert.deepEqual(failures, [])
   } finally {

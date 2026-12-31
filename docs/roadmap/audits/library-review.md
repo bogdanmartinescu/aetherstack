@@ -44,9 +44,39 @@ Landing and interaction checks cover widths of 320, 390, 768, 1024 and 1440 pixe
 flow exercises reporting periods, arrow-key tabs, license price, cart add/remove, chat loading,
 denied clipboard access and the Variant Picker preview settings and reset.
 
-## Verified locally
+## LIB-003 follow-up
 
-The final Chrome run passed all 332 default-preview checks across 166 registry guides. The
+The expanded Chrome suite resizes the browser from 320 × 568 to 3840 × 2160. It covers portrait
+and landscape phones, tablets, the pixels on either side of the five default Tailwind breakpoints,
+desktop and UHD. It checks all 166 previews and the landing page at 22 viewport sizes. The light
+390 × 844 and dark 1366 × 900 runs include axe on each default preview and four new block examples. The remaining sizes check
+layout and rendering. The loop also checks horizontal scrolling in the added block variations.
+
+The first 320-pixel pass found overflow in Calendar, Input OTP and Label. The revised padding
+exposed a fourth issue in Carousel. Its example now reserves the full width of the previous and
+next controls. The landing interaction test checks all 16 swatch colors, selection across reload,
+reset, switching between channel shares and amounts and the store and preview flows above.
+
+The chart guides now include distribution, range, waterfall and area sparkline examples. The
+block guides show the split hero, horizontal product card, announcement styles and pill tabs.
+The four additional accent presets are cobalt, jade, copper and plum.
+
+Public registry validation now rejects duplicate names and references to missing related items.
+Two stale links referenced sidebar-nav and toolbar. They now resolve to nav and table-toolbar.
+MCP search includes slots. Exact names win in both generators, partial install requests return an
+error, and incomplete recipes no longer suggest code that imports unavailable items. After a
+build, `node scripts/verify-cli-docs.mjs` also compares both generators' five starter templates and
+compiles them against the built declarations. This caught obsolete metric, toolbar and settings
+props and an unused import.
+
+The final follow-up passed all 3,652 preview and viewport combinations and 340 axe scans
+(166 default previews plus four additional examples at two sizes). All 7,010 workspace tests
+passed, including 29 MCP tests. Registry validation covered 166 unique names and 211 related-item
+references. The packaged MCP manifest matched the source byte for byte.
+
+## Original local verification at 14dd73a
+
+The initial two-size Chrome run passed all 332 default-preview checks across 166 registry guides. The
 landing and Variant Picker interaction checks passed. The exported site had 187 routes.
 All 5,717 workspace tests passed, including 27 MCP tests. The packaged server returned
 plans covering the three store components for “build an e-commerce storefront” and the three
@@ -70,7 +100,7 @@ NODE_PATH="$tools_dir/node_modules" node scripts/check-library-previews.cjs
 ```
 
 The audit checks preview rendering, horizontal overflow, page exceptions, presence of the three
-controls and axe WCAG 2.0 and 2.1 A/AA rules on the default preview in a light mobile and dark
+controls and axe WCAG 2.0 and 2.1 A/AA rules on the default preview and new block examples in a light mobile and dark
 desktop layout with reduced motion. A pass cannot establish full WCAG compliance. Manual review
 of every state, assistive technology testing, other browser engines and production performance
 measurements remain outside this run.

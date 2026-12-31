@@ -22,7 +22,7 @@ function Calendar({
         labelGridcell: (...args) => labelGridcell(...args).replace(/(\d+)(?:st|nd|rd|th)\b/g, "$1"),
         ...labels,
       }}
-      className={cn("p-3", className)}
+      className={cn("p-3 max-[359px]:px-1", className)}
       classNames={{
         months: "relative flex flex-col gap-4 sm:flex-row",
         month: "space-y-4",

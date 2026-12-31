@@ -33,7 +33,51 @@ export default function HeroPage() {
           secondaryCta={{ label: "View on GitHub", href: "#" }}
         />
       }
+      variations={[
+        {
+          title: "Split hero",
+          example: (
+            <LandingHero
+              layout="split"
+              headline="Your field journal"
+              subheading="Collect ideas and photos in one place."
+              primaryCta={{ label: "Browse journals", href: "/blocks/product-card" }}
+              media={
+                <div className="bg-accent text-accent-foreground grid min-h-56 place-items-center p-6">
+                  <div className="bg-primary text-primary-foreground -rotate-6 rounded-r-lg border-s-4 p-6 font-serif text-2xl shadow-lg">
+                    Field
+                    <br />
+                    notes
+                  </div>
+                </div>
+              }
+            />
+          ),
+          code: `import { LandingHero } from "@aetherstack/blocks"
+
+export function Example() {
+  return (
+    <LandingHero
+      layout="split"
+      headline="Your field journal"
+      subheading="Collect ideas and photos in one place."
+      primaryCta={{ label:"Browse journals",href:"/blocks/product-card" }}
+      media={<div className="bg-accent text-accent-foreground grid min-h-56 place-items-center p-6">
+        <div className="bg-primary text-primary-foreground -rotate-6 rounded-r-lg border-s-4 p-6 font-serif text-2xl shadow-lg">Field<br/>notes</div>
+      </div>}
+    />
+  )
+}`,
+        },
+      ]}
       props={[
+        {
+          name: "layout",
+          type: '"centered" | "split"',
+          default: '"centered"',
+          description:
+            "Place the introduction and media side by side when the container has space.",
+        },
         {
           name: "headline",
           type: "string",

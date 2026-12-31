@@ -104,3 +104,7 @@ See [aether-ui.dev/blocks](https://aether-ui.dev/blocks).
 ## License
 
 MIT — see [LICENSE](../../LICENSE)
+
+## Landing and storefront options
+
+`AnnouncementBar` supports solid, soft and outline variants. `FeatureTabs` supports underline, pills and outline variants with the same keyboard navigation. Use `layout="split"` on `LandingHero` or `layout="row"` on `ProductCard` for alternative layouts. The existing defaults are preserved.

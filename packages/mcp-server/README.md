@@ -49,7 +49,9 @@ Add to `~/Library/Application Support/Claude/claude_desktop_config.json`:
 
 ## Registry resolution
 
-Custom registries must provide unique item names beginning with a letter or digit and containing only letters, digits, hyphens or underscores. Rename incompatible items before upgrading. An empty install request or a composition with no matches now returns a tool error. The first configured source wins.
+Custom registries must provide unique item names beginning with a letter or digit and containing only letters, digits, hyphens or underscores. Rename incompatible items before upgrading. An empty install request or a composition with no matches now returns a tool error. Install requests with any unknown names now fail as a whole. Check the names with search and retry with the corrected list. Exact item names take precedence over shorter words in the same name. An incomplete recipe omits starter code.
+
+The first configured source wins.
 
 1. `AETHER_REGISTRY_URL` — remote JSON manifest
 2. `AETHER_REGISTRY_FILE` — local JSON path

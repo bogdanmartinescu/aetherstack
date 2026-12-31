@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import dynamic from "next/dynamic"
 import { FeatureTabs, ProductCard, VariantPicker, OrderSummary } from "@aetherstack/blocks"
-import { HorizontalBarChart, Sparkline, Button } from "@aetherstack/ui"
+import { DistributionChart, HorizontalBarChart, Sparkline, Button } from "@aetherstack/ui"
 import { ArrowUpRight, ShoppingBag, X } from "lucide-react"
 import Link from "next/link"
 
@@ -32,10 +32,12 @@ const usd = new Intl.NumberFormat("en-US", {
   maximumFractionDigits: 0,
 })
 function Report() {
+  const [share, setShare] = useState(false)
   const [index, setIndex] = useState(1)
   const report = reports[index]!
   const total = report.sales.reduce((sum, n) => sum + n, 0)
   const data = report.sales.map((value, i) => ({ label: "Day " + (i + 1), value }))
+  const Chart = share ? DistributionChart : HorizontalBarChart
   const [online, retail] = report.channels
   return (
     <div>
@@ -74,6 +76,7 @@ function Report() {
           ))}
         </div>
         <Sparkline
+          variant="area"
           aria-label="Daily sales"
           data={data}
           valueFormatter={usd.format}
@@ -84,7 +87,17 @@ function Report() {
           <span>Day {data.length}</span>
         </div>
       </div>
-      <HorizontalBarChart
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-sm font-semibold">Sales by channel</h2>
+        <button
+          type="button"
+          className="text-primary min-h-8 rounded px-1 text-xs font-medium underline-offset-4 hover:underline"
+          onClick={() => setShare(!share)}
+        >
+          {share ? "Show bars" : "Show share"}
+        </button>
+      </div>
+      <Chart
         aria-label="Sales by channel"
         data={[
           { label: "Online store", value: online },
@@ -187,7 +200,7 @@ export function ProductDemo() {
             <>
               <div className="sm:min-h-[410px]">{example}</div>
               <div className="border-border mt-6 flex flex-wrap items-center justify-between gap-2 border-t pt-4 text-xs">
-                <span className="text-muted-foreground">Interactive example · Sample data</span>
+                <span className="text-muted-foreground">Interactive demo · Sample data</span>
                 <Link
                   className="text-primary inline-flex items-center gap-1 font-medium hover:underline"
                   href={href}

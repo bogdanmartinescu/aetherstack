@@ -1,3 +1,4 @@
+import { accentColors, generateAccentCss } from "@aetherstack/themes"
 import type { Metadata, Viewport } from "next"
 import type { ReactNode } from "react"
 import {
@@ -38,6 +39,8 @@ const fontClasses = [
   figtree.variable,
   jetbrainsMono.variable,
 ].join(" ")
+
+const accentScript = `(function(){try{var id=localStorage.getItem("aether-accent");if(${JSON.stringify(accentColors.map((color) => color.id))}.includes(id))document.documentElement.dataset.accent=id}catch(e){}})()`
 
 // Inline script: read persisted font from localStorage before first paint
 // to avoid flash of unstyled content.
@@ -83,6 +86,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning className={fontClasses}>
       <head>
+        <style dangerouslySetInnerHTML={{ __html: generateAccentCss() }} />
+        <script dangerouslySetInnerHTML={{ __html: accentScript }} />
         {/* Runs synchronously before first paint to avoid font flash */}
         <script dangerouslySetInnerHTML={{ __html: fontScript }} />
       </head>

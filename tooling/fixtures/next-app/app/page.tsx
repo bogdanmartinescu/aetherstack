@@ -6,7 +6,15 @@ import {
   OrderSummary,
 } from "@aetherstack/blocks"
 import { ConversationStarter, MetricCard } from "@aetherstack/patterns"
-import { Badge, badgeVariants, Card, CardContent, HorizontalBarChart } from "@aetherstack/ui"
+import {
+  Badge,
+  badgeVariants,
+  Card,
+  CardContent,
+  HorizontalBarChart,
+  RangeChart,
+  WaterfallChart,
+} from "@aetherstack/ui"
 import { Button, buttonVariants } from "@aetherstack/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@aetherstack/ui/tabs"
 import { InteractiveDemo } from "./interactive-demo"
@@ -41,12 +49,13 @@ export default function Page() {
         title="Server starter"
         suggestions={[{ label: "Ask a question", prompt: "Hello" }]}
       />
-      <AnnouncementBar>Free digital delivery</AnnouncementBar>
+      <AnnouncementBar variant="soft">Free digital delivery</AnnouncementBar>
       <HowItWorks
         title="How to order"
         steps={[{ id: "choose", title: "Choose a license", description: "Pick a size." }]}
       />
       <FeatureTabs
+        variant="pills"
         label="Orders"
         features={[
           {
@@ -59,6 +68,14 @@ export default function Page() {
               />
             ),
           },
+        ]}
+      />
+      <RangeChart aria-label="Delivery" data={[{ label: "Days", low: 2, high: 4 }]} />
+      <WaterfallChart
+        aria-label="Balance"
+        data={[
+          { label: "Orders", value: 42 },
+          { label: "Refunds", value: -4 },
         ]}
       />
       <HorizontalBarChart

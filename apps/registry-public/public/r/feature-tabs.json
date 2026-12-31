@@ -13,7 +13,7 @@
       "path": "packages/blocks/src/components/feature-tabs.tsx",
       "type": "registry:block",
       "target": "components/blocks/feature-tabs.tsx",
-      "content": "import type { ReactNode } from \"react\"\nimport { Tabs, TabsList, TabsTrigger, TabsContent } from \"@aetherstack/ui\"\nimport { cn } from \"@aetherstack/utils\"\n\nexport interface FeatureTabsProps {\n  label: string\n  features: readonly { id: string; label: string; content: ReactNode }[]\n  className?: string\n}\n\nexport function FeatureTabs({ label, features, className }: FeatureTabsProps) {\n  const first = features[0]\n  if (!first) return null\n  return (\n    <Tabs defaultValue={first.id} className={cn(\"min-w-0\", className)}>\n      <TabsList aria-label={label} scrollable variant=\"underline\">\n        {features.map((feature) => (\n          <TabsTrigger key={feature.id} value={feature.id}>\n            {feature.label}\n          </TabsTrigger>\n        ))}\n      </TabsList>\n      {features.map((feature) => (\n        <TabsContent className=\"mt-5 min-w-0\" key={feature.id} value={feature.id}>\n          {feature.content}\n        </TabsContent>\n      ))}\n    </Tabs>\n  )\n}\n"
+      "content": "import type { ReactNode } from \"react\"\nimport { Tabs, TabsList, TabsTrigger, TabsContent } from \"@aetherstack/ui\"\nimport { cn } from \"@aetherstack/utils\"\n\nexport interface FeatureTabsProps {\n  variant?: \"underline\" | \"pills\" | \"outline\"\n  label: string\n  features: readonly { id: string; label: string; content: ReactNode }[]\n  className?: string\n}\n\nexport function FeatureTabs({\n  variant = \"underline\",\n  label,\n  features,\n  className,\n}: FeatureTabsProps) {\n  const first = features[0]\n  if (!first) return null\n  return (\n    <Tabs defaultValue={first.id} className={cn(\"min-w-0\", className)}>\n      <TabsList aria-label={label} scrollable variant={variant === \"pills\" ? \"default\" : variant}>\n        {features.map((feature) => (\n          <TabsTrigger key={feature.id} value={feature.id}>\n            {feature.label}\n          </TabsTrigger>\n        ))}\n      </TabsList>\n      {features.map((feature) => (\n        <TabsContent className=\"mt-5 min-w-0\" key={feature.id} value={feature.id}>\n          {feature.content}\n        </TabsContent>\n      ))}\n    </Tabs>\n  )\n}\n"
     }
   ],
   "ai": {
@@ -26,7 +26,8 @@
     ],
     "slots": [
       "label",
-      "features"
+      "features",
+      "variant"
     ],
     "composition": [
       "announcement-bar",

@@ -18,7 +18,7 @@ tools can find and use them. The goal is a professional library for building man
 
 ## Right now
 
-**M0 is still open.** On 2026-12-31, `main` reached `7241ed7` with **160 registry items**.
+**M0 is still open.** On 2026-12-31, `main` reached `85ae6fb` with **160 registry items**.
 Production last served 151. See the [execution state](docs/roadmap/execution-state.md) for the checks.
 
 ### Integration status
@@ -31,11 +31,16 @@ Production last served 151. See the [execution state](docs/roadmap/execution-sta
   after #45 had landed. Its tests and docs are missing from `7241ed7`. The follow-up branch
   `fix/int-046-complete-stack` includes those changes and corrects the packed CLI test to check
   the configured output path. [PR #48](https://github.com/bogdanmartinescu/aetherstack/pull/48)
-  passed [CircleCI verify 116](https://app.circleci.com/workflow/ad935955-be3f-4f27-8132-78ae04e6b8d5/job/0c5aeb8e-b5f6-4abe-a64f-8fc8fcbd7c92) at `c999aa9`.
-- `feat/library-review-commerce` builds on #48. Its local manifest has **166 items** across
+  merged into main as `85ae6fb` after passing [CircleCI verify 116](https://app.circleci.com/workflow/ad935955-be3f-4f27-8132-78ae04e6b8d5/job/0c5aeb8e-b5f6-4abe-a64f-8fc8fcbd7c92) at `c999aa9`.
+- [PR #49](https://github.com/bogdanmartinescu/aetherstack/pull/49) on `feat/library-review-commerce`
+  builds on #48. CircleCI job 117 passed at `14dd73a` before the LIB-003 follow-up.
+  The branch manifest has **166 items** across
   83 primitives, 43 patterns and 40 blocks. See the [library review](docs/roadmap/audits/library-review.md)
   for MCP discovery, the new charts, landing and commerce examples, preview controls and verification.
-  This is branch work. The production baseline above remains separate.
+  LIB-003 adds 22-size preview coverage, four more accents, three more chart types and
+  alternative layouts for landing and storefront blocks. All 3,652 Chrome preview checks and
+  340 axe scans passed locally. Check the latest CI revision before
+  merging. Production acceptance is still open.
 
 Navigation now lives in `apps/docs/src/lib/docs-nav.ts`. Preserve the Wave 1 examples in the
 accessibility suites. Resolve registry changes in source and run `build-registry` to regenerate the public files.

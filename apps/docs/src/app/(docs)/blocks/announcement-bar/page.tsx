@@ -20,7 +20,36 @@ export default function AnnouncementBarPage() {
           </AnnouncementBar>
         </div>
       }
+      variations={[
+        {
+          title: "Soft and outlined banners",
+          example: (
+            <div className="space-y-4">
+              <AnnouncementBar variant="soft">Free delivery this weekend</AnnouncementBar>
+              <AnnouncementBar variant="outline" action={{ href: "/charts", label: "View charts" }}>
+                New chart examples
+              </AnnouncementBar>
+            </div>
+          ),
+          code: `import { AnnouncementBar } from "@aetherstack/blocks"
+
+export function Example() {
+  return (
+    <div className="space-y-4">
+      <AnnouncementBar variant="soft">Free delivery this weekend</AnnouncementBar>
+      <AnnouncementBar variant="outline" action={{href:"/charts",label:"View charts"}}>New chart examples</AnnouncementBar>
+    </div>
+  )
+}`,
+        },
+      ]}
       props={[
+        {
+          name: "variant",
+          type: '"solid" | "soft" | "outline"',
+          default: '"solid"',
+          description: "Choose the emphasis of the banner.",
+        },
         { name: "children", type: "ReactNode", required: true, description: "Message to display." },
         {
           name: "action",

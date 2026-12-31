@@ -122,6 +122,7 @@ describe("MCP stdio handshake (M0-05)", () => {
       for (const [name, args] of [
         ["install_component", { names: [] }],
         ["install_component", { names: ["unknown"] }],
+        ["install_component", { names: ["button", "unknown"] }],
         ["compose_block", { description: "   " }],
         ["compose_block", { description: "xyzzy" }],
       ] as const) {
@@ -152,6 +153,11 @@ describe("MCP stdio handshake (M0-05)", () => {
       const content = listed.content as Array<{ type: string; text?: string }>
       const text = content.map((c) => c.text ?? "").join("\n")
       expect(text).toMatch(new RegExp(`${expected.items.length} items?`))
+      const charts = await client.callTool({
+        name: "list_components",
+        arguments: { query: "range-chart valueFormatter" },
+      })
+      expect(JSON.stringify(charts)).toContain("npx @aetherstack/cli add chart")
       for (const [description, names] of [
         ["build an e-commerce storefront", ["product-card", "variant-picker", "order-summary"]],
         ["build a product landing page", ["announcement-bar", "feature-tabs", "how-it-works"]],

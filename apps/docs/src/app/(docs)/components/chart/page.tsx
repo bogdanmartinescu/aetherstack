@@ -32,7 +32,7 @@ export default function ChartPage() {
       name="Chart"
       description="Explore trends, proportions and signed values with responsive charts, from compact sparklines to multi-series dashboards."
       features={[
-        "Bar, Line, Area, Pie, Donut, Sparkline and HorizontalBarChart",
+        "Bar, line, area, pie, donut, sparkline, horizontal bar, distribution, range and waterfall",
         "Responsive by default (100% width)",
         "Token-based color palette via CSS variables",
         "Accepts series array with optional per-series colors",
@@ -269,13 +269,24 @@ export function ChartDemo() {
           name: "data",
           type: "readonly { label: string; value: number }[]",
           description:
-            "Ordered points for Sparkline and HorizontalBarChart. Non-finite values are omitted.",
+            "Finite values for Sparkline and HorizontalBarChart, nonnegative weights for DistributionChart and signed changes for WaterfallChart.",
         },
         {
           name: "emptyMessage",
           type: "string",
           default: '"No data"',
           description: "Compact chart fallback if there are no finite points.",
+        },
+        {
+          name: "variant",
+          type: '"line" | "area"',
+          default: '"line"',
+          description: "Sparkline can fill the space below the line.",
+        },
+        {
+          name: "RangeChart data",
+          type: "{ label: string; low: number; high: number }[]",
+          description: "Finite endpoints in ascending order. Equal endpoints appear as a marker.",
         },
         {
           name: "xKey",
@@ -291,7 +302,7 @@ export function ChartDemo() {
         {
           name: "aria-label",
           type: "string",
-          description: "What the chart shows, required for both compact charts.",
+          description: "What the chart shows, required for all five compact charts.",
         },
         {
           name: "stacked",

@@ -32,7 +32,39 @@ export default function FeatureTabsPage() {
           />
         </div>
       }
+      variations={[
+        {
+          title: "Pill tabs",
+          example: (
+            <FeatureTabs
+              variant="pills"
+              label="Plan features"
+              className="p-4"
+              features={[
+                { id: "personal", label: "Personal", content: <p>One private journal.</p> },
+                { id: "team", label: "Team", content: <p>Shared journals and comments.</p> },
+              ]}
+            />
+          ),
+          code: `import { FeatureTabs } from "@aetherstack/blocks"
+
+export function Example() {
+  return (
+    <FeatureTabs variant="pills" label="Plan features" className="p-4" features={[
+      {id:"personal",label:"Personal",content:<p>One private journal.</p>},
+      {id:"team",label:"Team",content:<p>Shared journals and comments.</p>}
+    ]}/>
+  )
+}`,
+        },
+      ]}
       props={[
+        {
+          name: "variant",
+          type: '"underline" | "pills" | "outline"',
+          default: '"underline"',
+          description: "Choose a line, filled pill or outline to indicate selection.",
+        },
         {
           name: "label",
           type: "string",

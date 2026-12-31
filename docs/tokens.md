@@ -27,7 +27,7 @@ Tokens are authored in TypeScript for strict typing, consumed by Tailwind via CS
 @aetherstack/themes
   ├── default     — Aether UI default light/dark theme + generateCssVariables()
   ├── presets     — five complete themes + createTheme()
-  └── accents     — twelve accent colors + applyAccent() and generateAccentCss()
+  └── accents     — sixteen accent colors + applyAccent() and generateAccentCss()
 ```
 
 ---

@@ -10,6 +10,7 @@ import {
   DialogTrigger,
   Switch,
   Sparkline,
+  DistributionChart,
 } from "@aetherstack/ui"
 import { Button } from "@aetherstack/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@aetherstack/ui/tabs"
@@ -42,7 +43,15 @@ export function App() {
       <AetherMark aria-hidden={false} aria-label="Aether" />
       <Check role="img" aria-label="Lucide check" />
       <MetricCard label="Revenue" value="42" />
+      <DistributionChart
+        aria-label="Channels"
+        data={[
+          { label: "Retail", value: 25 },
+          { label: "Online", value: 75 },
+        ]}
+      />
       <Sparkline
+        variant="area"
         aria-label="Daily sales"
         data={[
           { label: "Mon", value: 10 },
@@ -50,6 +59,7 @@ export function App() {
         ]}
       />
       <ProductCard
+        layout="row"
         name="Journal"
         href="#journal"
         price={license === "Personal" ? "$24" : "$68"}
