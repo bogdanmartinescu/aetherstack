@@ -463,7 +463,7 @@ function renderTokens(tokens: readonly CodeToken[]): React.ReactNode {
 }
 
 /** Renders `code` as highlighted spans; place it inside a `<code>` element. */
-function HighlightedCode({ code, language }: { code: string; language?: string }) {
+function HighlightedCode({ code, language }: { code: string; language?: string | undefined }) {
   const tokens = React.useMemo(() => highlightCode(code, language), [code, language])
   return <>{renderTokens(tokens)}</>
 }
