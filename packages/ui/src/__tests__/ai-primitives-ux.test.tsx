@@ -338,6 +338,37 @@ describe("CodeBlock syntax highlighting", () => {
     expect(types("useState<number>(0)", "ts")).not.toContain("tag:number")
   })
 
+  it("leaves the text between JSX tags plain", () => {
+    const code = `<Card icon={<Star />}>
+  Don't Save 2 items {count} New
+  <b>Type const</b> For
+</Card>
+const Next = 1`
+    expect(types(code, "tsx").filter((token) => !token.startsWith("punctuation"))).toEqual([
+      "type:Card",
+      "property:icon",
+      "type:Star",
+      "tag:b",
+      "tag:b",
+      "type:Card",
+      "keyword:const",
+      "type:Next",
+      "number:1",
+    ])
+  })
+
+  it("goes on coloring code after generics, fragments, void and script elements", () => {
+    expect(types("const f = <T,>(x: T) => null", "tsx")).toContain("keyword:null")
+    expect(types("const f = <T extends string>(x: T) => null", "tsx")).toContain("keyword:null")
+    expect(types("a = <><b>New</b> For</>\nconst c = 1", "tsx")).toEqual(
+      expect.arrayContaining(["tag:b", "keyword:const"]),
+    )
+    expect(types("a = <><b>New</b> For</>", "tsx")).not.toContain("type:For")
+    expect(types('<head><meta x="y"><script>const a = 1</script></head>', "html")).toEqual(
+      expect.arrayContaining(["tag:script", "keyword:const", "number:1"]),
+    )
+  })
+
   it("marks JSON keys as properties and values as strings", () => {
     expect(types('{ "a": "b" }', "json")).toEqual([
       "punctuation:{",

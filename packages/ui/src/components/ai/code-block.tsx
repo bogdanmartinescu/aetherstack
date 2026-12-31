@@ -137,6 +137,15 @@ const SHELL_KEYWORDS = new Set([
   "while",
 ])
 
+/** Where the scanner is inside JSX or HTML. An empty stack is ordinary code. */
+type MarkupContext =
+  /** Inside `{}`, or inside a `<script>` or `<style>` element when `raw` is set. */
+  | { kind: "code"; raw: boolean }
+  /** Between `<` and `>`. */
+  | { kind: "tag"; name: string; closing: boolean }
+  /** Element children, where words are text and not code. */
+  | { kind: "text" }
+
 interface ScanState {
   /** Last significant (non-whitespace, non-comment) character emitted. */
   prev: string
@@ -144,10 +153,8 @@ interface ScanState {
   prevWord: string
   /** True while only whitespace has been seen on the current line. */
   lineStart: boolean
-  /** Open JSX tags; each entry is the `{}` depth inside that tag's attributes. */
-  tags: number[]
-  /** Inside JSX children text, where words are not code. */
-  jsxText: boolean
+  /** Open braces, tags and elements, innermost last. */
+  contexts: MarkupContext[]
   /** The next identifier is a JSX tag name. */
   tagName: boolean
   /** CSS block depth. */
@@ -181,29 +188,65 @@ function followedBy(code: string, index: number, pattern: RegExp) {
 const STRING_PATTERN = /"(?:[^"\\\n]|\\.)*"?|'(?:[^'\\\n]|\\.)*'?|`(?:[^`\\]|\\[\s\S])*`?/
 const WHITESPACE_RULE = stickyRule(/\s+/, "plain")
 
+const VOID_ELEMENTS = new Set(["br", "hr", "img", "input", "link", "meta", "source"])
+
+/** Leaves a tag at its `>` and enters or leaves the element's children. */
+function closeTag(code: string, index: number, state: ScanState) {
+  const tag = state.contexts.pop()
+  if (tag?.kind !== "tag") return
+  if (tag.closing) {
+    const parent = state.contexts[state.contexts.length - 1]
+    if (parent?.kind === "text" || (parent?.kind === "code" && parent.raw)) state.contexts.pop()
+    return
+  }
+  if (tag.name === "script" || tag.name === "style") {
+    state.contexts.push({ kind: "code", raw: true })
+    return
+  }
+  // Without a closing tag this is a type argument or a cut-off snippet, so what follows is code.
+  if (!VOID_ELEMENTS.has(tag.name) && code.includes(`</${tag.name}`, index)) {
+    state.contexts.push({ kind: "text" })
+  }
+}
+
 const scriptRules: ScanRule[] = [
+  // Element children: everything up to the next tag or expression is text.
+  (code, index, state) => {
+    if (state.contexts[state.contexts.length - 1]?.kind !== "text") return null
+    const re = /[^<{]+/y
+    re.lastIndex = index
+    const match = re.exec(code)
+    return match ? { type: "plain", text: match[0] } : null
+  },
   WHITESPACE_RULE,
   stickyRule(/\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$)/, "comment"),
   stickyRule(STRING_PATTERN, "string"),
   stickyRule(/0[xX][\da-fA-F_]+|\d[\d_]*(?:\.\d[\d_]*)?(?:[eE][+-]?\d+)?/, "number"),
-  // JSX / HTML tag opener. `a < b` and `Promise<void>` are rejected by looking
-  // at the previous significant character.
+  // JSX / HTML tag opener. `a < b`, `Promise<void>` and `<T,>` are not tags.
   (code, index, state) => {
-    if (code[index] !== "<") return null
-    const closing = code[index + 1] === "/"
-    const nameStart = code[index + (closing ? 2 : 1)] ?? ""
-    if (!/[A-Za-z]/.test(nameStart)) return null
-    if (!closing && /[\w$)\]]/.test(state.prev) && state.prevWord !== "return") return null
-    state.tags.push(0)
-    state.tagName = true
-    state.jsxText = false
+    const re = /<(\/?)([A-Za-z][\w$.-]*)?/y
+    re.lastIndex = index
+    const match = re.exec(code)
+    if (!match) return null
+    const closing = match[1] === "/"
+    const name = match[2] ?? ""
+    const end = index + match[0].length
+    if (name === "" && code[end] !== ">") return null
+    const inText = state.contexts[state.contexts.length - 1]?.kind === "text"
+    if (!closing && !inText) {
+      if (/[\w$)\]]/.test(state.prev) && state.prevWord !== "return") return null
+      if (followedBy(code, end, /\s*,|\s+extends\s/)) return null
+    }
+    state.contexts.push({ kind: "tag", name, closing })
+    state.tagName = name !== ""
     return { type: "punctuation", text: closing ? "</" : "<" }
   },
   // Tag name, attribute name, or ordinary identifier.
   (code, index, state) => {
+    const inTag = state.contexts[state.contexts.length - 1]?.kind === "tag"
     const re = state.tagName
       ? /[A-Za-z_$][\w$.-]*/y
-      : state.tags.length > 0
+      : inTag
         ? /[A-Za-z_$][\w$-]*/y
         : /[A-Za-z_$][\w$]*/y
     re.lastIndex = index
@@ -215,9 +258,7 @@ const scriptRules: ScanRule[] = [
       state.tagName = false
       return { type: /^[A-Z]/.test(text) || text.includes(".") ? "type" : "tag", text }
     }
-    const top = state.tags[state.tags.length - 1]
-    if (top === 0) return { type: "property", text }
-    if (state.jsxText) return { type: "plain", text }
+    if (inTag) return { type: "property", text }
     const isCall = followedBy(code, end, /\s*\(/)
     if (state.prev === ".") return { type: isCall ? "function" : "plain", text }
     if (SCRIPT_KEYWORDS.has(text)) return { type: "keyword", text }
@@ -232,19 +273,20 @@ const scriptRules: ScanRule[] = [
   stickyRule(/=>|\.\.\./, "punctuation"),
   (code, index, state) => {
     const char = code[index] ?? ""
-    const last = state.tags.length - 1
-    state.jsxText = false
-    if (last >= 0) {
-      const top = state.tags[last] ?? 0
-      if (char === "{") state.tags[last] = top + 1
-      else if (char === "}" && top > 0) state.tags[last] = top - 1
-      else if (top === 0 && char === ">") {
-        state.tags.pop()
-        state.jsxText = true
-      } else if (top === 0 && char === "/" && code[index + 1] === ">") {
-        state.tags.pop()
+    const top = state.contexts[state.contexts.length - 1]
+    if (char === "{") {
+      state.contexts.push({ kind: "code", raw: false })
+    } else if (char === "}") {
+      if (top?.kind === "code" && !top.raw) state.contexts.pop()
+    } else if (top?.kind === "tag") {
+      if (char === ">") {
+        closeTag(code, index, state)
+      } else if (char === "/" && code[index + 1] === ">") {
+        state.contexts.pop()
         return { type: "punctuation", text: "/>" }
-      } else if (top === 0 && char === ";") state.tags.length = 0
+      } else if (char === ";") {
+        state.contexts.pop()
+      }
     }
     return /[{}()[\];,.<>=+\-*/%&|^!?:~@#]/.test(char) ? { type: "punctuation", text: char } : null
   },
@@ -371,9 +413,8 @@ function highlightCode(code: string, language?: string): CodeToken[] {
   const state: ScanState = {
     prev: "",
     prevWord: "",
-    jsxText: false,
     lineStart: true,
-    tags: [],
+    contexts: [],
     tagName: false,
     depth: 0,
     command: true,
@@ -398,10 +439,7 @@ function highlightCode(code: string, language?: string): CodeToken[] {
 
     const isBlank = text.trim() === ""
     if (isBlank) {
-      if (text.includes("\n")) {
-        state.lineStart = true
-        state.jsxText = false
-      }
+      if (text.includes("\n")) state.lineStart = true
     } else {
       state.lineStart = false
       if (type !== "comment") {
