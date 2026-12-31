@@ -126,9 +126,7 @@ function applyComponentsAlias(target: string, componentsAlias: string): string {
   // Windows users may configure the alias with backslashes.
   const alias = componentsAlias.replaceAll("\\", "/")
   const [, layer, rest] = match
-  return layer === "ui"
-    ? posix.join(alias, rest!)
-    : posix.join(posix.dirname(alias), layer!, rest!)
+  return layer === "ui" ? posix.join(alias, rest!) : posix.join(posix.dirname(alias), layer!, rest!)
 }
 
 async function fetchFileContent(baseUrl: string, filePath: string): Promise<string> {
