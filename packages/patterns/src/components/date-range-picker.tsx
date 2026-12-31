@@ -29,6 +29,24 @@ function formatDate(date: Date): string {
   })
 }
 
+// Tailwind's `sm` breakpoint. Two stacked months are taller than a phone screen, so narrower
+// screens get one. Hiding the second with CSS would leave it in the calendar's keyboard navigation.
+const WIDE_QUERY = "(min-width: 640px)"
+
+function subscribeToWidth(onChange: () => void) {
+  const query = window.matchMedia(WIDE_QUERY)
+  query.addEventListener("change", onChange)
+  return () => query.removeEventListener("change", onChange)
+}
+
+function useIsWide() {
+  return React.useSyncExternalStore(
+    subscribeToWidth,
+    () => window.matchMedia(WIDE_QUERY).matches,
+    () => true,
+  )
+}
+
 export function DateRangePicker(props: DateRangePickerProps) {
   const {
     defaultValue,
@@ -37,6 +55,7 @@ export function DateRangePicker(props: DateRangePickerProps) {
     disabled = false,
     className,
   } = props
+  const showTwoMonths = useIsWide()
   const [open, setOpen] = React.useState(false)
   const [internalValue, setInternalValue] = React.useState(defaultValue)
   // An empty controlled picker passes value={undefined}, so check for the prop itself.
@@ -78,9 +97,7 @@ export function DateRangePicker(props: DateRangePickerProps) {
           selected={value as { from: Date; to: Date }}
           onSelect={(range) => handleSelect(range as DateRange | undefined)}
           {...(value?.from ? { defaultMonth: value.from } : {})}
-          numberOfMonths={2}
-          // Two stacked months are taller than a phone screen, so show one there.
-          classNames={{ month: "space-y-4 last:hidden sm:last:block" }}
+          numberOfMonths={showTwoMonths ? 2 : 1}
           initialFocus
         />
       </PopoverContent>
