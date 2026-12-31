@@ -79,6 +79,7 @@ export function BulkActionBar({
           )}
         >
           <Button
+            type="button"
             variant="ghost"
             size="icon-xs"
             aria-label={clearLabel}
@@ -89,7 +90,7 @@ export function BulkActionBar({
           </Button>
           <span className="font-medium tabular-nums">{selectedLabel(selectedCount)}</span>
           {onSelectAll && totalCount !== undefined && selectedCount < totalCount && (
-            <Button variant="link" size="xs" onClick={onSelectAll} className="px-1">
+            <Button type="button" variant="link" size="xs" onClick={onSelectAll} className="px-1">
               {selectAllLabel(totalCount)}
             </Button>
           )}

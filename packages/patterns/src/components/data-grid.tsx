@@ -441,6 +441,7 @@ export function DataGrid<T>({
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
+                  type="button"
                   variant="outline"
                   size="sm"
                   className="ms-auto"
@@ -595,6 +596,7 @@ export function DataGrid<T>({
             </span>
             <div className="flex items-center gap-1">
               <Button
+                type="button"
                 variant="outline"
                 size="icon-sm"
                 aria-label={labels.previousPage}
@@ -604,6 +606,7 @@ export function DataGrid<T>({
                 <ChevronLeft className="rtl:rotate-180" aria-hidden="true" />
               </Button>
               <Button
+                type="button"
                 variant="outline"
                 size="icon-sm"
                 aria-label={labels.nextPage}

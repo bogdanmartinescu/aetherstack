@@ -143,7 +143,11 @@ function matches(actual: unknown, condition: FilterCondition, type: FilterFieldT
 
   let left: string | number = String(actual).toLowerCase()
   let right: string | number = condition.value.trim().toLowerCase()
-  if (type === "number") {
+  if (type === "select") {
+    // Option values are identifiers, so "US" and "us" are different choices.
+    left = String(actual)
+    right = condition.value
+  } else if (type === "number") {
     left = Number(actual)
     right = Number(condition.value)
   } else if (type === "date") {
@@ -349,6 +353,7 @@ export function FilterBuilder({
                     )}
 
                     <Button
+                      type="button"
                       variant="ghost"
                       size="icon-sm"
                       aria-label={labels.remove(index + 1)}
@@ -366,6 +371,7 @@ export function FilterBuilder({
       )}
       <div className="flex items-center gap-2">
         <Button
+          type="button"
           ref={addRef}
           variant="outline"
           size="sm"
@@ -377,6 +383,7 @@ export function FilterBuilder({
         </Button>
         {conditions.length > 0 && (
           <Button
+            type="button"
             variant="ghost"
             size="sm"
             onClick={() => {
@@ -457,6 +464,7 @@ export function FilterBuilderButton({
     <Popover>
       <PopoverTrigger asChild>
         <Button
+          type="button"
           variant="outline"
           size="sm"
           icon={<ListFilter aria-hidden="true" />}

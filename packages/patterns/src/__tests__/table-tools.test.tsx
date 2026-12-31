@@ -49,6 +49,24 @@ function ids(match: FilterGroup["match"], ...conditions: Omit<FilterCondition, "
 }
 
 describe("applyFilters", () => {
+  it("compares select options exactly", () => {
+    const field: FilterField = {
+      id: "code",
+      label: "Code",
+      type: "select",
+      options: [
+        { value: "US", label: "United States" },
+        { value: "us", label: "Internal" },
+      ],
+    }
+    const rows = [{ code: "US" }, { code: "us" }]
+    const group: FilterGroup = {
+      match: "all",
+      conditions: [{ id: "1", field: "code", operator: "is", value: "US" }],
+    }
+    expect(applyFilters(rows, group, [field])).toEqual([{ code: "US" }])
+  })
+
   it("compares each field by its type", () => {
     expect(ids("all", { field: "name", operator: "contains", value: "GLO" })).toEqual([2])
     expect(ids("all", { field: "amount", operator: "gt", value: "10" })).toEqual([2])
@@ -216,5 +234,20 @@ describe("DataTable sorting", () => {
     expect(screen.getByRole("button", { name: "Name" })).toHaveFocus()
     await user.keyboard("{Enter}")
     expect(screen.getAllByRole("cell").map((c) => c.textContent)).toEqual(["Alice", "Bob"])
+  })
+})
+
+describe("inside a form", () => {
+  it("does not submit when filters or the selection change", async () => {
+    const user = userEvent.setup()
+    const onSubmit = vi.fn((event: React.FormEvent) => event.preventDefault())
+    render(
+      <form onSubmit={onSubmit}>
+        <FilterBuilder fields={FIELDS} value={EMPTY_FILTER_GROUP} onValueChange={() => {}} />
+        <BulkActionBar selectedCount={1} totalCount={3} onSelectAll={() => {}} onClear={() => {}} />
+      </form>,
+    )
+    for (const button of screen.getAllByRole("button")) await user.click(button)
+    expect(onSubmit).not.toHaveBeenCalled()
   })
 })
