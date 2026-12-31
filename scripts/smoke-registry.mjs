@@ -59,7 +59,17 @@ const llmsResponse = await check("/llms.txt")
 const discovery = await llmsResponse.text()
 assert.match(discovery, /Aether UI/)
 if (expectBuild) {
-  for (const response of [manifestResponse, buttonResponse, llmsResponse]) {
+  const schemaResponse = await check("/schema.json")
+  assert.match(schemaResponse.headers.get("content-type") ?? "", /application\/json/i)
+  assert.equal(schemaResponse.headers.get("access-control-allow-origin"), "*")
+  assert.equal(schemaResponse.headers.get("x-robots-tag"), "noindex")
+  assert.match(schemaResponse.headers.get("cache-control") ?? "", /max-age=300\b/)
+  assert.deepEqual(
+    await schemaResponse.json(),
+    JSON.parse(await readFile("apps/registry-public/out/schema.json", "utf8")),
+    "Deployed CLI editor schema differs from the build",
+  )
+  for (const response of [manifestResponse, buttonResponse, llmsResponse, schemaResponse]) {
     assert.equal(response.headers.get("x-content-type-options"), "nosniff", response.url)
   }
   assertRegistryBuild(

@@ -3,7 +3,7 @@
 Start here if you are new to this repository, whether you are a developer or an AI session. It says where
 things stand, what was decided and what comes next, and links to the documents that hold the detail.
 
-**Last updated:** 2026-12-31. The section [Right now](#right-now) goes out of date fastest. See
+**Last updated:** 2027-01-01. The section [Right now](#right-now) goes out of date fastest. See
 [Keeping this file current](#keeping-this-file-current).
 
 ## The project in one minute
@@ -18,8 +18,9 @@ tools can find and use them. The goal is a professional library for building man
 
 ## Right now
 
-**M0 is still open.** On 2026-12-31, `main` reached `85ae6fb` with **160 registry items**.
-Production last served 151. See the [execution state](docs/roadmap/execution-state.md) for the checks.
+**PR #49 is live.** Production serves `9852615` with 168 registry items and 189 documentation
+routes. See the [deployment record](docs/roadmap/execution-state.md#lib-007--pr-49-production-rollout)
+for verification results and rollback versions. M0 remains open for the npm release and broader platform checks.
 
 ### Integration status
 
@@ -32,21 +33,12 @@ Production last served 151. See the [execution state](docs/roadmap/execution-sta
   `fix/int-046-complete-stack` includes those changes and corrects the packed CLI test to check
   the configured output path. [PR #48](https://github.com/bogdanmartinescu/aetherstack/pull/48)
   merged into main as `85ae6fb` after passing [CircleCI verify 116](https://app.circleci.com/workflow/ad935955-be3f-4f27-8132-78ae04e6b8d5/job/0c5aeb8e-b5f6-4abe-a64f-8fc8fcbd7c92) at `c999aa9`.
-- [PR #49](https://github.com/bogdanmartinescu/aetherstack/pull/49) on `feat/library-review-commerce`
-  builds on #48. CircleCI passed at `005116e` before the LIB-006 deployment review.
-  The branch manifest has **168 items** across
-  83 primitives, 43 patterns and 42 blocks. See the [library review](docs/roadmap/audits/library-review.md)
-  for MCP discovery, the new charts, landing and commerce examples, preview controls and verification.
-  LIB-004 restores the homepage layout from `14dd73a` with accent controls in the hero.
-  Syntax highlighting uses Prism in the docs app. LIB-005 adds Plan Pricing Table and Usage
-  Pricing Table with sample prices. The tables display offers supplied by the host.
-- LIB-006 fixes broken dashboard and auth preview links, registry response headers and
-  Feature Tabs compatibility with the published UI package. All eight new guides use local
-  imports from CLI output. Check the latest CircleCI revision before merging.
-  After owner approval, [deploy the registry first](docs/deployment/README.md)
-  and confirm the 168-item manifest and new source files before deploying the docs at the
-  same revision. The Worker preview and custom domain serve the same deployment.
-  No version bumps, production upload or npm publication were made.
+- [PR #49](https://github.com/bogdanmartinescu/aetherstack/pull/49) merged at `9852615`.
+  [Registry pipeline #103](https://app.circleci.com/workflow/754ca95c-4993-4d22-80ff-6da7b9b8f7d2/job/214dcc3f-b05b-4e75-a1ec-c04531b24d18) and
+  [docs pipeline #104](https://app.circleci.com/workflow/f8bcde1f-2ecd-4ec1-a541-778672e2bff8/job/f7e9cc71-9677-489a-9945-5553b621675e) passed.
+  The public catalog now has 83 primitives, 43 patterns and 42 blocks.
+  See the [library review](docs/roadmap/audits/library-review.md) for the charts, storefront,
+  homepage, pricing examples, preview controls and MCP discovery changes.
 
 Navigation now lives in `apps/docs/src/lib/docs-nav.ts`. Preserve the Wave 1 examples in the
 accessibility suites. Resolve registry changes in source and run `build-registry` to regenerate the public files.
@@ -62,9 +54,12 @@ accessibility suites. Resolve registry changes in source and run `build-registry
 
 ### Release checks still open
 
-- Both production smoke scripts passed on 2026-12-31. The live registry still has 151 entries and
-  `data-table` lacks the `@aetherstack/ui` dependency present on main. After approved deployments,
-  rerun both smoke scripts and compare the deployed manifest and item dependencies with the release.
+- Both Workers passed deployment smoke checks. The CLI installed 14 items into an
+  isolated project. The editor schema URL written by CLI 0.1.3 still returns 404 (LIB-008).
+  The schema fix passed on a local Worker and awaits deployment. CLI installs and compilation work.
+- The Calendar guide can switch months during hydration when the user's month differs from the
+  exported month (LIB-009). The fixed example date passed locally in four time zones. Both fixes
+  need separate approval and a live recheck after rollout.
 - The latest npm CLI is 0.1.3. UI 0.5.1 still declares React 18 only and lacks seven subpaths.
   Icons, themes and registry-schema still point to TypeScript. The fixes on main need a version bump.
 - After an approved release, install the published CLI in a clean app against the live registry.

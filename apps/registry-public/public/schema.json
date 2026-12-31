@@ -1,0 +1,37 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://registry.aether-ui.dev/schema.json",
+  "title": "Aether UI configuration",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string" },
+    "registry": {
+      "description": "Base URL used to fetch registry items.",
+      "type": "string",
+      "format": "uri",
+      "default": "https://registry.aether-ui.dev"
+    },
+    "aliases": {
+      "type": "object",
+      "properties": {
+        "components": {
+          "description": "Directory for UI components, relative to the project root.",
+          "allOf": [{ "$ref": "#/definitions/relativeProjectPath" }],
+          "default": "src/components/ui"
+        },
+        "utils": {
+          "description": "Directory for utility files, relative to the project root.",
+          "allOf": [{ "$ref": "#/definitions/relativeProjectPath" }],
+          "default": "src/lib"
+        }
+      }
+    }
+  },
+  "definitions": {
+    "relativeProjectPath": {
+      "type": "string",
+      "minLength": 1,
+      "not": { "pattern": "^(?:[A-Za-z]:)?[\\\\/]|(?:^|[\\\\/])\\.\\.(?:[\\\\/]|$)" }
+    }
+  }
+}

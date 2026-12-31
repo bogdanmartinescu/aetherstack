@@ -1,11 +1,9 @@
 # CF-02: Documentation Worker runbook
 
-Status (2026-11-21): **deployed**. PR #31 merged the Next.js static-export
-configuration; [CircleCI pipeline #20](https://app.circleci.com/pipelines/gh/bogdanmartinescu/aetherstack/20/details?useNewPipelines=true)
-ran `verify`, `approve_docs_preview`, and `deploy_docs`. The Cloudflare dashboard
-lists `aether-ui.dev` as a Custom Domain on `aether-ui-docs`, and a production
-documentation page was loaded in the connected browser. Broader visual and accessibility
-acceptance is still outstanding.
+On 2026-12-31 UTC, [CircleCI pipeline #104](https://app.circleci.com/workflow/f8bcde1f-2ecd-4ec1-a541-778672e2bff8/job/f7e9cc71-9677-489a-9945-5553b621675e)
+deployed `9852615` on both docs hostnames. The final version is
+`41e53b55-9f1e-48af-9091-882564ad4434`. The pre-rollout version was
+`a913daf9-73e3-4af7-a4d2-400ff8f705f6`. Check current versions before any future rollback.
 
 For the deployment matrix, DNS cutover, and rollback policy, see the
 [operations guide](./README.md).
@@ -71,9 +69,9 @@ For a bad deployment, use Cloudflare's Worker version rollback to restore the
 previous known-good version; for a bad DNS cutover, restore the last verified
 hostname mapping. Re-run smoke checks and record the result.
 
-## Open acceptance checks
+## Latest production verification
 
-- Production smoke command, deep links, SEO, redirects, JS/CSS, and not-found 404.
-- Interactive component demos, responsive states, keyboard navigation, and theme/fonts.
-- Version/commit metadata and rollback evidence.
-- Published CLI integration with the production registry is a separate release gate.
+Both hostnames passed smoke tests. All 189 canonical routes, 120 linked JavaScript and
+CSS assets, 188 sitemap URLs and the public discovery text were checked. See
+[LIB-007](../roadmap/execution-state.md#lib-007--pr-49-production-rollout) for the
+browser scope, installation results and remaining checks.

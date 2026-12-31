@@ -9,15 +9,16 @@ purposes; do not use them to deploy.
 
 **Public registry.** Worker `aether-ui-registry` serves the preview at
 `https://aether-ui-registry.hi-5be.workers.dev` and the canonical
-`https://registry.aether-ui.dev`. [CircleCI pipeline #11](https://app.circleci.com/pipelines/gh/bogdanmartinescu/aetherstack/11/details?useNewPipelines=true)
-deployed the Worker. The owner confirmed registry JSON access; a full production
-smoke test and clean published-CLI installation remain open.
+`https://registry.aether-ui.dev`. [Pipeline #103](https://app.circleci.com/workflow/754ca95c-4993-4d22-80ff-6da7b9b8f7d2/job/214dcc3f-b05b-4e75-a1ec-c04531b24d18)
+deployed `9852615`. The catalog contains 168 entries. All 169 JSON files matched the release,
+including the corrected Data Table dependencies. CLI 0.1.3 installed 14 items in a clean project.
 
 **Documentation.** Worker `aether-ui-docs` serves the preview at
 `https://aether-ui-docs.hi-5be.workers.dev` and the canonical
-`https://aether-ui.dev`. [CircleCI pipeline #20](https://app.circleci.com/pipelines/gh/bogdanmartinescu/aetherstack/20/details?useNewPipelines=true)
-deployed the Worker. A production documentation page loaded; full visual
-and accessibility verification remains open.
+`https://aether-ui.dev`. [Pipeline #104](https://app.circleci.com/workflow/f8bcde1f-2ecd-4ec1-a541-778672e2bff8/job/f7e9cc71-9677-489a-9945-5553b621675e)
+deployed the same revision. All 189 routes matched the deployed build ID. The
+[deployment record](../roadmap/execution-state.md#lib-007--pr-49-production-rollout)
+lists the exact Worker versions and rollback targets.
 
 **Demo.** `demo.aether-ui.dev` is planned under CF-03, not provisioned.
 
@@ -150,10 +151,8 @@ The packaging check can also run without credentials via
 
 ## Outstanding release gates
 
-- Production registry endpoint smoke with schema, cache, CORS, and 404 checks.
-- Published `@aetherstack/cli` package: install a component from the
-  canonical registry in a clean external project and compile the consumer.
-- Documentation visual/accessibility/mobile tests and canonical-domain smoke.
-- Demo and Studio Worker migration; Studio must be access-restricted.
-- Record proven rollout and rollback evidence. Keep M0-08/M0-10 open until
-  every required gate has passed.
+- Resolve the missing CLI editor schema and Calendar guide hydration error.
+- Verify the next approved npm release.
+- Complete manual screen-reader and cross-browser checks.
+- Demo and Studio Worker migration, including Studio access restrictions.
+- Test rollback in a controlled environment and record the results before closing CF-07.

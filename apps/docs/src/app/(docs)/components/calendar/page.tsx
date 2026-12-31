@@ -4,6 +4,9 @@ import { Calendar } from "@aetherstack/ui"
 import { ComponentPage } from "@/components/component-page"
 import { CALENDAR_SOURCE } from "@/lib/registry-source"
 
+// Keep the static HTML and the first browser render on the same local day.
+const demoToday = new Date(2026, 4, 12)
+
 export default function CalendarPage() {
   return (
     <ComponentPage
@@ -19,13 +22,13 @@ export default function CalendarPage() {
       ]}
       preview={
         <div className="flex justify-center">
-          <Calendar />
+          <Calendar today={demoToday} />
         </div>
       }
       previewCode={`import { Calendar } from "@/components/ui/calendar"
 
 export function CalendarDemo() {
-  return <Calendar />
+  return <Calendar today={new Date(2026, 4, 12)} />
 }`}
       cliInstall={`npx @aetherstack/cli add calendar`}
       manualInstallCode={CALENDAR_SOURCE}
@@ -42,7 +45,7 @@ export function CalendarDemo() {
           description: 'Controlled single-date picker using the mode="single" prop.',
           preview: (
             <div className="flex justify-center">
-              <Calendar mode="single" />
+              <Calendar mode="single" today={demoToday} />
             </div>
           ),
           code: `"use client"
@@ -51,11 +54,12 @@ import { useState } from "react"
 import { Calendar } from "@/components/ui/calendar"
 
 export function SingleDatePicker() {
-  const [date, setDate] = useState<Date | undefined>(new Date())
+  const [date, setDate] = useState<Date | undefined>()
 
   return (
     <Calendar
       mode="single"
+      today={new Date(2026, 4, 12)}
       selected={date}
       onSelect={setDate}
     />
@@ -67,7 +71,7 @@ export function SingleDatePicker() {
           description: "Range mode highlights a start and end date along with all days in between.",
           preview: (
             <div className="flex justify-center">
-              <Calendar mode="range" />
+              <Calendar mode="range" today={demoToday} />
             </div>
           ),
           code: `"use client"
@@ -82,6 +86,7 @@ export function DateRangePicker() {
   return (
     <Calendar
       mode="range"
+      today={new Date(2026, 4, 12)}
       selected={range}
       onSelect={setRange}
     />
@@ -96,6 +101,7 @@ export function DateRangePicker() {
               <Calendar
                 mode="single"
                 captionLayout="dropdown"
+                today={demoToday}
                 defaultMonth={new Date(1994, 4)}
                 startMonth={new Date(1940, 0)}
                 endMonth={new Date(2026, 11)}
@@ -106,6 +112,7 @@ export function DateRangePicker() {
   <Calendar
     mode="single"
     captionLayout="dropdown"
+    today={new Date(2026, 4, 12)}
     defaultMonth={new Date(1994, 4)}
     startMonth={new Date(1940, 0)}
     endMonth={new Date(2026, 11)}

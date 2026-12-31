@@ -11,5 +11,10 @@
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=60, s-maxage=60, stale-while-revalidate=300
 
+/schema.json
+  X-Robots-Tag: noindex
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+
 /llms.txt
   Cache-Control: public, max-age=300, s-maxage=300, stale-while-revalidate=300
