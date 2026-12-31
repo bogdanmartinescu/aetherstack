@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { Check, Copy } from "lucide-react"
-import { Button } from "@aetherstack/ui"
+import { Button, HighlightedCode } from "@aetherstack/ui"
 import { cn } from "@aetherstack/utils"
 
 export function InstallCommand({ command, className }: { command: string; className?: string }) {
@@ -38,7 +38,9 @@ export function InstallCommand({ command, className }: { command: string; classN
       <span aria-hidden="true" className="text-muted-foreground select-none">
         $
       </span>
-      <code className="text-foreground">{command}</code>
+      <code className="text-foreground">
+        <HighlightedCode code={command} language="bash" />
+      </code>
       <Button
         variant="ghost"
         size="sm"

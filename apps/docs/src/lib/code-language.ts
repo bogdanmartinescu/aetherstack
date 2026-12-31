@@ -20,12 +20,11 @@ export function inferCodeLanguage(
     // Labels such as "css (add to top)" or "json" lead with the language.
     const firstWord = /^([a-z]+)(?:\s|$)/.exec(label)?.[1]
     if (firstWord && /^(?:css|json|js|ts|tsx|jsx|bash|html)$/.test(firstWord)) return firstWord
-    return undefined
   }
 
   const source = code.trim()
   if (/^[{[]/.test(source)) return "json"
   if (/^(?:\$\s|npx |pnpm |npm |yarn |git |cd )/.test(source)) return "bash"
-  if (/\b(?:import|export|const|function|return)\b/.test(source)) return "tsx"
+  if (/^(?:import|export|const|function|return)\b/m.test(source)) return "tsx"
   return undefined
 }

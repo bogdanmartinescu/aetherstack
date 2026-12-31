@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import type { ReactNode } from "react"
 import Link from "next/link"
 import { ArrowRight, Check, LayoutTemplate } from "lucide-react"
-import { Badge, Button, CodeBlock, Switch } from "@aetherstack/ui"
+import { Badge, Button, CodeBlock, HighlightedCode, Switch } from "@aetherstack/ui"
 import { MetricCard } from "@aetherstack/patterns"
 import { GitHubIcon } from "@/components/docs-sidebar"
 import { ThemeToggle } from "@/components/theme-font-controls"
@@ -385,7 +385,9 @@ function InstallSection() {
                   {index + 1}
                 </span>
                 <div className="min-w-0">
-                  <code className="font-mono text-sm font-medium">{step.command}</code>
+                  <code className="font-mono text-sm font-medium">
+                    <HighlightedCode code={step.command} language="bash" />
+                  </code>
                   <p className="text-muted-foreground mt-1 text-sm">{step.description}</p>
                 </div>
               </li>

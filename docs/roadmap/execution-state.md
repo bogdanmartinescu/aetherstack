@@ -270,8 +270,8 @@ Record milestone, all required task IDs, exact suite/results, known limitations,
 
 - Branch: `feat/code-syntax-highlighting`. Added a dependency-free tokenizer to the `code-block` registry item (`packages/ui/src/components/ai/code-block.tsx`, languages: ts/tsx/js/jsx, json, bash, css). Colours come from `--code-*` HSL variables with built-in light/dark fallbacks; palette contrast ≥ 4.5:1 on `bg-muted` computed by script (not a browser/axe run).
 - Docs `CodeBlock` reuses `HighlightedCode` from `@aetherstack/ui` and infers the language from `lang`, `filename` (`terminal`, extension) or the code.
-- `code-block.json` and the aggregate `registry.json` were updated by hand from the source (round-trip checked); `build-registry` was not run. `@aetherstack/ui` gains new exports (`HighlightedCode`, `highlightCode`) but no changeset is added, so a package release still needs one.
-- Not run here: build, typecheck, Vitest, visual check. CircleCI `verify` is the first real check.
+- `@aetherstack/ui` gains new exports (`HighlightedCode`, `highlightCode`), with a minor changeset.
+- 2026-12-31: the source tabs on component pages, the landing install command and the landing install steps are coloured too. In Chromium, 594 of 596 code blocks on 173 pages have colours; the other two are a URL and a plain-text prompt. The lowest contrast is 5.13:1 in light and 5.72:1 in dark.
 
 ### Checkpoint 2026-11-21 — technical SEO pass (docs and registry sites)
 

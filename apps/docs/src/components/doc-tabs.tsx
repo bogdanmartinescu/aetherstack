@@ -1,7 +1,9 @@
 "use client"
 
 import { useState } from "react"
+import { HighlightedCode } from "@aetherstack/ui"
 import { cn } from "@aetherstack/utils"
+import { inferCodeLanguage } from "@/lib/code-language"
 
 interface Tab {
   id: string
@@ -94,7 +96,12 @@ export function PreviewTabs({ preview, code, filename }: PreviewTabsProps) {
           {filename && (
             <div className="text-muted-foreground mb-3 font-mono text-xs">{filename}</div>
           )}
-          <code className="text-foreground font-mono">{code.trim()}</code>
+          <code className="text-foreground font-mono">
+            <HighlightedCode
+              code={code.trim()}
+              language={inferCodeLanguage(code, undefined, filename)}
+            />
+          </code>
         </pre>
       )}
     </div>
