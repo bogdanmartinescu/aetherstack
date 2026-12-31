@@ -32,4 +32,17 @@ describe("DateRangePicker", () => {
 
     expect(trigger.textContent).toBe(before)
   })
+
+  it("moves to the next month with the keyboard on narrow screens", async () => {
+    const user = userEvent.setup()
+    render(<DateRangePicker defaultValue={{ from, to }} />)
+    await user.click(screen.getByRole("button"))
+    expect(screen.getAllByRole("grid")).toHaveLength(1)
+
+    screen.getByRole("button", { name: /June 10th, 2024/ }).focus()
+    await user.keyboard("{PageDown}")
+
+    expect(screen.getByRole("grid", { name: "July 2024" })).toBeInTheDocument()
+    expect(screen.getByRole("button", { name: /July 10th, 2024/ })).toHaveFocus()
+  })
 })

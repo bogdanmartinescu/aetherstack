@@ -127,6 +127,18 @@ export function DashboardShell({
   className,
 }: DashboardShellProps) {
   const [sidebarOpen, setSidebarOpen] = React.useState(true)
+  const [mobileNavOpen, setMobileNavOpen] = React.useState(false)
+
+  // The sidebar takes over at Tailwind's `md` breakpoint, so an open sheet must not stay behind.
+  React.useEffect(() => {
+    if (!mobileNavOpen) return
+    const query = window.matchMedia("(min-width: 768px)")
+    const closeWhenWide = () => {
+      if (query.matches) setMobileNavOpen(false)
+    }
+    query.addEventListener("change", closeWhenWide)
+    return () => query.removeEventListener("change", closeWhenWide)
+  }, [mobileNavOpen])
 
   const sidebarContent = (expanded: boolean) => (
     <>
@@ -212,7 +224,7 @@ export function DashboardShell({
         {/* Topbar */}
         <header className="border-border bg-background flex h-14 shrink-0 items-center gap-3 border-b px-4">
           {/* On phones the sidebar opens over the page */}
-          <Sheet>
+          <Sheet open={mobileNavOpen} onOpenChange={setMobileNavOpen}>
             <SheetTrigger
               className="text-muted-foreground hover:bg-muted hover:text-foreground flex h-8 w-8 items-center justify-center rounded-md transition-colors md:hidden"
               aria-label="Open navigation"
