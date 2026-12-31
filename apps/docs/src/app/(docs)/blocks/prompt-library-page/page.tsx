@@ -44,11 +44,12 @@ export function MyPromptLibrary() {
       prompts={prompts}
       categories={["Education", "Development"]}
       onInsert={(content) => console.log("Insert:", content)}
-      onSave={(newPrompt) =>
-        setPrompts((prev) => [
-          ...prev,
-          { ...newPrompt, id: String(Date.now()), tags: newPrompt.tags ?? [] },
-        ])
+      onSave={({ id, ...prompt }) =>
+        setPrompts((prev) =>
+          id
+            ? prev.map((p) => (p.id === id ? { ...p, ...prompt } : p))
+            : [...prev, { ...prompt, id: String(Date.now()) }],
+        )
       }
       onDelete={(id) =>
         setPrompts((prev) => prev.filter((p) => p.id !== id))
@@ -81,7 +82,7 @@ export function MyPromptLibrary() {
           name: "onSave",
           type: "(prompt: NewPrompt) => void",
           description:
-            "Called when the create/edit dialog is saved. Omit to hide the New prompt button and edit action.",
+            "Called when the create/edit dialog is saved. The prompt has an id when it was edited, and none when it is new. Omit to hide the New prompt button and edit action.",
         },
         {
           name: "onDelete",
@@ -96,8 +97,8 @@ export function MyPromptLibrary() {
         },
       ]}
       a11yNotes={[
-        "Category sidebar buttons convey active state via background color and are keyboard-focusable.",
-        "The search input has an accessible label provided by the Search icon's implicit visual context; add an aria-label for screen-reader-only scenarios.",
+        "The active category button is marked with aria-pressed as well as a background color.",
+        "The search input has its own label.",
         "The create/edit dialog is built on the Dialog primitive with role='dialog' and a labelled title.",
         "Copy and delete icon buttons include aria-label attributes.",
       ]}

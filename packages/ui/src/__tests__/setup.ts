@@ -8,6 +8,19 @@ global.ResizeObserver = class ResizeObserver {
   disconnect() {}
 }
 
+// Embla Carousel watches which slides are in view.
+global.IntersectionObserver = class IntersectionObserver {
+  readonly root = null
+  readonly rootMargin = ""
+  readonly thresholds: number[] = []
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+  takeRecords(): IntersectionObserverEntry[] {
+    return []
+  }
+}
+
 // cmdk calls scrollIntoView when selecting items; stub it for JSDOM.
 Element.prototype.scrollIntoView = function () {}
 
