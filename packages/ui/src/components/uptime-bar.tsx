@@ -87,12 +87,6 @@ export function UptimeBar({ days, onSelect, className }: UptimeBarProps) {
       focusOption(last)
       return
     }
-
-    if ((event.key === "Enter" || event.key === " ") && onSelect) {
-      event.preventDefault()
-      const day = days[index]
-      if (day) onSelect(day.id)
-    }
   }
 
   return (
@@ -115,6 +109,7 @@ export function UptimeBar({ days, onSelect, className }: UptimeBarProps) {
           aria-label={`${day.label}, ${day.status}`}
           tabIndex={index === tabStopIndex ? 0 : -1}
           onFocus={() => setActive(index)}
+          onClick={() => onSelect?.(day.id)}
           onKeyDown={(event) => handleKeyDown(event, index)}
           className={cn(
             "h-8 min-w-0 flex-1 rounded-sm transition-colors",

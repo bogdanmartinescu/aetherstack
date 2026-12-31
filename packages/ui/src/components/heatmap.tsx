@@ -47,6 +47,12 @@ export function Heatmap({
     }
   }
 
+  // Keep one cell reachable by Tab when the data gets smaller.
+  const tabStop = {
+    row: Math.min(active.row, rowLabels.length - 1),
+    col: Math.min(active.col, columnLabels.length - 1),
+  }
+
   const focusCell = (row: number, col: number) => {
     cellRefs.current[row]?.[col]?.focus()
   }
@@ -112,9 +118,9 @@ export function Heatmap({
     >
       <div className="contents">
         <div className="text-muted-foreground text-xs font-medium" aria-hidden />
-        {columnLabels.map((column) => (
+        {columnLabels.map((column, colIndex) => (
           <div
-            key={column}
+            key={colIndex}
             className="text-muted-foreground px-1 text-center text-xs font-medium"
             aria-hidden
           >
@@ -123,7 +129,7 @@ export function Heatmap({
         ))}
       </div>
       {rowLabels.map((row, rowIndex) => (
-        <div role="row" key={row} className="contents">
+        <div role="row" key={rowIndex} className="contents">
           <div
             className="text-muted-foreground flex items-center pr-2 text-xs font-medium"
             aria-hidden
@@ -133,10 +139,10 @@ export function Heatmap({
           {columnLabels.map((column, colIndex) => {
             const value = values[rowIndex]?.[colIndex] ?? 0
             const label = `${row}, ${column}, ${formatValue(value)}`
-            const isActive = active.row === rowIndex && active.col === colIndex
+            const isActive = tabStop.row === rowIndex && tabStop.col === colIndex
             return (
               <button
-                key={`${row}-${column}`}
+                key={colIndex}
                 ref={(node) => {
                   if (!cellRefs.current[rowIndex]) {
                     cellRefs.current[rowIndex] = []
