@@ -50,7 +50,7 @@ function PromptBuilder({ turns = DEFAULT_TURNS, onTurnsChange, className }: Prom
           <CardContent className="flex flex-col gap-2 pt-4">
             <div className="flex items-center justify-between gap-2">
               <Select value={turn.role} onValueChange={(v) => updateTurn(i, { role: v as Role })}>
-                <SelectTrigger className="w-36">
+                <SelectTrigger className="w-36" aria-label={`Role for turn ${i + 1}`}>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>

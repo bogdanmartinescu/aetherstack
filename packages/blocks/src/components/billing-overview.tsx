@@ -116,6 +116,7 @@ export function BillingOverview({
                   </div>
                   <Progress
                     value={pct}
+                    aria-label={metric.label}
                     className="h-2"
                     indicatorClassName={cn(isNearLimit && "bg-destructive")}
                   />

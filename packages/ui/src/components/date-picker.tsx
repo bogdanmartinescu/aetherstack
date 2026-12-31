@@ -1,5 +1,6 @@
 "use client"
 
+import * as React from "react"
 import { CalendarIcon } from "lucide-react"
 import { cn } from "@aetherstack/utils"
 import { Button } from "./button"
@@ -7,20 +8,27 @@ import { Calendar } from "./calendar"
 import { Popover, PopoverContent, PopoverTrigger } from "./popover"
 
 export interface DatePickerProps {
-  value?: Date
+  /** The selected date. Leave it out to let the picker keep its own state. */
+  value?: Date | undefined
+  /** The date selected at first when `value` is left out. */
+  defaultValue?: Date
   onValueChange?: (date: Date | undefined) => void
   placeholder?: string
   disabled?: boolean
   className?: string
 }
 
-function DatePicker({
-  value,
-  onValueChange,
-  placeholder = "Pick a date",
-  disabled,
-  className,
-}: DatePickerProps) {
+function DatePicker(props: DatePickerProps) {
+  const { defaultValue, onValueChange, placeholder = "Pick a date", disabled, className } = props
+  const [internalValue, setInternalValue] = React.useState(defaultValue)
+  // An empty controlled picker passes value={undefined}, so check for the prop itself.
+  const value = "value" in props ? props.value : internalValue
+
+  const handleSelect = (date: Date | undefined) => {
+    setInternalValue(date)
+    onValueChange?.(date)
+  }
+
   return (
     <Popover>
       <PopoverTrigger asChild>
@@ -38,7 +46,12 @@ function DatePicker({
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-auto p-0" align="start">
-        <Calendar mode="single" selected={value} onSelect={onValueChange ?? (() => undefined)} />
+        <Calendar
+          mode="single"
+          selected={value}
+          onSelect={handleSelect}
+          {...(value ? { defaultMonth: value } : {})}
+        />
       </PopoverContent>
     </Popover>
   )

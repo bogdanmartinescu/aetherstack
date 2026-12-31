@@ -160,7 +160,7 @@ export default config`}
     --secondary: 0 0% 96%;
     --secondary-foreground: 272 57% 32%;
     --muted: 0 0% 96%;
-    --muted-foreground: 0 0% 45%;
+    --muted-foreground: 0 0% 43%;
     --accent: 0 0% 96%;
     --accent-foreground: 272 57% 32%;
     --destructive: 0 72% 51%;

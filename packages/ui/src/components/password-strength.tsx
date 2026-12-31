@@ -107,6 +107,7 @@ function PasswordStrength({ password, onPasswordChange }: PasswordStrengthProps)
     <div className="flex flex-col gap-3">
       <div
         role="meter"
+        aria-label="Password strength"
         aria-valuemin={0}
         aria-valuemax={4}
         aria-valuenow={score}

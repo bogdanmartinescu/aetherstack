@@ -1406,7 +1406,9 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "input"
+        "input",
+        "sheet",
+        "visually-hidden"
       ],
       "files": [
         {
@@ -4481,6 +4483,7 @@
       "description": "Pick one bookable time and confirm it.",
       "author": "aetherstack",
       "registryDependencies": [
+        "label",
         "radio-group",
         "button"
       ],

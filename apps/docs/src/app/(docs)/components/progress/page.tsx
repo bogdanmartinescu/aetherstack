@@ -100,13 +100,13 @@ export default function ProgressPage() {
       ]}
       preview={
         <div className="w-full max-w-sm">
-          <Progress value={60} />
+          <Progress aria-label="Progress" value={60} />
         </div>
       }
       previewCode={`import { Progress } from "@/components/ui/progress"
 
 export function ProgressDemo() {
-  return <Progress value={60} />
+  return <Progress aria-label="Progress" value={60} />
 }`}
       cliInstall={`npx @aetherstack/cli add progress`}
       manualInstallCode={MANUAL_SOURCE}
@@ -125,31 +125,31 @@ export function ProgressDemo() {
             <div className="flex w-full max-w-sm flex-col gap-4">
               <div className="flex items-center gap-4">
                 <span className="text-muted-foreground w-8 text-right text-sm">0%</span>
-                <Progress value={0} className="flex-1" />
+                <Progress aria-label="Progress" value={0} className="flex-1" />
               </div>
               <div className="flex items-center gap-4">
                 <span className="text-muted-foreground w-8 text-right text-sm">25%</span>
-                <Progress value={25} className="flex-1" />
+                <Progress aria-label="Progress" value={25} className="flex-1" />
               </div>
               <div className="flex items-center gap-4">
                 <span className="text-muted-foreground w-8 text-right text-sm">50%</span>
-                <Progress value={50} className="flex-1" />
+                <Progress aria-label="Progress" value={50} className="flex-1" />
               </div>
               <div className="flex items-center gap-4">
                 <span className="text-muted-foreground w-8 text-right text-sm">75%</span>
-                <Progress value={75} className="flex-1" />
+                <Progress aria-label="Progress" value={75} className="flex-1" />
               </div>
               <div className="flex items-center gap-4">
                 <span className="text-muted-foreground w-8 text-right text-sm">100%</span>
-                <Progress value={100} className="flex-1" />
+                <Progress aria-label="Progress" value={100} className="flex-1" />
               </div>
             </div>
           ),
-          code: `<Progress value={0} />
-<Progress value={25} />
-<Progress value={50} />
-<Progress value={75} />
-<Progress value={100} />`,
+          code: `<Progress aria-label="Progress" value={0} />
+<Progress aria-label="Progress" value={25} />
+<Progress aria-label="Progress" value={50} />
+<Progress aria-label="Progress" value={75} />
+<Progress aria-label="Progress" value={100} />`,
         },
         {
           title: "Custom height",
@@ -157,14 +157,14 @@ export function ProgressDemo() {
             "Override the default h-2 height with a className to create thicker or thinner bars.",
           preview: (
             <div className="flex w-full max-w-sm flex-col gap-4">
-              <Progress value={65} className="h-1" />
-              <Progress value={65} className="h-2" />
-              <Progress value={65} className="h-4" />
+              <Progress aria-label="Progress" value={65} className="h-1" />
+              <Progress aria-label="Progress" value={65} className="h-2" />
+              <Progress aria-label="Progress" value={65} className="h-4" />
             </div>
           ),
-          code: `<Progress value={65} className="h-1" />
-<Progress value={65} className="h-2" />
-<Progress value={65} className="h-4" />`,
+          code: `<Progress aria-label="Progress" value={65} className="h-1" />
+<Progress aria-label="Progress" value={65} className="h-2" />
+<Progress aria-label="Progress" value={65} className="h-4" />`,
         },
         {
           title: "Ring",

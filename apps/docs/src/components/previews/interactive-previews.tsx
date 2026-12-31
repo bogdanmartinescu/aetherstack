@@ -111,7 +111,7 @@ export function RadioGroupPreview() {
 export function SelectPreview() {
   return (
     <Select>
-      <SelectTrigger className="w-48">
+      <SelectTrigger className="w-48" aria-label="Framework">
         <SelectValue placeholder="Select a framework" />
       </SelectTrigger>
       <SelectContent>
