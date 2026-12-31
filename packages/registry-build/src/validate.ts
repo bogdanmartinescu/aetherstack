@@ -1,3 +1,4 @@
+import { posix } from "node:path"
 import { registrySchema, registryItemSchema } from "@aetherstack/registry-schema"
 import type { Registry, RegistryItem } from "@aetherstack/registry-schema"
 
@@ -83,6 +84,71 @@ export function findDependencyCycles(registry: Registry): string[][] {
 
   for (const name of deps.keys()) visit(name)
   return cycles
+}
+
+/** Every consumer is a React app, so these never need declaring. */
+const FRAMEWORK_PACKAGES = new Set(["react", "react-dom"])
+
+const IMPORT_PATTERN =
+  /^(?:(?:import|export)\b[^"\n]*?\bfrom\s+|\}\s*from\s+|import\s+)"([^"\n]+)"/gm
+
+/**
+ * Finds imports in item sources that an install would not satisfy: npm packages
+ * missing from `dependencies`, and relative imports whose file is neither in the
+ * item nor owned by one of its `registryDependencies`.
+ *
+ * `readSource` returns a file's source by registry path, or null if absent.
+ */
+export function findUndeclaredImports(
+  registry: Registry,
+  readSource: (path: string) => string | null,
+): string[] {
+  const owners = new Map<string, Set<string>>()
+  for (const item of registry.items) {
+    for (const file of item.files ?? []) {
+      const names = owners.get(file.path) ?? new Set<string>()
+      names.add(item.name)
+      owners.set(file.path, names)
+    }
+  }
+
+  const undeclared = new Set<string>()
+  for (const item of registry.items) {
+    const packages = new Set([...(item.dependencies ?? []), ...(item.devDependencies ?? [])])
+    const available = new Set([item.name, ...(item.registryDependencies ?? [])])
+
+    for (const file of item.files ?? []) {
+      const source = readSource(file.path)
+      if (source === null) {
+        undeclared.add(`${item.name} → ${file.path} (source not found)`)
+        continue
+      }
+
+      for (const [, specifier] of source.matchAll(IMPORT_PATTERN)) {
+        if (!specifier) continue
+
+        if (specifier.startsWith(".")) {
+          const base = posix.join(posix.dirname(file.path), specifier)
+          const candidates = [base, `${base}.tsx`, `${base}.ts`, `${base}/index.ts`]
+          const satisfied = candidates.some((path) =>
+            [...(owners.get(path) ?? [])].some((owner) => available.has(owner)),
+          )
+          if (!satisfied) undeclared.add(`${item.name} → ${specifier}`)
+          continue
+        }
+
+        const name = specifier
+          .split("/")
+          .slice(0, specifier.startsWith("@") ? 2 : 1)
+          .join("/")
+        if (!FRAMEWORK_PACKAGES.has(name) && !packages.has(name)) {
+          undeclared.add(`${item.name} → ${name}`)
+        }
+      }
+    }
+  }
+
+  return [...undeclared]
 }
 
 export type { Registry, RegistryItem }

@@ -48,7 +48,8 @@
       "description": "Profile settings form with avatar, name, email, and bio fields.",
       "author": "aetherstack",
       "dependencies": [
-        "@aetherstack/utils"
+        "@aetherstack/utils",
+        "@aetherstack/ui"
       ],
       "files": [
         {
@@ -375,7 +376,8 @@
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/utils",
-        "class-variance-authority"
+        "class-variance-authority",
+        "lucide-react"
       ],
       "files": [
         {
@@ -588,7 +590,8 @@
       "author": "aetherstack",
       "dependencies": [
         "class-variance-authority",
-        "@aetherstack/utils"
+        "@aetherstack/utils",
+        "@radix-ui/react-slot"
       ],
       "files": [
         {
@@ -624,7 +627,8 @@
       "description": "Current plan, usage meters, and billing management block.",
       "author": "aetherstack",
       "dependencies": [
-        "@aetherstack/utils"
+        "@aetherstack/utils",
+        "@aetherstack/ui"
       ],
       "files": [
         {
@@ -653,6 +657,40 @@
           "nextBillingDate",
           "onUpgrade",
           "onManageBilling"
+        ]
+      }
+    },
+    {
+      "name": "bulk-action-bar",
+      "type": "registry:pattern",
+      "title": "Bulk Action Bar",
+      "description": "Actions for selected rows or items, with a count, select all and clear.",
+      "author": "aetherstack",
+      "dependencies": [
+        "@aetherstack/utils",
+        "@aetherstack/ui",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "packages/patterns/src/components/bulk-action-bar.tsx",
+          "type": "registry:pattern",
+          "target": "components/patterns/bulk-action-bar.tsx"
+        }
+      ],
+      "ai": {
+        "intent": "Act on several selected rows or items at once",
+        "prompts": [
+          "add bulk actions to a table",
+          "show actions when rows are selected",
+          "add a floating selection bar"
+        ],
+        "composition": [
+          "data-grid",
+          "button"
+        ],
+        "slots": [
+          "children"
         ]
       }
     },
@@ -705,7 +743,8 @@
       "description": "Segmented row of buttons with shared border treatment.",
       "author": "aetherstack",
       "dependencies": [
-        "@aetherstack/utils"
+        "@aetherstack/utils",
+        "@radix-ui/react-slot"
       ],
       "files": [
         {
@@ -760,7 +799,10 @@
           "selected",
           "mode"
         ]
-      }
+      },
+      "registryDependencies": [
+        "button"
+      ]
     },
     {
       "name": "card",
@@ -1084,7 +1126,8 @@
       "description": "Show and hide a content region with a trigger.",
       "author": "aetherstack",
       "dependencies": [
-        "@radix-ui/react-collapsible"
+        "@radix-ui/react-collapsible",
+        "@aetherstack/utils"
       ],
       "files": [
         {
@@ -1110,7 +1153,8 @@
       "description": "Hex color input with preset swatches and native color picker.",
       "author": "aetherstack",
       "dependencies": [
-        "@aetherstack/utils"
+        "@aetherstack/utils",
+        "@aetherstack/ui"
       ],
       "files": [
         {
@@ -1187,7 +1231,8 @@
       "dependencies": [
         "cmdk",
         "@aetherstack/utils",
-        "lucide-react"
+        "lucide-react",
+        "@aetherstack/ui"
       ],
       "files": [
         {
@@ -1442,6 +1487,48 @@
       }
     },
     {
+      "name": "data-grid",
+      "type": "registry:pattern",
+      "title": "Data Grid",
+      "description": "Data table with row selection, column controls, server-side sorting and paging, and virtualized long lists.",
+      "author": "aetherstack",
+      "dependencies": [
+        "@aetherstack/utils",
+        "@aetherstack/ui",
+        "lucide-react",
+        "@tanstack/react-virtual"
+      ],
+      "files": [
+        {
+          "path": "packages/patterns/src/components/data-grid.tsx",
+          "type": "registry:pattern",
+          "target": "components/patterns/data-grid.tsx"
+        }
+      ],
+      "ai": {
+        "intent": "Show large or server-side data sets with sorting, paging, row selection and column controls",
+        "prompts": [
+          "add a data grid",
+          "add a table with row selection",
+          "add a server-side paginated table",
+          "show thousands of rows",
+          "let users hide table columns"
+        ],
+        "composition": [
+          "filter-builder",
+          "bulk-action-bar",
+          "search-input",
+          "dropdown-menu"
+        ],
+        "slots": [
+          "toolbar",
+          "rowActions",
+          "emptyState",
+          "error"
+        ]
+      }
+    },
+    {
       "name": "data-table",
       "type": "registry:pattern",
       "title": "Data Table",
@@ -1449,7 +1536,8 @@
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/utils",
-        "lucide-react"
+        "lucide-react",
+        "@aetherstack/ui"
       ],
       "files": [
         {
@@ -1917,6 +2005,42 @@
       }
     },
     {
+      "name": "filter-builder",
+      "type": "registry:pattern",
+      "title": "Filter Builder",
+      "description": "Build filters from field, condition and value, and match all or any of them.",
+      "author": "aetherstack",
+      "dependencies": [
+        "@aetherstack/utils",
+        "@aetherstack/ui",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "packages/patterns/src/components/filter-builder.tsx",
+          "type": "registry:pattern",
+          "target": "components/patterns/filter-builder.tsx"
+        }
+      ],
+      "ai": {
+        "intent": "Let people combine several filter conditions over a data set",
+        "prompts": [
+          "add advanced filters",
+          "add a filter builder",
+          "filter a table by several conditions"
+        ],
+        "composition": [
+          "data-grid",
+          "popover",
+          "select",
+          "input"
+        ],
+        "slots": [
+          "fields"
+        ]
+      }
+    },
+    {
       "name": "floating-dock",
       "type": "registry:ui",
       "title": "Floating Dock",
@@ -2214,7 +2338,8 @@
       "description": "Drag-and-drop kanban columns using native HTML5 drag events.",
       "author": "aetherstack",
       "dependencies": [
-        "@aetherstack/utils"
+        "@aetherstack/utils",
+        "@aetherstack/ui"
       ],
       "files": [
         {
@@ -2783,7 +2908,8 @@
       "description": "In-app notification feed with read/unread state and dismiss actions.",
       "author": "aetherstack",
       "dependencies": [
-        "@aetherstack/utils"
+        "@aetherstack/utils",
+        "@aetherstack/ui"
       ],
       "files": [
         {
@@ -2820,7 +2946,8 @@
       "description": "Step-by-step onboarding widget with progress tracking and checkbox steps.",
       "author": "aetherstack",
       "dependencies": [
-        "@aetherstack/utils"
+        "@aetherstack/utils",
+        "@aetherstack/ui"
       ],
       "files": [
         {
@@ -2854,10 +2981,13 @@
       "name": "page-header",
       "type": "registry:pattern",
       "title": "Page Header",
-      "description": "Title, description, optional breadcrumb, and actions slot. Includes Breadcrumb.",
+      "description": "Title, description, optional breadcrumb, and actions slot.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/utils"
+      ],
+      "registryDependencies": [
+        "breadcrumb"
       ],
       "files": [
         {
@@ -2897,7 +3027,8 @@
       "dependencies": [
         "@aetherstack/utils",
         "lucide-react",
-        "class-variance-authority"
+        "class-variance-authority",
+        "@radix-ui/react-slot"
       ],
       "files": [
         {
@@ -2924,7 +3055,10 @@
           "PaginationLink",
           "PaginationEllipsis"
         ]
-      }
+      },
+      "registryDependencies": [
+        "button"
+      ]
     },
     {
       "name": "password-field",
@@ -2938,7 +3072,8 @@
       ],
       "registryDependencies": [
         "input",
-        "button"
+        "button",
+        "label"
       ],
       "files": [
         {
@@ -2967,10 +3102,12 @@
       "description": "Score a password and generate one that passes the rules.",
       "author": "aetherstack",
       "dependencies": [
-        "@aetherstack/utils"
+        "@aetherstack/utils",
+        "lucide-react"
       ],
       "registryDependencies": [
-        "button"
+        "button",
+        "visually-hidden"
       ],
       "files": [
         {
@@ -3057,7 +3194,8 @@
       "description": "Responsive pricing tier cards for marketing and landing pages.",
       "author": "aetherstack",
       "dependencies": [
-        "@aetherstack/utils"
+        "@aetherstack/utils",
+        "@aetherstack/ui"
       ],
       "files": [
         {
@@ -3697,7 +3835,8 @@
       ],
       "registryDependencies": [
         "button",
-        "separator"
+        "separator",
+        "sheet"
       ],
       "files": [
         {
@@ -4317,7 +4456,8 @@
       "description": "Team member management with invite form, role management, and member list.",
       "author": "aetherstack",
       "dependencies": [
-        "@aetherstack/utils"
+        "@aetherstack/utils",
+        "@aetherstack/ui"
       ],
       "files": [
         {
@@ -4482,6 +4622,9 @@
       "title": "Time Slots",
       "description": "Pick one bookable time and confirm it.",
       "author": "aetherstack",
+      "dependencies": [
+        "@aetherstack/utils"
+      ],
       "registryDependencies": [
         "label",
         "radio-group",
@@ -4505,7 +4648,10 @@
           "button"
         ],
         "slots": []
-      }
+      },
+      "dependencies": [
+        "@aetherstack/utils"
+      ]
     },
     {
       "name": "timeline-feed",
@@ -4553,7 +4699,10 @@
         ],
         "composition": [],
         "slots": []
-      }
+      },
+      "dependencies": [
+        "@aetherstack/utils"
+      ]
     },
     {
       "name": "toast",
@@ -4639,7 +4788,9 @@
       "author": "aetherstack",
       "dependencies": [
         "@radix-ui/react-toggle-group",
-        "@aetherstack/utils"
+        "@aetherstack/utils",
+        "@radix-ui/react-toggle",
+        "class-variance-authority"
       ],
       "files": [
         {
@@ -4968,6 +5119,210 @@
         ],
         "composition": [],
         "slots": []
+      }
+    },
+    {
+      "name": "autocomplete",
+      "type": "registry:ui",
+      "title": "Autocomplete",
+      "description": "Text field with suggestions loaded from a server while typing.",
+      "author": "aetherstack",
+      "dependencies": [
+        "@aetherstack/utils",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "input",
+        "popover"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/autocomplete.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/autocomplete.tsx"
+        }
+      ],
+      "ai": {
+        "intent": "Suggest values from a server while someone types, and still allow any text",
+        "prompts": [
+          "add an autocomplete",
+          "add an address search field",
+          "load suggestions while typing"
+        ],
+        "composition": [
+          "input",
+          "form-field"
+        ],
+        "slots": [
+          "renderOption"
+        ]
+      }
+    },
+    {
+      "name": "description-list",
+      "type": "registry:ui",
+      "title": "Description List",
+      "description": "Label and value pairs for detail pages, side by side or stacked in columns.",
+      "author": "aetherstack",
+      "dependencies": [
+        "@aetherstack/utils",
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/description-list.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/description-list.tsx"
+        }
+      ],
+      "ai": {
+        "intent": "Show the fields of one record as label and value pairs",
+        "prompts": [
+          "add a description list",
+          "show customer details",
+          "add a details section"
+        ],
+        "composition": [
+          "card",
+          "badge"
+        ],
+        "slots": [
+          "DescriptionItem"
+        ]
+      }
+    },
+    {
+      "name": "number-input",
+      "type": "registry:ui",
+      "title": "Number Input",
+      "description": "Number field with step buttons, limits, and currency, percent and locale formatting.",
+      "author": "aetherstack",
+      "dependencies": [
+        "@aetherstack/utils",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/number-input.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/number-input.tsx"
+        }
+      ],
+      "ai": {
+        "intent": "Enter a number with steps, limits and formatting",
+        "prompts": [
+          "add a number input",
+          "add a quantity stepper",
+          "add a currency field",
+          "add a percentage input"
+        ],
+        "composition": [
+          "form-field",
+          "label"
+        ],
+        "slots": []
+      }
+    },
+    {
+      "name": "time-picker",
+      "type": "registry:ui",
+      "title": "Time Picker",
+      "description": "Type any time or choose the hour and minute from a list.",
+      "author": "aetherstack",
+      "dependencies": [
+        "@aetherstack/utils",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "popover"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/time-picker.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/time-picker.tsx"
+        }
+      ],
+      "ai": {
+        "intent": "Choose any time of day",
+        "prompts": [
+          "add a time picker",
+          "add a start time field",
+          "choose hours and minutes"
+        ],
+        "composition": [
+          "date-picker",
+          "form-field"
+        ],
+        "slots": []
+      }
+    },
+    {
+      "name": "tree",
+      "type": "registry:ui",
+      "title": "Tree",
+      "description": "Nested items such as folders, categories and permissions, with optional checkboxes.",
+      "author": "aetherstack",
+      "dependencies": [
+        "@aetherstack/utils",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/tree.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/tree.tsx"
+        }
+      ],
+      "ai": {
+        "intent": "Browse, select or check items in a hierarchy",
+        "prompts": [
+          "add a tree view",
+          "add a folder tree",
+          "add a permission tree with checkboxes",
+          "add nested categories"
+        ],
+        "composition": [
+          "sidebar",
+          "scroll-area"
+        ],
+        "slots": [
+          "renderLabel"
+        ]
+      }
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:pattern",
+      "title": "Breadcrumb",
+      "description": "Shows where the current page sits, with a custom separator, router links and collapsing.",
+      "author": "aetherstack",
+      "dependencies": [
+        "@aetherstack/utils",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "packages/patterns/src/components/breadcrumb.tsx",
+          "type": "registry:pattern",
+          "target": "components/patterns/breadcrumb.tsx"
+        }
+      ],
+      "ai": {
+        "intent": "Show the path to the current page",
+        "prompts": [
+          "add a breadcrumb",
+          "show the page hierarchy",
+          "collapse a long breadcrumb"
+        ],
+        "composition": [
+          "page-header",
+          "app-header"
+        ],
+        "slots": [
+          "separator",
+          "renderLink"
+        ]
       }
     }
   ]

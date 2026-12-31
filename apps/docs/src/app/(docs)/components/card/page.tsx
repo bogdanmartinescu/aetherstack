@@ -7,59 +7,10 @@ import {
   CardTitle,
   Button,
   Badge,
+  CardAction,
 } from "@aetherstack/ui"
 import { ComponentPage } from "@/components/component-page"
-
-const MANUAL_SOURCE = `import * as React from "react"
-import { cn } from "@/lib/utils"
-
-const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, ...props }, ref) => (
-    <div
-      ref={ref}
-      className={cn("rounded-lg border border-border bg-card text-card-foreground shadow-sm", className)}
-      {...props}
-    />
-  ),
-)
-Card.displayName = "Card"
-
-const CardHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, ...props }, ref) => (
-    <div ref={ref} className={cn("flex flex-col space-y-1.5 p-6", className)} {...props} />
-  ),
-)
-CardHeader.displayName = "CardHeader"
-
-const CardTitle = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<HTMLHeadingElement>>(
-  ({ className, ...props }, ref) => (
-    <h3 ref={ref} className={cn("text-2xl font-semibold leading-none tracking-tight", className)} {...props} />
-  ),
-)
-CardTitle.displayName = "CardTitle"
-
-const CardDescription = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<HTMLParagraphElement>>(
-  ({ className, ...props }, ref) => (
-    <p ref={ref} className={cn("text-sm text-muted-foreground", className)} {...props} />
-  ),
-)
-CardDescription.displayName = "CardDescription"
-
-const CardContent = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, ...props }, ref) => (
-    <div ref={ref} className={cn("p-6 pt-0", className)} {...props} />
-  ),
-)
-CardContent.displayName = "CardContent"
-
-const CardFooter = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, ...props }, ref) => (
-    <div ref={ref} className={cn("flex items-center p-6 pt-0", className)} {...props} />
-  ),
-)
-CardFooter.displayName = "CardFooter"
-
-export { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter }`
+import { CARD_SOURCE } from "@/lib/registry-source"
 
 export default function CardPage() {
   return (
@@ -106,7 +57,7 @@ import { Button } from "@/components/ui/button"
   </CardFooter>
 </Card>`}
       cliInstall={`npx @aetherstack/cli add card`}
-      manualInstallCode={MANUAL_SOURCE}
+      manualInstallCode={CARD_SOURCE}
       examples={[
         {
           title: "Metric card",
@@ -208,12 +159,89 @@ import { Button } from "@/components/ui/button"
   <Badge className="ml-auto">Admin</Badge>
 </Card>`,
         },
+        {
+          title: "Header action",
+          description: "CardAction sits level with the title. Use size sm for dense dashboards.",
+          preview: (
+            <div className="w-full max-w-sm">
+              <Card size="sm">
+                <CardHeader>
+                  <CardTitle>Team plan</CardTitle>
+                  <CardDescription>Renews on 1 March</CardDescription>
+                  <CardAction>
+                    <Button variant="outline" size="xs">
+                      Change
+                    </Button>
+                  </CardAction>
+                </CardHeader>
+                <CardContent className="text-sm">12 of 20 seats used</CardContent>
+              </Card>
+            </div>
+          ),
+          code: `<Card size="sm">
+  <CardHeader>
+    <CardTitle>Team plan</CardTitle>
+    <CardDescription>Renews on 1 March</CardDescription>
+    <CardAction>
+      <Button variant="outline" size="xs">Change</Button>
+    </CardAction>
+  </CardHeader>
+  <CardContent className="text-sm">12 of 20 seats used</CardContent>
+</Card>`,
+        },
+        {
+          title: "Clickable card",
+          description: "The link covers the whole card, and the card shows its focus.",
+          preview: (
+            <div className="w-full max-w-sm">
+              <Card interactive>
+                <CardHeader>
+                  <CardTitle>
+                    <a href="#clickable" className="outline-none after:absolute after:inset-0">
+                      Getting started
+                    </a>
+                  </CardTitle>
+                  <CardDescription>Set up your first project in five minutes.</CardDescription>
+                </CardHeader>
+              </Card>
+            </div>
+          ),
+          code: `<Card interactive>
+  <CardHeader>
+    <CardTitle>
+      <a href="#clickable" className="outline-none after:absolute after:inset-0">
+        Getting started
+      </a>
+    </CardTitle>
+    <CardDescription>Set up your first project in five minutes.</CardDescription>
+  </CardHeader>
+</Card>`,
+        },
       ]}
       props={[]}
       propGroups={[
         {
           title: "Card",
           props: [
+            {
+              name: "variant",
+              type: '"default" | "outline" | "muted"',
+              default: '"default"',
+              description: "Outline and muted sit flat, for cards inside other cards.",
+            },
+            {
+              name: "size",
+              type: '"sm" | "default"',
+              default: '"default"',
+              description: "Padding of every part.",
+            },
+            {
+              name: "interactive",
+              type: "boolean",
+              default: "false",
+              description: "Lifts on hover, and shows a ring when the link inside has focus.",
+            },
+
             {
               name: "className",
               type: "string",

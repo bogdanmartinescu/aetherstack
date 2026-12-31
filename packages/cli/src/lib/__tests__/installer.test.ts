@@ -46,10 +46,47 @@ describe("installItem", () => {
   it("writes inline file content to the target path", async () => {
     const result = await installItem(inlineItem(), CONFIG, cwd)
 
-    const written = resolve(cwd, "components/ui/button.tsx")
+    const written = resolve(cwd, "src/components/ui/button.tsx")
     expect(existsSync(written)).toBe(true)
     expect(readFileSync(written, "utf-8")).toContain("Button")
-    expect(result.filesWritten).toEqual(["components/ui/button.tsx"])
+    expect(result.filesWritten).toEqual(["src/components/ui/button.tsx"])
+  })
+
+  it.each([
+    ["src/components/ui", "components/ui/ai/chat.tsx", "src/components/ui/ai/chat.tsx"],
+    ["src/components/ui", "components/patterns/table.tsx", "src/components/patterns/table.tsx"],
+    ["src/components/ui", "components/blocks/ai/chat.tsx", "src/components/blocks/ai/chat.tsx"],
+    ["components/ui", "components/ui/button.tsx", "components/ui/button.tsx"],
+    ["components/ui", "components/patterns/table.tsx", "components/patterns/table.tsx"],
+    ["ui", "components/patterns/table.tsx", "patterns/table.tsx"],
+    ["./src/ui/", "components/ui/button.tsx", "src/ui/button.tsx"],
+    ["src\\components\\ui", "components/ui/button.tsx", "src/components/ui/button.tsx"],
+    ["src\\components\\ui", "components/blocks/hero.tsx", "src/components/blocks/hero.tsx"],
+  ])("with components alias %s, installs %s to %s", async (components, target, expected) => {
+    const item = inlineItem({
+      files: [{ path: "file.tsx", type: "registry:ui", target, content: "x" }],
+    })
+    const config = { ...CONFIG, aliases: { ...CONFIG.aliases, components } }
+
+    const result = await installItem(item, config, cwd)
+
+    expect(result.filesWritten).toEqual([expected])
+    expect(existsSync(resolve(cwd, expected))).toBe(true)
+  })
+
+  it("rejects component targets that escape the project root", async () => {
+    const item = inlineItem({
+      files: [
+        {
+          path: "evil.tsx",
+          type: "registry:ui",
+          target: "components/ui/../../../../evil.tsx",
+          content: "x",
+        },
+      ],
+    })
+
+    await expect(installItem(item, CONFIG, cwd)).rejects.toThrow(/outside project/)
   })
 
   it("respects file.target when set", async () => {
@@ -116,16 +153,16 @@ describe("installItem", () => {
   })
 
   it("throws when target file exists and overwrite is false", async () => {
-    const target = resolve(cwd, "components/ui/button.tsx")
-    mkdirSync(resolve(cwd, "components/ui"), { recursive: true })
+    const target = resolve(cwd, "src/components/ui/button.tsx")
+    mkdirSync(resolve(cwd, "src/components/ui"), { recursive: true })
     writeFileSync(target, "existing content")
 
     await expect(installItem(inlineItem(), CONFIG, cwd)).rejects.toThrow(/already exists/)
   })
 
   it("overwrites when overwrite is true", async () => {
-    const target = resolve(cwd, "components/ui/button.tsx")
-    mkdirSync(resolve(cwd, "components/ui"), { recursive: true })
+    const target = resolve(cwd, "src/components/ui/button.tsx")
+    mkdirSync(resolve(cwd, "src/components/ui"), { recursive: true })
     writeFileSync(target, "old content")
 
     await installItem(inlineItem(), CONFIG, cwd, { overwrite: true })
@@ -170,7 +207,7 @@ describe("installItem", () => {
       "https://registry.example.com/r/card.tsx",
       expect.any(Object),
     )
-    expect(readFileSync(resolve(cwd, "components/ui/card.tsx"), "utf-8")).toContain("Card")
+    expect(readFileSync(resolve(cwd, "src/components/ui/card.tsx"), "utf-8")).toContain("Card")
   })
 
   it("throws when no inline content and no baseUrl", async () => {
@@ -240,8 +277,8 @@ describe("installItem", () => {
 
   it("dry-run validates paths without writing files", async () => {
     const result = await installItem(inlineItem(), CONFIG, cwd, { dryRun: true })
-    expect(result.filesWritten).toEqual(["components/ui/button.tsx"])
-    expect(existsSync(resolve(cwd, "components/ui/button.tsx"))).toBe(false)
+    expect(result.filesWritten).toEqual(["src/components/ui/button.tsx"])
+    expect(existsSync(resolve(cwd, "src/components/ui/button.tsx"))).toBe(false)
   })
 
   it("rolls back newly written files when a later file fails", async () => {
@@ -263,7 +300,7 @@ describe("installItem", () => {
     })
 
     await expect(installItem(item, CONFIG, cwd)).rejects.toThrow(/No inline content/)
-    expect(existsSync(resolve(cwd, "components/ui/ok.tsx"))).toBe(false)
+    expect(existsSync(resolve(cwd, "src/components/ui/ok.tsx"))).toBe(false)
   })
 
   it("rejects unsafe remote file paths", async () => {
@@ -291,11 +328,11 @@ describe("installItem", () => {
 
 describe("getConflictingFiles", () => {
   it("returns paths that already exist", () => {
-    mkdirSync(resolve(cwd, "components/ui"), { recursive: true })
-    writeFileSync(resolve(cwd, "components/ui/button.tsx"), "")
+    mkdirSync(resolve(cwd, "src/components/ui"), { recursive: true })
+    writeFileSync(resolve(cwd, "src/components/ui/button.tsx"), "")
 
     const conflicts = getConflictingFiles(inlineItem(), CONFIG, cwd)
-    expect(conflicts).toEqual(["components/ui/button.tsx"])
+    expect(conflicts).toEqual(["src/components/ui/button.tsx"])
   })
 
   it("returns empty when no conflicts", () => {

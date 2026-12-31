@@ -59,6 +59,9 @@ const examples: Record<string, React.ReactElement> = {
       <img src="/a.png" alt="A lake" />
     </ui.AspectRatio>
   ),
+  autocomplete: (
+    <ui.Autocomplete aria-label="Team member" loadOptions={() => [{ value: "1", label: "Ana" }]} />
+  ),
   avatar: (
     <ui.AvatarGroup max={2}>
       <ui.Avatar status="busy">
@@ -144,6 +147,12 @@ const examples: Record<string, React.ReactElement> = {
     </ui.ContextMenu>
   ),
   "date-picker": <ui.DatePicker aria-label="Start date" defaultValue={june10} clearable />,
+  "description-list": (
+    <ui.DescriptionList>
+      <ui.DescriptionItem label="Name">Ana</ui.DescriptionItem>
+      <ui.DescriptionItem label="Manager" />
+    </ui.DescriptionList>
+  ),
   dialog: (
     <ui.Dialog defaultOpen>
       <ui.DialogContent>
@@ -260,6 +269,7 @@ const examples: Record<string, React.ReactElement> = {
       </ui.NavigationMenuList>
     </ui.NavigationMenu>
   ),
+  "number-input": <ui.NumberInput aria-label="Seats" defaultValue={3} min={1} />,
   pagination: (
     <ui.Pagination>
       <ui.PaginationContent>
@@ -412,6 +422,7 @@ const examples: Record<string, React.ReactElement> = {
     </>
   ),
   textarea: <ui.Textarea aria-label="Notes" />,
+  "time-picker": <ui.TimePicker aria-label="Start time" defaultValue="09:30" />,
   "time-slots": (
     <ui.TimeSlots
       timeZoneLabel="Europe/Bucharest"
@@ -442,6 +453,12 @@ const examples: Record<string, React.ReactElement> = {
       <ui.ToggleGroupItem value="left">Left</ui.ToggleGroupItem>
       <ui.ToggleGroupItem value="right">Right</ui.ToggleGroupItem>
     </ui.ToggleGroup>
+  ),
+  tree: (
+    <ui.Tree
+      label="Files"
+      nodes={[{ id: "docs", label: "Docs", children: [{ id: "intro", label: "Introduction" }] }]}
+    />
   ),
   tooltip: (
     <ui.TooltipProvider>

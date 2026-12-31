@@ -1,36 +1,6 @@
 import { Separator } from "@aetherstack/ui"
 import { ComponentPage } from "@/components/component-page"
-
-const MANUAL_SOURCE = `"use client"
-
-import * as React from "react"
-import * as SeparatorPrimitive from "@radix-ui/react-separator"
-import { cn } from "@/lib/utils"
-
-const Separator = React.forwardRef<
-  React.ElementRef<typeof SeparatorPrimitive.Root>,
-  React.ComponentPropsWithoutRef<typeof SeparatorPrimitive.Root>
->(
-  (
-    { className, orientation = "horizontal", decorative = true, ...props },
-    ref,
-  ) => (
-    <SeparatorPrimitive.Root
-      ref={ref}
-      decorative={decorative}
-      orientation={orientation}
-      className={cn(
-        "shrink-0 bg-border",
-        orientation === "horizontal" ? "h-[1px] w-full" : "h-full w-[1px]",
-        className,
-      )}
-      {...props}
-    />
-  ),
-)
-Separator.displayName = "Separator"
-
-export { Separator }`
+import { SEPARATOR_SOURCE } from "@/lib/registry-source"
 
 export default function SeparatorPage() {
   return (
@@ -78,7 +48,7 @@ export function SeparatorDemo() {
   )
 }`}
       cliInstall={`npx @aetherstack/cli add separator`}
-      manualInstallCode={MANUAL_SOURCE}
+      manualInstallCode={SEPARATOR_SOURCE}
       manualSteps={[
         {
           title: "Install dependencies",
@@ -124,8 +94,24 @@ export function SeparatorDemo() {
   <span className="text-sm">API</span>
 </div>`,
         },
+        {
+          title: "With a label",
+          description: "Between two ways to sign in, for example.",
+          preview: (
+            <div className="w-full max-w-sm">
+              <Separator label="or continue with" />
+            </div>
+          ),
+          code: `<Separator label="or continue with" />`,
+        },
       ]}
       props={[
+        {
+          name: "label",
+          type: "React.ReactNode",
+          description: "Text in the middle of a horizontal line.",
+        },
+
         {
           name: "orientation",
           type: '"horizontal" | "vertical"',

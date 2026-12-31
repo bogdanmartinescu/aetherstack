@@ -21,13 +21,13 @@ export default function ResizablePage() {
             orientation="horizontal"
             className="border-border min-h-[160px] rounded-lg border"
           >
-            <ResizablePanel defaultSize={50}>
+            <ResizablePanel defaultSize="50%">
               <div className="text-muted-foreground flex h-full items-center justify-center p-4 text-sm">
                 Panel A
               </div>
             </ResizablePanel>
             <ResizableHandle withHandle />
-            <ResizablePanel defaultSize={50}>
+            <ResizablePanel defaultSize="50%">
               <div className="text-muted-foreground flex h-full items-center justify-center p-4 text-sm">
                 Panel B
               </div>
@@ -47,11 +47,11 @@ export function ResizableDemo() {
       orientation="horizontal"
       className="min-h-[160px] rounded-lg border"
     >
-      <ResizablePanel defaultSize={50}>
+      <ResizablePanel defaultSize="50%">
         <div className="flex h-full items-center justify-center p-4">Panel A</div>
       </ResizablePanel>
       <ResizableHandle withHandle />
-      <ResizablePanel defaultSize={50}>
+      <ResizablePanel defaultSize="50%">
         <div className="flex h-full items-center justify-center p-4">Panel B</div>
       </ResizablePanel>
     </ResizablePanelGroup>
@@ -76,13 +76,13 @@ export function ResizableDemo() {
                 orientation="vertical"
                 className="border-border min-h-[200px] rounded-lg border"
               >
-                <ResizablePanel defaultSize={50}>
+                <ResizablePanel defaultSize="50%">
                   <div className="text-muted-foreground flex h-full items-center justify-center p-4 text-sm">
                     Top
                   </div>
                 </ResizablePanel>
                 <ResizableHandle withHandle />
-                <ResizablePanel defaultSize={50}>
+                <ResizablePanel defaultSize="50%">
                   <div className="text-muted-foreground flex h-full items-center justify-center p-4 text-sm">
                     Bottom
                   </div>
@@ -91,11 +91,11 @@ export function ResizableDemo() {
             </div>
           ),
           code: `<ResizablePanelGroup orientation="vertical" className="min-h-[200px] rounded-lg border">
-  <ResizablePanel defaultSize={50}>
+  <ResizablePanel defaultSize="50%">
     <div className="flex h-full items-center justify-center p-4">Top</div>
   </ResizablePanel>
   <ResizableHandle withHandle />
-  <ResizablePanel defaultSize={50}>
+  <ResizablePanel defaultSize="50%">
     <div className="flex h-full items-center justify-center p-4">Bottom</div>
   </ResizablePanel>
 </ResizablePanelGroup>`,
@@ -110,19 +110,19 @@ export function ResizableDemo() {
                 orientation="horizontal"
                 className="border-border min-h-[120px] rounded-lg border"
               >
-                <ResizablePanel defaultSize={20} minSize={15}>
+                <ResizablePanel defaultSize="20%" minSize="15%">
                   <div className="text-muted-foreground flex h-full items-center justify-center p-2 text-xs">
                     Nav
                   </div>
                 </ResizablePanel>
                 <ResizableHandle withHandle />
-                <ResizablePanel defaultSize={55}>
+                <ResizablePanel defaultSize="55%">
                   <div className="text-muted-foreground flex h-full items-center justify-center p-4 text-sm">
                     Content
                   </div>
                 </ResizablePanel>
                 <ResizableHandle withHandle />
-                <ResizablePanel defaultSize={25} minSize={15}>
+                <ResizablePanel defaultSize="25%" minSize="15%">
                   <div className="text-muted-foreground flex h-full items-center justify-center p-2 text-xs">
                     Detail
                   </div>
@@ -131,11 +131,11 @@ export function ResizableDemo() {
             </div>
           ),
           code: `<ResizablePanelGroup orientation="horizontal" className="min-h-[120px] rounded-lg border">
-  <ResizablePanel defaultSize={20} minSize={15}>Nav</ResizablePanel>
+  <ResizablePanel defaultSize="20%" minSize="15%">Nav</ResizablePanel>
   <ResizableHandle withHandle />
-  <ResizablePanel defaultSize={55}>Content</ResizablePanel>
+  <ResizablePanel defaultSize="55%">Content</ResizablePanel>
   <ResizableHandle withHandle />
-  <ResizablePanel defaultSize={25} minSize={15}>Detail</ResizablePanel>
+  <ResizablePanel defaultSize="25%" minSize="15%">Detail</ResizablePanel>
 </ResizablePanelGroup>`,
         },
       ]}
@@ -161,18 +161,18 @@ export function ResizableDemo() {
           props: [
             {
               name: "defaultSize",
-              type: "number",
-              description: "Initial panel size as a percentage of the group.",
+              type: "number | string",
+              description: 'Initial size: "50%" of the group, or a number of pixels.',
             },
             {
               name: "minSize",
-              type: "number",
-              description: "Minimum panel size as a percentage — prevents over-collapsing.",
+              type: "number | string",
+              description: 'Smallest size: "20%" of the group, or a number of pixels.',
             },
             {
               name: "maxSize",
-              type: "number",
-              description: "Maximum panel size as a percentage.",
+              type: "number | string",
+              description: 'Largest size: "80%" of the group, or a number of pixels.',
             },
           ],
         },

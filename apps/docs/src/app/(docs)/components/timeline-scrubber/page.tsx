@@ -51,6 +51,30 @@ export function TimelineScrubberDemo() {
       examples={[]}
       props={[
         {
+          name: "formatValue",
+          type: "(value: number) => string",
+          default: "String",
+          description: "Text for a value, such as 1:05. Screen readers use it too.",
+        },
+        {
+          name: "onValueCommit",
+          type: "(value: number) => void",
+          description: "Runs once when the person lets go.",
+        },
+        {
+          name: "showMax",
+          type: "boolean",
+          default: "false",
+          description: "Shows the end of the range.",
+        },
+        {
+          name: "disabled",
+          type: "boolean",
+          default: "false",
+          description: "Turns the control off.",
+        },
+
+        {
           name: "label",
           type: "string",
           default: "—",

@@ -27,6 +27,12 @@ const examples: Record<string, React.ReactElement> = {
       ]}
     />
   ),
+  breadcrumb: <patterns.Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Team" }]} />,
+  "bulk-action-bar": (
+    <patterns.BulkActionBar selectedCount={2} totalCount={5} onClear={noop} onSelectAll={noop}>
+      <button type="button">Archive</button>
+    </patterns.BulkActionBar>
+  ),
   "chat-message-list": (
     <patterns.ChatMessageList
       messages={[
@@ -49,6 +55,29 @@ const examples: Record<string, React.ReactElement> = {
     </patterns.CommandPaletteDialog>
   ),
   "confirm-dialog": <patterns.ConfirmDialog open title="Delete it?" onConfirm={noop} />,
+  "data-grid": (
+    <patterns.DataGrid
+      label="Team members"
+      columns={[{ id: "name", header: "Name", accessor: (row) => row.name, sortable: true }]}
+      data={[
+        { id: "1", name: "Ana" },
+        { id: "2", name: "Bob" },
+      ]}
+      getRowId={(row) => row.id}
+      selectable
+      defaultSelectedIds={["1"]}
+    />
+  ),
+  "filter-builder": (
+    <patterns.FilterBuilder
+      fields={[{ id: "name", label: "Name", type: "text" }]}
+      value={{
+        match: "all",
+        conditions: [{ id: "1", field: "name", operator: "contains", value: "Ana" }],
+      }}
+      onValueChange={noop}
+    />
+  ),
   "data-table": (
     <patterns.DataTable
       columns={[

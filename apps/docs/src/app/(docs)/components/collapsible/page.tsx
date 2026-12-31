@@ -4,15 +4,8 @@ import { useState } from "react"
 import type { Metadata } from "next"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger, Button } from "@aetherstack/ui"
 import { ComponentPage } from "@/components/component-page"
+import { COLLAPSIBLE_SOURCE } from "@/lib/registry-source"
 import { ChevronsUpDown } from "lucide-react"
-
-const SOURCE = `import * as CollapsiblePrimitive from "@radix-ui/react-collapsible"
-
-const Collapsible = CollapsiblePrimitive.Root
-const CollapsibleTrigger = CollapsiblePrimitive.CollapsibleTrigger
-const CollapsibleContent = CollapsiblePrimitive.CollapsibleContent
-
-export { Collapsible, CollapsibleTrigger, CollapsibleContent }`
 
 function Demo() {
   const [open, setOpen] = useState(false)
@@ -70,7 +63,7 @@ function Demo() {
   )
 }`}
       cliInstall="npx @aetherstack/cli add collapsible"
-      manualInstallCode={SOURCE}
+      manualInstallCode={COLLAPSIBLE_SOURCE}
       manualSteps={[
         {
           title: "Install dependencies",
@@ -80,6 +73,13 @@ function Demo() {
       ]}
       examples={[]}
       props={[
+        {
+          name: "CollapsibleContent animated",
+          type: "boolean",
+          default: "false",
+          description: "Slides open and closed.",
+        },
+
         { name: "open", type: "boolean", description: "Controlled open state." },
         {
           name: "onOpenChange",

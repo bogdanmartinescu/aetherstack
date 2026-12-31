@@ -1,61 +1,9 @@
 "use client"
 
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@aetherstack/ui"
 import { ComponentPage } from "@/components/component-page"
+import { TABS_SOURCE } from "@/lib/registry-source"
 import { TabsPreview } from "@/components/previews/interactive-previews"
-
-const MANUAL_SOURCE = `import * as React from "react"
-import * as TabsPrimitive from "@radix-ui/react-tabs"
-import { cn } from "@/lib/utils"
-
-const Tabs = TabsPrimitive.Root
-
-const TabsList = React.forwardRef<
-  React.ElementRef<typeof TabsPrimitive.List>,
-  React.ComponentPropsWithoutRef<typeof TabsPrimitive.List>
->(({ className, ...props }, ref) => (
-  <TabsPrimitive.List
-    ref={ref}
-    className={cn(
-      "inline-flex h-10 items-center justify-center rounded-md bg-muted p-1 text-muted-foreground",
-      className,
-    )}
-    {...props}
-  />
-))
-TabsList.displayName = TabsPrimitive.List.displayName
-
-const TabsTrigger = React.forwardRef<
-  React.ElementRef<typeof TabsPrimitive.Trigger>,
-  React.ComponentPropsWithoutRef<typeof TabsPrimitive.Trigger>
->(({ className, ...props }, ref) => (
-  <TabsPrimitive.Trigger
-    ref={ref}
-    className={cn(
-      "inline-flex items-center justify-center whitespace-nowrap rounded-sm px-3 py-1.5 text-sm font-medium",
-      "ring-offset-background transition-all",
-      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-      "disabled:pointer-events-none disabled:opacity-50",
-      "data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm",
-      className,
-    )}
-    {...props}
-  />
-))
-TabsTrigger.displayName = TabsPrimitive.Trigger.displayName
-
-const TabsContent = React.forwardRef<
-  React.ElementRef<typeof TabsPrimitive.Content>,
-  React.ComponentPropsWithoutRef<typeof TabsPrimitive.Content>
->(({ className, ...props }, ref) => (
-  <TabsPrimitive.Content
-    ref={ref}
-    className={cn("mt-2 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2", className)}
-    {...props}
-  />
-))
-TabsContent.displayName = TabsPrimitive.Content.displayName
-
-export { Tabs, TabsList, TabsTrigger, TabsContent }`
 
 export default function TabsPage() {
   return (
@@ -90,7 +38,7 @@ export function TabsDemo() {
   )
 }`}
       cliInstall={`npx @aetherstack/cli add tabs`}
-      manualInstallCode={MANUAL_SOURCE}
+      manualInstallCode={TABS_SOURCE}
       manualSteps={[
         {
           title: "Install dependencies",
@@ -155,8 +103,108 @@ export function ControlledTabs() {
   Pro features (upgrade required)
 </TabsTrigger>`,
         },
+        {
+          title: "Underline",
+          description:
+            "For the sections of a page. Add scrollable when the row can be wider than a phone.",
+          preview: (
+            <div className="w-full max-w-sm">
+              <Tabs defaultValue="overview">
+                <TabsList variant="underline" scrollable>
+                  <TabsTrigger value="overview">Overview</TabsTrigger>
+                  <TabsTrigger value="activity">Activity</TabsTrigger>
+                  <TabsTrigger value="billing">Billing</TabsTrigger>
+                  <TabsTrigger value="members">Members</TabsTrigger>
+                </TabsList>
+                <TabsContent value="overview" className="pt-2 text-sm">
+                  Your project at a glance.
+                </TabsContent>
+                <TabsContent value="activity" className="pt-2 text-sm">
+                  Nothing happened today.
+                </TabsContent>
+                <TabsContent value="billing" className="pt-2 text-sm">
+                  You are on the free plan.
+                </TabsContent>
+                <TabsContent value="members" className="pt-2 text-sm">
+                  Three people have access.
+                </TabsContent>
+              </Tabs>
+            </div>
+          ),
+          code: `<Tabs defaultValue="overview">
+  <TabsList variant="underline" scrollable>
+    <TabsTrigger value="overview">Overview</TabsTrigger>
+    <TabsTrigger value="activity">Activity</TabsTrigger>
+    <TabsTrigger value="billing">Billing</TabsTrigger>
+    <TabsTrigger value="members">Members</TabsTrigger>
+  </TabsList>
+  <TabsContent value="overview" className="pt-2 text-sm">Your project at a glance.</TabsContent>
+  <TabsContent value="activity" className="pt-2 text-sm">Nothing happened today.</TabsContent>
+  <TabsContent value="billing" className="pt-2 text-sm">You are on the free plan.</TabsContent>
+  <TabsContent value="members" className="pt-2 text-sm">Three people have access.</TabsContent>
+</Tabs>`,
+        },
+        {
+          title: "Vertical",
+          description: "For settings. The up and down arrows move between the tabs.",
+          preview: (
+            <div className="w-full max-w-sm">
+              <Tabs defaultValue="profile" orientation="vertical">
+                <TabsList variant="outline">
+                  <TabsTrigger value="profile">Profile</TabsTrigger>
+                  <TabsTrigger value="security">Security</TabsTrigger>
+                  <TabsTrigger value="alerts">Notifications</TabsTrigger>
+                </TabsList>
+                <TabsContent value="profile" className="text-sm">
+                  Change your name and photo.
+                </TabsContent>
+                <TabsContent value="security" className="text-sm">
+                  Change your password.
+                </TabsContent>
+                <TabsContent value="alerts" className="text-sm">
+                  Choose what we email you about.
+                </TabsContent>
+              </Tabs>
+            </div>
+          ),
+          code: `<Tabs defaultValue="profile" orientation="vertical">
+  <TabsList variant="outline">
+    <TabsTrigger value="profile">Profile</TabsTrigger>
+    <TabsTrigger value="security">Security</TabsTrigger>
+    <TabsTrigger value="alerts">Notifications</TabsTrigger>
+  </TabsList>
+  <TabsContent value="profile" className="text-sm">Change your name and photo.</TabsContent>
+  <TabsContent value="security" className="text-sm">Change your password.</TabsContent>
+  <TabsContent value="alerts" className="text-sm">Choose what we email you about.</TabsContent>
+</Tabs>`,
+        },
       ]}
-      props={[]}
+      props={[
+        {
+          name: "TabsList variant",
+          type: '"default" | "underline" | "outline"',
+          default: '"default"',
+          description: "Look of the tabs.",
+        },
+        {
+          name: "TabsList size",
+          type: '"sm" | "default" | "lg"',
+          default: '"default"',
+          description: "Height of the row.",
+        },
+        {
+          name: "TabsList fullWidth",
+          type: "boolean",
+          default: "false",
+          description: "Shares the full width equally between the tabs.",
+        },
+        {
+          name: "TabsList scrollable",
+          type: "boolean",
+          default: "false",
+          description: "Lets a long row scroll sideways.",
+        },
+      ]}
       propGroups={[
         {
           title: "Tabs (Root)",

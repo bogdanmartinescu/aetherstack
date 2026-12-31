@@ -3,12 +3,13 @@
  * Validates all registry manifests in registry/public and registry/pro.
  * Run with: pnpm --filter @aetherstack/scripts validate-registry
  */
-import { readFileSync } from "node:fs"
+import { existsSync, readFileSync } from "node:fs"
 import { resolve } from "node:path"
 import {
   validateRegistry,
   findMissingDependencies,
   findDependencyCycles,
+  findUndeclaredImports,
 } from "@aetherstack/registry-build"
 import type { Registry } from "@aetherstack/registry-schema"
 
@@ -67,6 +68,19 @@ for (const { label, path } of registries) {
     console.error("  ✗ Dependency cycles:")
     cycles.forEach((cycle) => console.error(`    - ${cycle.join(" → ")}`))
     registryFailed = true
+  }
+
+  // An install must be able to satisfy every import in the copied source.
+  if (label === "public") {
+    const undeclared = findUndeclaredImports(registry, (file) => {
+      const source = resolve(ROOT, file)
+      return existsSync(source) ? readFileSync(source, "utf-8") : null
+    })
+    if (undeclared.length > 0) {
+      console.error("  ✗ Imports missing from item dependencies:")
+      undeclared.forEach((entry) => console.error(`    - ${entry}`))
+      registryFailed = true
+    }
   }
 
   // Enforce AI metadata for public registry items (Phase 5 requirement).

@@ -1,5 +1,5 @@
 import { existsSync, mkdirSync, unlinkSync, writeFileSync } from "node:fs"
-import { dirname } from "node:path"
+import { dirname, posix } from "node:path"
 import type { RegistryItem } from "@aetherstack/registry-schema"
 import type { AetherConfig } from "../config"
 import { assertSafeRegistryFilePath, resolveInsideProject } from "./paths"
@@ -22,10 +22,12 @@ export interface InstallOptions {
  * Installs a registry item's files into the user's project.
  *
  * File placement rules (in priority order):
- *   1. Use `file.target` if present (explicit placement).
- *   2. For `registry:ui` files → write to `config.aliases.components`.
- *   3. For `registry:util` files → write to `config.aliases.utils`.
- *   4. Default → `config.aliases.components`.
+ *   1. `components/ui/*` targets → `config.aliases.components`.
+ *   2. Other `components/<layer>/*` targets (patterns, blocks) → a `<layer>`
+ *      directory next to `config.aliases.components`.
+ *   3. Any other `file.target` → used as written (explicit placement).
+ *   4. No target: `registry:util` files → `config.aliases.utils`, everything
+ *      else → `config.aliases.components`.
  *
  * Writes are confined to `cwd`. On mid-install failure, files created in this
  * call are removed (best-effort rollback). Pre-existing files are never deleted.
@@ -102,7 +104,7 @@ function resolveTarget(
   file: { path: string; type: string; target?: string | undefined },
   config: AetherConfig,
 ): string {
-  if (file.target) return file.target
+  if (file.target) return applyComponentsAlias(file.target, config.aliases.components)
 
   const filename = file.path.split("/").pop() ?? file.path
 
@@ -111,6 +113,20 @@ function resolveTarget(
   }
 
   return `${config.aliases.components}/${filename}`
+}
+
+/**
+ * Registry targets use the canonical `components/<layer>/…` layout. Re-root them
+ * on the project's components alias, keeping the layers as sibling directories.
+ */
+function applyComponentsAlias(target: string, componentsAlias: string): string {
+  const match = /^components\/([^/]+)\/(.+)$/.exec(target)
+  if (!match) return target
+
+  // Windows users may configure the alias with backslashes.
+  const alias = componentsAlias.replaceAll("\\", "/")
+  const [, layer, rest] = match
+  return layer === "ui" ? posix.join(alias, rest!) : posix.join(posix.dirname(alias), layer!, rest!)
 }
 
 async function fetchFileContent(baseUrl: string, filePath: string): Promise<string> {

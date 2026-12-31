@@ -5,7 +5,8 @@
   "description": "Step-by-step onboarding widget with progress tracking and checkbox steps.",
   "author": "aetherstack",
   "dependencies": [
-    "@aetherstack/utils"
+    "@aetherstack/utils",
+    "@aetherstack/ui"
   ],
   "files": [
     {

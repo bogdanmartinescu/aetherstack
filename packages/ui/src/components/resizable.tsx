@@ -20,7 +20,7 @@ function ResizableHandle({ className, withHandle, ...props }: ResizableHandlePro
   return (
     <Separator
       className={cn(
-        "bg-border relative flex w-px items-center justify-center",
+        "bg-border hover:bg-input data-[separator=active]:bg-primary relative flex w-px items-center justify-center transition-colors",
         "after:absolute after:inset-y-0 after:left-1/2 after:w-1 after:-translate-x-1/2",
         "focus-visible:ring-ring focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-offset-1",
         // A horizontal line sits between panels that are stacked.

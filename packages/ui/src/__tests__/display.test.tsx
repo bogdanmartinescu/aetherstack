@@ -447,7 +447,10 @@ describe("Chart", () => {
     await user.tab()
     await user.keyboard("{ArrowRight}")
     expect(screen.getAllByText("Feb")).toHaveLength(2)
-    expect(screen.getByText("7", { selector: ".font-mono" })).toBeInTheDocument()
+    const chart = screen.getByRole("figure", { name: "Sales by month" })
+    expect(
+      within(chart).getByText("7", { selector: ".recharts-tooltip-wrapper span" }),
+    ).toBeVisible()
   })
 
   it.each([

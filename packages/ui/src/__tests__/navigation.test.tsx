@@ -44,6 +44,8 @@ const carousel = vi.hoisted(() => ({
     scrollNext: vi.fn(),
     canScrollPrev: vi.fn(() => false),
     canScrollNext: vi.fn(() => true),
+    selectedScrollSnap: vi.fn(() => 0),
+    scrollSnapList: vi.fn(() => [0, 1]),
     on: vi.fn(),
     off: vi.fn(),
   },
