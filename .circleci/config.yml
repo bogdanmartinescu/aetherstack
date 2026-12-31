@@ -1,13 +1,12 @@
 # AetherStack: CircleCI is the exclusive CI/CD runner.
-# Cloudflare Worker deployments and npm publication are independently opt-in,
-# gated on verification, and require an explicit approval job.
+# Cloudflare Worker deployments are opt-in and require an explicit approval job.
+# npm publication is automatic: once `verify` passes on main, any package version
+# that is not on npm yet is built and published. Merging a version bump is the
+# release approval (docs/deployment/NPM-RELEASE-RUNBOOK.md).
 # GitHub is source control only; do not enable GitHub Actions or Workers Builds.
 version: 2.1
 
 parameters:
-  publish_npm:
-    type: boolean
-    default: false
   deploy_registry:
     type: boolean
     default: false
@@ -26,6 +25,9 @@ commands:
   setup_project:
     steps:
       - checkout
+      - install_workspace
+  install_workspace:
+    steps:
       - run:
           name: Install pinned pnpm without root permissions
           command: |
@@ -170,20 +172,26 @@ jobs:
   publish_npm:
     executor: node
     steps:
-      - setup_project
+      - checkout
       - run:
-          name: Require npm release credentials
+          name: Stop here unless a package version is missing from npm
           command: |
-            if [ -z "${NPM_TOKEN:-}" ]; then
-              echo "Missing NPM_TOKEN in restricted CircleCI context."
-              exit 1
+            set -euo pipefail
+            unpublished="$(node scripts/list-unpublished-packages.mjs)"
+            if [ -z "$unpublished" ]; then
+              echo "Every package version is already on npm. Nothing to release."
+              circleci-agent step halt
             fi
+      - install_workspace
       - run:
-          name: Authenticate to npm without exposing token
+          name: Install npm with trusted publishing support
           command: |
-            umask 077
-            printf '//registry.npmjs.org/:_authToken=%s\n' "$NPM_TOKEN" > "$HOME/.npmrc"
-            npm whoami --registry https://registry.npmjs.org
+            set -euo pipefail
+            # Trusted publishing needs npm 11.5.1+; the image ships npm 10.
+            NPM_PREFIX="$HOME/.local/npm"
+            mkdir -p "$NPM_PREFIX"
+            npm install --global --prefix "$NPM_PREFIX" --no-audit --no-fund npm@11.21.3
+            test "$("$NPM_PREFIX/bin/npm" --version)" = "11.21.3"
       - run:
           name: Build and preflight public npm artifacts against npm registry
           command: |
@@ -191,8 +199,40 @@ jobs:
             pnpm turbo build --filter='./packages/*'
             node scripts/verify-npm-packages.mjs --online
       - run:
-          name: Publish verified versions via Changesets (authorized only)
-          command: pnpm changeset publish
+          name: Publish new versions to npm
+          command: |
+            set -euo pipefail
+            # npm tries the CircleCI identity first (trusted publishing) and
+            # falls back to NPM_TOKEN for packages that do not trust it yet.
+            if NPM_ID_TOKEN="$(circleci run oidc get --claims '{"aud":"npm:registry.npmjs.org"}')"; then
+              export NPM_ID_TOKEN
+            else
+              unset NPM_ID_TOKEN
+              echo "No CircleCI identity token available; relying on NPM_TOKEN."
+            fi
+            if [ -n "${NPM_TOKEN:-}" ]; then
+              umask 077
+              printf '//registry.npmjs.org/:_authToken=%s\n' "$NPM_TOKEN" > "$HOME/.npmrc"
+              if ! npm whoami --registry https://registry.npmjs.org; then
+                echo "npm rejected NPM_TOKEN (expired or revoked?); relying on trusted publishing."
+                rm -f "$HOME/.npmrc"
+              fi
+            fi
+            # pnpm puts the image's npm 10 first on PATH, so name npm explicitly.
+            export npm_config_npm_path="$HOME/.local/npm/bin/npm"
+            pnpm changeset publish --no-git-tag
+      - run:
+          name: Confirm every version is on npm
+          command: |
+            set -euo pipefail
+            # The registry can take a moment to serve a new version.
+            for attempt in 1 2 3 4 5 6; do
+              missing="$(node scripts/list-unpublished-packages.mjs)"
+              [ -z "$missing" ] && exit 0
+              sleep 20
+            done
+            echo "Still missing from npm: $missing"
+            exit 1
 
 workflows:
   validate_and_release:
@@ -218,13 +258,8 @@ workflows:
           requires:
             - approve_docs_preview
           filters: pipeline.git.branch == "main" and pipeline.parameters.deploy_docs
-      - approve_npm_release:
-          type: approval
-          requires:
-            - verify
-          filters: pipeline.git.branch == "main" and pipeline.parameters.publish_npm
       - publish_npm:
           context: aether-npm-release
           requires:
-            - approve_npm_release
-          filters: pipeline.git.branch == "main" and pipeline.parameters.publish_npm
+            - verify
+          filters: pipeline.git.branch == "main"

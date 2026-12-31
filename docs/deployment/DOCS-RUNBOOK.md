@@ -40,7 +40,7 @@ Workers Builds are not used.
 
 1. Merge a reviewed PR after the normal CircleCI `verify` job passes.
 2. Trigger a **new** pipeline on `main` with `deploy_docs=true`;
-   keep `deploy_registry=false` and `publish_npm=false`.
+   keep `deploy_registry=false`.
 3. Approve `approve_docs_preview` when the verification job is green.
 4. Confirm `deploy_docs` builds the site, verifies exported pages, runs Wrangler,
    and passes the HTTP smoke script against `DOCS_SMOKE_BASE_URL`.
