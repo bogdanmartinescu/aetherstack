@@ -20,6 +20,19 @@ pnpm add @aetherstack/blocks @aetherstack/patterns @aetherstack/ui @aetherstack/
 pnpm add react react-dom tailwindcss
 ```
 
+## CSS setup
+
+With Tailwind CSS 4, add this package's stylesheet after the `@aetherstack/ui` theme:
+
+```css
+@import "tailwindcss";
+@import "@aetherstack/ui/tailwind.css";
+@import "@aetherstack/patterns/tailwind.css";
+@import "@aetherstack/blocks/tailwind.css";
+```
+
+For Tailwind CSS 3, see the [Tailwind CSS guide](https://github.com/bogdanmartinescu/aetherstack/blob/main/docs/architecture/tailwind-4.md#tailwind-css-3).
+
 ## Usage
 
 ```tsx

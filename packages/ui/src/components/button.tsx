@@ -12,7 +12,7 @@ import { cn } from "@aetherstack/utils"
 const buttonVariants = cva(
   [
     "relative inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium",
-    "ring-offset-background transition-[color,background-color,border-color,opacity,transform] duration-150 ease-out",
+    "ring-offset-background transition-[color,background-color,border-color,opacity,transform,translate,scale,rotate] duration-150 ease-out",
     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
     "disabled:cursor-not-allowed disabled:opacity-50",
     "data-[loading]:cursor-wait",

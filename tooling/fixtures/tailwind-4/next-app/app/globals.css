@@ -1,0 +1,4 @@
+@import "tailwindcss";
+@import "@aetherstack/ui/tailwind.css";
+@import "@aetherstack/patterns/tailwind.css";
+@import "@aetherstack/blocks/tailwind.css";

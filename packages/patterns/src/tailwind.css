@@ -1,0 +1,5 @@
+/*
+ * Tells Tailwind CSS 4 to scan this package for classes. Import it after
+ * "@aetherstack/ui/tailwind.css", which provides the theme.
+ */
+@source "../dist";
