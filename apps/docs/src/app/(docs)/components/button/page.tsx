@@ -404,8 +404,28 @@ animation: {
   <Link href="/dashboard">Open dashboard</Link>
 </Button>`,
         },
+        {
+          title: "Loading text",
+          description: "Say what is happening while the button waits.",
+          preview: (
+            <div className="w-full max-w-sm">
+              <Button loading loadingText="Saving…">
+                Save changes
+              </Button>
+            </div>
+          ),
+          code: `<Button loading loadingText="Saving…">
+  Save changes
+</Button>`,
+        },
       ]}
       props={[
+        {
+          name: "loadingText",
+          type: "React.ReactNode",
+          description: "Label shown while loading, such as “Saving…”. Not used with asChild.",
+        },
+
         {
           name: "variant",
           type: '"default" | "secondary" | "outline" | "ghost" | "destructive" | "link" | "quiet"',

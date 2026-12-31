@@ -1,67 +1,11 @@
+import { ToggleGroup, ToggleGroupItem } from "@aetherstack/ui"
 import { ComponentPage } from "@/components/component-page"
+import { TOGGLE_GROUP_SOURCE } from "@/lib/registry-source"
 import {
   ToggleGroupPreview,
   ToggleGroupMultiplePreview,
   ToggleGroupOutlinePreview,
 } from "@/components/previews/interactive-previews"
-
-const MANUAL_SOURCE = `"use client"
-
-import * as React from "react"
-import * as ToggleGroupPrimitive from "@radix-ui/react-toggle-group"
-import { type VariantProps } from "class-variance-authority"
-import { cn } from "@/lib/utils"
-import { toggleVariants } from "./toggle"
-
-type ToggleGroupContextValue = VariantProps<typeof toggleVariants>
-
-const ToggleGroupContext = React.createContext<ToggleGroupContextValue>({
-  size: "default",
-  variant: "default",
-})
-
-const ToggleGroup = React.forwardRef<
-  React.ElementRef<typeof ToggleGroupPrimitive.Root>,
-  React.ComponentPropsWithoutRef<typeof ToggleGroupPrimitive.Root> &
-    VariantProps<typeof toggleVariants>
->(({ className, variant, size, children, ...props }, ref) => (
-  <ToggleGroupPrimitive.Root
-    ref={ref}
-    className={cn("flex items-center justify-center gap-1", className)}
-    {...props}
-  >
-    <ToggleGroupContext.Provider value={{ variant, size }}>
-      {children}
-    </ToggleGroupContext.Provider>
-  </ToggleGroupPrimitive.Root>
-))
-ToggleGroup.displayName = "ToggleGroup"
-
-const ToggleGroupItem = React.forwardRef<
-  React.ElementRef<typeof ToggleGroupPrimitive.Item>,
-  React.ComponentPropsWithoutRef<typeof ToggleGroupPrimitive.Item> &
-    VariantProps<typeof toggleVariants>
->(({ className, children, variant, size, ...props }, ref) => {
-  const context = React.useContext(ToggleGroupContext)
-  return (
-    <ToggleGroupPrimitive.Item
-      ref={ref}
-      className={cn(
-        toggleVariants({
-          variant: variant ?? context.variant,
-          size: size ?? context.size,
-        }),
-        className,
-      )}
-      {...props}
-    >
-      {children}
-    </ToggleGroupPrimitive.Item>
-  )
-})
-ToggleGroupItem.displayName = "ToggleGroupItem"
-
-export { ToggleGroup, ToggleGroupItem }`
 
 export default function ToggleGroupPage() {
   return (
@@ -97,7 +41,7 @@ export function ToggleGroupDemo() {
   )
 }`}
       cliInstall={`npx @aetherstack/cli add toggle-group`}
-      manualInstallCode={MANUAL_SOURCE}
+      manualInstallCode={TOGGLE_GROUP_SOURCE}
       manualSteps={[
         {
           title: "Install dependencies",
@@ -167,12 +111,78 @@ export function ToggleGroupDemo() {
   </ToggleGroupItem>
 </ToggleGroup>`,
         },
+        {
+          title: "Joined",
+          description: "One bar with shared borders.",
+          preview: (
+            <div className="w-full max-w-sm">
+              <ToggleGroup
+                type="single"
+                variant="outline"
+                joined
+                defaultValue="week"
+                aria-label="Period"
+              >
+                <ToggleGroupItem value="day">Day</ToggleGroupItem>
+                <ToggleGroupItem value="week">Week</ToggleGroupItem>
+                <ToggleGroupItem value="month">Month</ToggleGroupItem>
+              </ToggleGroup>
+            </div>
+          ),
+          code: `<ToggleGroup type="single" variant="outline" joined defaultValue="week" aria-label="Period">
+  <ToggleGroupItem value="day">Day</ToggleGroupItem>
+  <ToggleGroupItem value="week">Week</ToggleGroupItem>
+  <ToggleGroupItem value="month">Month</ToggleGroupItem>
+</ToggleGroup>`,
+        },
+        {
+          title: "Solid, vertical",
+          description: "The solid variant fills the pressed item with the primary color.",
+          preview: (
+            <div className="w-full max-w-sm">
+              <ToggleGroup
+                type="single"
+                variant="solid"
+                orientation="vertical"
+                defaultValue="high"
+                aria-label="Priority"
+              >
+                <ToggleGroupItem value="high">High</ToggleGroupItem>
+                <ToggleGroupItem value="low">Low</ToggleGroupItem>
+              </ToggleGroup>
+            </div>
+          ),
+          code: `<ToggleGroup
+  type="single"
+  variant="solid"
+  orientation="vertical"
+  defaultValue="high"
+  aria-label="Priority"
+>
+  <ToggleGroupItem value="high">High</ToggleGroupItem>
+  <ToggleGroupItem value="low">Low</ToggleGroupItem>
+</ToggleGroup>`,
+        },
       ]}
       props={[]}
       propGroups={[
         {
           title: "ToggleGroup",
           props: [
+            {
+              name: "joined",
+              type: "boolean",
+              default: "false",
+              description: "Joins the items into one bar with shared borders.",
+            },
+            {
+              name: "orientation",
+              type: '"horizontal" | "vertical"',
+              default: '"horizontal"',
+              description:
+                "Stacks the items when vertical, and sets which arrow keys move between them.",
+            },
+
             {
               name: "type",
               type: '"single" | "multiple"',

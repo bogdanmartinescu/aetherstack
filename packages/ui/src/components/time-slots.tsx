@@ -16,9 +16,15 @@ export interface TimeSlotsProps {
   timeZoneLabel: string
   slots: readonly TimeSlot[]
   value?: string
+  /** The slot selected at first when `value` is left out. */
+  defaultValue?: string
   onValueChange?: (id: string) => void
   onConfirm?: (id: string) => void
   confirmLabel?: string
+  /** Name of the list for screen readers. */
+  label?: string
+  /** Shown when there are no slots. */
+  emptyMessage?: React.ReactNode
   className?: string
 }
 
@@ -26,13 +32,16 @@ export function TimeSlots({
   timeZoneLabel,
   slots,
   value,
+  defaultValue,
   onValueChange,
   onConfirm,
   confirmLabel = "Confirm",
+  label = "Times",
+  emptyMessage = "No times available",
   className,
 }: TimeSlotsProps) {
   const id = React.useId()
-  const [internal, setInternal] = React.useState<string | undefined>(undefined)
+  const [internal, setInternal] = React.useState(defaultValue)
 
   const resolvedValue = value !== undefined ? value : (internal ?? "")
   const confirmDisabled = resolvedValue === ""
@@ -55,8 +64,9 @@ export function TimeSlots({
   return (
     <div {...(className !== undefined ? { className } : {})}>
       <p className="text-muted-foreground text-sm">{timeZoneLabel}</p>
+      {slots.length === 0 && <p className="mt-3 text-sm">{emptyMessage}</p>}
       <RadioGroup
-        aria-label="Times"
+        aria-label={label}
         className="mt-3"
         value={resolvedValue}
         onValueChange={handleValueChange}

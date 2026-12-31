@@ -1,47 +1,8 @@
+"use client"
+
 import { Slider } from "@aetherstack/ui"
 import { ComponentPage } from "@/components/component-page"
-
-const MANUAL_SOURCE = `"use client"
-
-import * as React from "react"
-import * as SliderPrimitive from "@radix-ui/react-slider"
-import { cn } from "@/lib/utils"
-
-const Slider = React.forwardRef<
-  React.ElementRef<typeof SliderPrimitive.Root>,
-  React.ComponentPropsWithoutRef<typeof SliderPrimitive.Root>
->(
-  (
-    {
-      className,
-      "aria-label": ariaLabel,
-      "aria-labelledby": ariaLabelledby,
-      "aria-describedby": ariaDescribedby,
-      ...props
-    },
-    ref,
-  ) => (
-    <SliderPrimitive.Root
-      ref={ref}
-      className={cn("relative flex w-full touch-none select-none items-center", className)}
-      {...props}
-    >
-      <SliderPrimitive.Track className="bg-secondary relative h-2 w-full grow overflow-hidden rounded-full">
-        <SliderPrimitive.Range className="bg-primary absolute h-full" />
-      </SliderPrimitive.Track>
-      {/* The thumb has the slider role, so the name belongs here and not on the root. */}
-      <SliderPrimitive.Thumb
-        aria-label={ariaLabel}
-        aria-labelledby={ariaLabelledby}
-        aria-describedby={ariaDescribedby}
-        className="border-primary bg-background ring-offset-background focus-visible:ring-ring block h-5 w-5 rounded-full border-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50"
-      />
-    </SliderPrimitive.Root>
-  ),
-)
-Slider.displayName = "Slider"
-
-export { Slider }`
+import { SLIDER_SOURCE } from "@/lib/registry-source"
 
 export default function SliderPage() {
   return (
@@ -69,7 +30,7 @@ export function SliderDemo() {
   return <Slider aria-label="Volume" defaultValue={[50]} />
 }`}
       cliInstall={`npx @aetherstack/cli add slider`}
-      manualInstallCode={MANUAL_SOURCE}
+      manualInstallCode={SLIDER_SOURCE}
       manualSteps={[
         {
           title: "Install dependencies",
@@ -121,8 +82,78 @@ export function SliderDemo() {
           ),
           code: `<Slider aria-label="Volume" defaultValue={[50]} disabled />`,
         },
+        {
+          title: "Formatted value and marks",
+          description: "formatValue is shown above the thumb and read by screen readers.",
+          preview: (
+            <div className="w-full max-w-sm">
+              <Slider
+                aria-label="Budget"
+                defaultValue={[200, 600]}
+                max={1000}
+                step={50}
+                showValue
+                formatValue={(value) => `$${value}`}
+                marks={[{ value: 0 }, { value: 500 }, { value: 1000 }]}
+              />
+            </div>
+          ),
+          code: `<Slider
+  aria-label="Budget"
+  defaultValue={[200, 600]}
+  max={1000}
+  step={50}
+  showValue
+  formatValue={(value) => \`$\${value}\`}
+  marks={[{ value: 0 }, { value: 500 }, { value: 1000 }]}
+/>`,
+        },
+        {
+          title: "Vertical",
+          description: "Set the height with a class.",
+          preview: (
+            <div className="w-full max-w-sm">
+              <Slider
+                aria-label="Gain"
+                orientation="vertical"
+                defaultValue={[60]}
+                className="h-32"
+              />
+            </div>
+          ),
+          code: `<Slider aria-label="Gain" orientation="vertical" defaultValue={[60]} className="h-32" />`,
+        },
       ]}
       props={[
+        {
+          name: "showValue",
+          type: "boolean",
+          default: "false",
+          description: "Shows the value above a thumb while it is hovered, focused or dragged.",
+        },
+        {
+          name: "formatValue",
+          type: "(value: number) => string",
+          description: "Turns a value into the text that is shown and announced.",
+        },
+        {
+          name: "thumbLabels",
+          type: "readonly string[]",
+          description:
+            "One accessible name per thumb. A range with an aria-label gets “minimum” and “maximum” without it.",
+        },
+        {
+          name: "marks",
+          type: "readonly { value: number; label?: ReactNode }[]",
+          description: "Points marked under a horizontal track.",
+        },
+        {
+          name: "orientation",
+          type: '"horizontal" | "vertical"',
+          default: '"horizontal"',
+          description: "Direction of the track.",
+        },
+
         {
           name: "defaultValue",
           type: "number[]",

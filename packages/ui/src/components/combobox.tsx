@@ -37,14 +37,35 @@ ComboboxList.displayName = "ComboboxList"
 const ComboboxEmpty = React.forwardRef<
   React.ElementRef<typeof CommandPrimitive.Empty>,
   React.ComponentPropsWithoutRef<typeof CommandPrimitive.Empty>
->((props, ref) => (
+>(({ className, ...props }, ref) => (
   <CommandPrimitive.Empty
     ref={ref}
-    className="text-muted-foreground py-6 text-center text-sm"
+    className={cn("text-muted-foreground py-6 text-center text-sm", className)}
     {...props}
   />
 ))
 ComboboxEmpty.displayName = "ComboboxEmpty"
+
+/** Shown in the list while options are being fetched. */
+const ComboboxLoading = React.forwardRef<
+  React.ElementRef<typeof CommandPrimitive.Loading>,
+  React.ComponentPropsWithoutRef<typeof CommandPrimitive.Loading>
+>(({ className, ...props }, ref) => (
+  <CommandPrimitive.Loading
+    ref={ref}
+    className={cn("text-muted-foreground py-6 text-center text-sm", className)}
+    {...props}
+  />
+))
+ComboboxLoading.displayName = "ComboboxLoading"
+
+const ComboboxSeparator = React.forwardRef<
+  React.ElementRef<typeof CommandPrimitive.Separator>,
+  React.ComponentPropsWithoutRef<typeof CommandPrimitive.Separator>
+>(({ className, ...props }, ref) => (
+  <CommandPrimitive.Separator ref={ref} className={cn("bg-border h-px", className)} {...props} />
+))
+ComboboxSeparator.displayName = "ComboboxSeparator"
 
 const ComboboxGroup = React.forwardRef<
   React.ElementRef<typeof CommandPrimitive.Group>,
@@ -84,10 +105,20 @@ const ComboboxItem = React.forwardRef<
 ComboboxItem.displayName = "ComboboxItem"
 
 // ComboboxContent wraps the popover content with a Command container
+export interface ComboboxContentProps extends React.ComponentPropsWithoutRef<
+  typeof PopoverPrimitive.Content
+> {
+  /**
+   * Props for the command list. Set `shouldFilter: false` when a server does the
+   * search, `filter` for your own ranking, or `loop` to wrap the arrow keys.
+   */
+  commandProps?: React.ComponentPropsWithoutRef<typeof CommandPrimitive>
+}
+
 const ComboboxContent = React.forwardRef<
   React.ElementRef<typeof PopoverPrimitive.Content>,
-  React.ComponentPropsWithoutRef<typeof PopoverPrimitive.Content>
->(({ className, children, ...props }, ref) => (
+  ComboboxContentProps
+>(({ className, children, commandProps, ...props }, ref) => (
   <PopoverPrimitive.Portal>
     <PopoverPrimitive.Content
       ref={ref}
@@ -98,7 +129,7 @@ const ComboboxContent = React.forwardRef<
       sideOffset={4}
       {...props}
     >
-      <CommandPrimitive>{children}</CommandPrimitive>
+      <CommandPrimitive {...commandProps}>{children}</CommandPrimitive>
     </PopoverPrimitive.Content>
   </PopoverPrimitive.Portal>
 ))
@@ -115,6 +146,8 @@ export {
   ComboboxInput,
   ComboboxList,
   ComboboxEmpty,
+  ComboboxLoading,
+  ComboboxSeparator,
   ComboboxGroup,
   ComboboxItem,
 }

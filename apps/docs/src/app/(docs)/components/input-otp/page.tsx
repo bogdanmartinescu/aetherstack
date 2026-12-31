@@ -120,8 +120,45 @@ export function InputOTPDemo() {
   </InputOTPGroup>
 </InputOTP>`,
         },
+        {
+          title: "Masked, large, invalid",
+          description: "Set aria-invalid on InputOTP to mark every slot.",
+          preview: (
+            <div className="w-full max-w-sm">
+              <InputOTP maxLength={4} defaultValue="12" aria-label="PIN" aria-invalid>
+                <InputOTPGroup>
+                  <InputOTPSlot index={0} size="lg" masked />
+                  <InputOTPSlot index={1} size="lg" masked />
+                  <InputOTPSlot index={2} size="lg" masked />
+                  <InputOTPSlot index={3} size="lg" masked />
+                </InputOTPGroup>
+              </InputOTP>
+            </div>
+          ),
+          code: `<InputOTP maxLength={4} defaultValue="12" aria-label="PIN" aria-invalid>
+  <InputOTPGroup>
+    <InputOTPSlot index={0} size="lg" masked />
+    <InputOTPSlot index={1} size="lg" masked />
+    <InputOTPSlot index={2} size="lg" masked />
+    <InputOTPSlot index={3} size="lg" masked />
+  </InputOTPGroup>
+</InputOTP>`,
+        },
       ]}
       props={[
+        {
+          name: "InputOTPSlot size",
+          type: '"sm" | "default" | "lg"',
+          default: '"default"',
+          description: "36, 40 or 48px square.",
+        },
+        {
+          name: "InputOTPSlot masked",
+          type: "boolean",
+          default: "false",
+          description: "Shows a dot instead of the character.",
+        },
+
         {
           name: "maxLength",
           type: "number",

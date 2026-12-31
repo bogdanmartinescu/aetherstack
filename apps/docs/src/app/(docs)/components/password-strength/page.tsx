@@ -41,6 +41,13 @@ export function PasswordStrengthDemo() {
       examples={[]}
       props={[
         {
+          name: "generatedLength",
+          type: "number",
+          default: "16",
+          description: "Length of the generated password.",
+        },
+
+        {
           name: "password",
           type: "string",
           description: "Current password value to score and validate against the rules.",

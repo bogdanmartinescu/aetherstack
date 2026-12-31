@@ -1,34 +1,6 @@
 import { Input, Label, Button } from "@aetherstack/ui"
 import { ComponentPage } from "@/components/component-page"
-
-const MANUAL_SOURCE = `import * as React from "react"
-import { cn } from "@/lib/utils"
-
-export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {}
-
-const Input = React.forwardRef<HTMLInputElement, InputProps>(
-  ({ className, type, ...props }, ref) => {
-    return (
-      <input
-        type={type}
-        className={cn(
-          "flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm",
-          "ring-offset-background",
-          "file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground",
-          "placeholder:text-muted-foreground",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-          "disabled:cursor-not-allowed disabled:opacity-50",
-          className,
-        )}
-        ref={ref}
-        {...props}
-      />
-    )
-  },
-)
-Input.displayName = "Input"
-
-export { Input }`
+import { INPUT_SOURCE } from "@/lib/registry-source"
 
 export default function InputPage() {
   return (
@@ -59,7 +31,7 @@ export function InputDemo() {
   )
 }`}
       cliInstall={`npx @aetherstack/cli add input`}
-      manualInstallCode={MANUAL_SOURCE}
+      manualInstallCode={INPUT_SOURCE}
       examples={[
         {
           title: "With label",
@@ -132,8 +104,47 @@ export function InputDemo() {
   <Button type="submit">Subscribe</Button>
 </div>`,
         },
+        {
+          title: "Sizes",
+          description:
+            "Match the button sizes with fieldSize. The native size attribute still works.",
+          preview: (
+            <div className="grid w-full max-w-sm gap-3">
+              <Input aria-label="Small" fieldSize="sm" placeholder="Small" />
+              <Input aria-label="Default" placeholder="Default" />
+              <Input aria-label="Large" fieldSize="lg" placeholder="Large" />
+            </div>
+          ),
+          code: `<div className="grid w-full max-w-sm gap-3">
+  <Input aria-label="Small" fieldSize="sm" placeholder="Small" />
+  <Input aria-label="Default" placeholder="Default" />
+  <Input aria-label="Large" fieldSize="lg" placeholder="Large" />
+</div>`,
+        },
+        {
+          title: "Read-only and invalid",
+          description:
+            "Read-only fields stay readable and focusable. aria-invalid turns the border and focus ring red.",
+          preview: (
+            <div className="grid w-full max-w-sm gap-3">
+              <Input aria-label="Invoice number" readOnly value="INV-2041" />
+              <Input aria-label="Email" aria-invalid defaultValue="name@" />
+            </div>
+          ),
+          code: `<div className="grid w-full max-w-sm gap-3">
+  <Input aria-label="Invoice number" readOnly value="INV-2041" />
+  <Input aria-label="Email" aria-invalid defaultValue="name@" />
+</div>`,
+        },
       ]}
       props={[
+        {
+          name: "fieldSize",
+          type: '"sm" | "default" | "lg"',
+          default: '"default"',
+          description: "36, 40 or 44px tall, matching Button and SelectTrigger.",
+        },
+
         {
           name: "type",
           type: "string",
