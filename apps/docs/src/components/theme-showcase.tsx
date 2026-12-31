@@ -58,10 +58,11 @@ const INVOICES = [
 /** Representative components drawn with one theme, in one mode. */
 export function ThemePanel({ preset, mode }: { preset: ThemePreset; mode: Mode }) {
   const id = React.useId()
+  const themeStyle = { ...preset.theme[mode], colorScheme: mode } as React.CSSProperties
   return (
     <section
       aria-label={`${preset.label}, ${mode}`}
-      style={{ ...preset.theme[mode], colorScheme: mode } as React.CSSProperties}
+      style={themeStyle}
       className={cn(
         "border-border bg-background text-foreground min-w-0 space-y-4 rounded-xl border p-4 sm:p-6",
         mode === "dark" && "dark",
@@ -112,7 +113,8 @@ export function ThemePanel({ preset, mode }: { preset: ThemePreset; mode: Mode }
                 <SelectTrigger id={`${id}-role`}>
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent>
+                {/* The menu opens outside this section, so it needs the theme too. */}
+                <SelectContent style={themeStyle} className={cn(mode === "dark" && "dark")}>
                   <SelectItem value="viewer">Viewer</SelectItem>
                   <SelectItem value="editor">Editor</SelectItem>
                   <SelectItem value="admin">Admin</SelectItem>
