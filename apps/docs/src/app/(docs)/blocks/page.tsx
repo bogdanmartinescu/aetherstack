@@ -1,4 +1,6 @@
 import Link from "next/link"
+import { Catalog } from "@/components/catalog"
+import { aiCatalogGroup } from "@/lib/registry-stats"
 
 const BLOCKS = [
   {
@@ -183,6 +185,18 @@ const BLOCKS = [
   },
 ]
 
+const groups = [
+  ...BLOCKS.map(({ category, items }) => ({
+    category,
+    items: items.map(({ slug, label, desc }) => ({
+      name: label,
+      href: `/blocks/${slug}`,
+      description: desc,
+    })),
+  })),
+  aiCatalogGroup("AI Blocks"),
+]
+
 export default function BlocksPage() {
   return (
     <div className="max-w-3xl">
@@ -199,45 +213,9 @@ export default function BlocksPage() {
           </Link>
           . Copy the source into your project or install via the CLI — you own the code.
         </p>
-        <div className="mt-4 flex flex-wrap gap-4">
-          <div className="border-border bg-muted/30 rounded-lg border px-4 py-3">
-            <p className="text-foreground text-2xl font-bold">25</p>
-            <p className="text-muted-foreground text-xs">Blocks</p>
-          </div>
-          <div className="border-border bg-muted/30 rounded-lg border px-4 py-3">
-            <p className="text-foreground text-2xl font-bold">11</p>
-            <p className="text-muted-foreground text-xs">Categories</p>
-          </div>
-          <div className="border-border bg-muted/30 rounded-lg border px-4 py-3">
-            <p className="text-foreground text-2xl font-bold">@aetherstack/blocks</p>
-            <p className="text-muted-foreground text-xs">Package</p>
-          </div>
-        </div>
       </div>
 
-      <div className="space-y-10">
-        {BLOCKS.map((cat) => (
-          <div key={cat.category}>
-            <h2 className="text-muted-foreground mb-4 text-xs font-semibold uppercase tracking-wider">
-              {cat.category}
-            </h2>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {cat.items.map((item) => (
-                <Link
-                  key={item.slug}
-                  href={`/blocks/${item.slug}`}
-                  className="border-border bg-card hover:bg-muted/40 group rounded-lg border p-4 transition-colors"
-                >
-                  <p className="text-foreground group-hover:text-primary mb-1 text-sm font-semibold transition-colors">
-                    {item.label}
-                  </p>
-                  <p className="text-muted-foreground text-xs">{item.desc}</p>
-                </Link>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
+      <Catalog groups={groups} noun="blocks" />
     </div>
   )
 }

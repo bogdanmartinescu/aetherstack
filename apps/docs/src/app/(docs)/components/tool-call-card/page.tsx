@@ -6,7 +6,6 @@ export default function ToolCallCardPage() {
     <PatternPage
       name="ToolCallCard"
       description="Shows a single AI tool invocation with its name, arguments, result, and execution status."
-      packageName="@aetherstack/ui"
       preview={
         <div className="flex w-full max-w-sm flex-col gap-2">
           <ToolCallCard

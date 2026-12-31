@@ -5,7 +5,8 @@
   "description": "Profile settings form with avatar, name, email, and bio fields.",
   "author": "aetherstack",
   "dependencies": [
-    "@aetherstack/utils"
+    "@aetherstack/utils",
+    "@aetherstack/ui"
   ],
   "files": [
     {

@@ -6,7 +6,6 @@ export default function FeedbackButtonsPage() {
     <PatternPage
       name="FeedbackButtons"
       description="Thumbs up / thumbs down buttons for collecting inline feedback on AI responses."
-      packageName="@aetherstack/ui"
       preview={<FeedbackButtonsPreview />}
       importCode={`import { FeedbackButtons } from "@aetherstack/ui"`}
       usageCode={`<FeedbackButtons

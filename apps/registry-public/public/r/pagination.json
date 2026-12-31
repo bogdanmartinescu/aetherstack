@@ -35,5 +35,8 @@
       "PaginationLink",
       "PaginationEllipsis"
     ]
-  }
+  },
+  "registryDependencies": [
+    "button"
+  ]
 }

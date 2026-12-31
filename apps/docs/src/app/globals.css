@@ -99,6 +99,10 @@
       "rlig" 1,
       "calt" 1;
   }
+  /* Linked sections stop below the sticky header */
+  #content :is(h2, h3) {
+    scroll-margin-top: 5rem;
+  }
 }
 
 /*

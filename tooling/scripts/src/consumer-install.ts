@@ -104,6 +104,7 @@ function run(command: string, args: string[], cwd: string, env?: NodeJS.ProcessE
 
 function buildPackages(): void {
   run("pnpm", ["--filter", "@aetherstack/utils", "build"], REPO_ROOT)
+  run("pnpm", ["--filter", "@aetherstack/icons", "build"], REPO_ROOT)
   run("pnpm", ["--filter", "@aetherstack/ui", "build"], REPO_ROOT)
   run("pnpm", ["--filter", "@aetherstack/patterns", "build"], REPO_ROOT)
   run("pnpm", ["--filter", "@aetherstack/blocks", "build"], REPO_ROOT)

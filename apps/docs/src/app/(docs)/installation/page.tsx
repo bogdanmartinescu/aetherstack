@@ -16,7 +16,7 @@ function Step({
       <div className="bg-primary text-primary-foreground flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold">
         {number}
       </div>
-      <div className="flex-1 pb-8">
+      <div className="min-w-0 flex-1 pb-8">
         <h3 className="text-foreground mb-3 text-base font-semibold">{title}</h3>
         {children}
       </div>

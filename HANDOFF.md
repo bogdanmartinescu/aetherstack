@@ -18,61 +18,43 @@ tools can find and use them. The goal is a professional library for building man
 
 ## Right now
 
-The active milestone is **M0** (a working public release), with **M1** (compatibility and component gaps)
-well under way in open pull requests. `main` is at `51d25ec` and has 151 registry items. PR 46 brings it to 160.
+**M0 is still open.** On 2026-12-31, `main` was at `0e636ca` with 151 registry items.
+PRs #39–42 landed on main. #37 closed without merging. #43 and #44 merged into
+intermediate branches. Their Tailwind 4 support and component fixes reach main through #46.
 
-### Open pull requests
+### Review and merge order
 
-| PR                                                            | What it does                                                  | Built on     | State                 |
-| ------------------------------------------------------------- | ------------------------------------------------------------- | ------------ | --------------------- |
-| [37](https://github.com/bogdanmartinescu/aetherstack/pull/37) | Code colours in the docs                                      | `main`       | Ready                 |
-| [39](https://github.com/bogdanmartinescu/aetherstack/pull/39) | Docs navigation, phone layout, component pages                | `main`       | Ready                 |
-| [40](https://github.com/bogdanmartinescu/aetherstack/pull/40) | CLI installs into the configured folder, with all packages    | `main`       | Ready                 |
-| [41](https://github.com/bogdanmartinescu/aetherstack/pull/41) | React 19 and Server Components                                | `main`       | Ready                 |
-| [42](https://github.com/bogdanmartinescu/aetherstack/pull/42) | Automatic npm publishing, and fixes for broken packages       | `main`       | Ready                 |
-| [43](https://github.com/bogdanmartinescu/aetherstack/pull/43) | Tailwind CSS 4 beside Tailwind CSS 3                          | 41           | Ready                 |
-| [44](https://github.com/bogdanmartinescu/aetherstack/pull/44) | The six most serious component audit findings                 | 43           | Ready                 |
-| [46](https://github.com/bogdanmartinescu/aetherstack/pull/46) | Nine new components (Wave 1 of the plan), and this file       | 44           | Ready                 |
-| [45](https://github.com/bogdanmartinescu/aetherstack/pull/45) | Light and dark themes, accent colours, component polish       | 39, 41 to 44 | Still being worked on |
-| no PR yet                                                     | Tests for every component, on branch `claude/component-tests` | 45           | Still being worked on |
+Use merge commits for this stack so Git preserves shared history. Before each owner merge, check
+the target branch and the latest CircleCI run. Retarget the next PR to main after its parent lands.
 
-### Merge order
+| Order | Pull request                                                   | Review against                       | Scope                                                                          |
+| ----- | -------------------------------------------------------------- | ------------------------------------ | ------------------------------------------------------------------------------ |
+| 1     | [#46](https://github.com/bogdanmartinescu/aetherstack/pull/46) | `main`                               | Tailwind 4, component audit fixes and nine Wave 1 registry entries (160 total) |
+| 2     | [#45](https://github.com/bogdanmartinescu/aetherstack/pull/45) | `claude/project-thread-o7fcrm` (#46) | Themes, component variants, pattern and block tests                            |
+| 3     | [#47](https://github.com/bogdanmartinescu/aetherstack/pull/47) | `claude/themes-and-contrast` (#45)   | Component interaction and accessibility tests                                  |
 
-1. **40 and 42**, at any time. They don't conflict with the others.
-2. **41, 43, 44, 46**, in that order. Each is built on the one before, so change the next one's base to `main`
-   after each merge.
-3. **39**, then **37**.
-4. **45**, then the component tests.
-
-Use merge commits, as the repository has done so far. Squashing a pull request that others are built on makes the
-later ones conflict.
-
-Conflicts to expect:
-
-- **39 after 44 or 46:** generated registry files, plus `docs-sidebar.tsx` and `execution-state.md` with 46.
-- **37 after 39:** `doc-tabs.tsx` and `landing/install-command.tsx`. Keep the layout from 39 and the
-  `HighlightedCode` component from 37.
-- **45 after 46:** `checkbox.tsx`, `table.tsx`, `data-table.tsx`, `docs-sidebar.tsx`, `registry-source.ts` and
-  `execution-state.md`. Keep the behaviour from both and the visual styles from 45.
-- **Any file under `apps/registry-public/public`:** don't merge it by hand. Resolve the sources, then run
-  `build-registry`.
-- **Component tests after 46:** its accessibility tests fail until each new component has an example there.
+Navigation now lives in `apps/docs/src/lib/docs-nav.ts`. Preserve the Wave 1 examples in the
+accessibility suites. Resolve registry changes in source and run `build-registry` to regenerate the public files.
 
 ### Only the owner can do these
 
 - Merge pull requests, and approve any npm release.
 - Add npm trusted publishers just before the first automatic release. Each one expires after two days if unused, and
   npm plans to restrict the current token method around January 2027. Steps are in the
-  [release runbook](docs/deployment/NPM-RELEASE-RUNBOOK.md), once 42 merges.
+  [release runbook](docs/deployment/NPM-RELEASE-RUNBOOK.md).
 - Decide what a paid tier would contain. The `/pricing` page describes products that don't exist, and is hidden from
   search engines until this is settled.
 
-### Known problems
+### Release checks still open
 
-- The npm versions live today have faults that 42 fixes, but only after the next release: `icons`, `themes` and
-  `registry-schema` can't be imported by Node, and seven `ui` component paths are missing.
-- M0-08 and M0-10 stay open until someone runs `scripts/smoke-registry.mjs` and `scripts/smoke-docs.mjs` against the
-  live sites and installs with the published CLI. Cloud sessions couldn't reach those sites.
+- Both production smoke scripts passed on 2026-12-31. The live registry still has 151 entries and
+  `data-table` lacks the `@aetherstack/ui` dependency present on main. After approved deployments,
+  rerun both smoke scripts and compare the deployed manifest and item dependencies with the release.
+- The latest npm CLI is 0.1.3. UI 0.5.1 still declares React 18 only and lacks seven subpaths.
+  Icons, themes and registry-schema still point to TypeScript. The fixes on main need a version bump.
+- After an approved release, install the published CLI in a clean app against the live registry.
+  Check the configured directory, dependencies and build for Button, Dialog and Data Table.
+  Record results in M0-08 and M0-10, then run `pnpm m0-rc-verify` before closing M0.
 
 ## Decisions already made
 
@@ -80,7 +62,7 @@ Conflicts to expect:
 | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
 | Build out the product before a public launch or paid tier: finish M0, then M1 in order | Owner, 2026-12-31                                                                                |
 | Build shared components first, then the rest of the plan below                         | Owner, 2026-12-31                                                                                |
-| Merging a version bump to `main` publishes to npm                                      | Owner, 2026-12-31; takes effect with PR 42                                                       |
+| Merging a version bump to `main` publishes to npm                                      | Owner, 2026-12-31; enabled by PR #42                                                             |
 | Theme and component polish stays together in PR 45                                     | Owner, 2026-12-31                                                                                |
 | CircleCI is the only CI, and Cloudflare Workers host both sites                        | [Deployment guide](docs/deployment/README.md)                                                    |
 | Data Grid uses only TanStack Virtual                                                   | TanStack Table 9 is ESM-only, and `patterns` also ships CommonJS                                 |
@@ -141,7 +123,7 @@ Payment fields in Wave 5 stay an empty slot for a payment provider, so the libra
 ## What comes next
 
 1. Merge the open pull requests in the order above.
-2. Release to npm, then finish the M0 checks against the live sites.
+2. Complete the approved deployments, npm release and M0 verification above.
 3. Build Wave 2, then Waves 3 and 4.
 4. Continue M1 in the [backlog](docs/roadmap/platform-backlog.md), starting with M1-04.
 

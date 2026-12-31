@@ -37,7 +37,7 @@ For a registry redeploy:
 
 1. Merge a reviewed change after CircleCI verification.
 2. Trigger a new pipeline on `main` with `deploy_registry=true`;
-   leave `deploy_docs=false` and `publish_npm=false`.
+   leave `deploy_docs=false`.
 3. Approve `approve_registry_preview`.
 4. Confirm the Wrangler `deploy_registry` job and preview HTTP smoke test pass.
 5. Run the production smoke command, check the Custom Domain, and record the

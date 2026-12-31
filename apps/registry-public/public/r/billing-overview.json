@@ -5,7 +5,8 @@
   "description": "Current plan, usage meters, and billing management block.",
   "author": "aetherstack",
   "dependencies": [
-    "@aetherstack/utils"
+    "@aetherstack/utils",
+    "@aetherstack/ui"
   ],
   "files": [
     {

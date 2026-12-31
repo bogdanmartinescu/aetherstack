@@ -6,7 +6,6 @@ export default function TokenCounterPage() {
     <PatternPage
       name="TokenCounter"
       description="Displays token usage against a context window limit with a progress bar and formatted counts."
-      packageName="@aetherstack/ui"
       preview={<TokenCounterPreview />}
       importCode={`import { TokenCounter } from "@aetherstack/ui"`}
       usageCode={`<TokenCounter used={12400} max={128000} />`}

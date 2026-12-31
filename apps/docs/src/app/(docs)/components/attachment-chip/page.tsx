@@ -6,7 +6,6 @@ export default function AttachmentChipPage() {
     <PatternPage
       name="AttachmentChip"
       description="A compact chip representing a file attached to a prompt, with file name, formatted size, and an optional remove button."
-      packageName="@aetherstack/ui"
       preview={<AttachmentChipPreview />}
       importCode={`import { AttachmentChip } from "@aetherstack/ui"`}
       usageCode={`<AttachmentChip

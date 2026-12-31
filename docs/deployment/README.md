@@ -44,7 +44,7 @@ not require D1, R2, KV, a runtime API, or Cloudflare Workers Builds.
 
 GitHub stores source and pull requests. CircleCI is the exclusive build,
 validation, publishing, and deploy runner. The npm publish job is separate
-from Cloudflare Workers deploys and must remain manually authorized.
+from Cloudflare Workers deploys and runs automatically on `main`.
 
 ## CircleCI settings
 
@@ -61,18 +61,17 @@ The separate `aether-npm-release` context owns `NPM_TOKEN`. Do not copy
 Cloudflare credentials into the npm release context, commit secrets, or enable
 GitHub Actions/Cloudflare Workers Builds.
 
-Ordinary pushes and pull requests only run `verify`. They do **not** deploy
-Workers; a green `verify` alone never means a release happened.
+Pull requests only run `verify`. Pushes to `main` also run `publish_npm`, which
+stops early unless a package version is missing from npm. Neither deploys
+Workers.
 
-To publish a reviewed change, start a **new** CircleCI pipeline on `main` with
+To deploy a reviewed change, start a **new** CircleCI pipeline on `main` with
 one of these Boolean parameters, then approve the hold job after `verify`:
 
 - Registry: set `deploy_registry=true`, approve `approve_registry_preview`,
   then verify the `deploy_registry` job.
 - Documentation: set `deploy_docs=true`, approve `approve_docs_preview`,
   then verify the `deploy_docs` job.
-- npm packages: set `publish_npm=true` only after separate release
-  authorization; the `publish_npm` job uses its own context.
 
 Leave unrelated Boolean parameters `false`. The npm job uses a dedicated
 context and is **not** part of a website deploy. A deployment passes only
@@ -125,20 +124,16 @@ regresses, restore the last known-good version through Cloudflare and
 recheck both hostnames. DNS recovery is a separate action: restore the
 previous verified route only if a cutover fails.
 
-## npm publication gate
+## npm publication
 
-The npm release pipeline is **not** part of a Workers deployment. An authorized
-operator starts a new CircleCI pipeline on `main` with `publish_npm=true` and
-all Worker deployment parameters `false`. A green verification job is followed
-by the manual `approve_npm_release` approval hold. Only after approval does
-the restricted `aether-npm-release` context provide `NPM_TOKEN`, and the
-job builds and checks the package tarballs, validates the versions against the
-public npm registry, and executes `pnpm changeset publish`.
+npm releases are **not** part of a Workers deployment and need no pipeline
+parameter. When a version bump reaches `main` and `verify` passes, the
+`publish_npm` job builds the packages, checks the tarballs and versions, and
+publishes whatever npm does not have yet. Reviewing the version bump is the
+release approval. See [NPM-RELEASE-RUNBOOK.md](./NPM-RELEASE-RUNBOOK.md).
 
 The packaging check can also run without credentials via
 `node scripts/verify-npm-packages.mjs --offline` after `pnpm build`.
-Do not approve publishing without reviewing the package inventory and release
-runbook in [NPM-RELEASE-RUNBOOK.md](./NPM-RELEASE-RUNBOOK.md).
 
 ## Outstanding release gates
 

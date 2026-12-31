@@ -5,7 +5,8 @@
   "description": "Team member management with invite form, role management, and member list.",
   "author": "aetherstack",
   "dependencies": [
-    "@aetherstack/utils"
+    "@aetherstack/utils",
+    "@aetherstack/ui"
   ],
   "files": [
     {

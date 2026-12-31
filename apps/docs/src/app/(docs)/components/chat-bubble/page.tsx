@@ -6,7 +6,6 @@ export default function ChatBubblePage() {
     <PatternPage
       name="ChatBubble"
       description="A single message bubble for AI chat UIs, aligned left for assistant messages and right for user messages."
-      packageName="@aetherstack/ui"
       preview={
         <div className="flex w-full max-w-sm flex-col gap-3">
           <ChatBubble

@@ -3,10 +3,10 @@
 Initialized 2026-11-20. Historical checkpoint entries below preserve prior observations; the most recent status is recorded at the end of this file.
 
 - Active milestone: M0 — truth, stability and public distribution.
-- Most recent deployment work: registry Worker PR #29 / CircleCI #11; docs Worker PR #31 / CircleCI #20; custom domains visible in Cloudflare.
-- Next task: run and record production registry/docs smoke tests, verify an actual published CLI consumer, and reconcile release gate M0-08/M0-10. Next Worker migrations: demo and access-restricted Studio.
-- Current infrastructure baseline: `main` at `dd9e3c6` (2026-11-21); registry and docs Workers deployed via approved CircleCI pipelines. Historical 2026-11-20 Vercel 404 is superseded.
-- Known remaining risks: npm release organization permissions and package/version drift; clean external CLI install is unverified. Cloudflare Workers + CircleCI supersede the old Vercel and GitHub Actions deployment paths.
+- INT-046 (IN_PROGRESS) reconciles PRs #46, #45 and #47 with main at `0e636ca`. Scope includes docs navigation, registry sources and generated output, component behaviour, themes, tests and HANDOFF.md.
+- Baseline on 2026-12-31: clean main, 151 registry items. CircleCI verify passed on main and the three original PR heads. Trial merges showed 5 conflicts for #46 against main, 3 for #45 against main and 6 for #47 against #45.
+- Acceptance requires a clean PR stack, all nine Wave 1 entries in navigation and the registry, deterministic generation, retained theme and interaction coverage, and passing release checks. No main merge, deployment or npm release.
+- M0-08 / M0-10 remain open. Deploy the corrected registry with approval, release the pending changesets with approval, then repeat the published CLI clean install against production and run `pnpm m0-rc-verify`.
 - Commercial status: M4 discovery only; paid kit implementation and M6 require explicit owner approval and demand evidence.
 - Publishing status: no release or external submission authority granted by this plan.
 
@@ -26,7 +26,7 @@ status, use the latest checkpoint at the end of this file.
 | M0-06   | DONE                                  | PR #13 → `main` (via #17)                 | counts/versions reconciled                                    | docs route gaps closed in follow-up (context-menu, code-block) |
 | M0-07   | DONE                                  | PR #14 → `main` (via #17)                 | consumer-install fixtures + CI                                | —                                                              |
 | M0-08   | BLOCKED                               | runbook + `vercel.json` + deploy workflow | live still 404; GHA deploy gated on `ENABLE_REGISTRY_DEPLOY`  | Owner: Vercel project + secrets/var + smoke                    |
-| REL-001 | BLOCKED                               | `release.yml` publish gated               | Release on main tried npm publish → E404 for `@aetherstack/*` | Owner: npm org publish rights; manual workflow_dispatch        |
+| REL-001 | IN PROGRESS                           | `publish_npm` in `.circleci/config.yml`   | 2026-11-21 release ran on CircleCI; now publishes on PR merge | Owner: npm trusted publishers; first automatic release         |
 | M0-09   | DONE                                  | PR #15 → `main` (via #17)                 | governance docs + repo metadata                               | Sponsors enablement owner action                               |
 | M0-10   | VERIFIED (local) / BLOCKED (external) | PR #16 → stack; stack → `main` PR #17     | local RC 8 PASS; CDN + npm BLOCKED                            | Owner CDN + release authority; re-run `pnpm m0-rc-verify`      |
 
@@ -274,9 +274,38 @@ Record milestone, all required task IDs, exact suite/results, known limitations,
 - Owner decision needed: `/pricing` advertises paid Pro tiers and prices ($49–$199) for products that do not exist and contradicts the MIT licence. It is set to `noindex` and removed from the sitemap; its body copy is unchanged.
 - Not verified here: no install, build or test could run; CircleCI `verify` (including the new metadata assertions against the exported HTML) is the first real check. A Content-Security-Policy was not added because the site relies on inline scripts.
 
+### Checkpoint 2026-12-31 — docs site usability pass
+
+- Branch: `claude/project-thread-h9an52`, based on `main` at `68c0df8`. Requested by the owner; no backlog ID.
+- Component fix: Combobox, MultiSelect and CommandPalette options were dimmed and ignored mouse clicks, because cmdk 1.x renders `data-disabled="false"` and `data-[disabled]:` matched it. Regression tests, changeset and regenerated registry items included; needs an npm release to reach package users.
+- Docs fixes: current page is highlighted in the sidebar (trailing slash mismatch); phones get search, all sections and theme settings; props tables stack on phones (they were cut off on about 95 pages); index pages gain a filter, the 33 missing AI items and registry-derived counts; new on-this-page and previous/next navigation; install command moved to the top of each page.
+- Corrected install commands for breadcrumb, filter-toolbar and settings-section, which named items the registry does not have.
+- Evidence: format, typecheck, lint, test, build, `verify-docs-output` (172 routes) and `verify-registry-output` pass locally. A Playwright sweep of all 172 routes at 390px found no page overflow, clipped table or console error.
+- Open: select, drawer and combobox pages still show abridged manual-install source.
+
+### Checkpoint 2026-12-31 — published CLI clean install (M0-10)
+
+- Branch: `claude/project-thread-wgt982`, based on `main` at `68c0df8`.
+- Correction: the "PREPARED, NOT PUBLISHED" status in the 2026-11-21 CLI 0.1.3 checkpoint is superseded. `npm view` shows `@aetherstack/cli@0.1.3` was published 2026-11-21T18:00:45Z, and all 10 public packages on npm match the versions on `main`.
+- Method: installed `@aetherstack/cli@0.1.3` from npm in a new Vite React TypeScript app (React 19.3), then ran `init` and `add button dialog data-table`. The registry was `main`'s committed `apps/registry-public/public` served from localhost, because this session's network policy denies `registry.aether-ui.dev`. This is not a production registry test.
+- Works: `--version`, `init`, and `add` all exit 0. Imported `button` and `dialog` produced no type errors after installing the listed dependencies.
+- Finding 1: `aliases.components` is ignored. All 151 items set `target`, and `resolveTarget` in `packages/cli/src/lib/installer.ts` returns it unchanged, so files land in `components/...` at the project root although `aether.json` says `src/components/ui`.
+- Finding 2: `data-table` imports `@aetherstack/ui`, but its declared dependencies omit it, so the printed install command is incomplete and the build fails with TS2307. A scan of import lines found the same class of gap in 12 of 151 items (10 missing `@aetherstack/ui`, 1 `react-dom`, 1 with both `class-variance-authority` and `@radix-ui/react-toggle`). This contradicts the 2026-11-21 static review.
+- Finding 3: `npm install @aetherstack/ui` fails with ERESOLVE on React 19 because its peer range is `^18.0.0`. The app built with `--legacy-peer-deps`; runtime behaviour was not tested. Tracked by M1-01.
+- Not run: production smoke tests for `registry.aether-ui.dev` and `aether-ui.dev`, and a React 18 clean install outside the existing fixtures.
+- Status: M0-08 and M0-10 stay open.
+- Next: fix findings 1 and 2 with regression tests, release the CLI with owner approval, then repeat this install against the production registry.
+
 ### Checkpoint 2026-12-31 — M1 component gaps, Wave 1: shared foundations
 
 - Branch: `claude/project-thread-o7fcrm`, based on `claude/m1-03-component-fixes` (PR #44).
 - Changes: new patterns `data-grid`, `filter-builder` and `bulk-action-bar`, with docs pages, registry entries and tests (registry 151 → 154). Then `number-input`, `time-picker`, `autocomplete`, `tree`, `description-list` and a standalone `breadcrumb` (154 → 160), which completes Wave 1. `data-table` headers sort from the keyboard, `checkbox` has an indeterminate look, and `table` checkbox columns keep their padding in right-to-left layouts.
 - Decision: `data-grid` depends only on `@tanstack/react-virtual`. TanStack Table 9 is ESM-only, and `@aetherstack/patterns` also ships CommonJS.
 - Next: Wave 2, SaaS, admin and CRM components.
+
+### Checkpoint 2026-12-31 — INT-046 / M0-08 / M0-10
+
+- Live checks passed with Node 26.15.1. `node scripts/smoke-registry.mjs https://registry.aether-ui.dev` reported 151 items. `node scripts/smoke-docs.mjs https://aether-ui.dev` checked nine HTML routes, JS, discovery, redirect and 404.
+- Public JSON still differs from main. Live `data-table` omits `@aetherstack/ui`. npm latest metadata shows CLI 0.1.3, UI 0.5.1 (React 18 only, seven missing subpaths) and source entry points for icons 0.0.1, themes 0.0.3 and registry-schema 0.0.2. PRs #40–42 fixed the source. No deployment, release or live clean install in this check.
+- #46 integrates main into `43d0daa`. Retained both checkpoint histories and moved Wave 1 links into the shared docs navigation. Corrected the standalone Breadcrumb install command. Registry validation initially failed on the missing `time-slots` dependency. Declared `@aetherstack/utils` and regenerated public files.
+- Node 22.24.0 and pnpm 9.1.0. Passed `pnpm install --frozen-lockfile`, `pnpm --filter @aetherstack/scripts validate-registry` (160 public items, existing Pro warnings), `pnpm --filter @aetherstack/scripts build-registry`, `pnpm typecheck` (16 tasks), `node scripts/verify-cli-docs.mjs`, targeted Prettier and a nine-entry navigation/route/manifest check. Included the icons build from #45 so standalone consumer checks can pack the compiled entry point. Check CircleCI on each new head for the full release matrix.

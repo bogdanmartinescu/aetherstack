@@ -6,7 +6,6 @@ export default function CodeBlockPage() {
     <PatternPage
       name="Code Block"
       description="Displays syntax-highlighted code with an optional filename header and copy-to-clipboard button. Works in AI chat responses and general docs."
-      packageName="@aetherstack/ui"
       preview={
         <CodeBlock
           code={`function greet(name: string) {\n  return \`Hello, \${name}!\`\n}`}

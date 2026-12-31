@@ -12,7 +12,6 @@ export default function ReasoningBlockPage() {
     <PatternPage
       name="ReasoningBlock"
       description="A collapsible block that surfaces an AI model's chain-of-thought reasoning, collapsed by default to keep responses clean."
-      packageName="@aetherstack/ui"
       preview={<ReasoningBlock content={SAMPLE_REASONING} defaultOpen />}
       importCode={`import { ReasoningBlock } from "@aetherstack/ui"`}
       usageCode={`<ReasoningBlock

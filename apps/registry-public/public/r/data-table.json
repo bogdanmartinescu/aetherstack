@@ -6,7 +6,8 @@
   "author": "aetherstack",
   "dependencies": [
     "@aetherstack/utils",
-    "lucide-react"
+    "lucide-react",
+    "@aetherstack/ui"
   ],
   "files": [
     {
