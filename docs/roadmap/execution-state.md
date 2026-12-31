@@ -408,6 +408,7 @@ Record milestone, all required task IDs, exact suite/results, known limitations,
 - Chrome with reduced motion on the canonical domain passed landing and pricing checks, accent selection, copy, demo form validation and preview controls. The 168 guides passed 3,696 layout checks across 22 sizes and 344 automated axe checks. The full browser command exited nonzero on one additional page error, recorded as LIB-009. Other engines, manual screen readers and a controlled rollback rehearsal remain open.
 - LIB-008. The optional CLI editor schema at `https://registry.aether-ui.dev/schema.json` returned 404 before and after deployment. CLI installs still worked.
 - LIB-009. At 22:32 UTC on December 31 the static Calendar guide rendered December 2026. Chrome in Bucharest and Auckland rendered January 2027 on hydration and reported React error 418. New York and UTC matched the export. Month navigation worked in all four cases.
+- The [M0-10 report](audits/m0-10-rc-verification.md) from `pnpm m0-rc-verify` started at `9852615` records ten passes. Registry freshness, typecheck, lint, 7,030 workspace tests, package builds, consumer installs, formatting and live registry availability passed. Fresh installs covered Next 14/16, Vite 5/8 and the packed CLI. The final formatting pass included follow-up work. The separate npm publication gate remains blocked. Both public domains and both workers.dev hosts passed smoke checks again after rollout.
 
 ### LIB-008 · CLI editor schema
 
