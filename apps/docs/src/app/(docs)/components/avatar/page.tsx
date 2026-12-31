@@ -1,93 +1,6 @@
 import { Avatar, AvatarImage, AvatarFallback, AvatarGroup } from "@aetherstack/ui"
 import { ComponentPage } from "@/components/component-page"
-
-const MANUAL_SOURCE = `"use client"
-
-import * as React from "react"
-import * as AvatarPrimitive from "@radix-ui/react-avatar"
-import { cn } from "@/lib/utils"
-import { StatusDot, type StatusDotStatus } from "./status-dot"
-
-type AvatarProps = React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Root> & {
-  status?: StatusDotStatus
-}
-
-const Avatar = React.forwardRef<
-  React.ElementRef<typeof AvatarPrimitive.Root>,
-  AvatarProps
->(({ className, status, children, ...props }, ref) => (
-  <AvatarPrimitive.Root
-    ref={ref}
-    className={cn("relative flex h-10 w-10 shrink-0 rounded-full", className)}
-    {...props}
-  >
-    <span className="size-full overflow-hidden rounded-full">{children}</span>
-    {status ? (
-      <span className="absolute bottom-0 right-0 translate-x-0.5 translate-y-0.5">
-        <StatusDot status={status} />
-      </span>
-    ) : null}
-  </AvatarPrimitive.Root>
-))
-Avatar.displayName = "Avatar"
-
-const AvatarImage = React.forwardRef<
-  React.ElementRef<typeof AvatarPrimitive.Image>,
-  React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Image>
->(({ className, ...props }, ref) => (
-  <AvatarPrimitive.Image
-    ref={ref}
-    className={cn("aspect-square h-full w-full", className)}
-    {...props}
-  />
-))
-AvatarImage.displayName = "AvatarImage"
-
-const AvatarFallback = React.forwardRef<
-  React.ElementRef<typeof AvatarPrimitive.Fallback>,
-  React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Fallback>
->(({ className, ...props }, ref) => (
-  <AvatarPrimitive.Fallback
-    ref={ref}
-    className={cn(
-      "flex h-full w-full items-center justify-center rounded-full bg-muted text-sm font-medium text-muted-foreground",
-      className,
-    )}
-    {...props}
-  />
-))
-AvatarFallback.displayName = "AvatarFallback"
-
-interface AvatarGroupProps {
-  children: React.ReactNode
-  className?: string
-  max?: number
-}
-
-function AvatarGroup({ children, className, max }: AvatarGroupProps) {
-  const childArray = React.Children.toArray(children)
-  const visible = max !== undefined ? childArray.slice(0, max) : childArray
-  const overflow = max !== undefined ? childArray.length - max : 0
-
-  return (
-    <div
-      className={cn(
-        "flex items-center -space-x-2 [&>*]:ring-2 [&>*]:ring-background",
-        className,
-      )}
-    >
-      {visible}
-      {overflow > 0 && (
-        <Avatar aria-label={\`\${overflow} more\`} role="img">
-          <AvatarFallback aria-hidden="true">+{overflow}</AvatarFallback>
-        </Avatar>
-      )}
-    </div>
-  )
-}
-AvatarGroup.displayName = "AvatarGroup"
-
-export { Avatar, AvatarImage, AvatarFallback, AvatarGroup }`
+import { AVATAR_SOURCE } from "@/lib/registry-source"
 
 export default function AvatarPage() {
   return (
@@ -154,7 +67,7 @@ export function AvatarDemo() {
   )
 }`}
       cliInstall={`npx @aetherstack/cli add avatar`}
-      manualInstallCode={MANUAL_SOURCE}
+      manualInstallCode={AVATAR_SOURCE}
       manualSteps={[
         {
           title: "Install dependencies",
@@ -252,8 +165,69 @@ export function AvatarDemo() {
 </AvatarGroup>
 {/* Shows 3 avatars + "+2" overflow */}`,
         },
+        {
+          title: "Sizes and shapes",
+          description: "Square suits companies and workspaces.",
+          preview: (
+            <div className="flex flex-wrap items-center gap-3">
+              {(["xs", "sm", "default", "lg", "xl"] as const).map((size) => (
+                <Avatar key={size} size={size}>
+                  <AvatarFallback>AL</AvatarFallback>
+                </Avatar>
+              ))}
+              <Avatar shape="square" size="lg">
+                <AvatarFallback>NW</AvatarFallback>
+              </Avatar>
+            </div>
+          ),
+          code: `<div className="flex flex-wrap items-center gap-3">
+  {(["xs", "sm", "default", "lg", "xl"] as const).map((size) => (
+    <Avatar key={size} size={size}>
+      <AvatarFallback>AL</AvatarFallback>
+    </Avatar>
+  ))}
+  <Avatar shape="square" size="lg">
+    <AvatarFallback>NW</AvatarFallback>
+  </Avatar>
+</div>`,
+        },
+        {
+          title: "Group with a total",
+          description: "Pass the first few people and the real number.",
+          preview: (
+            <div className="w-full max-w-sm">
+              <AvatarGroup size="sm" total={48}>
+                {["AL", "BK", "CM"].map((initials) => (
+                  <Avatar key={initials}>
+                    <AvatarFallback>{initials}</AvatarFallback>
+                  </Avatar>
+                ))}
+              </AvatarGroup>
+            </div>
+          ),
+          code: `<AvatarGroup size="sm" total={48}>
+  {["AL", "BK", "CM"].map((initials) => (
+    <Avatar key={initials}>
+      <AvatarFallback>{initials}</AvatarFallback>
+    </Avatar>
+  ))}
+</AvatarGroup>`,
+        },
       ]}
       props={[
+        {
+          name: "size",
+          type: '"xs" | "sm" | "default" | "lg" | "xl"',
+          default: '"default"',
+          description: "24, 32, 40, 48 or 64px. Inside AvatarGroup it follows the group.",
+        },
+        {
+          name: "shape",
+          type: '"circle" | "square"',
+          default: '"circle"',
+          description: "Square suits companies.",
+        },
+
         {
           name: "status",
           type: "StatusDotStatus",
@@ -310,6 +284,18 @@ export function AvatarDemo() {
         {
           title: "AvatarGroup",
           props: [
+            {
+              name: "size",
+              type: "AvatarSize",
+              default: '"default"',
+              description: "Size of every avatar in the group.",
+            },
+            {
+              name: "total",
+              type: "number",
+              description: "Real number of people, when you pass only the first few.",
+            },
+
             {
               name: "children",
               type: "ReactNode",

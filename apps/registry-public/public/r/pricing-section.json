@@ -5,7 +5,8 @@
   "description": "Responsive pricing tier cards for marketing and landing pages.",
   "author": "aetherstack",
   "dependencies": [
-    "@aetherstack/utils"
+    "@aetherstack/utils",
+    "@aetherstack/ui"
   ],
   "files": [
     {

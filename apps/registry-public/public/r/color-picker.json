@@ -5,7 +5,8 @@
   "description": "Hex color input with preset swatches and native color picker.",
   "author": "aetherstack",
   "dependencies": [
-    "@aetherstack/utils"
+    "@aetherstack/utils",
+    "@aetherstack/ui"
   ],
   "files": [
     {

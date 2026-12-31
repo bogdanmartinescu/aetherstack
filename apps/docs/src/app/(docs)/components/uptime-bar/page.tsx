@@ -36,8 +36,51 @@ const days = [
 <UptimeBar days={days} />`}
       cliInstall="npx @aetherstack/cli add uptime-bar"
       manualInstallCode={UPTIME_BAR_SOURCE}
-      examples={[]}
+      examples={[
+        {
+          title: "With a summary",
+          description: "The percentage rounds down, so one bad day never reads as 100%.",
+          preview: (
+            <div className="w-full max-w-sm">
+              <UptimeBar
+                showSummary
+                precision={1}
+                days={Array.from({ length: 45 }, (_, index) => ({
+                  id: String(index),
+                  label: 45 - index === 1 ? "Yesterday" : `${45 - index} days ago`,
+                  status: index === 17 ? "down" : index === 30 ? "degraded" : "up",
+                  ...(index === 17 ? { detail: "12 minutes down" } : {}),
+                }))}
+              />
+            </div>
+          ),
+          code: `<UptimeBar
+  showSummary
+  precision={1}
+  days={Array.from({ length: 45 }, (_, index) => ({
+    id: String(index),
+    label: 45 - index === 1 ? "Yesterday" : \`\${45 - index} days ago\`,
+    status: index === 17 ? "down" : index === 30 ? "degraded" : "up",
+    ...(index === 17 ? { detail: "12 minutes down" } : {}),
+  }))}
+/>`,
+        },
+      ]}
       props={[
+        {
+          name: "showSummary",
+          type: "boolean",
+          default: "false",
+          description: "Shows the first and last day and the percentage.",
+        },
+        {
+          name: "precision",
+          type: "number",
+          default: "0",
+          description: "Decimal places of the percentage.",
+        },
+        { name: "days[].detail", type: "string", description: "Extra text for the tooltip." },
+
         {
           name: "days",
           type: "readonly UptimeDay[]",

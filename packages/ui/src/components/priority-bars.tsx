@@ -21,19 +21,31 @@ export type PriorityBarsPriority = keyof typeof LABELS
 export interface PriorityBarsProps {
   priority: PriorityBarsPriority
   decorative?: boolean
+  /** Replaces the built-in name, for other languages. */
+  label?: string
+  /** Shows the name as text next to the bars. */
+  showLabel?: boolean
   className?: string
 }
 
-export function PriorityBars({ priority, decorative, className }: PriorityBarsProps) {
-  const label = LABELS[priority]
+export function PriorityBars({
+  priority,
+  decorative,
+  label: labelProp,
+  showLabel = false,
+  className,
+}: PriorityBarsProps) {
+  const label = labelProp ?? LABELS[priority]
   const isUrgent = priority === "urgent"
   const filled = FILLED_COUNT[priority]
 
-  return (
+  const bars = (
     <span
-      {...(decorative ? { "aria-hidden": true } : { role: "img", "aria-label": label })}
+      {...(decorative || showLabel
+        ? { "aria-hidden": true }
+        : { role: "img", "aria-label": label })}
       {...(isUrgent ? { "data-urgent": "true" } : {})}
-      className={cn("inline-flex items-end gap-0.5", className)}
+      className={cn("inline-flex items-end gap-0.5", !showLabel && className)}
     >
       {isUrgent ? (
         <span
@@ -52,6 +64,13 @@ export function PriorityBars({ priority, decorative, className }: PriorityBarsPr
           />
         ))
       )}
+    </span>
+  )
+  if (!showLabel) return bars
+  return (
+    <span className={cn("inline-flex items-center gap-2 text-sm", className)}>
+      {bars}
+      {label}
     </span>
   )
 }

@@ -1,24 +1,6 @@
-import { Kbd } from "@aetherstack/ui"
+import { Kbd, KbdGroup } from "@aetherstack/ui"
 import { ComponentPage } from "@/components/component-page"
-
-const SOURCE = `import * as React from "react"
-import { cn } from "@/lib/utils"
-
-const Kbd = React.forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>(
-  ({ className, ...props }, ref) => (
-    <kbd
-      ref={ref}
-      className={cn(
-        "inline-flex h-5 select-none items-center gap-1 rounded border border-border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground",
-        className,
-      )}
-      {...props}
-    />
-  ),
-)
-Kbd.displayName = "Kbd"
-
-export { Kbd }`
+import { KBD_SOURCE } from "@/lib/registry-source"
 
 export default function KbdPage() {
   return (
@@ -46,13 +28,13 @@ export default function KbdPage() {
           </span>
         </div>
       }
-      previewCode={`import { Kbd } from "@aetherstack/ui"
+      previewCode={`import { Kbd, KbdGroup } from "@aetherstack/ui"
 
 <span>Press <Kbd>⌘</Kbd><Kbd>K</Kbd> to search</span>
 <span><Kbd>Ctrl</Kbd><Kbd>S</Kbd> to save</span>
 <span><Kbd>Escape</Kbd> to close</span>`}
       cliInstall="npx @aetherstack/cli add kbd"
-      manualInstallCode={SOURCE}
+      manualInstallCode={KBD_SOURCE}
       examples={[
         {
           title: "In a command palette hint",
@@ -104,8 +86,37 @@ export default function KbdPage() {
   <Kbd>⌘K</Kbd>
 </button>`,
         },
+        {
+          title: "Keys pressed together",
+          description: "KbdGroup keeps the keys of one shortcut together.",
+          preview: (
+            <div className="flex items-center gap-6">
+              <KbdGroup>
+                <Kbd>Ctrl</Kbd>
+                <Kbd>K</Kbd>
+              </KbdGroup>
+              <Kbd size="sm">Esc</Kbd>
+              <Kbd size="lg">Enter</Kbd>
+            </div>
+          ),
+          code: `<div className="flex items-center gap-6">
+  <KbdGroup>
+    <Kbd>Ctrl</Kbd>
+    <Kbd>K</Kbd>
+  </KbdGroup>
+  <Kbd size="sm">Esc</Kbd>
+  <Kbd size="lg">Enter</Kbd>
+</div>`,
+        },
       ]}
       props={[
+        {
+          name: "size",
+          type: '"sm" | "default" | "lg"',
+          default: '"default"',
+          description: "Size of the key.",
+        },
+
         {
           name: "className",
           type: "string",

@@ -1,62 +1,6 @@
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@aetherstack/ui"
 import { ComponentPage } from "@/components/component-page"
-
-const MANUAL_SOURCE = `"use client"
-
-import * as React from "react"
-import * as AccordionPrimitive from "@radix-ui/react-accordion"
-import { ChevronDown } from "lucide-react"
-import { cn } from "@/lib/utils"
-
-const Accordion = AccordionPrimitive.Root
-
-const AccordionItem = React.forwardRef<
-  React.ElementRef<typeof AccordionPrimitive.Item>,
-  React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Item>
->(({ className, ...props }, ref) => (
-  <AccordionPrimitive.Item
-    ref={ref}
-    className={cn("border-b border-border", className)}
-    {...props}
-  />
-))
-AccordionItem.displayName = "AccordionItem"
-
-const AccordionTrigger = React.forwardRef<
-  React.ElementRef<typeof AccordionPrimitive.Trigger>,
-  React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Trigger>
->(({ className, children, ...props }, ref) => (
-  <AccordionPrimitive.Header className="flex">
-    <AccordionPrimitive.Trigger
-      ref={ref}
-      className={cn(
-        "flex flex-1 items-center justify-between py-4 text-sm font-medium transition-all hover:underline [&[data-state=open]>svg]:rotate-180",
-        className,
-      )}
-      {...props}
-    >
-      {children}
-      <ChevronDown className="h-4 w-4 shrink-0 transition-transform duration-200" />
-    </AccordionPrimitive.Trigger>
-  </AccordionPrimitive.Header>
-))
-AccordionTrigger.displayName = "AccordionTrigger"
-
-const AccordionContent = React.forwardRef<
-  React.ElementRef<typeof AccordionPrimitive.Content>,
-  React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Content>
->(({ className, children, ...props }, ref) => (
-  <AccordionPrimitive.Content
-    ref={ref}
-    className="overflow-hidden text-sm data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
-    {...props}
-  >
-    <div className={cn("pb-4 pt-0", className)}>{children}</div>
-  </AccordionPrimitive.Content>
-))
-AccordionContent.displayName = "AccordionContent"
-
-export { Accordion, AccordionItem, AccordionTrigger, AccordionContent }`
+import { ACCORDION_SOURCE } from "@/lib/registry-source"
 
 export default function AccordionPage() {
   return (
@@ -128,7 +72,7 @@ export function AccordionDemo() {
   )
 }`}
       cliInstall={`npx @aetherstack/cli add accordion`}
-      manualInstallCode={MANUAL_SOURCE}
+      manualInstallCode={ACCORDION_SOURCE}
       manualSteps={[
         {
           title: "Install dependencies",
@@ -211,8 +155,43 @@ export function AccordionDemo() {
   </AccordionItem>
 </Accordion>`,
         },
+        {
+          title: "Separated",
+          description: "Each question gets its own card.",
+          preview: (
+            <div className="w-full max-w-sm">
+              <Accordion type="single" collapsible variant="separated">
+                <AccordionItem value="refunds">
+                  <AccordionTrigger>Can I get a refund?</AccordionTrigger>
+                  <AccordionContent>Yes, within 30 days of buying.</AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="seats">
+                  <AccordionTrigger>Can I add people later?</AccordionTrigger>
+                  <AccordionContent>Yes. You pay for the days that are left.</AccordionContent>
+                </AccordionItem>
+              </Accordion>
+            </div>
+          ),
+          code: `<Accordion type="single" collapsible variant="separated">
+  <AccordionItem value="refunds">
+    <AccordionTrigger>Can I get a refund?</AccordionTrigger>
+    <AccordionContent>Yes, within 30 days of buying.</AccordionContent>
+  </AccordionItem>
+  <AccordionItem value="seats">
+    <AccordionTrigger>Can I add people later?</AccordionTrigger>
+    <AccordionContent>Yes. You pay for the days that are left.</AccordionContent>
+  </AccordionItem>
+</Accordion>`,
+        },
       ]}
       props={[
+        {
+          name: "variant",
+          type: '"default" | "bordered" | "separated"',
+          default: '"default"',
+          description: "One line between items, one box around them, or a card each.",
+        },
+
         {
           name: "type",
           type: '"single" | "multiple"',
@@ -274,6 +253,20 @@ export function AccordionDemo() {
         {
           title: "AccordionTrigger",
           props: [
+            {
+              name: "iconPosition",
+              type: '"start" | "end"',
+              default: '"end"',
+              description: "Side the arrow sits on.",
+            },
+            { name: "icon", type: "React.ReactNode", description: "Replaces the arrow." },
+            {
+              name: "headingLevel",
+              type: "2 | 3 | 4 | 5 | 6",
+              default: "3",
+              description: "Heading level, to fit the outline of your page.",
+            },
+
             {
               name: "children",
               type: "ReactNode",

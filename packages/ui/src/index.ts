@@ -4,8 +4,16 @@ export {
   AccordionTrigger,
   AccordionContent,
 } from "./components/accordion"
+export type { AccordionProps, AccordionTriggerProps } from "./components/accordion"
 
-export { Alert, AlertTitle, AlertDescription, alertVariants } from "./components/alert"
+export {
+  Alert,
+  AlertTitle,
+  AlertDescription,
+  alertVariants,
+  AlertActions,
+} from "./components/alert"
+export type { AlertProps } from "./components/alert"
 
 export {
   AlertDialog,
@@ -23,6 +31,7 @@ export {
 export type { AlertDialogContentProps, AlertDialogActionProps } from "./components/alert-dialog"
 
 export { Collapsible, CollapsibleTrigger, CollapsibleContent } from "./components/collapsible"
+export type { CollapsibleContentProps } from "./components/collapsible"
 
 export {
   Drawer,
@@ -38,7 +47,7 @@ export {
   DrawerDescription,
 } from "./components/drawer"
 
-export { Kbd } from "./components/kbd"
+export { Kbd, KbdGroup } from "./components/kbd"
 export type { KbdProps } from "./components/kbd"
 
 export {
@@ -54,6 +63,7 @@ export { Spinner, spinnerVariants } from "./components/spinner"
 export type { SpinnerProps } from "./components/spinner"
 
 export { Avatar, AvatarImage, AvatarFallback, AvatarGroup } from "./components/avatar"
+export type { AvatarProps, AvatarGroupProps, AvatarSize } from "./components/avatar"
 
 export { Badge, badgeVariants } from "./components/badge"
 export type { BadgeProps } from "./components/badge"
@@ -122,14 +132,18 @@ export {
   PaginationPrevious,
   PaginationNext,
   PaginationEllipsis,
+  getPaginationRange,
 } from "./components/pagination"
+export type { PaginationLinkProps, PaginationStepProps } from "./components/pagination"
 
 export { Progress, ProgressRing } from "./components/progress"
-export type { ProgressRingProps } from "./components/progress"
+export type { ProgressRingProps, ProgressProps, ProgressVariant } from "./components/progress"
 
 export { ScrollArea, ScrollBar } from "./components/scroll-area"
+export type { ScrollAreaProps } from "./components/scroll-area"
 
 export { Separator } from "./components/separator"
+export type { SeparatorProps } from "./components/separator"
 
 export { Slider } from "./components/slider"
 export type { SliderProps, SliderMark } from "./components/slider"
@@ -169,7 +183,9 @@ export {
   CardDescription,
   CardContent,
   CardFooter,
+  CardAction,
 } from "./components/card"
+export type { CardProps } from "./components/card"
 
 export { Checkbox } from "./components/checkbox"
 export type { CheckboxProps } from "./components/checkbox"
@@ -225,7 +241,8 @@ export {
 } from "./components/sheet"
 export type { SheetContentProps } from "./components/sheet"
 
-export { Skeleton } from "./components/skeleton"
+export { Skeleton, SkeletonText } from "./components/skeleton"
+export type { SkeletonProps, SkeletonTextProps } from "./components/skeleton"
 
 export { Switch } from "./components/switch"
 export type { SwitchProps } from "./components/switch"
@@ -239,9 +256,12 @@ export {
   TableRow,
   TableCell,
   TableCaption,
+  TableEmpty,
 } from "./components/table"
+export type { TableProps, TableEmptyProps } from "./components/table"
 
 export { Tabs, TabsList, TabsTrigger, TabsContent } from "./components/tabs"
+export type { TabsListProps } from "./components/tabs"
 
 export { Textarea } from "./components/textarea"
 export type { TextareaProps } from "./components/textarea"
@@ -262,8 +282,9 @@ export {
   CarouselPrevious,
   CarouselNext,
   useCarousel,
+  CarouselDots,
 } from "./components/carousel"
-export type { CarouselApi } from "./components/carousel"
+export type { CarouselApi, CarouselDotsProps } from "./components/carousel"
 
 export {
   BarChart,
@@ -273,7 +294,15 @@ export {
   DonutChart,
   ChartContainer,
 } from "./components/chart"
-export type { ChartProps, ChartSeries, PieChartProps } from "./components/chart"
+export type {
+  ChartProps,
+  ChartSeries,
+  PieChartProps,
+  BarChartProps,
+  LineChartProps,
+  AreaChartProps,
+  DonutChartProps,
+} from "./components/chart"
 
 export { DatePicker } from "./components/date-picker"
 export type { DatePickerProps } from "./components/date-picker"
@@ -331,7 +360,10 @@ export {
   SidebarSeparator,
   SidebarTrigger,
   useSidebar,
+  SidebarMenuBadge,
+  SidebarMenuSub,
 } from "./components/sidebar"
+export type { SidebarProps } from "./components/sidebar"
 
 export { Toaster as SonnerToaster, toast as sonnerToast } from "./components/sonner"
 

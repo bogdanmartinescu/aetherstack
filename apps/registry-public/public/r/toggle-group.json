@@ -6,7 +6,9 @@
   "author": "aetherstack",
   "dependencies": [
     "@radix-ui/react-toggle-group",
-    "@aetherstack/utils"
+    "@aetherstack/utils",
+    "class-variance-authority",
+    "@radix-ui/react-toggle"
   ],
   "files": [
     {

@@ -28,5 +28,8 @@
       "button"
     ],
     "slots": []
-  }
+  },
+  "dependencies": [
+    "@aetherstack/utils"
+  ]
 }

@@ -48,6 +48,20 @@ import tooltip from "../../../registry-public/public/r/tooltip.json"
 import hoverCard from "../../../registry-public/public/r/hover-card.json"
 import contextMenu from "../../../registry-public/public/r/context-menu.json"
 import sonner from "../../../registry-public/public/r/sonner.json"
+import tabs from "../../../registry-public/public/r/tabs.json"
+import accordion from "../../../registry-public/public/r/accordion.json"
+import collapsible from "../../../registry-public/public/r/collapsible.json"
+import alert from "../../../registry-public/public/r/alert.json"
+import badge from "../../../registry-public/public/r/badge.json"
+import avatar from "../../../registry-public/public/r/avatar.json"
+import pagination from "../../../registry-public/public/r/pagination.json"
+import progress from "../../../registry-public/public/r/progress.json"
+import skeleton from "../../../registry-public/public/r/skeleton.json"
+import separator from "../../../registry-public/public/r/separator.json"
+import kbd from "../../../registry-public/public/r/kbd.json"
+import scrollArea from "../../../registry-public/public/r/scroll-area.json"
+import table from "../../../registry-public/public/r/table.json"
+import card from "../../../registry-public/public/r/card.json"
 
 interface RegistryItemJson {
   files: { content: string }[]
@@ -149,3 +163,31 @@ export const HOVER_CARD_SOURCE = toManualSource(hoverCard)
 export const CONTEXT_MENU_SOURCE = toManualSource(contextMenu)
 
 export const SONNER_SOURCE = toManualSource(sonner)
+
+export const TABS_SOURCE = toManualSource(tabs)
+
+export const ACCORDION_SOURCE = toManualSource(accordion)
+
+export const COLLAPSIBLE_SOURCE = toManualSource(collapsible)
+
+export const ALERT_SOURCE = toManualSource(alert)
+
+export const BADGE_SOURCE = toManualSource(badge)
+
+export const AVATAR_SOURCE = toManualSource(avatar)
+
+export const PAGINATION_SOURCE = toManualSource(pagination)
+
+export const PROGRESS_SOURCE = toManualSource(progress)
+
+export const SKELETON_SOURCE = toManualSource(skeleton)
+
+export const SEPARATOR_SOURCE = toManualSource(separator)
+
+export const KBD_SOURCE = toManualSource(kbd)
+
+export const SCROLL_AREA_SOURCE = toManualSource(scrollArea)
+
+export const TABLE_SOURCE = toManualSource(table)
+
+export const CARD_SOURCE = toManualSource(card)

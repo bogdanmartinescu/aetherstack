@@ -1,89 +1,6 @@
 import { Progress, ProgressRing } from "@aetherstack/ui"
 import { ComponentPage } from "@/components/component-page"
-
-const MANUAL_SOURCE = `"use client"
-
-import * as React from "react"
-import * as ProgressPrimitive from "@radix-ui/react-progress"
-import { cn } from "@/lib/utils"
-
-const Progress = React.forwardRef<
-  React.ElementRef<typeof ProgressPrimitive.Root>,
-  React.ComponentPropsWithoutRef<typeof ProgressPrimitive.Root>
->(({ className, value, ...props }, ref) => (
-  <ProgressPrimitive.Root
-    ref={ref}
-    className={cn(
-      "relative h-2 w-full overflow-hidden rounded-full bg-secondary",
-      className,
-    )}
-    {...props}
-  >
-    <ProgressPrimitive.Indicator
-      className="h-full w-full flex-1 bg-primary transition-all"
-      style={{ transform: \`translateX(-\${100 - (value ?? 0)}%)\` }}
-    />
-  </ProgressPrimitive.Root>
-))
-Progress.displayName = "Progress"
-
-function ProgressRing({
-  value,
-  max,
-  indeterminate,
-  "aria-label": ariaLabel,
-  className,
-}: {
-  value?: number
-  max?: number
-  indeterminate?: boolean
-  "aria-label": string
-  className?: string
-}) {
-  const safeMax = max == null || max <= 0 ? 100 : max
-  const R = 15.9155
-  const C = 2 * Math.PI * R
-  const clamped =
-    indeterminate || typeof value !== "number"
-      ? null
-      : Math.min(Math.max(value, 0), safeMax)
-  const percent = clamped == null ? 0 : (clamped / safeMax) * 100
-  const dashOffset = C - (percent / 100) * C
-  const ariaNow =
-    indeterminate !== true && typeof value === "number"
-      ? Math.min(Math.max(value, 0), safeMax)
-      : undefined
-  return (
-    <svg
-      role="progressbar"
-      aria-label={ariaLabel}
-      aria-valuemin={0}
-      aria-valuemax={safeMax}
-      {...(ariaNow !== undefined ? { "aria-valuenow": ariaNow } : {})}
-      viewBox="0 0 36 36"
-      className={cn(
-        "h-10 w-10",
-        indeterminate && "motion-safe:animate-spin",
-        className,
-      )}
-    >
-      <circle className="fill-none stroke-muted" cx="18" cy="18" r={R} strokeWidth="3" />
-      <circle
-        className="fill-none stroke-primary"
-        cx="18"
-        cy="18"
-        r={R}
-        strokeWidth="3"
-        strokeLinecap="round"
-        strokeDasharray={indeterminate ? \`\${C * 0.25} \${C}\` : String(C)}
-        strokeDashoffset={indeterminate ? 0 : dashOffset}
-        transform="rotate(-90 18 18)"
-      />
-    </svg>
-  )
-}
-
-export { Progress, ProgressRing }`
+import { PROGRESS_SOURCE } from "@/lib/registry-source"
 
 export default function ProgressPage() {
   return (
@@ -109,7 +26,7 @@ export function ProgressDemo() {
   return <Progress aria-label="Progress" value={60} />
 }`}
       cliInstall={`npx @aetherstack/cli add progress`}
-      manualInstallCode={MANUAL_SOURCE}
+      manualInstallCode={PROGRESS_SOURCE}
       manualSteps={[
         {
           title: "Install dependencies",
@@ -179,8 +96,73 @@ export function ProgressDemo() {
           code: `<ProgressRing value={25} aria-label="Upload" />
 <ProgressRing indeterminate aria-label="Loading" />`,
         },
+        {
+          title: "Status, size and value",
+          description: "",
+          preview: (
+            <div className="w-full max-w-sm space-y-4">
+              <Progress
+                value={92}
+                variant="warning"
+                size="lg"
+                showValue
+                aria-label="Storage used"
+              />
+              <Progress value={100} variant="success" size="sm" aria-label="Upload" />
+              <Progress indeterminate aria-label="Preparing" />
+            </div>
+          ),
+          code: `<div className="w-full max-w-sm space-y-4">
+  <Progress value={92} variant="warning" size="lg" showValue aria-label="Storage used" />
+  <Progress value={100} variant="success" size="sm" aria-label="Upload" />
+  <Progress indeterminate aria-label="Preparing" />
+</div>`,
+        },
+        {
+          title: "Ring with a value",
+          description: "",
+          preview: (
+            <div className="flex items-center gap-6">
+              <ProgressRing size="xl" value={72} showValue aria-label="Goal reached" />
+              <ProgressRing size="lg" value={3} max={5} variant="info" aria-label="Steps done">
+                3/5
+              </ProgressRing>
+            </div>
+          ),
+          code: `<div className="flex items-center gap-6">
+  <ProgressRing size="xl" value={72} showValue aria-label="Goal reached" />
+  <ProgressRing size="lg" value={3} max={5} variant="info" aria-label="Steps done">
+    3/5
+  </ProgressRing>
+</div>`,
+        },
       ]}
       props={[
+        {
+          name: "variant",
+          type: '"default" | "success" | "warning" | "destructive" | "info"',
+          default: '"default"',
+          description: "Color of the bar or ring.",
+        },
+        {
+          name: "size",
+          type: '"sm" | "default" | "lg"',
+          default: '"default"',
+          description: "Height of the bar. The ring also has xl.",
+        },
+        {
+          name: "showValue",
+          type: "boolean",
+          default: "false",
+          description: "Shows the percentage beside the bar or inside the ring.",
+        },
+        {
+          name: "indeterminate",
+          type: "boolean",
+          default: "false",
+          description: "Moves without a value, when the length of the work is not known.",
+        },
+
         {
           name: "value",
           type: "number | null",

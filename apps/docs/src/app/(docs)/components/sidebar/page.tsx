@@ -9,6 +9,9 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarTrigger,
+  SidebarGroupLabel,
+  SidebarMenuBadge,
+  SidebarMenuSub,
 } from "@aetherstack/ui"
 import { ComponentPage } from "@/components/component-page"
 import { SIDEBAR_SOURCE } from "@/lib/registry-source"
@@ -202,12 +205,120 @@ export function SidebarDemo() {
   </Sidebar>
 </SidebarProvider>`,
         },
+        {
+          title: "Badges and a second level",
+          description:
+            "Both hide when the sidebar collapses to icons, and tooltip then names the item.",
+          preview: (
+            <div
+              className="border-border w-full overflow-hidden rounded-lg border"
+              style={{ height: 260 }}
+            >
+              <SidebarProvider>
+                <Sidebar>
+                  <SidebarContent>
+                    <SidebarMenu>
+                      <SidebarMenuItem>
+                        <SidebarMenuButton isActive tooltip="Dashboard">
+                          <LayoutDashboard />
+                          <span>Dashboard</span>
+                        </SidebarMenuButton>
+                        <SidebarMenuBadge>12</SidebarMenuBadge>
+                      </SidebarMenuItem>
+                      <SidebarMenuItem>
+                        <SidebarMenuButton tooltip="Settings">
+                          <Settings />
+                          <span>Settings</span>
+                        </SidebarMenuButton>
+                        <SidebarMenuSub>
+                          <SidebarMenuItem>
+                            <SidebarMenuButton size="sm">Profile</SidebarMenuButton>
+                          </SidebarMenuItem>
+                          <SidebarMenuItem>
+                            <SidebarMenuButton size="sm">Billing</SidebarMenuButton>
+                          </SidebarMenuItem>
+                        </SidebarMenuSub>
+                      </SidebarMenuItem>
+                    </SidebarMenu>
+                  </SidebarContent>
+                </Sidebar>
+                <div className="p-4">
+                  <SidebarTrigger />
+                </div>
+              </SidebarProvider>
+            </div>
+          ),
+          code: `<div className="border-border w-full overflow-hidden rounded-lg border" style={{ height: 260 }}>
+  <SidebarProvider>
+    <Sidebar>
+      <SidebarContent>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton isActive tooltip="Dashboard">
+              <LayoutDashboard />
+              <span>Dashboard</span>
+            </SidebarMenuButton>
+            <SidebarMenuBadge>12</SidebarMenuBadge>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+            <SidebarMenuButton tooltip="Settings">
+              <Settings />
+              <span>Settings</span>
+            </SidebarMenuButton>
+            <SidebarMenuSub>
+              <SidebarMenuItem>
+                <SidebarMenuButton size="sm">Profile</SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton size="sm">Billing</SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenuSub>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarContent>
+    </Sidebar>
+    <div className="p-4">
+      <SidebarTrigger />
+    </div>
+  </SidebarProvider>
+</div>`,
+        },
       ]}
-      props={[]}
+      props={[
+        {
+          name: "Sidebar side",
+          type: '"left" | "right"',
+          default: '"left"',
+          description: "Edge of the page the sidebar is on.",
+        },
+        {
+          name: "Sidebar collapsible",
+          type: '"icon" | "offcanvas" | "none"',
+          default: '"icon"',
+          description: "Closed, it keeps a rail of icons, hides, or never closes.",
+        },
+        {
+          name: "Sidebar mobileTitle",
+          type: "string",
+          default: '"Navigation"',
+          description: "Title of the sheet on small screens, for screen readers.",
+        },
+      ]}
       propGroups={[
         {
           title: "SidebarProvider",
           props: [
+            {
+              name: "mobileBreakpoint",
+              type: "number",
+              description: "Below this width the sidebar opens in a sheet. Use 768 for md.",
+            },
+            {
+              name: "shortcut",
+              type: "string",
+              description: "Letter that toggles the sidebar with Ctrl or Cmd.",
+            },
+
             {
               name: "defaultOpen",
               type: "boolean",
@@ -229,6 +340,18 @@ export function SidebarDemo() {
         {
           title: "SidebarMenuButton",
           props: [
+            {
+              name: "size",
+              type: '"sm" | "default" | "lg"',
+              default: '"default"',
+              description: "Height of the item.",
+            },
+            {
+              name: "tooltip",
+              type: "string",
+              description: "Name shown on hover while collapsed to icons.",
+            },
+
             {
               name: "isActive",
               type: "boolean",

@@ -8,21 +8,32 @@ export interface HeatmapProps {
   rowLabels: readonly string[]
   columnLabels: readonly string[]
   values: readonly (readonly number[])[]
+  /** Lowest and highest value of the scale. */
+  min?: number
+  max?: number
+  /** Text for a value, in the label and tooltip of each cell. */
+  formatValue?: (value: number) => string
+  /** Runs when a cell is clicked, or on Enter or Space. */
+  onCellSelect?: (cell: { row: number; column: number; value: number }) => void
+  /** Shows the scale under the grid. */
+  showLegend?: boolean
+  size?: "sm" | "default" | "lg"
   className?: string
 }
+
+const CELL_SIZES = { sm: "size-6", default: "size-10", lg: "size-12" } as const
 
 function clampValue(value: number): number {
   return Math.min(1, Math.max(0, value))
 }
 
-function formatValue(value: number): string {
-  const clamped = clampValue(value)
-  return String(Number(clamped.toFixed(2)))
+function defaultFormat(value: number): string {
+  return String(Number(value.toFixed(2)))
 }
 
-function cellBackground(value: number): string {
-  const clamped = clampValue(value)
-  return `color-mix(in srgb, hsl(var(--primary)) ${Math.round(clamped * 100)}%, hsl(var(--muted)))`
+/** `share` is the place of a value on the scale, from 0 to 1. */
+function cellBackground(share: number): string {
+  return `color-mix(in srgb, hsl(var(--primary)) ${Math.round(share * 100)}%, hsl(var(--muted)))`
 }
 
 const focusRing =
@@ -33,6 +44,12 @@ export function Heatmap({
   rowLabels,
   columnLabels,
   values,
+  min = 0,
+  max = 1,
+  formatValue = defaultFormat,
+  onCellSelect,
+  showLegend = false,
+  size = "default",
   className,
 }: HeatmapProps) {
   const [active, setActive] = React.useState({ row: 0, col: 0 })
@@ -62,57 +79,30 @@ export function Heatmap({
     row: number,
     col: number,
   ) => {
-    if (event.key === "ArrowRight") {
-      event.preventDefault()
-      const nextCol = Math.min(col + 1, columnLabels.length - 1)
-      if (nextCol !== col) {
-        const next = { row, col: nextCol }
-        setActive(next)
-        focusCell(next.row, next.col)
-      }
-      return
+    const lastRow = rowLabels.length - 1
+    const lastCol = columnLabels.length - 1
+    const moves: Record<string, { row: number; col: number }> = {
+      ArrowRight: { row, col: Math.min(col + 1, lastCol) },
+      ArrowLeft: { row, col: Math.max(col - 1, 0) },
+      ArrowDown: { row: Math.min(row + 1, lastRow), col },
+      ArrowUp: { row: Math.max(row - 1, 0), col },
+      Home: { row: event.ctrlKey ? 0 : row, col: 0 },
+      End: { row: event.ctrlKey ? lastRow : row, col: lastCol },
     }
-
-    if (event.key === "ArrowLeft") {
-      event.preventDefault()
-      const nextCol = Math.max(col - 1, 0)
-      if (nextCol !== col) {
-        const next = { row, col: nextCol }
-        setActive(next)
-        focusCell(next.row, next.col)
-      }
-      return
-    }
-
-    if (event.key === "ArrowDown") {
-      event.preventDefault()
-      const nextRow = Math.min(row + 1, rowLabels.length - 1)
-      if (nextRow !== row) {
-        const next = { row: nextRow, col }
-        setActive(next)
-        focusCell(next.row, next.col)
-      }
-      return
-    }
-
-    if (event.key === "ArrowUp") {
-      event.preventDefault()
-      const nextRow = Math.max(row - 1, 0)
-      if (nextRow !== row) {
-        const next = { row: nextRow, col }
-        setActive(next)
-        focusCell(next.row, next.col)
-      }
-    }
+    const next = moves[event.key]
+    if (!next) return
+    event.preventDefault()
+    setActive(next)
+    focusCell(next.row, next.col)
   }
 
-  return (
+  const grid = (
     <div
       role="grid"
       aria-label={ariaLabel}
       className={cn(
         "border-border bg-background inline-grid gap-1 rounded-md border p-2",
-        className,
+        !showLegend && className,
       )}
       style={{ gridTemplateColumns: `auto repeat(${columnLabels.length}, auto)` }}
     >
@@ -138,7 +128,9 @@ export function Heatmap({
           </div>
           {columnLabels.map((column, colIndex) => {
             const value = values[rowIndex]?.[colIndex] ?? 0
-            const label = `${row}, ${column}, ${formatValue(value)}`
+            const shownValue = min === 0 && max === 1 ? clampValue(value) : value
+            const label = `${row}, ${column}, ${formatValue(shownValue)}`
+            const share = max === min ? 0 : clampValue((value - min) / (max - min))
             const isActive = tabStop.row === rowIndex && tabStop.col === colIndex
             return (
               <button
@@ -152,16 +144,42 @@ export function Heatmap({
                 type="button"
                 role="gridcell"
                 aria-label={label}
+                title={label}
                 tabIndex={isActive ? 0 : -1}
                 onFocus={() => setActive({ row: rowIndex, col: colIndex })}
+                {...(onCellSelect
+                  ? { onClick: () => onCellSelect({ row: rowIndex, column: colIndex, value }) }
+                  : {})}
                 onKeyDown={(event) => handleKeyDown(event, rowIndex, colIndex)}
-                style={{ background: cellBackground(value) }}
-                className={cn("border-border/50 size-10 rounded-sm border", focusRing)}
+                style={{ background: cellBackground(share) }}
+                className={cn(
+                  "border-border/50 rounded-sm border",
+                  CELL_SIZES[size],
+                  !onCellSelect && "cursor-default",
+                  focusRing,
+                )}
               />
             )
           })}
         </div>
       ))}
+    </div>
+  )
+  if (!showLegend) return grid
+  return (
+    <div className={cn("inline-flex flex-col items-end gap-2", className)}>
+      {grid}
+      <div className="text-muted-foreground flex items-center gap-1.5 text-xs">
+        <span>{formatValue(min)}</span>
+        <span
+          aria-hidden="true"
+          className="border-border/50 h-2.5 w-24 rounded-sm border"
+          style={{
+            background: `linear-gradient(to right, ${cellBackground(0)}, ${cellBackground(1)})`,
+          }}
+        />
+        <span>{formatValue(max)}</span>
+      </div>
     </div>
   )
 }

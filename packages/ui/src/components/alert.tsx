@@ -1,5 +1,6 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
+import { X } from "lucide-react"
 import { cn } from "@aetherstack/utils"
 
 const alertVariants = cva(
@@ -21,12 +22,36 @@ const alertVariants = cva(
   },
 )
 
-const Alert = React.forwardRef<
-  HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement> & VariantProps<typeof alertVariants>
->(({ className, variant, ...props }, ref) => (
-  <div ref={ref} role="alert" className={cn(alertVariants({ variant }), className)} {...props} />
-))
+export interface AlertProps
+  extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof alertVariants> {
+  /** Shows a close button and runs when it is pressed. You remove the alert. */
+  onDismiss?: () => void
+  /** Name of the close button for screen readers. */
+  dismissLabel?: string
+}
+
+const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
+  ({ className, variant, onDismiss, dismissLabel = "Dismiss", children, ...props }, ref) => (
+    <div
+      ref={ref}
+      role="alert"
+      className={cn(alertVariants({ variant }), onDismiss && "pr-12", className)}
+      {...props}
+    >
+      {children}
+      {onDismiss ? (
+        <button
+          type="button"
+          aria-label={dismissLabel}
+          onClick={onDismiss}
+          className="text-muted-foreground hover:bg-foreground/5 hover:text-foreground focus-visible:ring-ring absolute right-2 top-2 !translate-y-0 rounded-md p-2 !pl-2 transition-colors focus-visible:outline-none focus-visible:ring-2"
+        >
+          <X aria-hidden="true" className="size-4" />
+        </button>
+      ) : null}
+    </div>
+  ),
+)
 Alert.displayName = "Alert"
 
 const AlertTitle = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<HTMLHeadingElement>>(
@@ -52,4 +77,12 @@ const AlertDescription = React.forwardRef<
 ))
 AlertDescription.displayName = "AlertDescription"
 
-export { Alert, AlertTitle, AlertDescription, alertVariants }
+/** Row of buttons or links under the message. */
+const AlertActions = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ className, ...props }, ref) => (
+    <div ref={ref} className={cn("mt-3 flex flex-wrap items-center gap-2", className)} {...props} />
+  ),
+)
+AlertActions.displayName = "AlertActions"
+
+export { Alert, AlertTitle, AlertDescription, AlertActions, alertVariants }

@@ -4,22 +4,49 @@ import * as React from "react"
 import * as ScrollAreaPrimitive from "@radix-ui/react-scroll-area"
 import { cn } from "@aetherstack/utils"
 
+export interface ScrollAreaProps extends React.ComponentPropsWithoutRef<
+  typeof ScrollAreaPrimitive.Root
+> {
+  /** Directions that get a scrollbar. */
+  orientation?: "vertical" | "horizontal" | "both"
+  /** The element that scrolls, for reading or setting the position. */
+  viewportRef?: React.Ref<HTMLDivElement>
+  /**
+   * Props for the element that scrolls. Give it `tabIndex: 0` and an
+   * `aria-label` when nothing inside can take focus, so keyboards can scroll it.
+   */
+  viewportProps?: React.ComponentPropsWithoutRef<typeof ScrollAreaPrimitive.Viewport>
+}
+
 const ScrollArea = React.forwardRef<
   React.ElementRef<typeof ScrollAreaPrimitive.Root>,
-  React.ComponentPropsWithoutRef<typeof ScrollAreaPrimitive.Root>
->(({ className, children, ...props }, ref) => (
-  <ScrollAreaPrimitive.Root
-    ref={ref}
-    className={cn("relative overflow-hidden", className)}
-    {...props}
-  >
-    <ScrollAreaPrimitive.Viewport className="h-full w-full rounded-[inherit]">
-      {children}
-    </ScrollAreaPrimitive.Viewport>
-    <ScrollBar />
-    <ScrollAreaPrimitive.Corner />
-  </ScrollAreaPrimitive.Root>
-))
+  ScrollAreaProps
+>(
+  (
+    { className, children, orientation = "vertical", viewportRef, viewportProps, ...props },
+    ref,
+  ) => (
+    <ScrollAreaPrimitive.Root
+      ref={ref}
+      className={cn("relative overflow-hidden", className)}
+      {...props}
+    >
+      <ScrollAreaPrimitive.Viewport
+        {...viewportProps}
+        ref={viewportRef}
+        className={cn(
+          "focus-visible:ring-ring h-full w-full rounded-[inherit] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset",
+          viewportProps?.className,
+        )}
+      >
+        {children}
+      </ScrollAreaPrimitive.Viewport>
+      {orientation !== "horizontal" ? <ScrollBar /> : null}
+      {orientation !== "vertical" ? <ScrollBar orientation="horizontal" /> : null}
+      <ScrollAreaPrimitive.Corner />
+    </ScrollAreaPrimitive.Root>
+  ),
+)
 ScrollArea.displayName = "ScrollArea"
 
 const ScrollBar = React.forwardRef<
@@ -37,7 +64,7 @@ const ScrollBar = React.forwardRef<
     )}
     {...props}
   >
-    <ScrollAreaPrimitive.Thumb className="bg-border relative flex-1 rounded-full" />
+    <ScrollAreaPrimitive.Thumb className="bg-border hover:bg-input relative flex-1 rounded-full transition-colors" />
   </ScrollAreaPrimitive.Scrollbar>
 ))
 ScrollBar.displayName = "ScrollBar"

@@ -5,7 +5,8 @@
   "description": "Segmented row of buttons with shared border treatment.",
   "author": "aetherstack",
   "dependencies": [
-    "@aetherstack/utils"
+    "@aetherstack/utils",
+    "@radix-ui/react-slot"
   ],
   "files": [
     {

@@ -28,7 +28,7 @@ export default function FloatingDockPage() {
       props={[
         {
           name: "corner",
-          type: '"top-left" | "top-right" | "bottom-left" | "bottom-right"',
+          type: '"top-left" | "top-center" | "top-right" | "bottom-left" | "bottom-center" | "bottom-right"',
           default: "bottom-right",
           description: "Which corner to pin the dock.",
         },
