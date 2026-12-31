@@ -9,7 +9,7 @@
       "path": "packages/ui/src/components/timeline-scrubber.tsx",
       "type": "registry:ui",
       "target": "components/ui/timeline-scrubber.tsx",
-      "content": "\"use client\"\n\nexport interface TimelineScrubberProps {\n  label: string\n  min: number\n  max: number\n  step?: number\n  value: number\n  onValueChange: (value: number) => void\n  className?: string\n}\n\nexport function TimelineScrubber({\n  label,\n  min,\n  max,\n  step,\n  value,\n  onValueChange,\n  className,\n}: TimelineScrubberProps) {\n  const stepValue = step ?? 1\n\n  return (\n    <div {...(className !== undefined ? { className } : {})}>\n      <span className=\"text-muted-foreground text-sm\">{value}</span>\n      <input\n        type=\"range\"\n        role=\"slider\"\n        aria-label={label}\n        aria-valuemin={min}\n        aria-valuemax={max}\n        aria-valuenow={value}\n        min={min}\n        max={max}\n        step={stepValue}\n        value={value}\n        onChange={(event) => onValueChange(Number(event.target.value))}\n        className=\"w-full\"\n      />\n    </div>\n  )\n}\n"
+      "content": "\"use client\"\n\nimport { cn } from \"@aetherstack/utils\"\n\nexport interface TimelineScrubberProps {\n  label: string\n  min: number\n  max: number\n  step?: number\n  value: number\n  onValueChange: (value: number) => void\n  /** Runs once when the person lets go, for work that is slow to repeat. */\n  onValueCommit?: (value: number) => void\n  /** Turns the value into text, such as `1:05`. Screen readers use it too. */\n  formatValue?: (value: number) => string\n  /** Shows the end of the range on the right. */\n  showMax?: boolean\n  disabled?: boolean\n  className?: string\n}\n\nexport function TimelineScrubber({\n  label,\n  min,\n  max,\n  step,\n  value,\n  onValueChange,\n  onValueCommit,\n  formatValue = String,\n  showMax = false,\n  disabled = false,\n  className,\n}: TimelineScrubberProps) {\n  const stepValue = step ?? 1\n  const commit = (event: { currentTarget: HTMLInputElement }) =>\n    onValueCommit?.(Number(event.currentTarget.value))\n\n  return (\n    <div className={cn(disabled && \"opacity-50\", className)}>\n      <div className=\"text-muted-foreground flex items-center justify-between text-sm font-medium tabular-nums\">\n        <span>{formatValue(value)}</span>\n        {showMax ? <span>{formatValue(max)}</span> : null}\n      </div>\n      <input\n        type=\"range\"\n        role=\"slider\"\n        aria-label={label}\n        aria-valuemin={min}\n        aria-valuemax={max}\n        aria-valuenow={value}\n        aria-valuetext={formatValue(value)}\n        min={min}\n        max={max}\n        step={stepValue}\n        value={value}\n        disabled={disabled}\n        onChange={(event) => onValueChange(Number(event.target.value))}\n        onPointerUp={commit}\n        onKeyUp={commit}\n        className=\"accent-primary focus-visible:ring-ring h-6 w-full cursor-pointer rounded-md focus-visible:outline-none focus-visible:ring-2 disabled:cursor-not-allowed\"\n      />\n    </div>\n  )\n}\n"
     }
   ],
   "ai": {
@@ -20,5 +20,8 @@
     ],
     "composition": [],
     "slots": []
-  }
+  },
+  "dependencies": [
+    "@aetherstack/utils"
+  ]
 }

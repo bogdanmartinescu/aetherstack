@@ -64,7 +64,7 @@ function DefaultMessage({ msg }: { msg: Message }) {
           {msg.isStreaming ? (
             <span>
               {msg.content}
-              <span className="ml-0.5 inline-block h-4 w-0.5 animate-pulse bg-current align-middle" />
+              <span className="ml-0.5 inline-block h-4 w-0.5 animate-pulse bg-current align-middle motion-reduce:animate-none" />
             </span>
           ) : (
             msg.content
@@ -78,7 +78,7 @@ function DefaultMessage({ msg }: { msg: Message }) {
                 href={src.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-primary truncate text-xs underline underline-offset-2 hover:opacity-80"
+                className="text-primary truncate text-xs underline underline-offset-2 hover:no-underline"
               >
                 {src.title}
               </a>
@@ -99,11 +99,15 @@ function ConversationThread({
   const bottomRef = React.useRef<HTMLDivElement>(null)
 
   React.useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" })
+    bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" })
   }, [messages, isThinking])
 
   return (
-    <div className={cn("flex flex-col gap-4 overflow-y-auto py-4", className)}>
+    <div
+      role="log"
+      aria-label="Conversation"
+      className={cn("flex flex-col gap-4 overflow-y-auto py-4", className)}
+    >
       {messages.map((msg) =>
         renderMessage ? (
           <div key={msg.id}>{renderMessage(msg)}</div>
@@ -115,15 +119,15 @@ function ConversationThread({
         <div className="text-muted-foreground flex items-center gap-2 px-4 text-sm">
           <span className="flex items-center gap-1">
             <span
-              className="inline-block h-1.5 w-1.5 animate-bounce rounded-full bg-current"
+              className="inline-block h-1.5 w-1.5 animate-bounce rounded-full bg-current motion-reduce:animate-none"
               style={{ animationDelay: "0ms" }}
             />
             <span
-              className="inline-block h-1.5 w-1.5 animate-bounce rounded-full bg-current"
+              className="inline-block h-1.5 w-1.5 animate-bounce rounded-full bg-current motion-reduce:animate-none"
               style={{ animationDelay: "150ms" }}
             />
             <span
-              className="inline-block h-1.5 w-1.5 animate-bounce rounded-full bg-current"
+              className="inline-block h-1.5 w-1.5 animate-bounce rounded-full bg-current motion-reduce:animate-none"
               style={{ animationDelay: "300ms" }}
             />
           </span>

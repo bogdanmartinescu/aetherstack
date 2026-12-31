@@ -30,8 +30,37 @@ export default function PriorityBarsPage() {
 </div>`}
       cliInstall="npx @aetherstack/cli add priority-bars"
       manualInstallCode={PRIORITY_BARS_SOURCE}
-      examples={[]}
+      examples={[
+        {
+          title: "With text",
+          description: "",
+          preview: (
+            <div className="flex flex-wrap gap-4">
+              <PriorityBars priority="low" showLabel />
+              <PriorityBars priority="high" showLabel />
+              <PriorityBars priority="urgent" showLabel label="Fix today" />
+            </div>
+          ),
+          code: `<div className="flex flex-wrap gap-4">
+  <PriorityBars priority="low" showLabel />
+  <PriorityBars priority="high" showLabel />
+  <PriorityBars priority="urgent" showLabel label="Fix today" />
+</div>`,
+        },
+      ]}
       props={[
+        {
+          name: "label",
+          type: "string",
+          description: "Replaces the built-in name, for other languages.",
+        },
+        {
+          name: "showLabel",
+          type: "boolean",
+          default: "false",
+          description: "Shows the name as text next to the bars.",
+        },
+
         {
           name: "priority",
           type: '"none" | "low" | "medium" | "high" | "urgent"',

@@ -2,34 +2,7 @@
 
 import { Textarea, Label, Button } from "@aetherstack/ui"
 import { ComponentPage } from "@/components/component-page"
-
-const MANUAL_SOURCE = `import * as React from "react"
-import { cn } from "@/lib/utils"
-
-export interface TextareaProps
-  extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {}
-
-const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
-  ({ className, ...props }, ref) => {
-    return (
-      <textarea
-        className={cn(
-          "flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm",
-          "ring-offset-background",
-          "placeholder:text-muted-foreground",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-          "disabled:cursor-not-allowed disabled:opacity-50",
-          className,
-        )}
-        ref={ref}
-        {...props}
-      />
-    )
-  },
-)
-Textarea.displayName = "Textarea"
-
-export { Textarea }`
+import { TEXTAREA_SOURCE } from "@/lib/registry-source"
 
 export default function TextareaPage() {
   return (
@@ -60,7 +33,7 @@ export function TextareaDemo() {
   )
 }`}
       cliInstall={`npx @aetherstack/cli add textarea`}
-      manualInstallCode={MANUAL_SOURCE}
+      manualInstallCode={TEXTAREA_SOURCE}
       examples={[
         {
           title: "With label",
@@ -170,8 +143,42 @@ export function TextareaWithCount() {
   </div>
 </div>`,
         },
+        {
+          title: "Grows with its content",
+          description:
+            "Set a max-height class to limit it. Browsers without CSS field-sizing keep the fixed height and the resize handle.",
+          preview: (
+            <div className="w-full max-w-sm">
+              <Textarea
+                aria-label="Message"
+                autoResize
+                className="max-h-48"
+                placeholder="Write a few lines…"
+              />
+            </div>
+          ),
+          code: `<Textarea
+  aria-label="Message"
+  autoResize
+  className="max-h-48"
+  placeholder="Write a few lines…"
+/>`,
+        },
       ]}
       props={[
+        {
+          name: "autoResize",
+          type: "boolean",
+          default: "false",
+          description: "Grows the field with its content.",
+        },
+        {
+          name: "fieldSize",
+          type: '"sm" | "default" | "lg"',
+          default: '"default"',
+          description: "Padding and least height, matching Input.",
+        },
+
         {
           name: "rows",
           type: "number",

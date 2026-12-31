@@ -3,6 +3,49 @@
 import * as React from "react"
 import { cn } from "@aetherstack/utils"
 
+// ── Shared look ───────────────────────────────────────────────────────────────
+
+type NavVariant = "default" | "indicator" | "pill"
+type NavSize = "sm" | "default" | "lg"
+
+interface NavContextValue {
+  variant: NavVariant
+  size: NavSize
+  orientation: "vertical" | "horizontal"
+  linkComponent: React.ElementType
+}
+
+const NavContext = React.createContext<NavContextValue>({
+  variant: "default",
+  size: "default",
+  orientation: "vertical",
+  linkComponent: "a",
+})
+
+const NAV_SIZES: Record<NavSize, string> = {
+  sm: "gap-2 px-2.5 py-1.5 text-[13px]",
+  default: "gap-2.5 px-3 py-2 text-sm",
+  lg: "gap-3 px-3.5 py-2.5 text-base",
+}
+
+const NAV_VARIANTS: Record<NavVariant, { base: string; active: string; idle: string }> = {
+  default: {
+    base: "rounded-md",
+    active: "bg-accent text-accent-foreground font-medium",
+    idle: "text-muted-foreground hover:bg-muted hover:text-foreground",
+  },
+  indicator: {
+    base: "after:absolute after:bg-transparent",
+    active: "text-foreground after:bg-primary font-medium",
+    idle: "text-muted-foreground hover:text-foreground hover:after:bg-input",
+  },
+  pill: {
+    base: "rounded-full",
+    active: "bg-primary text-primary-foreground font-medium",
+    idle: "text-muted-foreground hover:bg-muted hover:text-foreground",
+  },
+}
+
 // ── NavItem ───────────────────────────────────────────────────────────────────
 
 export interface NavItemProps {
@@ -15,6 +58,8 @@ export interface NavItemProps {
   disabled?: boolean
   className?: string
   onClick?: React.MouseEventHandler<HTMLAnchorElement>
+  /** Opens in a new tab and says so to screen readers. */
+  external?: boolean
 }
 
 export function NavItem({
@@ -26,31 +71,53 @@ export function NavItem({
   disabled,
   className,
   onClick,
+  external = false,
 }: NavItemProps) {
+  const { variant, size, orientation, linkComponent: Link } = React.useContext(NavContext)
+  const look = NAV_VARIANTS[variant]
   return (
-    <a
+    <Link
       href={href}
-      onClick={onClick}
+      onClick={(event: React.MouseEvent<HTMLAnchorElement>) => {
+        // Enter still follows a link that cannot be clicked with the mouse.
+        if (disabled) event.preventDefault()
+        else onClick?.(event)
+      }}
+      {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
       aria-current={active ? "page" : undefined}
       aria-disabled={disabled}
       tabIndex={disabled ? -1 : undefined}
       className={cn(
-        "group flex items-center gap-2.5 rounded-md px-3 py-2 text-sm transition-colors",
-        active
-          ? "bg-accent text-accent-foreground font-medium"
-          : "text-muted-foreground hover:bg-muted hover:text-foreground",
+        "focus-visible:ring-ring group relative flex items-center transition-colors focus-visible:outline-none focus-visible:ring-2",
+        NAV_SIZES[size],
+        look.base,
+        variant === "indicator" &&
+          (orientation === "horizontal"
+            ? "after:inset-x-2 after:-bottom-px after:h-0.5"
+            : "after:inset-y-1 after:left-0 after:w-0.5"),
+        active ? look.active : look.idle,
         disabled && "pointer-events-none opacity-40",
         className,
       )}
     >
       {icon && <span className="flex h-4 w-4 shrink-0 items-center justify-center">{icon}</span>}
-      <span className="flex-1 truncate">{label}</span>
+      <span className="flex-1 truncate">
+        {label}
+        {external && <span className="sr-only"> (opens in a new tab)</span>}
+      </span>
       {badge !== undefined && (
-        <span className="bg-primary/10 text-primary ml-auto rounded-full px-2 py-0.5 text-xs font-medium">
+        <span
+          className={cn(
+            "ml-auto rounded-full px-2 py-0.5 text-xs font-medium tabular-nums",
+            variant === "pill" && active
+              ? "bg-primary-foreground text-primary"
+              : "bg-primary/10 text-primary",
+          )}
+        >
           {badge}
         </span>
       )}
-    </a>
+    </Link>
   )
 }
 
@@ -63,6 +130,8 @@ export interface NavGroupProps {
   /** Whether items are initially collapsed (requires collapsible=true) */
   defaultCollapsed?: boolean
   collapsible?: boolean
+  /** Beside the label, such as an "Add project" button. */
+  action?: React.ReactNode
 }
 
 export function NavGroup({
@@ -71,18 +140,39 @@ export function NavGroup({
   className,
   defaultCollapsed = false,
   collapsible = false,
+  action,
 }: NavGroupProps) {
   const [collapsed, setCollapsed] = React.useState(defaultCollapsed)
+  const { orientation } = React.useContext(NavContext)
+  const listId = React.useId()
+  const labelId = React.useId()
+
+  if (orientation === "horizontal") {
+    return (
+      <div
+        role="group"
+        aria-label={label}
+        className={cn("flex shrink-0 items-center gap-1", className)}
+      >
+        {children}
+      </div>
+    )
+  }
 
   return (
-    <div className={cn("space-y-0.5", className)}>
+    <div
+      {...(label ? { role: "group", "aria-labelledby": labelId } : {})}
+      className={cn("space-y-0.5", className)}
+    >
       {label && (
         <div className="flex items-center justify-between">
           {collapsible ? (
             <button
               type="button"
+              id={labelId}
+              aria-controls={listId}
               onClick={() => setCollapsed((v) => !v)}
-              className="text-muted-foreground hover:text-foreground flex w-full items-center justify-between px-3 py-1 text-xs font-semibold uppercase tracking-wider transition-colors"
+              className="text-muted-foreground hover:text-foreground focus-visible:ring-ring flex min-h-6 w-full items-center justify-between rounded px-3 py-1 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2"
               aria-expanded={!collapsed}
             >
               {label}
@@ -101,13 +191,16 @@ export function NavGroup({
               </svg>
             </button>
           ) : (
-            <p className="text-muted-foreground px-3 py-1 text-xs font-semibold uppercase tracking-wider">
+            <p id={labelId} className="text-muted-foreground px-3 py-1 text-xs font-semibold">
               {label}
             </p>
           )}
+          {action && <div className="shrink-0 pr-1">{action}</div>}
         </div>
       )}
-      {!collapsed && <div className="space-y-0.5">{children}</div>}
+      <div id={listId} className="space-y-0.5" hidden={collapsed}>
+        {!collapsed && children}
+      </div>
     </div>
   )
 }
@@ -116,13 +209,43 @@ export function NavGroup({
 
 export interface SidebarNavProps {
   children: React.ReactNode
+  /** `indicator` marks the current page with a line and `pill` fills it with the main color. */
+  variant?: NavVariant
+  size?: NavSize
+  /** `horizontal` lays the items out in a row that scrolls when it is too long. */
+  orientation?: "vertical" | "horizontal"
+  /** Your router's link, such as `Link` from `next/link`. */
+  linkComponent?: React.ElementType
+  /** Accessible name, needed when a page has more than one. */
+  label?: string
   className?: string
 }
 
-export function SidebarNav({ children, className }: SidebarNavProps) {
+export function SidebarNav({
+  children,
+  variant = "default",
+  size = "default",
+  orientation = "vertical",
+  linkComponent = "a",
+  label = "Sidebar navigation",
+  className,
+}: SidebarNavProps) {
+  const value = React.useMemo(
+    () => ({ variant, size, orientation, linkComponent }),
+    [variant, size, orientation, linkComponent],
+  )
   return (
-    <nav aria-label="Sidebar navigation" className={cn("space-y-4", className)}>
-      {children}
-    </nav>
+    <NavContext.Provider value={value}>
+      <nav
+        aria-label={label}
+        className={cn(
+          orientation === "horizontal" ? "flex items-center gap-1 overflow-x-auto" : "space-y-4",
+          orientation === "horizontal" && variant === "indicator" && "border-border border-b",
+          className,
+        )}
+      >
+        {children}
+      </nav>
+    </NavContext.Provider>
   )
 }

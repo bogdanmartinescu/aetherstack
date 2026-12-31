@@ -13,6 +13,7 @@ import {
   mkdirSync,
   mkdtempSync,
   readFileSync,
+  readdirSync,
   rmSync,
   writeFileSync,
 } from "node:fs"
@@ -39,6 +40,7 @@ interface FixtureVariant {
   label: string
   template: "next-app" | "vite-app"
   reactMajor: "18" | "19"
+  tailwindMajor: "3" | "4"
   /** Dependency ranges that replace the ones in the fixture's package.json. */
   versions: Record<string, string>
 }
@@ -58,27 +60,31 @@ const REACT_19 = {
 }
 const FIXTURE_VARIANTS: FixtureVariant[] = [
   {
-    label: "next14-react18",
+    label: "next14-react18-tailwind3",
     template: "next-app",
     reactMajor: "18",
+    tailwindMajor: "3",
     versions: { ...REACT_18, next: "^14.2.0" },
   },
   {
-    label: "next16-react19",
+    label: "next16-react19-tailwind4",
     template: "next-app",
     reactMajor: "19",
+    tailwindMajor: "4",
     versions: { ...REACT_19, next: "^16.0.0" },
   },
   {
-    label: "vite5-react18",
+    label: "vite5-react18-tailwind3",
     template: "vite-app",
     reactMajor: "18",
+    tailwindMajor: "3",
     versions: { ...REACT_18, vite: "^5.4.0", "@vitejs/plugin-react": "^4.3.0", vitest: "^3.2.0" },
   },
   {
-    label: "vite8-react19",
+    label: "vite8-react19-tailwind4",
     template: "vite-app",
     reactMajor: "19",
+    tailwindMajor: "4",
     versions: { ...REACT_19, vite: "^8.0.0", "@vitejs/plugin-react": "^6.0.0", vitest: "^5.0.0" },
   },
 ]
@@ -98,6 +104,7 @@ function run(command: string, args: string[], cwd: string, env?: NodeJS.ProcessE
 
 function buildPackages(): void {
   run("pnpm", ["--filter", "@aetherstack/utils", "build"], REPO_ROOT)
+  run("pnpm", ["--filter", "@aetherstack/icons", "build"], REPO_ROOT)
   run("pnpm", ["--filter", "@aetherstack/ui", "build"], REPO_ROOT)
   run("pnpm", ["--filter", "@aetherstack/patterns", "build"], REPO_ROOT)
   run("pnpm", ["--filter", "@aetherstack/blocks", "build"], REPO_ROOT)
@@ -165,6 +172,9 @@ function installFixture(
     if (!group) throw new Error(`${variant.label}: ${name} is not in the fixture's package.json`)
     group[name] = range
   }
+  if (variant.tailwindMajor === "4") {
+    useTailwind4(variant, dest, manifest.devDependencies)
+  }
   writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n")
 
   const tarballs = FIXTURE_PACKAGES.map((name) => {
@@ -189,6 +199,27 @@ function installFixture(
   return dest
 }
 
+/** Swap the fixture's Tailwind 3 setup for the CSS-only Tailwind 4 one. */
+function useTailwind4(
+  variant: FixtureVariant,
+  dest: string,
+  devDependencies: Record<string, string>,
+): void {
+  cpSync(join(FIXTURES_DIR, "tailwind-4", variant.template), dest, { recursive: true })
+  rmSync(join(dest, "tailwind.config.ts"))
+  delete devDependencies["autoprefixer"]
+  delete devDependencies["tailwindcss-animate"]
+  devDependencies["tailwindcss"] = "^4.1.0"
+
+  if (variant.template === "next-app") {
+    devDependencies["@tailwindcss/postcss"] = "^4.1.0"
+  } else {
+    rmSync(join(dest, "postcss.config.mjs"))
+    delete devDependencies["postcss"]
+    devDependencies["@tailwindcss/vite"] = "^4.1.0"
+  }
+}
+
 function verifyFixture(variant: FixtureVariant, dir: string): void {
   run("npm", ["run", "build"], dir, { NEXT_TELEMETRY_DISABLED: "1" })
 
@@ -197,7 +228,23 @@ function verifyFixture(variant: FixtureVariant, dir: string): void {
   } else {
     assertServerRendered(dir)
   }
+  assertStyled(variant, dir)
   log(`✓ ${variant.label}`)
+}
+
+/** Component classes only reach the CSS when Tailwind scans the packages. */
+function assertStyled(variant: FixtureVariant, dir: string): void {
+  const outDir = join(dir, variant.template === "vite-app" ? "dist" : ".next/static")
+  const css = readdirSync(outDir, { recursive: true, encoding: "utf-8" })
+    .filter((file) => file.endsWith(".css"))
+    .map((file) => readFileSync(join(outDir, file), "utf-8"))
+    .join("\n")
+
+  // One class each from the login block, switch and shell, then animation and theme output.
+  const expected = [".peer", "bg-input", ".min-h-screen", "@keyframes enter", "--sidebar-ring"]
+  for (const text of expected) {
+    if (!css.includes(text)) throw new Error(`${variant.label}: built CSS is missing "${text}"`)
+  }
 }
 
 /** The page is prerendered, so its HTML proves the server render succeeded. */
@@ -318,7 +365,7 @@ function cliAddSmoke(workRoot: string, artifacts: PackedArtifact[], registryUrl:
   const cliBin = join(project, "node_modules", "@aetherstack", "cli", "dist", "index.js")
   run(process.execPath, [cliBin, "add", "button", "--registry", registryUrl], project)
 
-  const installed = join(project, "src/components/ui/button.tsx")
+  const installed = join(project, "components/ui/button.tsx")
   if (!existsSync(installed)) {
     throw new Error(`CLI add button did not write ${installed}`)
   }

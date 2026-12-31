@@ -104,6 +104,7 @@ const data: User[] = [
         { name: "className", type: "string", description: "Additional classes on the wrapper." },
       ]}
       a11yNotes={[
+        "Sortable headers contain a button, so they work from the keyboard.",
         'Sortable column headers use aria-sort ("ascending" | "descending" | "none").',
         'The search input has aria-label="Search table" for screen readers.',
         'Pagination buttons have aria-label ("Previous page", "Next page") and are disabled when at limits.',

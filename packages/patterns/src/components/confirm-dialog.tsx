@@ -43,14 +43,22 @@ export function ConfirmDialog({
   children,
   className,
 }: ConfirmDialogProps) {
+  const [openState, setOpenState] = React.useState(false)
+  const isOpen = open ?? openState
+
+  const setOpen = (next: boolean) => {
+    if (open === undefined) setOpenState(next)
+    onOpenChange?.(next)
+  }
+
   const handleCancel = () => {
     onCancel?.()
-    onOpenChange?.(false)
+    setOpen(false)
   }
 
   const handleConfirm = async () => {
     await onConfirm()
-    onOpenChange?.(false)
+    setOpen(false)
   }
 
   const dialogContent = (
@@ -76,19 +84,18 @@ export function ConfirmDialog({
     </DialogContent>
   )
 
-  const controlledProps = {
-    ...(open !== undefined ? { open } : {}),
-    ...(onOpenChange !== undefined ? { onOpenChange } : {}),
-  }
-
   if (children) {
     return (
-      <Dialog {...controlledProps}>
+      <Dialog open={isOpen} onOpenChange={setOpen}>
         <DialogTrigger asChild>{children}</DialogTrigger>
         {dialogContent}
       </Dialog>
     )
   }
 
-  return <Dialog {...controlledProps}>{dialogContent}</Dialog>
+  return (
+    <Dialog open={isOpen} onOpenChange={setOpen}>
+      {dialogContent}
+    </Dialog>
+  )
 }

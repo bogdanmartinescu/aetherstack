@@ -36,6 +36,14 @@ export interface DataTableProps<T> {
 
 type SortDir = "asc" | "desc"
 
+const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" })
+
+function compareValues(a: unknown, b: unknown): number {
+  if (typeof a === "string" && typeof b === "string") return collator.compare(a, b)
+  if (a === b) return 0
+  return (a as number) < (b as number) ? -1 : 1
+}
+
 // ── DataTable ─────────────────────────────────────────────────────────────────
 
 export function DataTable<T extends Record<string, unknown>>({
@@ -71,15 +79,11 @@ export function DataTable<T extends Record<string, unknown>>({
     return [...filtered].sort((a, b) => {
       const av = a[sortKey]
       const bv = b[sortKey]
-      if (av === bv) return 0
-      const result =
-        av === null || av === undefined
-          ? 1
-          : bv === null || bv === undefined
-            ? -1
-            : av < bv
-              ? -1
-              : 1
+      const aEmpty = av === null || av === undefined
+      const bEmpty = bv === null || bv === undefined
+      // Rows without a value stay last in both directions.
+      if (aEmpty || bEmpty) return Number(aEmpty) - Number(bEmpty)
+      const result = compareValues(av, bv)
       return sortDir === "asc" ? result : -result
     })
   }, [filtered, sortKey, sortDir])
@@ -118,18 +122,14 @@ export function DataTable<T extends Record<string, unknown>>({
         </div>
       )}
 
-      <div className="border-border overflow-x-auto rounded-md border">
+      <div className="border-border bg-card overflow-x-auto rounded-lg border shadow-sm">
         <Table>
           <TableHeader>
             <TableRow>
               {columns.map((col) => (
                 <TableHead
                   key={String(col.key)}
-                  className={cn(
-                    col.sortable && "hover:bg-muted/50 cursor-pointer select-none",
-                    col.className,
-                  )}
-                  onClick={col.sortable ? () => handleSort(col.key) : undefined}
+                  className={col.className}
                   aria-sort={
                     sortKey === col.key
                       ? sortDir === "asc"
@@ -140,9 +140,13 @@ export function DataTable<T extends Record<string, unknown>>({
                         : undefined
                   }
                 >
-                  <span className="flex items-center gap-1.5">
-                    {col.header}
-                    {col.sortable && (
+                  {col.sortable ? (
+                    <button
+                      type="button"
+                      onClick={() => handleSort(col.key)}
+                      className="hover:text-foreground focus-visible:ring-ring -mx-1 inline-flex min-h-6 select-none items-center gap-1.5 rounded px-1 transition-colors focus-visible:outline-none focus-visible:ring-2"
+                    >
+                      {col.header}
                       <span className="text-muted-foreground" aria-hidden="true">
                         {sortKey === col.key ? (
                           sortDir === "asc" ? (
@@ -151,11 +155,13 @@ export function DataTable<T extends Record<string, unknown>>({
                             <ChevronDown className="h-3.5 w-3.5" />
                           )
                         ) : (
-                          <ChevronsUpDown className="h-3.5 w-3.5 opacity-50" />
+                          <ChevronsUpDown className="h-3.5 w-3.5" />
                         )}
                       </span>
-                    )}
-                  </span>
+                    </button>
+                  ) : (
+                    col.header
+                  )}
                 </TableHead>
               ))}
             </TableRow>
@@ -196,7 +202,7 @@ export function DataTable<T extends Record<string, unknown>>({
             <Button
               variant="outline"
               size="sm"
-              onClick={() => setPage((p) => Math.max(0, p - 1))}
+              onClick={() => setPage(Math.max(0, safePage - 1))}
               disabled={safePage === 0}
               aria-label="Previous page"
             >
@@ -205,7 +211,7 @@ export function DataTable<T extends Record<string, unknown>>({
             <Button
               variant="outline"
               size="sm"
-              onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
+              onClick={() => setPage(Math.min(totalPages - 1, safePage + 1))}
               disabled={safePage === totalPages - 1}
               aria-label="Next page"
             >

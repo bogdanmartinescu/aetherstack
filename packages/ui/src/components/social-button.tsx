@@ -18,11 +18,15 @@ export interface SocialButtonProps {
   verb?: "Sign in" | "Sign up" | "Continue"
   variant?: "outline" | "brand" | "icon"
   loading?: boolean
+  disabled?: boolean
+  /** The provider's logo, in place of its first letter. */
+  icon?: React.ReactNode
   onClick?: React.MouseEventHandler<HTMLButtonElement>
   className?: string
 }
 
-function SocialGlyph({ provider }: { provider: SocialProvider }) {
+function SocialGlyph({ provider, icon }: { provider: SocialProvider; icon?: React.ReactNode }) {
+  if (icon) return <span aria-hidden="true">{icon}</span>
   return (
     <span
       aria-hidden="true"
@@ -40,6 +44,8 @@ export function SocialButton({
   verb = "Sign in",
   variant = "outline",
   loading,
+  disabled,
+  icon,
   onClick,
   className,
 }: SocialButtonProps) {
@@ -50,7 +56,7 @@ export function SocialButton({
   const clickProps = onClick ? { onClick } : {}
   const sizeProps = isIcon ? { size: "icon" as const } : {}
   const loadingProps = loading !== undefined ? { loading } : {}
-  const classProps = className !== undefined ? { className } : {}
+  const disabledProps = disabled !== undefined ? { disabled } : {}
   const labelProps = isIcon ? { "aria-label": accessibleName } : {}
 
   return (
@@ -60,11 +66,16 @@ export function SocialButton({
       data-provider={provider}
       {...sizeProps}
       {...loadingProps}
-      {...classProps}
+      {...disabledProps}
+      className={cn(
+        variant === "brand" &&
+          "border-foreground bg-foreground text-background [&:not(:disabled)]:hover:bg-foreground/90 [&:not(:disabled)]:hover:text-background",
+        className,
+      )}
       {...labelProps}
       {...clickProps}
     >
-      <SocialGlyph provider={provider} />
+      {loading ? null : <SocialGlyph provider={provider} icon={icon} />}
       {!isIcon ? accessibleName : null}
     </Button>
   )

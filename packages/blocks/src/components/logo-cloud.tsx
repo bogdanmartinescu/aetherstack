@@ -29,14 +29,14 @@ export function LogoCloud({ headline, logos, grayscale = true, className }: Logo
               alt={logo.name}
               className={cn(
                 "h-8 w-auto object-contain transition-all",
-                grayscale && "opacity-60 grayscale hover:opacity-100 hover:grayscale-0",
+                grayscale && "opacity-80 grayscale hover:opacity-100 hover:grayscale-0",
               )}
             />
           ) : logo.icon ? (
             <span
               className={cn(
                 "text-muted-foreground flex items-center gap-2 text-sm font-semibold transition-all",
-                grayscale && "opacity-60 hover:opacity-100",
+                grayscale && "hover:text-foreground",
               )}
             >
               {logo.icon}
@@ -46,7 +46,7 @@ export function LogoCloud({ headline, logos, grayscale = true, className }: Logo
             <span
               className={cn(
                 "text-muted-foreground text-sm font-semibold transition-all",
-                grayscale && "opacity-60 hover:opacity-100",
+                grayscale && "hover:text-foreground",
               )}
             >
               {logo.name}

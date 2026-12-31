@@ -53,7 +53,7 @@ function ReasoningBlock({
     <Collapsible open={open} onOpenChange={handleOpenChange}>
       <div
         data-streaming={isStreaming || undefined}
-        className={cn("border-border bg-card rounded-lg border", className)}
+        className={cn("border-border bg-card rounded-lg border shadow-sm", className)}
       >
         <CollapsibleTrigger asChild>
           <button

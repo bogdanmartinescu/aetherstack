@@ -25,7 +25,7 @@ export function ColorSwatch({ color, selected, onClick, className }: ColorSwatch
         "focus-visible:ring-ring h-7 w-7 cursor-pointer rounded-md border-2 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1",
         selected
           ? "border-primary ring-primary ring-2 ring-offset-1"
-          : "border-border hover:scale-110",
+          : "border-input motion-safe:hover:scale-110",
         className,
       )}
       style={{ backgroundColor: color }}
@@ -45,6 +45,11 @@ export interface ColorPickerProps {
 function normalizeHex(raw: string): string {
   const v = raw.startsWith("#") ? raw : `#${raw}`
   return v
+}
+
+/** The browser's color input only takes the six digit form. */
+function toSixDigits(hex: string): string {
+  return hex.length === 4 ? hex.replace(/[0-9a-f]/gi, "$&$&") : hex
 }
 
 function isValidHex(value: string): boolean {
@@ -83,30 +88,30 @@ export function ColorPicker({ value, onChange, presets, className }: ColorPicker
     }
   }
 
+  const typed = normalizeHex(inputText)
+  const shown = isValidHex(typed) ? typed : value
+
   return (
     <div className={cn("flex flex-col gap-3", className)}>
       {/* Preview + native color input trigger */}
-      <div className="flex items-center gap-3">
+      <div className="relative flex items-center gap-3">
         <button
           type="button"
           onClick={() => nativeInputRef.current?.click()}
-          className="border-border focus-visible:ring-ring hover:border-primary/50 relative h-9 w-9 cursor-pointer rounded-md border-2 shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1"
-          style={{
-            backgroundColor: isValidHex(normalizeHex(inputText)) ? normalizeHex(inputText) : value,
-          }}
+          className="border-input focus-visible:ring-ring hover:border-primary relative h-9 w-9 cursor-pointer rounded-md border-2 shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1"
+          style={{ backgroundColor: shown }}
           title="Open color picker"
           aria-label="Open native color picker"
-        >
-          <input
-            ref={nativeInputRef}
-            type="color"
-            value={isValidHex(normalizeHex(inputText)) ? normalizeHex(inputText) : value}
-            onChange={handleNativeChange}
-            className="sr-only"
-            tabIndex={-1}
-            aria-hidden="true"
-          />
-        </button>
+        />
+        <input
+          ref={nativeInputRef}
+          type="color"
+          value={toSixDigits(shown)}
+          onChange={handleNativeChange}
+          className="sr-only bottom-0 left-0"
+          tabIndex={-1}
+          aria-hidden="true"
+        />
 
         <Input
           value={inputText}
@@ -126,7 +131,7 @@ export function ColorPicker({ value, onChange, presets, className }: ColorPicker
             <ColorSwatch
               key={preset}
               color={preset}
-              selected={normalizeHex(inputText).toLowerCase() === preset.toLowerCase()}
+              selected={toSixDigits(typed).toLowerCase() === toSixDigits(preset).toLowerCase()}
               onClick={() => {
                 setInputText(preset)
                 onChange(preset)

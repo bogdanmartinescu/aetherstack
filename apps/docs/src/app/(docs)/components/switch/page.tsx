@@ -1,39 +1,9 @@
 "use client"
 
+import { Switch, Label } from "@aetherstack/ui"
 import { ComponentPage } from "@/components/component-page"
+import { SWITCH_SOURCE } from "@/lib/registry-source"
 import { SwitchPreview } from "@/components/previews/interactive-previews"
-
-const MANUAL_SOURCE = `import * as React from "react"
-import * as SwitchPrimitive from "@radix-ui/react-switch"
-import { cn } from "@/lib/utils"
-
-const Switch = React.forwardRef<
-  React.ElementRef<typeof SwitchPrimitive.Root>,
-  React.ComponentPropsWithoutRef<typeof SwitchPrimitive.Root>
->(({ className, ...props }, ref) => (
-  <SwitchPrimitive.Root
-    className={cn(
-      "peer inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent",
-      "transition-colors",
-      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-      "disabled:cursor-not-allowed disabled:opacity-50",
-      "data-[state=checked]:bg-primary data-[state=unchecked]:bg-input",
-      className,
-    )}
-    {...props}
-    ref={ref}
-  >
-    <SwitchPrimitive.Thumb
-      className={cn(
-        "pointer-events-none block h-5 w-5 rounded-full bg-background shadow-lg ring-0 transition-transform",
-        "data-[state=checked]:translate-x-5 data-[state=unchecked]:translate-x-0",
-      )}
-    />
-  </SwitchPrimitive.Root>
-))
-Switch.displayName = SwitchPrimitive.Root.displayName
-
-export { Switch }`
 
 export default function SwitchPage() {
   return (
@@ -64,7 +34,7 @@ export function SwitchDemo() {
   )
 }`}
       cliInstall={`npx @aetherstack/cli add switch`}
-      manualInstallCode={MANUAL_SOURCE}
+      manualInstallCode={SWITCH_SOURCE}
       manualSteps={[
         {
           title: "Install dependencies",
@@ -81,14 +51,14 @@ export function SwitchDemo() {
               {["Email notifications", "Push notifications", "Marketing emails"].map((s) => (
                 <div key={s} className="flex items-center justify-between">
                   <div>
-                    <p className="text-foreground text-sm font-medium">{s}</p>
+                    <Label htmlFor={s}>{s}</Label>
                     <p className="text-muted-foreground text-xs">
                       {s === "Marketing emails"
                         ? "We respect your inbox."
                         : "Delivered to your inbox."}
                     </p>
                   </div>
-                  <SwitchPreview />
+                  <Switch id={s} defaultChecked={s === "Email notifications"} />
                 </div>
               ))}
             </div>
@@ -112,17 +82,38 @@ export function SwitchDemo() {
           title: "Disabled",
           preview: (
             <div className="flex items-center space-x-2">
-              <div className="bg-input inline-flex h-6 w-11 cursor-not-allowed items-center rounded-full opacity-50">
-                <div className="bg-background ml-0.5 h-5 w-5 translate-x-0 rounded-full shadow-lg" />
-              </div>
-              <span className="text-muted-foreground text-sm opacity-50">Disabled</span>
+              <Switch id="switch-disabled" disabled />
+              <Label htmlFor="switch-disabled">Disabled</Label>
             </div>
           ),
           code: `<Switch id="disabled" disabled />
-<Label htmlFor="disabled" className="opacity-50">Disabled</Label>`,
+<Label htmlFor="disabled" >Disabled</Label>`,
+        },
+        {
+          title: "Sizes",
+          description: "Use small switches in dense tables and settings lists.",
+          preview: (
+            <div className="flex items-center gap-4">
+              <Switch size="sm" aria-label="Small" defaultChecked />
+              <Switch aria-label="Default" defaultChecked />
+              <Switch size="lg" aria-label="Large" defaultChecked />
+            </div>
+          ),
+          code: `<div className="flex items-center gap-4">
+  <Switch size="sm" aria-label="Small" defaultChecked />
+  <Switch aria-label="Default" defaultChecked />
+  <Switch size="lg" aria-label="Large" defaultChecked />
+</div>`,
         },
       ]}
       props={[
+        {
+          name: "size",
+          type: '"sm" | "default" | "lg"',
+          default: '"default"',
+          description: "20, 24 or 28px tall.",
+        },
+
         {
           name: "checked",
           type: "boolean",

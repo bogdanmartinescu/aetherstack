@@ -7,6 +7,7 @@ const config = {
     "@aetherstack/ui",
     "@aetherstack/patterns",
     "@aetherstack/blocks",
+    "@aetherstack/themes",
     "@aetherstack/tokens",
     "@aetherstack/utils",
     "@aetherstack/icons",

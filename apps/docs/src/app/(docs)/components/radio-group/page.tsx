@@ -1,44 +1,9 @@
 "use client"
 
+import { RadioGroup, RadioGroupItem, Label } from "@aetherstack/ui"
 import { ComponentPage } from "@/components/component-page"
+import { RADIO_GROUP_SOURCE } from "@/lib/registry-source"
 import { RadioGroupPreview } from "@/components/previews/interactive-previews"
-
-const MANUAL_SOURCE = `import * as React from "react"
-import * as RadioGroupPrimitive from "@radix-ui/react-radio-group"
-import { Circle } from "lucide-react"
-import { cn } from "@/lib/utils"
-
-const RadioGroup = React.forwardRef<
-  React.ElementRef<typeof RadioGroupPrimitive.Root>,
-  React.ComponentPropsWithoutRef<typeof RadioGroupPrimitive.Root>
->(({ className, ...props }, ref) => (
-  <RadioGroupPrimitive.Root className={cn("grid gap-2", className)} {...props} ref={ref} />
-))
-RadioGroup.displayName = RadioGroupPrimitive.Root.displayName
-
-const RadioGroupItem = React.forwardRef<
-  React.ElementRef<typeof RadioGroupPrimitive.Item>,
-  React.ComponentPropsWithoutRef<typeof RadioGroupPrimitive.Item>
->(({ className, ...props }, ref) => (
-  <RadioGroupPrimitive.Item
-    ref={ref}
-    className={cn(
-      "aspect-square h-4 w-4 rounded-full border border-primary text-primary",
-      "ring-offset-background",
-      "focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-      "disabled:cursor-not-allowed disabled:opacity-50",
-      className,
-    )}
-    {...props}
-  >
-    <RadioGroupPrimitive.Indicator className="flex items-center justify-center">
-      <Circle className="h-2.5 w-2.5 fill-current text-current" />
-    </RadioGroupPrimitive.Indicator>
-  </RadioGroupPrimitive.Item>
-))
-RadioGroupItem.displayName = RadioGroupPrimitive.Item.displayName
-
-export { RadioGroup, RadioGroupItem }`
 
 export default function RadioGroupPage() {
   return (
@@ -76,7 +41,7 @@ export function RadioGroupDemo() {
   )
 }`}
       cliInstall={`npx @aetherstack/cli add radio-group`}
-      manualInstallCode={MANUAL_SOURCE}
+      manualInstallCode={RADIO_GROUP_SOURCE}
       manualSteps={[
         {
           title: "Install dependencies",
@@ -118,17 +83,17 @@ export function ControlledRadioGroup() {
           preview: (
             <fieldset>
               <legend className="text-foreground mb-3 text-sm font-medium">Plan</legend>
-              <div className="flex gap-4">
+              <RadioGroup orientation="horizontal" defaultValue="Pro" aria-label="Plan">
                 {["Starter", "Pro", "Enterprise"].map((p) => (
                   <div key={p} className="flex items-center space-x-2">
-                    <div className="border-primary h-4 w-4 rounded-full border" />
-                    <span className="text-foreground text-sm">{p}</span>
+                    <RadioGroupItem value={p} id={`row-${p}`} />
+                    <Label htmlFor={`row-${p}`}>{p}</Label>
                   </div>
                 ))}
-              </div>
+              </RadioGroup>
             </fieldset>
           ),
-          code: `<RadioGroup className="flex gap-4" defaultValue="pro">
+          code: `<RadioGroup orientation="horizontal" defaultValue="pro">
   {["Starter", "Pro", "Enterprise"].map((plan) => (
     <div key={plan} className="flex items-center space-x-2">
       <RadioGroupItem value={plan.toLowerCase()} id={plan} />
@@ -203,6 +168,13 @@ export function CardRadioGroup() {
         {
           title: "RadioGroup",
           props: [
+            {
+              name: "orientation",
+              type: '"horizontal" | "vertical"',
+              description:
+                "Lays the options out in a row or a column, and sets which arrow keys move between them.",
+            },
+
             { name: "value", type: "string", description: "Controlled selected value." },
             {
               name: "defaultValue",
@@ -238,6 +210,13 @@ export function CardRadioGroup() {
         {
           title: "RadioGroupItem",
           props: [
+            {
+              name: "size",
+              type: '"sm" | "default" | "lg"',
+              default: '"default"',
+              description: "14, 16 or 20px wide.",
+            },
+
             {
               name: "value",
               type: "string",

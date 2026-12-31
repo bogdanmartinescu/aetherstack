@@ -55,6 +55,9 @@ function AISettings({
   onSystemPromptChange,
   className,
 }: AISettingsProps) {
+  const apiKeyId = React.useId()
+  const modelId = React.useId()
+  const systemPromptId = React.useId()
   const [showKey, setShowKey] = React.useState(false)
 
   return (
@@ -65,9 +68,11 @@ function AISettings({
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
           <div className="flex flex-col gap-2">
-            <Label>API Key</Label>
+            <Label htmlFor={apiKeyId}>API Key</Label>
             <div className="relative">
               <Input
+                id={apiKeyId}
+                autoComplete="off"
                 type={showKey ? "text" : "password"}
                 value={apiKey}
                 onChange={(e) => onApiKeyChange?.(e.target.value)}
@@ -77,7 +82,7 @@ function AISettings({
               <button
                 type="button"
                 onClick={() => setShowKey((s) => !s)}
-                className="text-muted-foreground hover:text-foreground absolute right-3 top-1/2 -translate-y-1/2 transition-colors"
+                className="text-muted-foreground hover:text-foreground focus-visible:ring-ring absolute right-2 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded transition-colors focus-visible:outline-none focus-visible:ring-2"
                 aria-label={showKey ? "Hide API key" : "Show API key"}
               >
                 {showKey ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -87,12 +92,12 @@ function AISettings({
 
           {models.length > 0 && (
             <div className="flex flex-col gap-2">
-              <Label>Model</Label>
+              <Label htmlFor={modelId}>Model</Label>
               <Select
                 {...(model !== undefined ? { value: model } : {})}
                 {...(onModelChange !== undefined ? { onValueChange: onModelChange } : {})}
               >
-                <SelectTrigger>
+                <SelectTrigger id={modelId}>
                   <SelectValue placeholder="Select a model" />
                 </SelectTrigger>
                 <SelectContent>
@@ -121,6 +126,7 @@ function AISettings({
               </span>
             </div>
             <Slider
+              aria-label="Temperature"
               min={0}
               max={2}
               step={0.01}
@@ -140,6 +146,7 @@ function AISettings({
               <span className="text-muted-foreground font-mono text-sm">{maxTokens}</span>
             </div>
             <Slider
+              aria-label="Max tokens"
               min={256}
               max={8192}
               step={256}
@@ -152,10 +159,13 @@ function AISettings({
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">System Prompt</CardTitle>
+          <CardTitle id={systemPromptId} className="text-base">
+            System Prompt
+          </CardTitle>
         </CardHeader>
         <CardContent>
           <Textarea
+            aria-labelledby={systemPromptId}
             value={systemPrompt}
             onChange={(e) => onSystemPromptChange?.(e.target.value)}
             placeholder="You are a helpful assistant…"

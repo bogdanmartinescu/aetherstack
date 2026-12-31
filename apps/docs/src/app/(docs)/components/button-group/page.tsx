@@ -1,42 +1,6 @@
-import { ButtonGroup, Button } from "@aetherstack/ui"
+import { ButtonGroup, Button, ButtonGroupText, ButtonGroupSeparator } from "@aetherstack/ui"
 import { ComponentPage } from "@/components/component-page"
-
-const MANUAL_SOURCE = `import * as React from "react"
-import { cn } from "@/lib/utils"
-
-export interface ButtonGroupProps extends React.HTMLAttributes<HTMLDivElement> {
-  orientation?: "horizontal" | "vertical"
-}
-
-const ButtonGroup = React.forwardRef<HTMLDivElement, ButtonGroupProps>(
-  ({ className, orientation = "horizontal", ...props }, ref) => (
-    <div
-      ref={ref}
-      role="group"
-      className={cn(
-        "inline-flex",
-        orientation === "horizontal"
-          ? [
-              "flex-row",
-              "[&>*:not(:first-child)]:rounded-l-none",
-              "[&>*:not(:last-child)]:rounded-r-none",
-              "[&>*:not(:first-child)]:border-l-0",
-            ]
-          : [
-              "flex-col",
-              "[&>*:not(:first-child)]:rounded-t-none",
-              "[&>*:not(:last-child)]:rounded-b-none",
-              "[&>*:not(:first-child)]:border-t-0",
-            ],
-        className,
-      )}
-      {...props}
-    />
-  ),
-)
-ButtonGroup.displayName = "ButtonGroup"
-
-export { ButtonGroup }`
+import { BUTTON_GROUP_SOURCE } from "@/lib/registry-source"
 
 export default function ButtonGroupPage() {
   return (
@@ -67,7 +31,7 @@ export function ButtonGroupDemo() {
   )
 }`}
       cliInstall={`npx @aetherstack/cli add button-group`}
-      manualInstallCode={MANUAL_SOURCE}
+      manualInstallCode={BUTTON_GROUP_SOURCE}
       examples={[
         {
           title: "Horizontal (default)",
@@ -114,6 +78,37 @@ export function ButtonGroupDemo() {
   <Button variant="default">Save</Button>
   <Button variant="outline">Cancel</Button>
 </ButtonGroup>`,
+        },
+        {
+          title: "With text and a separator",
+          description:
+            "ButtonGroupText joins static text to the buttons. ButtonGroupSeparator draws a line between filled buttons.",
+          preview: (
+            <div className="flex flex-wrap gap-4">
+              <ButtonGroup aria-label="Pages">
+                <Button variant="outline">Previous</Button>
+                <ButtonGroupText>2 of 8</ButtonGroupText>
+                <Button variant="outline">Next</Button>
+              </ButtonGroup>
+              <ButtonGroup aria-label="Publish">
+                <Button>Publish</Button>
+                <ButtonGroupSeparator className="bg-primary-foreground/30" />
+                <Button>Schedule</Button>
+              </ButtonGroup>
+            </div>
+          ),
+          code: `<div className="flex flex-wrap gap-4">
+  <ButtonGroup aria-label="Pages">
+    <Button variant="outline">Previous</Button>
+    <ButtonGroupText>2 of 8</ButtonGroupText>
+    <Button variant="outline">Next</Button>
+  </ButtonGroup>
+  <ButtonGroup aria-label="Publish">
+    <Button>Publish</Button>
+    <ButtonGroupSeparator className="bg-primary-foreground/30" />
+    <Button>Schedule</Button>
+  </ButtonGroup>
+</div>`,
         },
       ]}
       props={[

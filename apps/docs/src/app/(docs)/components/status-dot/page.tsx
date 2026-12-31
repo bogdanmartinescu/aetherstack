@@ -14,8 +14,38 @@ export default function StatusDotPage() {
       previewCode={`import { StatusDot } from "@/components/ui/status-dot"\n\n<StatusDot status="busy" />`}
       cliInstall="npx @aetherstack/cli add status-dot"
       manualInstallCode={STATUS_DOT_SOURCE}
-      examples={[]}
+      examples={[
+        {
+          title: "With text",
+          description: "",
+          preview: (
+            <div className="flex flex-wrap gap-4">
+              <StatusDot status="busy" showLabel />
+              <StatusDot status="finished" showLabel label="Deployed" />
+              <StatusDot status="failed" showLabel size="lg" />
+            </div>
+          ),
+          code: `<div className="flex flex-wrap gap-4">
+  <StatusDot status="busy" showLabel />
+  <StatusDot status="finished" showLabel label="Deployed" />
+  <StatusDot status="failed" showLabel size="lg" />
+</div>`,
+        },
+      ]}
       props={[
+        {
+          name: "size",
+          type: '"sm" | "default" | "lg"',
+          default: '"default"',
+          description: "Size of the dot.",
+        },
+        {
+          name: "showLabel",
+          type: "boolean",
+          default: "false",
+          description: "Shows the label as text next to the dot.",
+        },
+
         {
           name: "status",
           type: '"idle" | "busy" | "blocked" | "failed" | "finished"',

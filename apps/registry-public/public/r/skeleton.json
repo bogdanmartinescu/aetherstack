@@ -12,7 +12,7 @@
       "path": "packages/ui/src/components/skeleton.tsx",
       "type": "registry:ui",
       "target": "components/ui/skeleton.tsx",
-      "content": "import * as React from \"react\"\nimport { cn } from \"@aetherstack/utils\"\n\nfunction Skeleton({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {\n  return <div className={cn(\"bg-muted animate-pulse rounded-md\", className)} {...props} />\n}\n\nexport { Skeleton }\n"
+      "content": "import * as React from \"react\"\nimport { cn } from \"@aetherstack/utils\"\n\nexport interface SkeletonProps extends React.HTMLAttributes<HTMLDivElement> {\n  /** `circle` suits avatars. Set the size with `className`. */\n  shape?: \"default\" | \"circle\"\n}\n\nfunction Skeleton({ className, shape = \"default\", ...props }: SkeletonProps) {\n  return (\n    <div\n      className={cn(\n        \"bg-muted animate-pulse motion-reduce:animate-none\",\n        shape === \"circle\" ? \"rounded-full\" : \"rounded-md\",\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\nexport interface SkeletonTextProps extends React.HTMLAttributes<HTMLDivElement> {\n  lines?: number\n}\n\n/** Lines that stand in for a paragraph. The last one is shorter. */\nfunction SkeletonText({ className, lines = 3, ...props }: SkeletonTextProps) {\n  return (\n    <div className={cn(\"space-y-2.5\", className)} {...props}>\n      {Array.from({ length: lines }, (_, index) => (\n        <Skeleton\n          key={index}\n          className={cn(\"h-3.5\", lines > 1 && index === lines - 1 ? \"w-3/5\" : \"w-full\")}\n        />\n      ))}\n    </div>\n  )\n}\n\nexport { Skeleton, SkeletonText }\n"
     }
   ],
   "ai": {

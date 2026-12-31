@@ -1,5 +1,14 @@
 "use client"
 
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  Button,
+} from "@aetherstack/ui"
 import { ComponentPage } from "@/components/component-page"
 import { DIALOG_SOURCE } from "@/lib/registry-source"
 import { DialogPreview } from "@/components/previews/interactive-previews"
@@ -160,6 +169,46 @@ export function ControlledDialog() {
   )
 }`,
         },
+        {
+          title: "Long content",
+          description: "A dialog never grows past the screen. What does not fit scrolls.",
+          preview: (
+            <div className="w-full max-w-sm">
+              <Dialog>
+                <DialogTrigger asChild>
+                  <Button variant="outline">Read the terms</Button>
+                </DialogTrigger>
+                <DialogContent size="lg">
+                  <DialogHeader>
+                    <DialogTitle>Terms of service</DialogTitle>
+                    <DialogDescription>Last updated in January 2026.</DialogDescription>
+                  </DialogHeader>
+                  {Array.from({ length: 24 }, (_, index) => (
+                    <p key={index} className="text-sm leading-relaxed">
+                      {index + 1}. You keep the rights to everything you make with the product.
+                    </p>
+                  ))}
+                </DialogContent>
+              </Dialog>
+            </div>
+          ),
+          code: `<Dialog>
+  <DialogTrigger asChild>
+    <Button variant="outline">Read the terms</Button>
+  </DialogTrigger>
+  <DialogContent size="lg">
+    <DialogHeader>
+      <DialogTitle>Terms of service</DialogTitle>
+      <DialogDescription>Last updated in January 2026.</DialogDescription>
+    </DialogHeader>
+    {Array.from({ length: 24 }, (_, index) => (
+      <p key={index} className="text-sm leading-relaxed">
+        {index + 1}. You keep the rights to everything you make with the product.
+      </p>
+    ))}
+  </DialogContent>
+</Dialog>`,
+        },
       ]}
       props={[]}
       propGroups={[
@@ -189,6 +238,25 @@ export function ControlledDialog() {
         {
           title: "DialogContent",
           props: [
+            {
+              name: "size",
+              type: '"sm" | "default" | "lg" | "xl" | "full"',
+              default: '"default"',
+              description: "Greatest width: 384, 512, 672 or 896px, or the whole screen.",
+            },
+            {
+              name: "showCloseButton",
+              type: "boolean",
+              default: "true",
+              description: "Hides the X when false. Give people another way to close it.",
+            },
+            {
+              name: "closeLabel",
+              type: "string",
+              default: '"Close"',
+              description: "Name of the X for screen readers.",
+            },
+
             {
               name: "className",
               type: "string",

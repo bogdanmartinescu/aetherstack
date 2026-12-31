@@ -7,7 +7,7 @@ import Link from "next/link"
 function Check({ muted = false }: { muted?: boolean }) {
   return (
     <svg
-      className={`mt-0.5 h-4 w-4 shrink-0 ${muted ? "text-muted-foreground/40" : "text-primary"}`}
+      className={`mt-0.5 h-4 w-4 shrink-0 ${muted ? "text-muted-foreground" : "text-primary"}`}
       viewBox="0 0 16 16"
       fill="none"
       aria-hidden="true"
@@ -26,7 +26,7 @@ function Check({ muted = false }: { muted?: boolean }) {
 function Cross() {
   return (
     <svg
-      className="text-muted-foreground/30 mt-0.5 h-4 w-4 shrink-0"
+      className="text-muted-foreground mt-0.5 h-4 w-4 shrink-0"
       viewBox="0 0 16 16"
       fill="none"
       aria-hidden="true"
@@ -55,7 +55,7 @@ function FeatureRow({
     <li className="flex items-start gap-2.5 py-1.5">
       {included ? <Check muted={muted} /> : <Cross />}
       <span
-        className={`text-sm ${included && !muted ? "text-foreground" : "text-muted-foreground/60"}`}
+        className={`text-sm ${included && !muted ? "text-foreground" : "text-muted-foreground"}`}
       >
         {label}
         {note && <span className="text-muted-foreground ml-1.5 text-xs">{note}</span>}
@@ -66,7 +66,7 @@ function FeatureRow({
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <p className="text-muted-foreground/60 mb-2 mt-4 text-[11px] font-semibold uppercase tracking-widest first:mt-0">
+    <p className="text-muted-foreground mb-2 mt-4 text-[11px] font-semibold uppercase tracking-widest first:mt-0">
       {children}
     </p>
   )

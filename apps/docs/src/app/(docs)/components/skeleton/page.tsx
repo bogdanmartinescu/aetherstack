@@ -1,19 +1,6 @@
-import { Skeleton, Card, CardContent, CardHeader } from "@aetherstack/ui"
+import { Skeleton, Card, CardContent, CardHeader, SkeletonText } from "@aetherstack/ui"
 import { ComponentPage } from "@/components/component-page"
-
-const MANUAL_SOURCE = `import * as React from "react"
-import { cn } from "@/lib/utils"
-
-function Skeleton({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return (
-    <div
-      className={cn("animate-pulse rounded-md bg-muted", className)}
-      {...props}
-    />
-  )
-}
-
-export { Skeleton }`
+import { SKELETON_SOURCE } from "@/lib/registry-source"
 
 export default function SkeletonPage() {
   return (
@@ -59,7 +46,7 @@ export function SkeletonDemo() {
   )
 }`}
       cliInstall={`npx @aetherstack/cli add skeleton`}
-      manualInstallCode={MANUAL_SOURCE}
+      manualInstallCode={SKELETON_SOURCE}
       examples={[
         {
           title: "Text lines",
@@ -150,8 +137,35 @@ export function SkeletonDemo() {
   </div>
 ))}`,
         },
+        {
+          title: "Person and paragraph",
+          description: "",
+          preview: (
+            <div className="flex w-full max-w-sm gap-4">
+              <Skeleton shape="circle" className="h-10 w-10 shrink-0" />
+              <SkeletonText lines={3} className="flex-1" />
+            </div>
+          ),
+          code: `<div className="flex w-full max-w-sm gap-4">
+  <Skeleton shape="circle" className="h-10 w-10 shrink-0" />
+  <SkeletonText lines={3} className="flex-1" />
+</div>`,
+        },
       ]}
       props={[
+        {
+          name: "shape",
+          type: '"default" | "circle"',
+          default: '"default"',
+          description: "Circle suits avatars.",
+        },
+        {
+          name: "SkeletonText lines",
+          type: "number",
+          default: "3",
+          description: "Lines of text. The last one is shorter.",
+        },
+
         {
           name: "className",
           type: "string",

@@ -95,7 +95,7 @@ export function FooterSection({
         {/* Bottom bar */}
         <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
           <p className="text-muted-foreground text-xs">
-            {copyright ?? `© ${year} ${brand ?? ""}. All rights reserved.`}
+            {copyright ?? `© ${year}${brand ? ` ${brand}` : ""}. All rights reserved.`}
           </p>
           {legalLinks.length > 0 && (
             <ul className="flex flex-wrap gap-4">

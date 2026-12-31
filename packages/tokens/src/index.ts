@@ -1,3 +1,4 @@
+export * from "./contrast"
 export * from "./colors"
 export * from "./motion"
 export * from "./radius"

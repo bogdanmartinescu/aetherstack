@@ -1,0 +1,34 @@
+{
+  "name": "description-list",
+  "type": "registry:ui",
+  "title": "Description List",
+  "description": "Label and value pairs for detail pages, side by side or stacked in columns.",
+  "author": "aetherstack",
+  "dependencies": [
+    "@aetherstack/utils",
+    "class-variance-authority"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/components/description-list.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/description-list.tsx",
+      "content": "import * as React from \"react\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport { cn } from \"@aetherstack/utils\"\n\nconst descriptionListVariants = cva(\"text-sm\", {\n  variants: {\n    layout: {\n      /** Label and value side by side, one pair per line. */\n      horizontal:\n        \"divide-border divide-y [&>div]:grid [&>div]:gap-x-4 [&>div]:gap-y-1 [&>div]:py-3 sm:[&>div]:grid-cols-[minmax(8rem,1fr)_2fr]\",\n      /** Label above value. Use `columns` to place pairs next to each other. */\n      stacked: \"grid gap-x-6 gap-y-4 [&>div]:space-y-1\",\n    },\n    columns: { 1: \"\", 2: \"\", 3: \"\" },\n  },\n  compoundVariants: [\n    { layout: \"stacked\", columns: 2, className: \"sm:grid-cols-2\" },\n    { layout: \"stacked\", columns: 3, className: \"sm:grid-cols-2 lg:grid-cols-3\" },\n  ],\n  defaultVariants: { layout: \"horizontal\", columns: 1 },\n})\n\nexport interface DescriptionListProps\n  extends React.HTMLAttributes<HTMLDListElement>, VariantProps<typeof descriptionListVariants> {}\n\nconst DescriptionList = React.forwardRef<HTMLDListElement, DescriptionListProps>(\n  ({ className, layout, columns, ...props }, ref) => (\n    <dl\n      ref={ref}\n      className={cn(descriptionListVariants({ layout, columns }), className)}\n      {...props}\n    />\n  ),\n)\nDescriptionList.displayName = \"DescriptionList\"\n\nexport interface DescriptionItemProps extends Omit<\n  React.HTMLAttributes<HTMLDivElement>,\n  \"children\"\n> {\n  label: React.ReactNode\n  /** The value. A dash is shown when there is none. */\n  children?: React.ReactNode\n  /** Read by screen readers in place of the dash. */\n  emptyLabel?: string\n}\n\nconst DescriptionItem = React.forwardRef<HTMLDivElement, DescriptionItemProps>(\n  ({ label, children, emptyLabel = \"Not set\", ...props }, ref) => {\n    const isEmpty =\n      children === undefined ||\n      children === null ||\n      children === \"\" ||\n      typeof children === \"boolean\"\n    return (\n      <div ref={ref} {...props}>\n        <dt className=\"text-muted-foreground\">{label}</dt>\n        <dd className=\"text-foreground min-w-0 break-words font-medium\">\n          {isEmpty ? (\n            <span className=\"text-muted-foreground font-normal\">\n              <span aria-hidden=\"true\">–</span>\n              <span className=\"sr-only\">{emptyLabel}</span>\n            </span>\n          ) : (\n            children\n          )}\n        </dd>\n      </div>\n    )\n  },\n)\nDescriptionItem.displayName = \"DescriptionItem\"\n\nexport { DescriptionList, DescriptionItem, descriptionListVariants }\n"
+    }
+  ],
+  "ai": {
+    "intent": "Show the fields of one record as label and value pairs",
+    "prompts": [
+      "add a description list",
+      "show customer details",
+      "add a details section"
+    ],
+    "composition": [
+      "card",
+      "badge"
+    ],
+    "slots": [
+      "DescriptionItem"
+    ]
+  }
+}

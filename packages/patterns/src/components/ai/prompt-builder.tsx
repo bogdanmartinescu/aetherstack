@@ -50,7 +50,7 @@ function PromptBuilder({ turns = DEFAULT_TURNS, onTurnsChange, className }: Prom
           <CardContent className="flex flex-col gap-2 pt-4">
             <div className="flex items-center justify-between gap-2">
               <Select value={turn.role} onValueChange={(v) => updateTurn(i, { role: v as Role })}>
-                <SelectTrigger className="w-36">
+                <SelectTrigger className="w-36" aria-label={`Role for turn ${i + 1}`}>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -66,7 +66,7 @@ function PromptBuilder({ turns = DEFAULT_TURNS, onTurnsChange, className }: Prom
                     variant="ghost"
                     size="icon"
                     onClick={() => removeTurn(i)}
-                    aria-label="Remove turn"
+                    aria-label={`Remove turn ${i + 1}`}
                   >
                     <Trash2 className="h-4 w-4" />
                   </Button>
@@ -74,6 +74,7 @@ function PromptBuilder({ turns = DEFAULT_TURNS, onTurnsChange, className }: Prom
               </div>
             </div>
             <Textarea
+              aria-label={`Message for turn ${i + 1}`}
               value={turn.content}
               onChange={(e) => updateTurn(i, { content: e.target.value })}
               placeholder={`Enter ${turn.role} message…`}

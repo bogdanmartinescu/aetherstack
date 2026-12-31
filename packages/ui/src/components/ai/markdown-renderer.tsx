@@ -57,7 +57,7 @@ const defaultComponents: Components = {
   li: ({ node: _node, ...props }) => <li className="leading-relaxed" {...props} />,
   a: ({ node: _node, children, ...props }) => (
     <a
-      className="text-primary focus-visible:ring-ring rounded-sm underline underline-offset-2 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2"
+      className="text-primary focus-visible:ring-ring rounded-sm underline underline-offset-2 hover:no-underline focus-visible:outline-none focus-visible:ring-2"
       target="_blank"
       rel="noopener noreferrer"
       {...props}

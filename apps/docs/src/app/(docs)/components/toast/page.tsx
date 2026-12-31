@@ -177,6 +177,29 @@ toast({
           ],
         },
         {
+          title: "Toaster",
+          props: [
+            {
+              name: "position",
+              type: '"bottom-right" | "bottom-center" | "bottom-left" | "top-right" | "top-center" | "top-left"',
+              default: '"bottom-right"',
+              description: "Corner or edge of the screen where toasts appear.",
+            },
+            {
+              name: "duration",
+              type: "number",
+              default: "5000",
+              description: "Milliseconds before a toast closes. A toast's own duration wins.",
+            },
+            {
+              name: "closeLabel",
+              type: "string",
+              default: '"Close"',
+              description: "Name of the X for screen readers.",
+            },
+          ],
+        },
+        {
           title: "useToast hook",
           props: [
             {

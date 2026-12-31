@@ -25,9 +25,10 @@ export interface NotificationCenterProps {
 }
 
 function relativeTime(timestamp: Date | string): string {
-  const now = Date.now()
   const ts = typeof timestamp === "string" ? new Date(timestamp).getTime() : timestamp.getTime()
-  const diffMs = now - ts
+  // Not a date, so already worded by the caller ("Yesterday").
+  if (Number.isNaN(ts)) return typeof timestamp === "string" ? timestamp : ""
+  const diffMs = Date.now() - ts
   const diffSec = Math.floor(diffMs / 1000)
   const diffMin = Math.floor(diffSec / 60)
   const diffHr = Math.floor(diffMin / 60)
@@ -50,7 +51,7 @@ const TYPE_ICONS: Record<NotificationType, React.ReactNode> = {
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="text-blue-500"
+      className="text-info"
       aria-hidden
     >
       <circle cx="12" cy="12" r="10" />
@@ -69,7 +70,7 @@ const TYPE_ICONS: Record<NotificationType, React.ReactNode> = {
       strokeWidth="2.5"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="text-green-500"
+      className="text-success"
       aria-hidden
     >
       <circle cx="12" cy="12" r="10" />
@@ -87,7 +88,7 @@ const TYPE_ICONS: Record<NotificationType, React.ReactNode> = {
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="text-yellow-500"
+      className="text-warning"
       aria-hidden
     >
       <path d="m21.73 18-8-14a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
@@ -150,6 +151,7 @@ export function NotificationItem({
             notification.read ? "text-muted-foreground font-normal" : "text-foreground font-medium",
           )}
         >
+          {!notification.read && <span className="sr-only">Unread: </span>}
           {notification.title}
         </p>
         {notification.description && (
@@ -157,19 +159,17 @@ export function NotificationItem({
             {notification.description}
           </p>
         )}
-        <p className="text-muted-foreground/60 mt-1 text-xs">
-          {relativeTime(notification.timestamp)}
-        </p>
+        <p className="text-muted-foreground mt-1 text-xs">{relativeTime(notification.timestamp)}</p>
       </div>
 
       {/* Actions */}
-      <div className="flex shrink-0 items-center gap-1 opacity-0 transition-opacity group-hover:opacity-100">
+      <div className="flex shrink-0 items-center gap-1 transition-opacity focus-within:opacity-100 group-hover:opacity-100 [@media(hover:hover)]:opacity-0">
         {!notification.read && onMarkRead && (
           <button
             type="button"
             onClick={() => onMarkRead(notification.id)}
-            className="text-muted-foreground hover:text-foreground flex h-6 w-6 items-center justify-center rounded focus-visible:outline-none"
-            aria-label="Mark as read"
+            className="text-muted-foreground hover:text-foreground focus-visible:ring-ring flex h-6 w-6 items-center justify-center rounded focus-visible:outline-none focus-visible:ring-2"
+            aria-label={`Mark as read: ${notification.title}`}
             title="Mark as read"
           >
             <svg
@@ -192,8 +192,8 @@ export function NotificationItem({
           <button
             type="button"
             onClick={() => onDismiss(notification.id)}
-            className="text-muted-foreground hover:text-destructive flex h-6 w-6 items-center justify-center rounded focus-visible:outline-none"
-            aria-label="Dismiss notification"
+            className="text-muted-foreground hover:text-destructive focus-visible:ring-ring flex h-6 w-6 items-center justify-center rounded focus-visible:outline-none focus-visible:ring-2"
+            aria-label={`Dismiss: ${notification.title}`}
             title="Dismiss"
           >
             <svg
@@ -264,26 +264,27 @@ export function NotificationCenter({
             strokeWidth="1.25"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="text-muted-foreground/40 mb-3"
+            className="text-muted-foreground mb-3"
             aria-hidden
           >
             <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
             <path d="M13.73 21a2 2 0 0 1-3.46 0" />
           </svg>
           <p className="text-muted-foreground text-sm font-medium">All caught up</p>
-          <p className="text-muted-foreground/60 mt-1 text-xs">No new notifications.</p>
+          <p className="text-muted-foreground mt-1 text-xs">No new notifications.</p>
         </div>
       ) : (
-        <div className="divide-border/50 divide-y p-2">
+        <ul className="divide-border/50 divide-y p-2">
           {notifications.map((notification) => (
-            <NotificationItem
-              key={notification.id}
-              notification={notification}
-              {...(onMarkRead && { onMarkRead })}
-              {...(onDismiss && { onDismiss })}
-            />
+            <li key={notification.id}>
+              <NotificationItem
+                notification={notification}
+                {...(onMarkRead && { onMarkRead })}
+                {...(onDismiss && { onDismiss })}
+              />
+            </li>
           ))}
-        </div>
+        </ul>
       )}
     </div>
   )

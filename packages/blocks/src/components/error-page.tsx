@@ -48,7 +48,7 @@ export function ErrorPage({
     >
       {illustration && <div className="mb-8">{illustration}</div>}
 
-      <p className="text-muted-foreground/30 text-8xl font-extrabold tracking-tighter sm:text-[10rem]">
+      <p className="text-primary text-8xl font-extrabold tracking-tighter sm:text-[10rem]">
         {code}
       </p>
 

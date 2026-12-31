@@ -1,32 +1,6 @@
 import { Label, Input, Checkbox } from "@aetherstack/ui"
 import { ComponentPage } from "@/components/component-page"
-
-const MANUAL_SOURCE = `import * as React from "react"
-import * as LabelPrimitive from "@radix-ui/react-label"
-import { cva, type VariantProps } from "class-variance-authority"
-import { cn } from "@/lib/utils"
-
-const labelVariants = cva(
-  "text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
-)
-
-export interface LabelProps
-  extends React.ComponentPropsWithoutRef<typeof LabelPrimitive.Root>,
-    VariantProps<typeof labelVariants> {}
-
-const Label = React.forwardRef<
-  React.ElementRef<typeof LabelPrimitive.Root>,
-  LabelProps
->(({ className, ...props }, ref) => (
-  <LabelPrimitive.Root
-    ref={ref}
-    className={cn(labelVariants(), className)}
-    {...props}
-  />
-))
-Label.displayName = LabelPrimitive.Root.displayName
-
-export { Label }`
+import { LABEL_SOURCE } from "@/lib/registry-source"
 
 export default function LabelPage() {
   return (
@@ -54,7 +28,7 @@ import { Input } from "@/components/ui/input"
   <Input id="email" type="email" placeholder="you@example.com" />
 </div>`}
       cliInstall={`npx @aetherstack/cli add label`}
-      manualInstallCode={MANUAL_SOURCE}
+      manualInstallCode={LABEL_SOURCE}
       manualSteps={[
         {
           title: "Install dependencies",
@@ -126,6 +100,14 @@ import { Input } from "@/components/ui/input"
         },
       ]}
       props={[
+        {
+          name: "required",
+          type: "boolean",
+          default: "false",
+          description:
+            "Shows an asterisk. Also set required on the field, which is what screen readers announce.",
+        },
+
         {
           name: "htmlFor",
           type: "string",

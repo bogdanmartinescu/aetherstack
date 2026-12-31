@@ -5,14 +5,15 @@
   "description": "Show and hide a content region with a trigger.",
   "author": "aetherstack",
   "dependencies": [
-    "@radix-ui/react-collapsible"
+    "@radix-ui/react-collapsible",
+    "@aetherstack/utils"
   ],
   "files": [
     {
       "path": "packages/ui/src/components/collapsible.tsx",
       "type": "registry:ui",
       "target": "components/ui/collapsible.tsx",
-      "content": "\"use client\"\nimport * as CollapsiblePrimitive from \"@radix-ui/react-collapsible\"\n\nconst Collapsible = CollapsiblePrimitive.Root\nconst CollapsibleTrigger = CollapsiblePrimitive.CollapsibleTrigger\nconst CollapsibleContent = CollapsiblePrimitive.CollapsibleContent\n\nexport { Collapsible, CollapsibleTrigger, CollapsibleContent }\n"
+      "content": "\"use client\"\nimport * as React from \"react\"\nimport * as CollapsiblePrimitive from \"@radix-ui/react-collapsible\"\nimport { cn } from \"@aetherstack/utils\"\n\nconst Collapsible = CollapsiblePrimitive.Root\nconst CollapsibleTrigger = CollapsiblePrimitive.CollapsibleTrigger\n\nexport interface CollapsibleContentProps extends React.ComponentPropsWithoutRef<\n  typeof CollapsiblePrimitive.CollapsibleContent\n> {\n  /** Slides open and closed. Anything that sticks out of the content is cut off. */\n  animated?: boolean\n}\n\nconst CollapsibleContent = React.forwardRef<\n  React.ElementRef<typeof CollapsiblePrimitive.CollapsibleContent>,\n  CollapsibleContentProps\n>(({ className, animated = false, ...props }, ref) => (\n  <CollapsiblePrimitive.CollapsibleContent\n    ref={ref}\n    className={cn(\n      // The accordion animation reads its height from this variable.\n      animated &&\n        \"data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down overflow-hidden [--radix-accordion-content-height:var(--radix-collapsible-content-height)] motion-reduce:animate-none\",\n      className,\n    )}\n    {...props}\n  />\n))\nCollapsibleContent.displayName = \"CollapsibleContent\"\n\nexport { Collapsible, CollapsibleTrigger, CollapsibleContent }\n"
     }
   ],
   "ai": {

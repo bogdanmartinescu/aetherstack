@@ -25,8 +25,79 @@ export default function TagPage() {
       previewCode={`import { Tag, TagGroup } from "@/components/ui/tag"\n\n<TagGroup label="Labels" items={[{ id: "bug", label: "Bug" }, { id: "docs", label: "Docs" }, { id: "ui", label: "UI" }]} />\n<Tag label="Beta" onRemove={() => {}} />`}
       cliInstall="npx @aetherstack/cli add tag"
       manualInstallCode={TAG_SOURCE}
-      examples={[]}
+      examples={[
+        {
+          title: "Colors",
+          description: "Use the status colors for meaning, not decoration.",
+          preview: (
+            <div className="flex flex-wrap gap-2">
+              <Tag label="Default" />
+              <Tag label="Primary" variant="primary" />
+              <Tag label="Live" variant="success" />
+              <Tag label="Pending" variant="warning" />
+              <Tag label="Beta" variant="info" />
+              <Tag label="Blocked" variant="destructive" />
+            </div>
+          ),
+          code: `<div className="flex flex-wrap gap-2">
+  <Tag label="Default" />
+  <Tag label="Primary" variant="primary" />
+  <Tag label="Live" variant="success" />
+  <Tag label="Pending" variant="warning" />
+  <Tag label="Beta" variant="info" />
+  <Tag label="Blocked" variant="destructive" />
+</div>`,
+        },
+        {
+          title: "Selectable",
+          description: "TagGroup keeps its own selection when you start it with defaultValue.",
+          preview: (
+            <div className="w-full max-w-sm">
+              <TagGroup
+                label="Topics"
+                selection="multiple"
+                defaultValue={["design"]}
+                items={[
+                  { id: "design", label: "Design" },
+                  { id: "code", label: "Code" },
+                  { id: "ops", label: "Operations", disabled: true },
+                ]}
+              />
+            </div>
+          ),
+          code: `<TagGroup
+  label="Topics"
+  selection="multiple"
+  defaultValue={["design"]}
+  items={[
+    { id: "design", label: "Design" },
+    { id: "code", label: "Code" },
+    { id: "ops", label: "Operations", disabled: true },
+  ]}
+/>`,
+        },
+      ]}
       props={[
+        {
+          name: "variant",
+          type: '"default" | "primary" | "success" | "warning" | "info" | "destructive"',
+          default: '"default"',
+          description: "Color of a Tag.",
+        },
+        { name: "icon", type: "React.ReactNode", description: "Shown before the label of a Tag." },
+        {
+          name: "disabled",
+          type: "boolean",
+          default: "false",
+          description:
+            "Dims a Tag and switches its remove button off. In a TagGroup, set it per item.",
+        },
+        {
+          name: "defaultValue",
+          type: "readonly string[]",
+          description: "Items a TagGroup starts with when value is left out.",
+        },
+
         {
           name: "label",
           type: "string",

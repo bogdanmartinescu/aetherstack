@@ -64,6 +64,7 @@ export function TeamSettings({
   onRemove,
   className,
 }: TeamSettingsProps) {
+  const inviteId = React.useId()
   const [inviteEmail, setInviteEmail] = React.useState("")
   const [inviteRole, setInviteRole] = React.useState<string>("member")
 
@@ -89,17 +90,20 @@ export function TeamSettings({
 
       {/* Invite form */}
       <form onSubmit={handleInvite} className="mb-6">
-        <Label className="mb-1.5 block text-sm font-medium">Invite teammate</Label>
-        <div className="flex gap-2">
+        <Label htmlFor={inviteId} className="mb-1.5 block text-sm font-medium">
+          Invite teammate
+        </Label>
+        <div className="flex flex-wrap gap-2 sm:flex-nowrap">
           <Input
+            id={inviteId}
             type="email"
             placeholder="colleague@example.com"
             value={inviteEmail}
             onChange={(e) => setInviteEmail(e.target.value)}
-            className="flex-1"
+            className="basis-full sm:flex-1 sm:basis-0"
           />
           <Select value={inviteRole} onValueChange={setInviteRole}>
-            <SelectTrigger className="w-[120px] shrink-0">
+            <SelectTrigger className="flex-1 sm:w-[120px] sm:flex-none" aria-label="Role">
               <SelectValue placeholder="Role" />
             </SelectTrigger>
             <SelectContent>
@@ -108,7 +112,7 @@ export function TeamSettings({
               <SelectItem value="member">Member</SelectItem>
             </SelectContent>
           </Select>
-          <Button type="submit" size="sm" className="shrink-0">
+          <Button type="submit" className="shrink-0">
             Invite
           </Button>
         </div>
@@ -136,7 +140,10 @@ export function TeamSettings({
               {/* Role selector / badge */}
               {onRoleChange && member.role !== "owner" ? (
                 <Select value={member.role} onValueChange={(val) => onRoleChange(member.id, val)}>
-                  <SelectTrigger className="h-7 w-[100px] text-xs">
+                  <SelectTrigger
+                    className="h-7 w-[100px] text-xs"
+                    aria-label={`Role for ${member.name}`}
+                  >
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>

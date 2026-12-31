@@ -15,7 +15,7 @@ const PromptSuggestion = React.forwardRef<HTMLButtonElement, PromptSuggestionPro
       ref={ref}
       type={type}
       className={cn(
-        "border-input bg-background inline-flex max-w-full items-center gap-2 rounded-lg border px-3 py-2 text-left text-sm",
+        "border-border bg-card inline-flex max-w-full items-center gap-2 rounded-lg border px-3 py-2 text-left text-sm shadow-sm",
         "ring-offset-background hover:bg-accent hover:text-accent-foreground transition-colors",
         "focus-visible:ring-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
         "disabled:pointer-events-none disabled:opacity-50",

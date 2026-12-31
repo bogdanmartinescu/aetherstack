@@ -21,7 +21,7 @@ interface FeedbackButtonsProps {
 }
 
 const feedbackButtonClassName = cn(
-  "flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground transition-colors",
+  "flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors",
   "ring-offset-background hover:bg-accent hover:text-accent-foreground",
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
   "disabled:pointer-events-none disabled:opacity-40",

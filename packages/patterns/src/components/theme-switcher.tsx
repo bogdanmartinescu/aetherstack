@@ -77,8 +77,10 @@ export function ThemeSwitcherDropdown({ className }: { className?: string }) {
         {THEMES.map(({ value, label, Icon }) => (
           <DropdownMenuItem
             key={value}
+            role="menuitemradio"
+            aria-checked={current.value === value}
             onClick={() => setTheme(value)}
-            className={cn("gap-2", theme === value && "font-medium")}
+            className={cn("gap-2", current.value === value && "bg-accent/60 font-medium")}
           >
             <Icon className="h-4 w-4" aria-hidden="true" />
             {label}

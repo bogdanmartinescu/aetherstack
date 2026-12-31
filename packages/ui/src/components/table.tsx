@@ -1,10 +1,44 @@
 import * as React from "react"
 import { cn } from "@aetherstack/utils"
 
-const Table = React.forwardRef<HTMLTableElement, React.HTMLAttributes<HTMLTableElement>>(
-  ({ className, ...props }, ref) => (
-    <div className="relative w-full overflow-auto">
-      <table ref={ref} className={cn("w-full caption-bottom text-sm", className)} {...props} />
+export interface TableProps extends React.HTMLAttributes<HTMLTableElement> {
+  /** Height of the rows. */
+  density?: "compact" | "default" | "comfortable"
+  /** Shades every second row. */
+  striped?: boolean
+  /** Keeps the header in view. Give the container a height with `containerClassName`. */
+  stickyHeader?: boolean
+  /** Classes for the element that scrolls around the table. */
+  containerClassName?: string
+}
+
+const Table = React.forwardRef<HTMLTableElement, TableProps>(
+  (
+    {
+      className,
+      density = "default",
+      striped = false,
+      stickyHeader = false,
+      containerClassName,
+      ...props
+    },
+    ref,
+  ) => (
+    <div className={cn("relative w-full overflow-auto", containerClassName)}>
+      <table
+        ref={ref}
+        data-density={density}
+        className={cn(
+          "group/table w-full caption-bottom text-sm",
+          striped &&
+            "[&>tbody>tr:nth-child(even):not([data-state=selected]):not(:hover)]:bg-muted/40",
+          // The line is a shadow, because a border does not stick with the header.
+          stickyHeader &&
+            "[&>thead]:bg-muted [&>thead]:sticky [&>thead]:top-0 [&>thead]:z-10 [&>thead]:shadow-[inset_0_-1px_0_hsl(var(--border))]",
+          className,
+        )}
+        {...props}
+      />
     </div>
   ),
 )
@@ -14,7 +48,11 @@ const TableHeader = React.forwardRef<
   HTMLTableSectionElement,
   React.HTMLAttributes<HTMLTableSectionElement>
 >(({ className, ...props }, ref) => (
-  <thead ref={ref} className={cn("[&_tr]:border-b", className)} {...props} />
+  <thead
+    ref={ref}
+    className={cn("bg-muted/50 [&_tr]:border-b [&_tr]:hover:bg-transparent", className)}
+    {...props}
+  />
 ))
 TableHeader.displayName = "TableHeader"
 
@@ -58,11 +96,12 @@ TableRow.displayName = "TableRow"
 const TableHead = React.forwardRef<
   HTMLTableCellElement,
   React.ThHTMLAttributes<HTMLTableCellElement>
->(({ className, ...props }, ref) => (
+>(({ className, scope = "col", ...props }, ref) => (
   <th
     ref={ref}
+    scope={scope}
     className={cn(
-      "text-muted-foreground h-12 px-4 text-left align-middle font-medium [&:has([role=checkbox])]:pr-0",
+      "text-muted-foreground h-10 px-4 text-left align-middle font-medium group-data-[density=comfortable]/table:h-12 group-data-[density=compact]/table:h-8 group-data-[density=compact]/table:px-3 [&:has([role=checkbox])]:pe-0",
       className,
     )}
     {...props}
@@ -76,11 +115,35 @@ const TableCell = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <td
     ref={ref}
-    className={cn("p-4 align-middle [&:has([role=checkbox])]:pr-0", className)}
+    className={cn(
+      "px-4 py-3 align-middle group-data-[density=comfortable]/table:py-4 group-data-[density=compact]/table:px-3 group-data-[density=compact]/table:py-1.5 [&:has([role=checkbox])]:pe-0",
+      className,
+    )}
     {...props}
   />
 ))
 TableCell.displayName = "TableCell"
+
+export interface TableEmptyProps extends React.TdHTMLAttributes<HTMLTableCellElement> {
+  /** Number of columns in the table. */
+  colSpan: number
+}
+
+/** One full-width row for a table with no data. */
+const TableEmpty = React.forwardRef<HTMLTableCellElement, TableEmptyProps>(
+  ({ className, children = "No results.", ...props }, ref) => (
+    <tr>
+      <td
+        ref={ref}
+        className={cn("text-muted-foreground h-24 px-4 text-center align-middle", className)}
+        {...props}
+      >
+        {children}
+      </td>
+    </tr>
+  ),
+)
+TableEmpty.displayName = "TableEmpty"
 
 const TableCaption = React.forwardRef<
   HTMLTableCaptionElement,
@@ -90,4 +153,14 @@ const TableCaption = React.forwardRef<
 ))
 TableCaption.displayName = "TableCaption"
 
-export { Table, TableHeader, TableBody, TableFooter, TableHead, TableRow, TableCell, TableCaption }
+export {
+  Table,
+  TableHeader,
+  TableBody,
+  TableFooter,
+  TableHead,
+  TableRow,
+  TableCell,
+  TableEmpty,
+  TableCaption,
+}

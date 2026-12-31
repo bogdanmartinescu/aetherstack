@@ -86,7 +86,7 @@ function ToolCallCard({
       <div
         data-status={status}
         className={cn(
-          "bg-card rounded-lg border",
+          "bg-card rounded-lg border shadow-sm",
           status === "error" ? "border-destructive/40" : "border-border",
           className,
         )}
@@ -159,10 +159,7 @@ function StatusIcon({ status }: { status: ToolCallStatus }) {
   switch (status) {
     case "pending":
       return (
-        <span
-          aria-hidden="true"
-          className="border-muted-foreground/40 h-4 w-4 shrink-0 rounded-full border-2"
-        />
+        <span aria-hidden="true" className="border-input h-4 w-4 shrink-0 rounded-full border-2" />
       )
     case "running":
       return (
@@ -172,12 +169,7 @@ function StatusIcon({ status }: { status: ToolCallStatus }) {
         />
       )
     case "done":
-      return (
-        <CircleCheck
-          aria-hidden="true"
-          className="h-4 w-4 shrink-0 text-emerald-500 dark:text-emerald-400"
-        />
-      )
+      return <CircleCheck aria-hidden="true" className="text-success h-4 w-4 shrink-0" />
     case "error":
       return <CircleX aria-hidden="true" className="text-destructive h-4 w-4 shrink-0" />
   }

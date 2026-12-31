@@ -12,10 +12,12 @@ import { cn } from "@aetherstack/utils"
 const buttonVariants = cva(
   [
     "relative inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium",
-    "ring-offset-background transition-[color,background-color,border-color,opacity,transform] duration-150 ease-out",
+    "ring-offset-background transition-[color,background-color,border-color,opacity,transform,translate,scale,rotate] duration-150 ease-out",
     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
     "disabled:cursor-not-allowed disabled:opacity-50",
     "data-[loading]:cursor-wait",
+    // A disabled link has no native disabled state, so it is switched off here.
+    "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
     "[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   ],
   {
@@ -26,7 +28,7 @@ const buttonVariants = cva(
         destructive:
           "bg-destructive text-destructive-foreground shadow-sm [&:not(:disabled)]:hover:bg-destructive/90",
         outline:
-          "border border-input bg-background shadow-sm [&:not(:disabled)]:hover:bg-accent [&:not(:disabled)]:hover:text-accent-foreground",
+          "border border-border bg-card text-foreground shadow-sm [&:not(:disabled)]:hover:bg-accent [&:not(:disabled)]:hover:text-accent-foreground",
         secondary:
           "bg-secondary text-secondary-foreground [&:not(:disabled)]:hover:bg-secondary/80",
         ghost: "[&:not(:disabled)]:hover:bg-accent [&:not(:disabled)]:hover:text-accent-foreground",
@@ -86,6 +88,8 @@ export interface ButtonProps
    * The button stays focusable (`aria-disabled`) so keyboard focus is not lost.
    */
   loading?: boolean
+  /** Label shown while loading, such as "Saving…". Not used with `asChild`. */
+  loadingText?: React.ReactNode
   /** Leading icon. With no children the button becomes square — add an `aria-label`. */
   icon?: React.ReactNode
   /** Trailing icon. Hidden while loading. */
@@ -100,6 +104,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       size,
       asChild = false,
       loading = false,
+      loadingText,
       icon,
       iconRight,
       disabled,
@@ -127,6 +132,10 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         }
       : {}
 
+    // `disabled` means nothing on a link, so take it out of the tab order instead.
+    const disabledLinkProps =
+      asChild && disabled ? { "aria-disabled": true, "data-disabled": "", tabIndex: -1 } : {}
+
     const leading = loading ? (
       <LoaderCircle className="animate-spin motion-reduce:animate-none" aria-hidden="true" />
     ) : (
@@ -143,10 +152,11 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         data-loading={loading || undefined}
         {...clickProps}
         {...props}
+        {...disabledLinkProps}
         {...(loading && !asChild ? { type: "button" as const } : {})}
       >
         {leading}
-        <Slottable>{children}</Slottable>
+        <Slottable>{loading && loadingText && !asChild ? loadingText : children}</Slottable>
         {!loading && iconRight}
         {loading && variant !== "quiet" && variant !== "link" && (
           <span

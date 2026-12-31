@@ -21,6 +21,8 @@ export interface AccountSettingsData {
 
 export interface AccountSettingsProps {
   defaultValues?: AccountSettingsData
+  /** Called by the "Change avatar" button. Without it the button is not shown. */
+  onChangeAvatar?: () => void
   onSave?: (data: AccountSettingsData) => void | Promise<void>
   className?: string
 }
@@ -35,7 +37,12 @@ function getInitials(name: string): string {
     .toUpperCase()
 }
 
-export function AccountSettings({ defaultValues, onSave, className }: AccountSettingsProps) {
+export function AccountSettings({
+  defaultValues,
+  onChangeAvatar,
+  onSave,
+  className,
+}: AccountSettingsProps) {
   const [name, setName] = React.useState(defaultValues?.name ?? "")
   const [email, setEmail] = React.useState(defaultValues?.email ?? "")
   const [bio, setBio] = React.useState(defaultValues?.bio ?? "")
@@ -63,23 +70,19 @@ export function AccountSettings({ defaultValues, onSave, className }: AccountSet
           <AvatarImage src={avatarUrl} alt={name} />
           <AvatarFallback className="text-lg">{getInitials(name) || "?"}</AvatarFallback>
         </Avatar>
-        <div>
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            disabled
-            title="Avatar upload not available in this demo"
-          >
-            Change avatar
-          </Button>
-          <p className="text-muted-foreground mt-1.5 text-xs">JPG, PNG or GIF. Max 2 MB.</p>
-        </div>
+        {onChangeAvatar && (
+          <div>
+            <Button type="button" variant="outline" size="sm" onClick={onChangeAvatar}>
+              Change avatar
+            </Button>
+            <p className="text-muted-foreground mt-1.5 text-xs">JPG, PNG or GIF. Max 2 MB.</p>
+          </div>
+        )}
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-5">
         {/* Name */}
-        <div className="space-y-1.5">
+        <div className="[&>*+*]:mt-1.5">
           <Label htmlFor="account-name">Display name</Label>
           <Input
             id="account-name"
@@ -92,7 +95,7 @@ export function AccountSettings({ defaultValues, onSave, className }: AccountSet
         </div>
 
         {/* Email */}
-        <div className="space-y-1.5">
+        <div className="[&>*+*]:mt-1.5">
           <Label htmlFor="account-email">Email address</Label>
           <Input
             id="account-email"
@@ -105,7 +108,7 @@ export function AccountSettings({ defaultValues, onSave, className }: AccountSet
         </div>
 
         {/* Bio */}
-        <div className="space-y-1.5">
+        <div className="[&>*+*]:mt-1.5">
           <Label htmlFor="account-bio">
             Bio <span className="text-muted-foreground text-xs font-normal">(optional)</span>
           </Label>

@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { SegmentedControl } from "@aetherstack/ui"
+import { LayoutGrid, List } from "lucide-react"
 import { ComponentPage } from "@/components/component-page"
 import { SEGMENTED_CONTROL_SOURCE } from "@/lib/registry-source"
 
@@ -56,8 +57,54 @@ export function SegmentedControlDemo() {
           filename: "terminal",
         },
       ]}
-      examples={[]}
+      examples={[
+        {
+          title: "Icons, full width",
+          description: "Good for switching views on a phone.",
+          preview: (
+            <div className="w-full max-w-sm">
+              <SegmentedControl
+                aria-label="View"
+                fullWidth
+                defaultValue="list"
+                options={[
+                  { value: "list", label: "List", icon: <List /> },
+                  { value: "board", label: "Board", icon: <LayoutGrid /> },
+                ]}
+              />
+            </div>
+          ),
+          code: `<SegmentedControl
+  aria-label="View"
+  fullWidth
+  defaultValue="list"
+  options={[
+    { value: "list", label: "List", icon: <List /> },
+    { value: "board", label: "Board", icon: <LayoutGrid /> },
+  ]}
+/>`,
+        },
+      ]}
       props={[
+        {
+          name: "size",
+          type: '"sm" | "default" | "lg"',
+          default: '"default"',
+          description: "28, 32 or 36px tall segments.",
+        },
+        {
+          name: "fullWidth",
+          type: "boolean",
+          default: "false",
+          description: "Stretches the control to the width of its container.",
+        },
+        {
+          name: "disabled",
+          type: "boolean",
+          default: "false",
+          description: "Disables every option.",
+        },
+
         {
           name: "options",
           type: "readonly SegmentedOption[]",

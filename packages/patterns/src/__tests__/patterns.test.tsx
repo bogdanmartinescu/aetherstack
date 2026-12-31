@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest"
-import { render, screen } from "@testing-library/react"
+import { render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 
 import {
@@ -212,6 +212,17 @@ describe("Breadcrumb", () => {
   it("has nav landmark with accessible label", () => {
     render(<Breadcrumb items={[{ label: "Home" }]} />)
     expect(screen.getByRole("navigation", { name: "Breadcrumb" })).toBeInTheDocument()
+  })
+
+  it("hides middle items and reveals them on request", async () => {
+    const items = ["Home", "Teams", "Design", "Files", "Logo"].map((label) => ({
+      label,
+      href: `/${label}`,
+    }))
+    render(<Breadcrumb items={items} maxItems={3} />)
+    expect(screen.getAllByRole("link").map((link) => link.textContent)).toEqual(["Home", "Files"])
+    await userEvent.click(screen.getByRole("button", { name: "Show hidden pages" }))
+    await waitFor(() => expect(screen.getByRole("link", { name: "Teams" })).toHaveFocus())
   })
 })
 
@@ -700,13 +711,13 @@ describe("StatItem", () => {
   it("renders positive delta with green indicator", () => {
     const { container } = render(<StatItem label="Revenue" value="$12,400" delta={8.2} />)
     expect(screen.getByText(/8\.2/)).toBeInTheDocument()
-    expect(container.querySelector(".text-green-600")).toBeInTheDocument()
+    expect(container.querySelector(".text-success")).toBeInTheDocument()
   })
 
   it("renders negative delta with red indicator", () => {
     const { container } = render(<StatItem label="Churn" value="2.3%" delta={-1.5} />)
     expect(screen.getByText(/-1\.5/)).toBeInTheDocument()
-    expect(container.querySelector(".text-red-500")).toBeInTheDocument()
+    expect(container.querySelector(".text-destructive")).toBeInTheDocument()
   })
 
   it("renders icon slot", () => {

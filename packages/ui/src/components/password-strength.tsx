@@ -1,7 +1,9 @@
 "use client"
 
+import { Check, Circle } from "lucide-react"
 import { cn } from "@aetherstack/utils"
 import { Button } from "./button"
+import { VisuallyHidden } from "./visually-hidden"
 
 const LOWER = "abcdefghijkmnopqrstuvwxyz"
 const UPPER = "ABCDEFGHJKLMNPQRSTUVWXYZ"
@@ -69,7 +71,12 @@ function fisherYatesShuffle(chars: string[], random: () => number): void {
   }
 }
 
-export function generatePassword(length = 16, random: () => number = Math.random): string {
+/** A random number from 0 up to 1 that cannot be predicted, unlike `Math.random`. */
+function secureRandom(): number {
+  return crypto.getRandomValues(new Uint32Array(1))[0]! / 2 ** 32
+}
+
+export function generatePassword(length = 16, random: () => number = secureRandom): string {
   const requiredSets = [LOWER, UPPER, DIGITS, SYMBOLS]
   const takeRequired = Math.min(length, requiredSets.length)
   const chars: string[] = []
@@ -88,25 +95,35 @@ export function generatePassword(length = 16, random: () => number = Math.random
 
 export interface PasswordStrengthProps {
   password: string
+  /** Receives the generated password. Without it the "Generate password" button is hidden. */
   onPasswordChange?: (next: string) => void
+  /** Length of the generated password. */
+  generatedLength?: number
+  className?: string
 }
 
 const METER_FILL: Record<number, string> = {
   0: "w-0 bg-muted",
   1: "w-1/4 bg-destructive",
-  2: "w-2/4 bg-muted-foreground",
-  3: "w-3/4 bg-primary",
-  4: "w-full bg-primary",
+  2: "w-2/4 bg-warning",
+  3: "w-3/4 bg-info",
+  4: "w-full bg-success",
 }
 
-function PasswordStrength({ password, onPasswordChange }: PasswordStrengthProps) {
+function PasswordStrength({
+  password,
+  onPasswordChange,
+  generatedLength = 16,
+  className,
+}: PasswordStrengthProps) {
   const score = scorePassword(password)
   const checks = checkPassword(password)
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className={cn("flex flex-col gap-3", className)}>
       <div
         role="meter"
+        aria-label="Password strength"
         aria-valuemin={0}
         aria-valuemax={4}
         aria-valuenow={score}
@@ -126,24 +143,30 @@ function PasswordStrength({ password, onPasswordChange }: PasswordStrengthProps)
           <li
             key={rule.key}
             data-met={checks[rule.key] ? "true" : "false"}
-            className={cn(checks[rule.key] && "text-foreground")}
+            className={cn("flex items-center gap-2", checks[rule.key] && "text-foreground")}
           >
+            {checks[rule.key] ? (
+              <Check className="text-success h-4 w-4 shrink-0" aria-hidden="true" />
+            ) : (
+              <Circle className="h-4 w-4 shrink-0 p-0.5" aria-hidden="true" />
+            )}
             {rule.label}
+            <VisuallyHidden>{checks[rule.key] ? ": met" : ": not met"}</VisuallyHidden>
           </li>
         ))}
       </ul>
 
-      <Button
-        type="button"
-        variant="outline"
-        size="sm"
-        className="self-start"
-        onClick={() => {
-          onPasswordChange?.(generatePassword())
-        }}
-      >
-        Generate password
-      </Button>
+      {onPasswordChange && (
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          className="self-start"
+          onClick={() => onPasswordChange(generatePassword(generatedLength))}
+        >
+          Generate password
+        </Button>
+      )}
     </div>
   )
 }

@@ -1,38 +1,9 @@
 "use client"
 
 import { ComponentPage } from "@/components/component-page"
+import { CHECKBOX_SOURCE } from "@/lib/registry-source"
 import { CheckboxPreview } from "@/components/previews/interactive-previews"
-import { Label } from "@aetherstack/ui"
-
-const MANUAL_SOURCE = `import * as React from "react"
-import * as CheckboxPrimitive from "@radix-ui/react-checkbox"
-import { Check } from "lucide-react"
-import { cn } from "@/lib/utils"
-
-const Checkbox = React.forwardRef<
-  React.ElementRef<typeof CheckboxPrimitive.Root>,
-  React.ComponentPropsWithoutRef<typeof CheckboxPrimitive.Root>
->(({ className, ...props }, ref) => (
-  <CheckboxPrimitive.Root
-    ref={ref}
-    className={cn(
-      "peer h-4 w-4 shrink-0 rounded-sm border border-primary",
-      "ring-offset-background",
-      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-      "disabled:cursor-not-allowed disabled:opacity-50",
-      "data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground",
-      className,
-    )}
-    {...props}
-  >
-    <CheckboxPrimitive.Indicator className={cn("flex items-center justify-center text-current")}>
-      <Check className="h-4 w-4" />
-    </CheckboxPrimitive.Indicator>
-  </CheckboxPrimitive.Root>
-))
-Checkbox.displayName = CheckboxPrimitive.Root.displayName
-
-export { Checkbox }`
+import { Label, Checkbox } from "@aetherstack/ui"
 
 export default function CheckboxPage() {
   return (
@@ -69,7 +40,7 @@ export function CheckboxDemo() {
   )
 }`}
       cliInstall={`npx @aetherstack/cli add checkbox`}
-      manualInstallCode={MANUAL_SOURCE}
+      manualInstallCode={CHECKBOX_SOURCE}
       manualSteps={[
         {
           title: "Install dependencies",
@@ -134,8 +105,8 @@ export function CheckboxWithLabel() {
               </legend>
               {["Email", "Push notifications", "SMS"].map((item) => (
                 <div key={item} className="flex items-center space-x-2">
-                  <CheckboxPreview />
-                  <Label>{item}</Label>
+                  <Checkbox id={`notify-${item}`} defaultChecked={item === "Email"} />
+                  <Label htmlFor={`notify-${item}`}>{item}</Label>
                 </div>
               ))}
             </fieldset>
@@ -169,8 +140,33 @@ export function CheckboxWithLabel() {
 />
 <Label htmlFor="select-all">Select all</Label>`,
         },
+        {
+          title: "Sizes and error",
+          description: "aria-invalid marks a box that must be ticked.",
+          preview: (
+            <div className="flex items-center gap-4">
+              <Checkbox size="sm" aria-label="Small" defaultChecked />
+              <Checkbox aria-label="Default" defaultChecked />
+              <Checkbox size="lg" aria-label="Large" defaultChecked />
+              <Checkbox aria-label="Accept the terms" aria-invalid />
+            </div>
+          ),
+          code: `<div className="flex items-center gap-4">
+  <Checkbox size="sm" aria-label="Small" defaultChecked />
+  <Checkbox aria-label="Default" defaultChecked />
+  <Checkbox size="lg" aria-label="Large" defaultChecked />
+  <Checkbox aria-label="Accept the terms" aria-invalid />
+</div>`,
+        },
       ]}
       props={[
+        {
+          name: "size",
+          type: '"sm" | "default" | "lg"',
+          default: '"default"',
+          description: "14, 16 or 20px square.",
+        },
+
         {
           name: "checked",
           type: "boolean | 'indeterminate'",

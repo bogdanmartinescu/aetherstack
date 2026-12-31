@@ -6,6 +6,7 @@
   "scripts": {
     "validate-registry": "tsx src/validate-registry.ts",
     "build-registry": "tsx src/build-registry.ts",
+    "sync-theme": "tsx src/sync-theme.ts",
     "audit-inventory": "tsx src/audit-inventory.ts",
     "register-missing": "tsx src/register-missing-modules.ts",
     "consumer-install": "tsx src/consumer-install.ts",
@@ -18,8 +19,15 @@
     "@aetherstack/registry-schema": "workspace:*"
   },
   "devDependencies": {
+    "@aetherstack/tailwind-config": "workspace:*",
+    "@aetherstack/tokens": "workspace:*",
     "@aetherstack/typescript-config": "workspace:*",
+    "@tailwindcss/node": "^4.1.0",
     "@types/node": "^20.12.7",
+    "prettier": "^3.2.5",
+    "postcss": "^8.4.38",
+    "tailwindcss": "^3.4.0",
+    "tailwindcss-animate": "^1.0.7",
     "tsx": "^4.9.3",
     "typescript": "^5.4.5",
     "vitest": "^1.6.0"

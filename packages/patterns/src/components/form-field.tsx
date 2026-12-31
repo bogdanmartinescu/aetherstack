@@ -11,6 +11,8 @@ interface FormFieldContextValue {
   name: string | undefined
   error: string | undefined
   required: boolean | undefined
+  hasDescription: boolean
+  setHasDescription: (hasDescription: boolean) => void
 }
 
 const FormFieldContext = React.createContext<FormFieldContextValue | null>(null)
@@ -26,6 +28,7 @@ export function useFormField() {
     messageId: `${ctx.id}-message`,
     error: ctx.error,
     required: ctx.required,
+    hasDescription: ctx.hasDescription,
   }
 }
 
@@ -51,10 +54,13 @@ export function FormField({
 }: FormFieldProps) {
   const generatedId = React.useId()
   const id = explicitId ?? (name ? `field-${name}` : generatedId)
+  const [hasDescription, setHasDescription] = React.useState(false)
 
   return (
-    <FormFieldContext.Provider value={{ id, name, error, required }}>
-      <div className={cn("space-y-1.5", className)}>{children}</div>
+    <FormFieldContext.Provider
+      value={{ id, name, error, required, hasDescription, setHasDescription }}
+    >
+      <div className={cn("[&>*+*]:mt-1.5", className)}>{children}</div>
     </FormFieldContext.Provider>
   )
 }
@@ -88,16 +94,23 @@ FormLabel.displayName = "FormLabel"
 // ── FormControl ───────────────────────────────────────────────────────────────
 
 export interface FormControlProps {
-  children: React.ReactElement
+  children: React.ReactElement<React.AriaAttributes>
 }
 
 export function FormControl({ children }: FormControlProps) {
-  const { id, error, descriptionId, messageId } = useFormField()
+  const { id, error, required, hasDescription, descriptionId, messageId } = useFormField()
   return React.cloneElement(children, {
     id,
     "aria-describedby":
-      [descriptionId, error ? messageId : undefined].filter(Boolean).join(" ") || undefined,
+      [
+        children.props["aria-describedby"],
+        hasDescription ? descriptionId : undefined,
+        error ? messageId : undefined,
+      ]
+        .filter(Boolean)
+        .join(" ") || undefined,
     "aria-invalid": error ? true : undefined,
+    "aria-required": required ? true : undefined,
   } as React.HTMLAttributes<HTMLElement>)
 }
 
@@ -108,6 +121,11 @@ export interface FormDescriptionProps extends React.HTMLAttributes<HTMLParagraph
 export const FormDescription = React.forwardRef<HTMLParagraphElement, FormDescriptionProps>(
   ({ className, ...props }, ref) => {
     const { descriptionId } = useFormField()
+    const setHasDescription = React.useContext(FormFieldContext)?.setHasDescription
+    React.useEffect(() => {
+      setHasDescription?.(true)
+      return () => setHasDescription?.(false)
+    }, [setHasDescription])
     return (
       <p
         ref={ref}

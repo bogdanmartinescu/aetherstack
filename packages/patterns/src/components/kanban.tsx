@@ -13,8 +13,13 @@ export interface KanbanItem {
   badge?: string
 }
 
+/** -1 is the column before, 1 the column after. */
+export type KanbanDirection = -1 | 1
+
 export interface KanbanCardProps {
   item: KanbanItem
+  /** Makes the card focusable and moves it with the left and right arrow keys. */
+  onMove?: (item: KanbanItem, direction: KanbanDirection) => void
   className?: string
 }
 
@@ -22,6 +27,8 @@ export interface KanbanColumnProps {
   title: string
   items: KanbanItem[]
   onDrop?: (item: KanbanItem, columnTitle: string) => void
+  /** Called when a card is moved with the arrow keys. The board fills this in. */
+  onMoveItem?: (item: KanbanItem, direction: KanbanDirection) => void
   className?: string
 }
 
@@ -32,18 +39,33 @@ export interface KanbanBoardProps {
 
 // ── KanbanCard ────────────────────────────────────────────────────────────────
 
-export function KanbanCard({ item, className }: KanbanCardProps) {
+export function KanbanCard({ item, onMove, className }: KanbanCardProps) {
   function handleDragStart(e: React.DragEvent<HTMLDivElement>) {
     e.dataTransfer.setData("application/json", JSON.stringify(item))
     e.dataTransfer.effectAllowed = "move"
+  }
+
+  function handleKeyDown(e: React.KeyboardEvent<HTMLDivElement>) {
+    if (e.target !== e.currentTarget) return
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return
+    e.preventDefault()
+    onMove?.(item, e.key === "ArrowLeft" ? -1 : 1)
   }
 
   return (
     <div
       draggable
       onDragStart={handleDragStart}
+      {...(onMove && {
+        role: "group",
+        tabIndex: 0,
+        "aria-label": `${item.title}. Press the left or right arrow key to move it to another column.`,
+        "aria-keyshortcuts": "ArrowLeft ArrowRight",
+        "data-kanban-card": item.id,
+        onKeyDown: handleKeyDown,
+      })}
       className={cn(
-        "border-border bg-card cursor-grab select-none rounded-lg border p-3 shadow-sm active:cursor-grabbing",
+        "border-border bg-card focus-visible:ring-ring cursor-grab select-none rounded-lg border p-3 shadow-sm focus-visible:outline-none focus-visible:ring-2 active:cursor-grabbing",
         className,
       )}
     >
@@ -64,7 +86,7 @@ export function KanbanCard({ item, className }: KanbanCardProps) {
 
 // ── KanbanColumn ──────────────────────────────────────────────────────────────
 
-export function KanbanColumn({ title, items, onDrop, className }: KanbanColumnProps) {
+export function KanbanColumn({ title, items, onDrop, onMoveItem, className }: KanbanColumnProps) {
   const [isDragOver, setIsDragOver] = React.useState(false)
 
   function handleDragOver(e: React.DragEvent<HTMLDivElement>) {
@@ -108,7 +130,7 @@ export function KanbanColumn({ title, items, onDrop, className }: KanbanColumnPr
         </span>
       </div>
       {items.map((item) => (
-        <KanbanCard key={item.id} item={item} />
+        <KanbanCard key={item.id} item={item} {...(onMoveItem && { onMove: onMoveItem })} />
       ))}
       {items.length === 0 && (
         <div className="border-border text-muted-foreground flex flex-1 items-center justify-center rounded-lg border-2 border-dashed py-6 text-xs">
@@ -122,17 +144,44 @@ export function KanbanColumn({ title, items, onDrop, className }: KanbanColumnPr
 // ── KanbanBoard ───────────────────────────────────────────────────────────────
 
 export function KanbanBoard({ columns, className }: KanbanBoardProps) {
+  const boardRef = React.useRef<HTMLDivElement>(null)
+  const movedIdRef = React.useRef<string | null>(null)
+
+  // The card is a new element in its new column, so put the focus back on it.
+  React.useEffect(() => {
+    if (movedIdRef.current === null) return
+    const cards = boardRef.current?.querySelectorAll<HTMLElement>("[data-kanban-card]") ?? []
+    for (const card of Array.from(cards)) {
+      if (card.dataset.kanbanCard === movedIdRef.current) card.focus()
+    }
+    movedIdRef.current = null
+  }, [columns])
+
+  function moveItem(from: number, item: KanbanItem, direction: KanbanDirection) {
+    const target = columns[from + direction]
+    if (!target?.onDrop) return
+    movedIdRef.current = item.id
+    target.onDrop(item, target.title)
+  }
+
+  const canMove = columns.some((col) => col.onDrop !== undefined)
+
   return (
     <div
+      ref={boardRef}
       className={cn("flex gap-4 overflow-x-auto pb-4", className)}
       role="region"
       aria-label="Kanban board"
     >
-      {columns.map((col) => (
+      {columns.map((col, index) => (
         <KanbanColumn
           key={col.title}
           title={col.title}
           items={col.items}
+          {...(canMove && {
+            onMoveItem: (item: KanbanItem, direction: KanbanDirection) =>
+              moveItem(index, item, direction),
+          })}
           {...(col.onDrop !== undefined ? { onDrop: col.onDrop } : {})}
           {...(col.className !== undefined ? { className: col.className } : {})}
         />

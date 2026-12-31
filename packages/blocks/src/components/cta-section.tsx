@@ -46,7 +46,7 @@ export function CTASection({
           <p
             className={cn(
               "mt-4 text-base",
-              variant === "primary" ? "text-primary-foreground/80" : "text-muted-foreground",
+              variant === "primary" ? "text-primary-foreground" : "text-muted-foreground",
             )}
           >
             {subheading}
@@ -66,7 +66,7 @@ export function CTASection({
                 variant={variant === "primary" ? "ghost" : "outline"}
                 className={cn(
                   variant === "primary" &&
-                    "text-primary-foreground border-primary-foreground/30 hover:bg-primary-foreground/10",
+                    "text-primary-foreground border-primary-foreground/60 hover:bg-primary-foreground/10 bg-transparent",
                 )}
               >
                 <a href={secondaryCta.href}>{secondaryCta.label}</a>

@@ -1,6 +1,6 @@
 # @aetherstack/patterns
 
-> Aether UI — 39 higher-level UI patterns built on `@aetherstack/ui` primitives.
+> Aether UI — 43 higher-level UI patterns built on `@aetherstack/ui` primitives.
 
 Part of the [Aetherstack](https://aether-ui.dev) design system monorepo.
 
@@ -19,6 +19,18 @@ pnpm add @aetherstack/patterns @aetherstack/ui @aetherstack/utils
 ```bash
 pnpm add react react-dom tailwindcss
 ```
+
+## CSS setup
+
+With Tailwind CSS 4, add this package's stylesheet after the `@aetherstack/ui` theme:
+
+```css
+@import "tailwindcss";
+@import "@aetherstack/ui/tailwind.css";
+@import "@aetherstack/patterns/tailwind.css";
+```
+
+For Tailwind CSS 3, see the [Tailwind CSS guide](https://github.com/bogdanmartinescu/aetherstack/blob/main/docs/architecture/tailwind-4.md#tailwind-css-3).
 
 ## Usage
 
@@ -44,19 +56,19 @@ export function UsersPage() {
 }
 ```
 
-## Patterns (29)
+## Patterns (33)
 
-**Data display:** DataTable, MetricCard, StatGroup  
-**Commands:** CommandPalette  
-**Navigation:** PageHeader (+ Breadcrumb), SectionHeader (+ SettingsSection), SidebarNav (+ NavItem, NavGroup)  
-**Forms:** FormField, InlineEdit  
-**Filtering:** TableToolbar (+ FilterToolbar), MultiSelect, DateRangePicker, SearchInput  
-**State:** EmptyState, LoadingState, ErrorState  
-**Task management:** Kanban, Stepper, SortableList  
-**File handling:** FileDropzone, UploadProgress  
-**User:** ProfileDropdown, NotificationBell, ThemeSwitcher  
-**Styling:** ColorPicker  
-**Content:** ActivityFeed, ChatMessageList, ConfirmDialog, TimelineFeed
+- **Data display:** DataTable, DataGrid, MetricCard, StatGroup
+- **Commands:** CommandPalette
+- **Navigation:** PageHeader, Breadcrumb, SectionHeader (+ SettingsSection), SidebarNav (+ NavItem, NavGroup)
+- **Forms:** FormField, InlineEdit
+- **Filtering:** TableToolbar (+ FilterToolbar), FilterBuilder, BulkActionBar, MultiSelect, DateRangePicker, SearchInput
+- **State:** EmptyState, LoadingState, ErrorState
+- **Task management:** Kanban, Stepper, SortableList
+- **File handling:** FileDropzone, UploadProgress
+- **User:** ProfileDropdown, NotificationBell, ThemeSwitcher
+- **Styling:** ColorPicker
+- **Content:** ActivityFeed, ChatMessageList, ConfirmDialog, TimelineFeed
 
 ## AI-native patterns (10)
 
@@ -90,7 +102,7 @@ See [aether-ui.dev/patterns](https://aether-ui.dev/patterns).
 
 ## Documentation
 
-- [Pattern reference](https://aether-ui.dev/patterns) — all 39 patterns with props, usage, and examples
+- [Pattern reference](https://aether-ui.dev/patterns) — all 43 patterns with props, usage, and examples
 - [Component reference](https://aether-ui.dev/components) — underlying UI primitives
 - [Installation guide](https://aether-ui.dev/installation) — project setup
 - [CLI reference](https://aether-ui.dev/cli) — `aether-ui add`, `init`, `generate`

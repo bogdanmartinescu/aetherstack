@@ -1,33 +1,8 @@
 "use client"
 
 import { ComponentPage } from "@/components/component-page"
+import { CONTEXT_MENU_SOURCE } from "@/lib/registry-source"
 import { ContextMenuPreview } from "@/components/previews/interactive-previews"
-
-const MANUAL_SOURCE = `"use client"
-
-import * as React from "react"
-import * as ContextMenuPrimitive from "@radix-ui/react-context-menu"
-import { CheckIcon, ChevronRightIcon, CircleIcon } from "lucide-react"
-import { cn } from "@/lib/utils"
-
-const ContextMenu = ContextMenuPrimitive.Root
-const ContextMenuTrigger = ContextMenuPrimitive.Trigger
-const ContextMenuGroup = ContextMenuPrimitive.Group
-const ContextMenuPortal = ContextMenuPrimitive.Portal
-const ContextMenuSub = ContextMenuPrimitive.Sub
-const ContextMenuRadioGroup = ContextMenuPrimitive.RadioGroup
-
-// Content, Item, CheckboxItem, RadioItem, Label, Separator, Shortcut,
-// SubTrigger, SubContent — see packages/ui/src/components/context-menu.tsx
-
-export {
-  ContextMenu,
-  ContextMenuTrigger,
-  ContextMenuGroup,
-  ContextMenuPortal,
-  ContextMenuSub,
-  ContextMenuRadioGroup,
-}`
 
 export default function ContextMenuPage() {
   return (
@@ -76,7 +51,7 @@ export function ContextMenuDemo() {
   )
 }`}
       cliInstall={`npx @aetherstack/cli add context-menu`}
-      manualInstallCode={MANUAL_SOURCE}
+      manualInstallCode={CONTEXT_MENU_SOURCE}
       manualSteps={[
         {
           title: "Install dependencies",
@@ -100,6 +75,13 @@ export function ContextMenuDemo() {
         },
       ]}
       props={[
+        {
+          name: "ContextMenuItem variant",
+          type: '"default" | "destructive"',
+          default: '"default"',
+          description: "Use destructive for actions such as Delete.",
+        },
+
         {
           name: "ContextMenuTrigger",
           type: "React.ComponentPropsWithoutRef",

@@ -56,14 +56,14 @@ export function MultiSelect({
       {selected.length > 0 && (
         <div className="flex flex-wrap items-center gap-1.5">
           {selected.map((opt) => (
-            <Badge key={opt.value} variant="secondary" className="gap-1 pr-1">
+            <Badge key={opt.value} variant="secondary" className="gap-0.5 pr-0">
               {opt.label}
               <button
                 type="button"
                 aria-label={`Remove ${opt.label}`}
                 disabled={disabled}
                 onClick={() => toggle(opt.value)}
-                className="ring-offset-background focus:ring-ring ml-0.5 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-offset-2"
+                className="text-muted-foreground hover:bg-accent hover:text-accent-foreground focus-visible:ring-ring -my-0.5 ml-0.5 inline-flex h-6 w-6 items-center justify-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2"
               >
                 <X className="h-3 w-3" aria-hidden="true" />
               </button>
@@ -73,7 +73,7 @@ export function MultiSelect({
             type="button"
             disabled={disabled}
             onClick={clearAll}
-            className="text-muted-foreground focus:ring-ring rounded text-xs underline-offset-2 hover:underline focus:outline-none focus:ring-1"
+            className="text-muted-foreground focus:ring-ring min-h-6 rounded px-1 text-xs underline-offset-2 hover:underline focus:outline-none focus:ring-1"
           >
             Clear all
           </button>
@@ -88,15 +88,22 @@ export function MultiSelect({
             aria-label="Select options"
             disabled={disabled}
             className={cn(
-              "w-full justify-between font-normal",
+              "border-input w-full justify-between font-normal",
               !selected.length && "text-muted-foreground",
             )}
           >
             <span>{selected.length === 0 ? placeholder : `${selected.length} selected`}</span>
-            <ChevronDown className="ml-2 h-4 w-4 shrink-0 opacity-50" aria-hidden="true" />
+            <ChevronDown
+              className="text-muted-foreground ml-2 h-4 w-4 shrink-0"
+              aria-hidden="true"
+            />
           </Button>
         </PopoverTrigger>
-        <PopoverContent className="w-[--radix-popover-trigger-width] p-0" align="start">
+        <PopoverContent
+          aria-label="Options"
+          className="w-[var(--radix-popover-trigger-width)] p-0"
+          align="start"
+        >
           <CommandPrimitive>
             <div className="border-border flex items-center border-b px-3">
               <CommandPrimitive.Input
@@ -120,7 +127,7 @@ export function MultiSelect({
                     value={opt.label}
                     disabled={isAtMax}
                     onSelect={() => toggle(opt.value)}
-                    className="aria-selected:bg-accent aria-selected:text-accent-foreground relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50"
+                    className="aria-selected:bg-accent aria-selected:text-accent-foreground relative flex cursor-default select-none items-center rounded-md px-2 py-1.5 text-sm outline-none data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50"
                   >
                     <span
                       className={cn(

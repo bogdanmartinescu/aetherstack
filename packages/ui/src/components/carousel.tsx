@@ -27,6 +27,8 @@ type CarouselContextProps = {
   scrollNext: () => void
   canScrollPrev: boolean
   canScrollNext: boolean
+  selectedIndex: number
+  snapCount: number
 } & CarouselProps
 
 const CarouselContext = React.createContext<CarouselContextProps | null>(null)
@@ -39,80 +41,105 @@ function useCarousel() {
   return context
 }
 
+function isArrowKeyTarget(target: EventTarget): boolean {
+  return (
+    target instanceof HTMLElement &&
+    target.closest(
+      "input, textarea, select, [contenteditable=true], [role=slider], [role=listbox], [role=menu], [role=radiogroup], [role=tablist]",
+    ) !== null
+  )
+}
+
 const Carousel = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement> & CarouselProps
->(({ orientation = "horizontal", opts, setApi, plugins, className, children, ...props }, ref) => {
-  const [carouselRef, api] = useEmblaCarousel(
-    { ...opts, axis: orientation === "horizontal" ? "x" : "y" },
-    plugins,
-  )
-  const [canScrollPrev, setCanScrollPrev] = React.useState(false)
-  const [canScrollNext, setCanScrollNext] = React.useState(false)
+>(
+  (
+    { orientation = "horizontal", opts, setApi, plugins, className, children, onKeyDown, ...props },
+    ref,
+  ) => {
+    const [carouselRef, api] = useEmblaCarousel(
+      { ...opts, axis: orientation === "horizontal" ? "x" : "y" },
+      plugins,
+    )
+    const [canScrollPrev, setCanScrollPrev] = React.useState(false)
+    const [canScrollNext, setCanScrollNext] = React.useState(false)
+    const [selectedIndex, setSelectedIndex] = React.useState(0)
+    const [snapCount, setSnapCount] = React.useState(0)
 
-  const onSelect = React.useCallback((emblaApi: EmblaApi) => {
-    setCanScrollPrev(emblaApi.canScrollPrev())
-    setCanScrollNext(emblaApi.canScrollNext())
-  }, [])
+    const onSelect = React.useCallback((emblaApi: EmblaApi) => {
+      setCanScrollPrev(emblaApi.canScrollPrev())
+      setCanScrollNext(emblaApi.canScrollNext())
+      setSelectedIndex(emblaApi.selectedScrollSnap())
+      setSnapCount(emblaApi.scrollSnapList().length)
+    }, [])
 
-  const scrollPrev = React.useCallback(() => api?.scrollPrev(), [api])
-  const scrollNext = React.useCallback(() => api?.scrollNext(), [api])
+    const scrollPrev = React.useCallback(() => api?.scrollPrev(), [api])
+    const scrollNext = React.useCallback(() => api?.scrollNext(), [api])
 
-  const handleKeyDown = React.useCallback(
-    (event: React.KeyboardEvent<HTMLDivElement>) => {
-      if (event.key === "ArrowLeft") {
-        event.preventDefault()
-        scrollPrev()
-      } else if (event.key === "ArrowRight") {
-        event.preventDefault()
-        scrollNext()
+    const handleKeyDown = React.useCallback(
+      (event: React.KeyboardEvent<HTMLDivElement>) => {
+        onKeyDown?.(event)
+        // Fields, sliders and menus inside a slide need the arrow keys themselves.
+        if (event.defaultPrevented || isArrowKeyTarget(event.target)) return
+        const [previousKey, nextKey] =
+          orientation === "horizontal" ? ["ArrowLeft", "ArrowRight"] : ["ArrowUp", "ArrowDown"]
+        if (event.key === previousKey) {
+          event.preventDefault()
+          scrollPrev()
+        } else if (event.key === nextKey) {
+          event.preventDefault()
+          scrollNext()
+        }
+      },
+      [onKeyDown, orientation, scrollPrev, scrollNext],
+    )
+
+    React.useEffect(() => {
+      if (!api || !setApi) return
+      setApi(api)
+    }, [api, setApi])
+
+    React.useEffect(() => {
+      if (!api) return
+      onSelect(api)
+      api.on("reInit", onSelect)
+      api.on("select", onSelect)
+      return () => {
+        api.off("select", onSelect)
+        api.off("reInit", onSelect)
       }
-    },
-    [scrollPrev, scrollNext],
-  )
+    }, [api, onSelect])
 
-  React.useEffect(() => {
-    if (!api || !setApi) return
-    setApi(api)
-  }, [api, setApi])
-
-  React.useEffect(() => {
-    if (!api) return
-    onSelect(api)
-    api.on("reInit", onSelect)
-    api.on("select", onSelect)
-    return () => {
-      api.off("select", onSelect)
-      api.off("reInit", onSelect)
-    }
-  }, [api, onSelect])
-
-  return (
-    <CarouselContext.Provider
-      value={{
-        carouselRef,
-        api,
-        opts,
-        orientation,
-        scrollPrev,
-        scrollNext,
-        canScrollPrev,
-        canScrollNext,
-      }}
-    >
-      <div
-        ref={ref}
-        onKeyDownCapture={handleKeyDown}
-        className={cn("relative", className)}
-        role="region"
-        aria-roledescription="carousel"
-        {...props}
+    return (
+      <CarouselContext.Provider
+        value={{
+          carouselRef,
+          api,
+          opts,
+          orientation,
+          scrollPrev,
+          scrollNext,
+          canScrollPrev,
+          canScrollNext,
+          selectedIndex,
+          snapCount,
+        }}
       >
-        {children}
-      </div>
-    </CarouselContext.Provider>
-  )
-})
+        <div
+          ref={ref}
+          onKeyDown={handleKeyDown}
+          className={cn("relative", className)}
+          role="region"
+          aria-roledescription="carousel"
+          {...props}
+        >
+          {children}
+        </div>
+      </CarouselContext.Provider>
+    )
+  },
+)
 Carousel.displayName = "Carousel"
 
 const CarouselContent = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
@@ -155,8 +182,16 @@ const CarouselItem = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLD
 )
 CarouselItem.displayName = "CarouselItem"
 
-const CarouselPrevious = React.forwardRef<HTMLButtonElement, React.ComponentProps<typeof Button>>(
-  ({ className, variant = "outline", size = "icon", ...props }, ref) => {
+export type CarouselPreviousProps = React.ComponentProps<typeof Button> & {
+  /** Name of the button for screen readers. */
+  label?: string
+}
+
+const CarouselPrevious = React.forwardRef<HTMLButtonElement, CarouselPreviousProps>(
+  (
+    { className, variant = "outline", size = "icon", label = "Previous slide", onClick, ...props },
+    ref,
+  ) => {
     const { orientation, scrollPrev, canScrollPrev } = useCarousel()
     return (
       <Button
@@ -171,19 +206,30 @@ const CarouselPrevious = React.forwardRef<HTMLButtonElement, React.ComponentProp
           className,
         )}
         disabled={!canScrollPrev}
-        onClick={scrollPrev}
+        onClick={(event) => {
+          onClick?.(event)
+          if (!event.defaultPrevented) scrollPrev()
+        }}
         {...props}
       >
         <ChevronLeft className="h-4 w-4" />
-        <span className="sr-only">Previous slide</span>
+        <span className="sr-only">{label}</span>
       </Button>
     )
   },
 )
 CarouselPrevious.displayName = "CarouselPrevious"
 
-const CarouselNext = React.forwardRef<HTMLButtonElement, React.ComponentProps<typeof Button>>(
-  ({ className, variant = "outline", size = "icon", ...props }, ref) => {
+export type CarouselNextProps = React.ComponentProps<typeof Button> & {
+  /** Name of the button for screen readers. */
+  label?: string
+}
+
+const CarouselNext = React.forwardRef<HTMLButtonElement, CarouselNextProps>(
+  (
+    { className, variant = "outline", size = "icon", label = "Next slide", onClick, ...props },
+    ref,
+  ) => {
     const { orientation, scrollNext, canScrollNext } = useCarousel()
     return (
       <Button
@@ -198,16 +244,69 @@ const CarouselNext = React.forwardRef<HTMLButtonElement, React.ComponentProps<ty
           className,
         )}
         disabled={!canScrollNext}
-        onClick={scrollNext}
+        onClick={(event) => {
+          onClick?.(event)
+          if (!event.defaultPrevented) scrollNext()
+        }}
         {...props}
       >
         <ChevronRight className="h-4 w-4" />
-        <span className="sr-only">Next slide</span>
+        <span className="sr-only">{label}</span>
       </Button>
     )
   },
 )
 CarouselNext.displayName = "CarouselNext"
 
-export { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext, useCarousel }
+export interface CarouselDotsProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** Name of each dot for screen readers. The index starts at 0. */
+  getLabel?: (index: number, count: number) => string
+}
+
+/** One dot for each stop. Nothing is drawn when every slide already fits. */
+const CarouselDots = React.forwardRef<HTMLDivElement, CarouselDotsProps>(
+  (
+    { className, getLabel = (index, count) => `Go to slide ${index + 1} of ${count}`, ...props },
+    ref,
+  ) => {
+    const { api, selectedIndex, snapCount } = useCarousel()
+    if (snapCount < 2) return null
+    return (
+      <div
+        ref={ref}
+        role="group"
+        aria-label="Slides"
+        className={cn("mt-3 flex items-center justify-center", className)}
+        {...props}
+      >
+        {Array.from({ length: snapCount }, (_, index) => (
+          <button
+            key={index}
+            type="button"
+            aria-label={getLabel(index, snapCount)}
+            aria-current={index === selectedIndex ? "true" : undefined}
+            onClick={() => api?.scrollTo(index)}
+            className="focus-visible:ring-ring group/dot flex h-6 min-w-6 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2"
+          >
+            <span
+              aria-hidden="true"
+              className="bg-input group-hover/dot:bg-muted-foreground group-aria-[current=true]/dot:bg-primary h-2 w-2 rounded-full transition-[width,background-color] duration-200 group-aria-[current=true]/dot:w-5 motion-reduce:transition-none"
+            />
+          </button>
+        ))}
+      </div>
+    )
+  },
+)
+CarouselDots.displayName = "CarouselDots"
+
+export {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselPrevious,
+  CarouselNext,
+  CarouselDots,
+  useCarousel,
+}
 export type { CarouselApi }

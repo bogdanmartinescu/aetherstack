@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Copy, RefreshCw } from "lucide-react"
+import { Copy, RefreshCw, ThumbsDown, ThumbsUp } from "lucide-react"
 import { cn } from "@aetherstack/utils"
 import { Button, Card, CardContent, CardFooter, CardHeader, Badge } from "@aetherstack/ui"
 
@@ -60,7 +60,7 @@ function AIResponseCard({
         <div className="whitespace-pre-wrap text-sm leading-relaxed">
           {content}
           {isStreaming && (
-            <span className="ml-0.5 inline-block h-4 w-0.5 animate-pulse bg-current align-middle" />
+            <span className="ml-0.5 inline-block h-4 w-0.5 animate-pulse bg-current align-middle motion-reduce:animate-none" />
           )}
         </div>
       </CardContent>
@@ -78,8 +78,12 @@ function AIResponseCard({
                 }}
                 disabled={thumbs === "down"}
                 aria-label="Thumbs up"
+                aria-pressed={thumbs === "up"}
               >
-                <span className={cn("text-sm", thumbs === "up" && "text-primary")}>👍</span>
+                <ThumbsUp
+                  aria-hidden="true"
+                  className={cn("h-3.5 w-3.5", thumbs === "up" && "text-primary")}
+                />
               </Button>
               <Button
                 variant="ghost"
@@ -91,8 +95,12 @@ function AIResponseCard({
                 }}
                 disabled={thumbs === "up"}
                 aria-label="Thumbs down"
+                aria-pressed={thumbs === "down"}
               >
-                <span className={cn("text-sm", thumbs === "down" && "text-destructive")}>👎</span>
+                <ThumbsDown
+                  aria-hidden="true"
+                  className={cn("h-3.5 w-3.5", thumbs === "down" && "text-destructive")}
+                />
               </Button>
             </>
           )}

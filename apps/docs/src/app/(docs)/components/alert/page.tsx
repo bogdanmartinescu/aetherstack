@@ -1,49 +1,9 @@
-import { Alert, AlertTitle, AlertDescription } from "@aetherstack/ui"
+"use client"
+
+import { Alert, AlertTitle, AlertDescription, AlertActions, Button } from "@aetherstack/ui"
 import { ComponentPage } from "@/components/component-page"
+import { ALERT_SOURCE } from "@/lib/registry-source"
 import { Info, AlertTriangle, CheckCircle2, XCircle } from "lucide-react"
-
-const SOURCE = `import * as React from "react"
-import { cva, type VariantProps } from "class-variance-authority"
-import { cn } from "@/lib/utils"
-
-const alertVariants = cva(
-  "relative w-full rounded-lg border p-4 [&>svg~*]:pl-7 [&>svg+div]:translate-y-[-3px] [&>svg]:absolute [&>svg]:left-4 [&>svg]:top-4 [&>svg]:text-foreground",
-  {
-    variants: {
-      variant: {
-        default: "bg-background text-foreground border-border",
-        destructive: "border-destructive/50 text-destructive dark:border-destructive [&>svg]:text-destructive",
-        warning: "border-amber-500/50 text-amber-700 dark:text-amber-400 [&>svg]:text-amber-500 bg-amber-50/50 dark:bg-amber-950/20",
-        success: "border-emerald-500/50 text-emerald-700 dark:text-emerald-400 [&>svg]:text-emerald-500 bg-emerald-50/50 dark:bg-emerald-950/20",
-        info: "border-blue-500/50 text-blue-700 dark:text-blue-400 [&>svg]:text-blue-500 bg-blue-50/50 dark:bg-blue-950/20",
-      },
-    },
-    defaultVariants: { variant: "default" },
-  },
-)
-
-const Alert = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement> & VariantProps<typeof alertVariants>>(
-  ({ className, variant, ...props }, ref) => (
-    <div ref={ref} role="alert" className={cn(alertVariants({ variant }), className)} {...props} />
-  ),
-)
-Alert.displayName = "Alert"
-
-const AlertTitle = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<HTMLHeadingElement>>(
-  ({ className, ...props }, ref) => (
-    <h5 ref={ref} className={cn("mb-1 font-medium leading-none tracking-tight", className)} {...props} />
-  ),
-)
-AlertTitle.displayName = "AlertTitle"
-
-const AlertDescription = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<HTMLParagraphElement>>(
-  ({ className, ...props }, ref) => (
-    <div ref={ref} className={cn("text-sm [&_p]:leading-relaxed", className)} {...props} />
-  ),
-)
-AlertDescription.displayName = "AlertDescription"
-
-export { Alert, AlertTitle, AlertDescription, alertVariants }`
 
 export default function AlertPage() {
   return (
@@ -85,7 +45,7 @@ export default function AlertPage() {
           </Alert>
         </div>
       }
-      previewCode={`import { Alert, AlertTitle, AlertDescription } from "@aetherstack/ui"
+      previewCode={`import { Alert, AlertTitle, AlertDescription, AlertActions, Button } from "@aetherstack/ui"
 import { CheckCircle2 } from "lucide-react"
 
 <Alert variant="success">
@@ -94,7 +54,7 @@ import { CheckCircle2 } from "lucide-react"
   <AlertDescription>Your changes have been saved.</AlertDescription>
 </Alert>`}
       cliInstall="npx @aetherstack/cli add alert"
-      manualInstallCode={SOURCE}
+      manualInstallCode={ALERT_SOURCE}
       examples={[
         {
           title: "Without icon",
@@ -126,8 +86,50 @@ import { CheckCircle2 } from "lucide-react"
   <AlertDescription>You have unsaved changes.</AlertDescription>
 </Alert>`,
         },
+        {
+          title: "With actions",
+          description: "onDismiss adds the close button. You remove the alert.",
+          preview: (
+            <div className="w-full max-w-sm">
+              <Alert variant="warning" onDismiss={() => {}}>
+                <AlertTriangle className="h-4 w-4" aria-hidden="true" />
+                <AlertTitle>Your trial ends tomorrow</AlertTitle>
+                <AlertDescription>Pick a plan to keep your projects.</AlertDescription>
+                <AlertActions>
+                  <Button size="xs">See plans</Button>
+                  <Button size="xs" variant="ghost">
+                    Remind me later
+                  </Button>
+                </AlertActions>
+              </Alert>
+            </div>
+          ),
+          code: `<Alert variant="warning" onDismiss={() => {}}>
+  <AlertTriangle className="h-4 w-4" aria-hidden="true" />
+  <AlertTitle>Your trial ends tomorrow</AlertTitle>
+  <AlertDescription>Pick a plan to keep your projects.</AlertDescription>
+  <AlertActions>
+    <Button size="xs">See plans</Button>
+    <Button size="xs" variant="ghost">
+      Remind me later
+    </Button>
+  </AlertActions>
+</Alert>`,
+        },
       ]}
       props={[
+        {
+          name: "onDismiss",
+          type: "() => void",
+          description: "Shows a close button and runs when it is pressed.",
+        },
+        {
+          name: "dismissLabel",
+          type: "string",
+          default: '"Dismiss"',
+          description: "Name of the close button for screen readers.",
+        },
+
         {
           name: "variant",
           type: '"default" | "destructive" | "warning" | "success" | "info"',

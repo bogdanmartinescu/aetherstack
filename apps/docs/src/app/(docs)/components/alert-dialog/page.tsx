@@ -112,6 +112,19 @@ export default function AlertDialogPage() {
       ]}
       props={[
         {
+          name: "AlertDialogContent size",
+          type: '"sm" | "default"',
+          default: '"default"',
+          description: "Greatest width: 384 or 512px.",
+        },
+        {
+          name: "AlertDialogAction variant",
+          type: "Button variants",
+          default: '"default"',
+          description: "Use destructive when the action cannot be undone.",
+        },
+
+        {
           name: "AlertDialog",
           type: "Root",
           description: "Root controller. No visible output — manages open state.",
