@@ -59,18 +59,16 @@ export function PromptLibraryPagePreview() {
         prompts={prompts}
         categories={["Education", "Development", "Writing"]}
         onInsert={(content) => void navigator.clipboard.writeText(content)}
-        onSave={(newPrompt) =>
-          setPrompts((prev) => [
-            ...prev,
-            {
-              ...newPrompt,
-              id: String(Date.now()),
-              description: newPrompt.description ?? "",
-              category: newPrompt.category ?? "",
-              tags: newPrompt.tags ?? [],
-            },
-          ])
-        }
+        onSave={({ id, ...prompt }) => {
+          const saved = {
+            ...prompt,
+            id: id ?? String(Date.now()),
+            description: prompt.description ?? "",
+            category: prompt.category ?? "",
+            tags: prompt.tags ?? [],
+          }
+          setPrompts((prev) => (id ? prev.map((p) => (p.id === id ? saved : p)) : [...prev, saved]))
+        }}
         onDelete={(id) => setPrompts((prev) => prev.filter((p) => p.id !== id))}
       />
     </div>

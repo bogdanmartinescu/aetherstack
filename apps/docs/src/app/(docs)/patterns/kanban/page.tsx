@@ -7,7 +7,7 @@ export default function KanbanPage() {
   return (
     <PatternPage
       name="Kanban Board"
-      description="A composable drag-and-drop Kanban board. Cards are draggable across columns using the native HTML5 drag API. Columns highlight on drag-over and call onDrop to let you update state externally."
+      description="A composable drag-and-drop Kanban board. Cards are draggable across columns using the native HTML5 drag API. Cards also move with the arrow keys. Columns highlight on drag-over and call onDrop to let you update state externally."
       cliInstall="npx @aetherstack/cli add kanban"
       importCode={`import { KanbanBoard, KanbanColumn, KanbanCard } from "@aetherstack/patterns"
 import type { KanbanItem } from "@aetherstack/patterns"`}
@@ -68,7 +68,7 @@ export function MyKanban() {
       ]}
       a11yNotes={[
         'The board wrapper has role="region" aria-label="Kanban board".',
-        "Cards are draggable — keyboard drag-and-drop is not supported by the native HTML5 drag API; add a separate accessible reorder mechanism for keyboard users in production.",
+        "With a card focused, the left and right arrow keys move it to the next column that has an onDrop, and focus follows the card.",
         "Card titles are text; badges use the Badge primitive with semantic variant.",
         "Empty column drop targets are visually indicated with a dashed border.",
       ]}

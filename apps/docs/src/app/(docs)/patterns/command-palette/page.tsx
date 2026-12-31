@@ -74,6 +74,12 @@ export function MyCommandPalette() {
           description: "Called when the dialog open state should change.",
         },
         {
+          name: "title",
+          type: "string",
+          default: '"Command palette"',
+          description: "The name screen readers give the dialog.",
+        },
+        {
           name: "children",
           type: "ReactNode",
           required: true,
