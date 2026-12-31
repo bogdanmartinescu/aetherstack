@@ -93,76 +93,112 @@ export const palette = {
 /**
  * Semantic CSS variable names mapped to their Aether UI HSL values.
  *
- * Light mode uses violet-tinted foreground/secondary text to give the
- * interface a subtle branded warmth. Dark mode uses a deep violet
- * background ("274 66% 4%") rather than pure black — this is
- * intentional Aether UI brand identity and is not a raw palette value.
+ * Text is near-black ink (near-white in dark mode) rather than brand violet;
+ * violet is kept for actions, selection and focus. Greys carry a slight violet
+ * tint so they sit with the brand colour in both modes. The page is one step
+ * off the card surface, so cards read as raised without heavy borders.
  *
- * These are injected as `:root` / `.dark` variables by globals.css.
- * The Tailwind config consumes them via `hsl(var(--token-name))`.
+ * Contrast is enforced by __tests__/contrast.test.ts (WCAG 2.2 AA): 4.5:1 for
+ * text on every surface it is used on, 3:1 for input borders and focus rings.
+ *
+ * globals.css and tailwind.css in packages/ui, and each app's globals.css, hold
+ * these values in their `:root` and `.dark` rules. Run
+ * `pnpm --filter @aetherstack/scripts sync-theme` after changing them.
  */
 export const semanticColors = {
   light: {
-    "--background": palette.neutral[0],
-    "--foreground": palette.violet[950],
-    "--card": palette.neutral[0],
-    "--card-foreground": palette.violet[950],
-    "--popover": palette.neutral[0],
-    "--popover-foreground": palette.violet[950],
-    "--primary": palette.violet[600],
-    "--primary-foreground": palette.neutral[0],
-    "--secondary": palette.neutral[100],
-    "--secondary-foreground": palette.violet[900],
-    "--muted": palette.neutral[100],
-    "--muted-foreground": palette.neutral[500],
-    "--accent": palette.neutral[100],
-    "--accent-foreground": palette.violet[900],
-    "--destructive": palette.red[600],
-    "--destructive-foreground": palette.neutral[0],
-    "--border": palette.neutral[200],
-    "--input": palette.neutral[200],
-    "--ring": palette.violet[600],
-    "--sidebar-background": palette.neutral[50],
-    "--sidebar-foreground": palette.neutral[700],
-    "--sidebar-primary": palette.violet[600],
-    "--sidebar-primary-foreground": palette.neutral[0],
-    "--sidebar-accent": palette.neutral[100],
-    "--sidebar-accent-foreground": palette.violet[900],
-    "--sidebar-border": palette.neutral[200],
-    "--sidebar-ring": palette.violet[600],
+    "--background": "260 20% 98.5%",
+    "--foreground": "262 30% 10%",
+    "--card": "0 0% 100%",
+    "--card-foreground": "262 30% 10%",
+    "--popover": "0 0% 100%",
+    "--popover-foreground": "262 30% 10%",
+    "--primary": "264 67% 50%",
+    "--primary-foreground": "0 0% 100%",
+    "--secondary": "260 16% 93%",
+    "--secondary-foreground": "262 28% 16%",
+    "--muted": "260 18% 95.5%",
+    "--muted-foreground": "261 9% 39%",
+    "--accent": "263 60% 95%",
+    "--accent-foreground": "265 62% 34%",
+    "--destructive": "354 72% 44%",
+    "--destructive-foreground": "0 0% 100%",
+    "--success": "158 86% 24%",
+    "--success-foreground": "0 0% 100%",
+    "--warning": "30 92% 31%",
+    "--warning-foreground": "0 0% 100%",
+    "--info": "212 86% 39%",
+    "--info-foreground": "0 0% 100%",
+    "--border": "260 14% 88%",
+    "--input": "260 8% 56%",
+    "--ring": "264 67% 50%",
+    "--sidebar-background": "260 18% 97%",
+    "--sidebar-foreground": "262 14% 28%",
+    "--sidebar-primary": "264 67% 50%",
+    "--sidebar-primary-foreground": "0 0% 100%",
+    "--sidebar-accent": "263 50% 93.5%",
+    "--sidebar-accent-foreground": "265 62% 34%",
+    "--sidebar-border": "260 14% 88%",
+    "--sidebar-ring": "264 67% 50%",
   },
   dark: {
-    // Deep violet background — not a raw palette step, intentional brand value
-    "--background": "274 66% 4%",
-    "--foreground": palette.neutral[50],
-    // Violet-tinted dark surface for cards and popovers
-    "--card": "272 57% 9%",
-    "--card-foreground": palette.neutral[50],
-    "--popover": "272 57% 9%",
-    "--popover-foreground": palette.neutral[50],
-    "--primary": palette.violet[500],
-    "--primary-foreground": "274 66% 4%",
-    "--secondary": palette.neutral[800],
-    "--secondary-foreground": palette.neutral[50],
-    "--muted": palette.neutral[800],
-    "--muted-foreground": palette.neutral[400],
-    "--accent": palette.neutral[800],
-    "--accent-foreground": palette.neutral[50],
-    "--destructive": palette.red[500],
-    "--destructive-foreground": "274 66% 4%",
-    "--border": palette.neutral[800],
-    "--input": palette.neutral[800],
-    "--ring": palette.violet[500],
-    "--sidebar-background": "272 57% 9%",
-    "--sidebar-foreground": palette.neutral[300],
-    "--sidebar-primary": palette.violet[500],
-    "--sidebar-primary-foreground": "274 66% 4%",
-    "--sidebar-accent": palette.neutral[800],
-    "--sidebar-accent-foreground": palette.neutral[50],
-    "--sidebar-border": palette.neutral[800],
-    "--sidebar-ring": palette.violet[500],
+    "--background": "262 24% 6.5%",
+    "--foreground": "260 20% 96%",
+    "--card": "261 20% 10%",
+    "--card-foreground": "260 20% 96%",
+    "--popover": "261 18% 12.5%",
+    "--popover-foreground": "260 20% 96%",
+    "--primary": "263 88% 75%",
+    "--primary-foreground": "264 50% 10%",
+    "--secondary": "261 14% 19%",
+    "--secondary-foreground": "260 20% 96%",
+    "--muted": "261 15% 15.5%",
+    "--muted-foreground": "260 9% 71%",
+    "--accent": "263 32% 21%",
+    "--accent-foreground": "263 90% 91%",
+    "--destructive": "356 88% 71%",
+    "--destructive-foreground": "356 60% 9%",
+    "--success": "156 58% 52%",
+    "--success-foreground": "158 60% 7%",
+    "--warning": "39 92% 60%",
+    "--warning-foreground": "32 70% 8%",
+    "--info": "210 92% 70%",
+    "--info-foreground": "214 60% 9%",
+    "--border": "261 13% 21%",
+    "--input": "260 8% 47%",
+    "--ring": "263 88% 75%",
+    "--sidebar-background": "261 21% 8.5%",
+    "--sidebar-foreground": "260 10% 80%",
+    "--sidebar-primary": "263 88% 75%",
+    "--sidebar-primary-foreground": "264 50% 10%",
+    "--sidebar-accent": "263 30% 19%",
+    "--sidebar-accent-foreground": "263 90% 91%",
+    "--sidebar-border": "261 13% 19%",
+    "--sidebar-ring": "263 88% 75%",
+  },
+} as const
+
+/**
+ * Elevation. Dark mode shadows are deeper and carry a hairline of light on the
+ * top edge, because a drop shadow alone does not show on a dark surface.
+ */
+export const semanticShadows = {
+  light: {
+    "--shadow-raised": "0 1px 2px 0 hsl(262 30% 10% / 0.06)",
+    "--shadow-floating":
+      "0 1px 2px 0 hsl(262 30% 10% / 0.05), 0 6px 16px -4px hsl(262 30% 10% / 0.12)",
+    "--shadow-overlay":
+      "0 2px 4px 0 hsl(262 30% 10% / 0.05), 0 20px 40px -12px hsl(262 30% 10% / 0.24)",
+  },
+  dark: {
+    "--shadow-raised": "inset 0 1px 0 0 hsl(0 0% 100% / 0.04), 0 1px 2px 0 hsl(0 0% 0% / 0.4)",
+    "--shadow-floating":
+      "inset 0 1px 0 0 hsl(0 0% 100% / 0.05), 0 8px 20px -4px hsl(0 0% 0% / 0.55)",
+    "--shadow-overlay":
+      "inset 0 1px 0 0 hsl(0 0% 100% / 0.06), 0 24px 48px -12px hsl(0 0% 0% / 0.75)",
   },
 } as const
 
 export type ColorPalette = typeof palette
 export type SemanticColors = typeof semanticColors
+export type SemanticShadows = typeof semanticShadows

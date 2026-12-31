@@ -101,10 +101,11 @@ describe("Tailwind CSS 4 styles", () => {
     expect(customProperties(tailwind4Css, selector)).toEqual(expected)
   })
 
-  it("defines the colors, radii and animations of the shared Tailwind CSS 3 config", () => {
-    const { colors, borderRadius, animation } = baseConfig.theme!.extend as {
+  it("defines the colors, radii, shadows and animations of the shared Tailwind CSS 3 config", () => {
+    const { colors, borderRadius, boxShadow, animation } = baseConfig.theme!.extend as {
       colors: Record<string, string | Record<string, string>>
       borderRadius: Record<string, string>
+      boxShadow: Record<string, string>
       animation: Record<string, string>
     }
     const expected: Record<string, string> = {}
@@ -115,6 +116,7 @@ describe("Tailwind CSS 4 styles", () => {
       }
     }
     for (const [name, value] of Object.entries(borderRadius)) expected[`--radius-${name}`] = value
+    for (const [name, value] of Object.entries(boxShadow)) expected[`--shadow-${name}`] = value
     for (const [name, value] of Object.entries(animation)) expected[`--animate-${name}`] = value
 
     expect(themeProperties(tailwind4Css)).toMatchObject(expected)

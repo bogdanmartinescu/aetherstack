@@ -6,6 +6,7 @@
   "scripts": {
     "validate-registry": "tsx src/validate-registry.ts",
     "build-registry": "tsx src/build-registry.ts",
+    "sync-theme": "tsx src/sync-theme.ts",
     "audit-inventory": "tsx src/audit-inventory.ts",
     "register-missing": "tsx src/register-missing-modules.ts",
     "consumer-install": "tsx src/consumer-install.ts",
