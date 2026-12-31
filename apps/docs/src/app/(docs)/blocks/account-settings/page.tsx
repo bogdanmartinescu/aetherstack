@@ -52,6 +52,11 @@ export default function SettingsPage() {
             "Called with the form data on submit. May be async — the button shows a saving state while pending.",
         },
         {
+          name: "onChangeAvatar",
+          type: "() => void",
+          description: "Called by the Change avatar button. Omit to hide the button.",
+        },
+        {
           name: "className",
           type: "string",
           description: "Additional classes on the wrapper card.",
@@ -60,7 +65,7 @@ export default function SettingsPage() {
       a11yNotes={[
         "All inputs are associated with their labels via htmlFor/id pairs.",
         "The submit button is disabled while saving to prevent double-submission.",
-        "Avatar upload button is marked disabled in demo mode to avoid misleading interaction.",
+        "The Change avatar button only appears when onChangeAvatar is passed, so it always does something.",
       ]}
     />
   )

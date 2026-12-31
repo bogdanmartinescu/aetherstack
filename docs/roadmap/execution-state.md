@@ -324,3 +324,11 @@ Record milestone, all required task IDs, exact suite/results, known limitations,
 
 - Integrated #46 (`072cd6e`) into #45 (`dd52bb0`). Kept the shared docs source imports, sortable header buttons, density options, logical padding, checkbox sizes and indeterminate icon. Preserved both toggle-group dependencies and regenerated the public registry from source.
 - Added axe examples for Breadcrumb, Bulk Action Bar, Data Grid and Filter Builder. Passed `pnpm install --frozen-lockfile`, `pnpm --filter @aetherstack/scripts validate-registry` (160 public items), `pnpm --filter @aetherstack/scripts build-registry`, `pnpm --filter @aetherstack/patterns test` (341 tests, including 44 accessibility suite cases) and `pnpm typecheck` (16 tasks). Full CI is required on the updated PR.
+
+### Checkpoint 2026-12-31 — INT-046 / PR #47
+
+- Integrated #45 (`d4ce03a`) into #47 (`51b3195`). The review order is #46 against main, #45 against #46, then #47 against #45. Retarget each child to main after the owner merges its parent with a merge commit.
+- Retained LoadingState size variants and status text, Stepper actions and screen-reader labels, and all four new pattern examples. Added UI axe examples for Autocomplete, Description List, Number Input, Time Picker and Tree.
+- `pnpm --filter @aetherstack/scripts validate-registry` and `pnpm --filter @aetherstack/scripts build-registry` passed. The generated registry matches #45 byte for byte. All 160 JSON items match the aggregate manifest. All relative file links in the changed Markdown guides resolve.
+- `pnpm --filter @aetherstack/ui test` initially passed 575 of 580 tests, including all 84 accessibility suite cases. Four carousel cases needed the new Embla snap methods in the test double. The chart test now checks the visible tooltip value after keyboard navigation independently of font styling. `pnpm --filter @aetherstack/ui test -- display.test.tsx navigation.test.tsx` passed all 46 cases after the fixes.
+- Check the latest CircleCI verify job on each PR before merging. Deployment and published CLI verification remain separate M0 gates.

@@ -34,6 +34,12 @@ export function MyUploader() {
           description: "Called with the accepted files after a drop or file picker selection.",
         },
         {
+          name: "onFilesRejected",
+          type: "(files: File[]) => void",
+          description:
+            "Called with the files left out because of their type, their size, or multiple being false.",
+        },
+        {
           name: "accept",
           type: "string",
           description: 'MIME types or file extensions to accept, e.g. ".png,.jpg" or "image/*".',
@@ -67,7 +73,7 @@ export function MyUploader() {
         'The zone has role="button" and tabIndex={0} so it is keyboard focusable.',
         "Pressing Enter or Space triggers the file picker dialog.",
         "aria-disabled is set when the disabled prop is true.",
-        'The hidden <input type="file"> is sr-only and aria-hidden — screen readers interact with the button wrapper instead.',
+        'The <input type="file"> is hidden from everyone; people use the button around it instead.',
       ]}
     />
   )
