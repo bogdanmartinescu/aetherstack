@@ -35,5 +35,8 @@
       "selected",
       "mode"
     ]
-  }
+  },
+  "registryDependencies": [
+    "button"
+  ]
 }

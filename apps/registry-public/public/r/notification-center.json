@@ -5,7 +5,8 @@
   "description": "In-app notification feed with read/unread state and dismiss actions.",
   "author": "aetherstack",
   "dependencies": [
-    "@aetherstack/utils"
+    "@aetherstack/utils",
+    "@aetherstack/ui"
   ],
   "files": [
     {

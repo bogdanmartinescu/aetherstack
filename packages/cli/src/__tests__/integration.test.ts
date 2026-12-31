@@ -105,11 +105,11 @@ describe("CLI integration: init + add", () => {
       expect(result.filesWritten.length).toBeGreaterThan(0)
     }
 
-    expect(existsSync(resolve(cwd, "components/ui/button.tsx"))).toBe(true)
-    expect(existsSync(resolve(cwd, "components/patterns/form-field.tsx"))).toBe(true)
-    expect(existsSync(resolve(cwd, "components/blocks/dashboard-shell.tsx"))).toBe(true)
+    expect(existsSync(resolve(cwd, "src/components/ui/button.tsx"))).toBe(true)
+    expect(existsSync(resolve(cwd, "src/components/patterns/form-field.tsx"))).toBe(true)
+    expect(existsSync(resolve(cwd, "src/components/blocks/dashboard-shell.tsx"))).toBe(true)
 
-    const buttonSource = readFileSync(resolve(cwd, "components/ui/button.tsx"), "utf-8")
+    const buttonSource = readFileSync(resolve(cwd, "src/components/ui/button.tsx"), "utf-8")
     expect(buttonSource).toContain("Button")
   })
 
