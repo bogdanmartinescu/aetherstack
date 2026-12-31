@@ -112,7 +112,7 @@ export function TeamSettings({
               <SelectItem value="member">Member</SelectItem>
             </SelectContent>
           </Select>
-          <Button type="submit" size="sm" className="shrink-0">
+          <Button type="submit" className="shrink-0">
             Invite
           </Button>
         </div>

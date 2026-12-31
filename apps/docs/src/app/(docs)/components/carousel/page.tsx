@@ -4,6 +4,7 @@ import {
   CarouselItem,
   CarouselPrevious,
   CarouselNext,
+  CarouselDots,
 } from "@aetherstack/ui"
 import { ComponentPage } from "@/components/component-page"
 import { CAROUSEL_SOURCE } from "@/lib/registry-source"
@@ -137,6 +138,38 @@ export function CarouselDemo() {
   <CarouselNext />
 </Carousel>`,
         },
+        {
+          title: "With dots",
+          description: "CarouselDots draws one dot for each stop, and none when every slide fits.",
+          preview: (
+            <div className="w-full max-w-sm">
+              <Carousel>
+                <CarouselContent>
+                  {["Plan", "Build", "Ship"].map((step) => (
+                    <CarouselItem key={step}>
+                      <div className="border-border bg-muted flex h-28 items-center justify-center rounded-lg border text-lg font-semibold">
+                        {step}
+                      </div>
+                    </CarouselItem>
+                  ))}
+                </CarouselContent>
+                <CarouselDots />
+              </Carousel>
+            </div>
+          ),
+          code: `<Carousel>
+  <CarouselContent>
+    {["Plan", "Build", "Ship"].map((step) => (
+      <CarouselItem key={step}>
+        <div className="border-border bg-muted flex h-28 items-center justify-center rounded-lg border text-lg font-semibold">
+          {step}
+        </div>
+      </CarouselItem>
+    ))}
+  </CarouselContent>
+  <CarouselDots />
+</Carousel>`,
+        },
       ]}
       props={[]}
       propGroups={[
@@ -180,6 +213,13 @@ export function CarouselDemo() {
         {
           title: "CarouselPrevious / CarouselNext",
           props: [
+            {
+              name: "label",
+              type: "string",
+              default: '"Previous slide" / "Next slide"',
+              description: "Name of the button for screen readers.",
+            },
+
             {
               name: "variant",
               type: "ButtonVariant",

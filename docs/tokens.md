@@ -25,7 +25,9 @@ Tokens are authored in TypeScript for strict typing, consumed by Tailwind via CS
   └── motion      — animation durations and easing functions
 
 @aetherstack/themes
-  └── default     — Aether UI default light/dark theme + generateCssVariables()
+  ├── default     — Aether UI default light/dark theme + generateCssVariables()
+  ├── presets     — five complete themes + createTheme()
+  └── accents     — twelve accent colors + applyAccent() and generateAccentCss()
 ```
 
 ---
@@ -126,6 +128,23 @@ import { generateCssVariables, defaultTheme } from "@aetherstack/themes"
 const css = generateCssVariables(defaultTheme)
 // → `:root { --background: ...; ... }\n\n.dark { --background: ...; ... }`
 ```
+
+### Accent colors
+
+An accent replaces the brand color of any theme and keeps its greys, status colors, shadows and radius. The tests in `packages/themes` check every accent on every preset in both modes.
+
+```ts
+import { accentColors, applyAccent, generateAccentCss, themePresets } from "@aetherstack/themes"
+
+// Fixed at build time: Ocean surfaces with a teal accent
+const teal = accentColors.find((accent) => accent.id === "teal")!
+const theme = applyAccent(themePresets[2].theme, teal)
+
+// Switchable at runtime: append this CSS, then set data-accent="teal" on <html> or any element
+const css = generateAccentCss()
+```
+
+Red is left out because it would look like `destructive`. The `--chart-1` to `--chart-5` colors do not follow the accent, so a series keeps its color when the brand changes.
 
 Each app's `globals.css` currently maintains CSS variables manually. The `generateCssVariables()` utility is available for tooling and future automated generation.
 

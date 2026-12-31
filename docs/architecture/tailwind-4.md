@@ -25,6 +25,8 @@ Override the variables after the imports, in the same format as before:
 
 Dark mode follows a `dark` class on a parent element, as in the Tailwind CSS 3 config.
 
+Ready-made light and dark themes are on the [Themes page](https://aether-ui.dev/themes/), and in `@aetherstack/themes` as `themePresets`.
+
 ### Components copied with the CLI
 
 Copied components need the same theme. Install `@aetherstack/ui` and import `@aetherstack/ui/tailwind.css`, or copy [`tailwind.css`](../../packages/ui/src/styles/tailwind.css) into your project, remove its `@source` line and install `tailwindcss-animate`.

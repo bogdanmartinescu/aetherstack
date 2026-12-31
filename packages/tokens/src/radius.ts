@@ -1,7 +1,7 @@
 /**
  * Border radius tokens.
  *
- * The base `--radius` CSS variable is set per-theme (default: 0.5rem).
+ * The base `--radius` CSS variable is set per-theme (default: 0.625rem).
  * Derived values use `calc()` relative to --radius so the whole system scales
  * proportionally when a theme changes the base value.
  */
@@ -18,6 +18,6 @@ export const radius = {
 } as const
 
 /** Default base radius value (can be overridden per theme). */
-export const baseRadius = "0.5rem"
+export const baseRadius = "0.625rem"
 
 export type Radius = typeof radius

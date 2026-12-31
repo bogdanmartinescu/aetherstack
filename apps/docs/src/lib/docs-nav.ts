@@ -31,6 +31,7 @@ export const nav: NavGroup[] = [
     group: "Foundation",
     section: "docs",
     items: [
+      { label: "Themes", href: "/themes" },
       { label: "Tokens", href: "/tokens" },
       { label: "Icons", href: "/icons" },
       { label: "Fonts", href: "/fonts" },
@@ -254,6 +255,7 @@ export const topNav = [
       "/introduction",
       "/installation",
       "/cli",
+      "/themes",
       "/tokens",
       "/icons",
       "/fonts",
@@ -329,5 +331,6 @@ export const searchKeywords: Record<string, string[]> = {
   "/blocks/signup-block": ["auth", "register"],
   "/installation": ["setup", "next.js", "vite", "remix", "astro"],
   "/llms": ["mcp"],
+  "/themes": ["dark mode", "light mode", "presets", "branding", "contrast"],
   "/tokens": ["colors", "theme", "css variables"],
 }

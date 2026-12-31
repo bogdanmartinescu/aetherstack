@@ -33,21 +33,18 @@ ToastViewport.displayName = "ToastViewport"
 
 const toastVariants = cva(
   [
-    "group pointer-events-auto relative flex w-full items-start gap-3 overflow-hidden rounded-lg border p-4 shadow-lg transition-all",
+    "group bg-popover text-popover-foreground pointer-events-auto relative flex w-full items-start gap-3 overflow-hidden rounded-lg border p-4 shadow-lg transition-all",
     "data-[swipe=cancel]:translate-x-0 data-[swipe=end]:translate-x-[var(--radix-toast-swipe-end-x)] data-[swipe=move]:translate-x-[var(--radix-toast-swipe-move-x)] data-[swipe=move]:transition-none",
     "data-[state=open]:animate-in data-[state=closed]:animate-out data-[swipe=end]:animate-out data-[state=closed]:fade-out-80 data-[state=closed]:slide-out-to-right-full data-[state=open]:slide-in-from-bottom-full",
   ],
   {
     variants: {
       variant: {
-        default: "border-border bg-background text-foreground",
-        success:
-          "border-emerald-500/30 bg-emerald-50 text-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-100 dark:border-emerald-500/20",
-        warning:
-          "border-amber-500/30 bg-amber-50 text-amber-900 dark:bg-amber-950/60 dark:text-amber-100 dark:border-amber-500/20",
-        info: "border-blue-500/30 bg-blue-50 text-blue-900 dark:bg-blue-950/60 dark:text-blue-100 dark:border-blue-500/20",
-        destructive:
-          "destructive group border-destructive/30 bg-destructive/10 text-destructive dark:bg-destructive/20",
+        default: "border-border",
+        success: "border-success/40",
+        warning: "border-warning/40",
+        info: "border-info/40",
+        destructive: "destructive border-destructive/40",
       },
     },
     defaultVariants: {
@@ -57,11 +54,9 @@ const toastVariants = cva(
 )
 
 const VARIANT_ICONS: Record<string, React.ReactNode> = {
-  success: (
-    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
-  ),
-  warning: <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" />,
-  info: <Info className="mt-0.5 h-5 w-5 shrink-0 text-blue-600 dark:text-blue-400" />,
+  success: <CheckCircle2 className="text-success mt-0.5 h-5 w-5 shrink-0" />,
+  warning: <AlertTriangle className="text-warning mt-0.5 h-5 w-5 shrink-0" />,
+  info: <Info className="text-info mt-0.5 h-5 w-5 shrink-0" />,
   destructive: <XCircle className="text-destructive mt-0.5 h-5 w-5 shrink-0" />,
 }
 
@@ -80,10 +75,9 @@ const ToastAction = React.forwardRef<
   <ToastPrimitive.Action
     ref={ref}
     className={cn(
-      "ring-offset-background shrink-0 rounded-md border bg-transparent px-3 py-1.5 text-sm font-medium transition-colors",
+      "ring-offset-background border-border shrink-0 rounded-md border bg-transparent px-3 py-1.5 text-sm font-medium transition-colors",
       "hover:bg-secondary focus:ring-ring focus:outline-none focus:ring-2 focus:ring-offset-2",
       "disabled:pointer-events-none disabled:opacity-50",
-      "group-[.destructive]:border-muted/40 group-[.destructive]:hover:border-destructive/30 group-[.destructive]:hover:bg-destructive group-[.destructive]:hover:text-destructive-foreground group-[.destructive]:focus:ring-destructive",
       className,
     )}
     {...props}
@@ -98,9 +92,8 @@ const ToastClose = React.forwardRef<
   <ToastPrimitive.Close
     ref={ref}
     className={cn(
-      "text-foreground/40 ml-auto shrink-0 rounded-md p-1 opacity-0 transition-opacity",
-      "hover:text-foreground focus:opacity-100 focus:outline-none focus:ring-2 group-hover:opacity-100",
-      "group-[.destructive]:text-destructive/60 group-[.destructive]:hover:text-destructive group-[.destructive]:focus:ring-destructive",
+      "text-muted-foreground hover:bg-accent focus:ring-ring -mr-1 -mt-1 ml-auto shrink-0 rounded-md p-1.5 transition-colors",
+      "hover:text-accent-foreground focus:outline-none focus:ring-2",
       className,
     )}
     toast-close=""
@@ -130,7 +123,7 @@ const ToastDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <ToastPrimitive.Description
     ref={ref}
-    className={cn("mt-0.5 text-sm leading-snug opacity-80", className)}
+    className={cn("text-muted-foreground mt-0.5 text-sm leading-snug", className)}
     {...props}
   />
 ))
@@ -279,26 +272,62 @@ function useToast() {
 // Toaster — drop-in convenience component for app layouts
 // ---------------------------------------------------------------------------
 
-function Toaster() {
+export type ToastPosition =
+  | "top-left"
+  | "top-center"
+  | "top-right"
+  | "bottom-left"
+  | "bottom-center"
+  | "bottom-right"
+
+const TOAST_POSITION: Record<ToastPosition, string> = {
+  "top-left": "bottom-auto left-0 right-auto top-0",
+  "top-center": "bottom-auto left-1/2 right-auto top-0 -translate-x-1/2",
+  "top-right": "bottom-auto top-0",
+  "bottom-left": "left-0 right-auto",
+  "bottom-center": "left-1/2 right-auto -translate-x-1/2",
+  "bottom-right": "",
+}
+
+export interface ToasterProps {
+  /** Corner or edge of the screen where toasts appear. */
+  position?: ToastPosition
+  /** Milliseconds before a toast closes. A toast's own `duration` wins. */
+  duration?: number
+  /** Name of the X for screen readers. */
+  closeLabel?: string
+}
+
+function Toaster({
+  position = "bottom-right",
+  duration = 5000,
+  closeLabel = "Close",
+}: ToasterProps = {}) {
   const { toasts } = useToast()
+  const fromLeft = position.endsWith("left")
+  // Enter and leave through the nearest edge.
+  const motion = {
+    ...(position.startsWith("top") ? { "--tw-enter-translate-y": "-100%" } : {}),
+    ...(fromLeft ? { "--tw-exit-translate-x": "-100%" } : {}),
+  } as React.CSSProperties
 
   return (
-    <ToastProvider>
-      {toasts.map(({ id, title, description, action, variant, ...props }) => {
+    <ToastProvider duration={duration} swipeDirection={fromLeft ? "left" : "right"}>
+      {toasts.map(({ id, title, description, action, variant, style, ...props }) => {
         const icon = variant ? VARIANT_ICONS[variant] : null
         return (
-          <Toast key={id} variant={variant} {...props}>
+          <Toast key={id} variant={variant} style={{ ...motion, ...style }} {...props}>
             {icon}
             <div className="flex-1 space-y-0.5">
               {title && <ToastTitle>{title}</ToastTitle>}
               {description && <ToastDescription>{description}</ToastDescription>}
             </div>
             {action}
-            <ToastClose />
+            <ToastClose aria-label={closeLabel} />
           </Toast>
         )
       })}
-      <ToastViewport />
+      <ToastViewport className={TOAST_POSITION[position]} />
     </ToastProvider>
   )
 }

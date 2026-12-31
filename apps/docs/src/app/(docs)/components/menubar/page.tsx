@@ -204,6 +204,13 @@ export function MenubarDemo() {
           title: "MenubarItem",
           props: [
             {
+              name: "variant",
+              type: '"default" | "destructive"',
+              default: '"default"',
+              description: "Use destructive for actions such as Delete.",
+            },
+
+            {
               name: "inset",
               type: "boolean",
               description: "Adds left padding to align text with items that have icons.",

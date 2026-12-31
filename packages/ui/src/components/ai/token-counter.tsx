@@ -29,7 +29,7 @@ function TokenCounter({
           className={cn(
             "font-mono tabular-nums",
             level === "critical" && "text-destructive",
-            level === "warning" && "text-amber-600 dark:text-amber-400",
+            level === "warning" && "text-warning",
             level === "normal" && "text-muted-foreground",
           )}
         >
@@ -43,7 +43,7 @@ function TokenCounter({
         className="h-1.5"
         indicatorClassName={cn(
           level === "critical" && "bg-destructive",
-          level === "warning" && "bg-amber-500",
+          level === "warning" && "bg-warning",
         )}
       />
     </div>

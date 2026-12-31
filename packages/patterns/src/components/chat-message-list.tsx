@@ -99,7 +99,7 @@ export function ChatMessageList({ messages, className }: ChatMessageListProps) {
     >
       {messages.map((message, index) => {
         const prev = messages[index - 1]
-        const isGrouped = prev?.role === message.role
+        const isGrouped = prev?.role === message.role && prev.name === message.name
         return <ChatMessage key={message.id} message={message} isGrouped={isGrouped} />
       })}
     </div>

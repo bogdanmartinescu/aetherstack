@@ -12,7 +12,7 @@ const InputOTP = React.forwardRef<
   <OTPInput
     ref={ref}
     containerClassName={cn(
-      "flex items-center gap-2 has-[:disabled]:opacity-50",
+      "group/otp flex items-center gap-2 has-[:disabled]:opacity-50",
       containerClassName,
     )}
     className={cn("disabled:cursor-not-allowed", className)}
@@ -28,10 +28,21 @@ const InputOTPGroup = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTML
 )
 InputOTPGroup.displayName = "InputOTPGroup"
 
+const SLOT_SIZE = {
+  sm: "h-9 w-9",
+  default: "h-10 w-10",
+  lg: "h-12 w-12 text-base",
+} as const
+
 const InputOTPSlot = React.forwardRef<
   HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement> & { index: number }
->(({ index, className, ...props }, ref) => {
+  React.HTMLAttributes<HTMLDivElement> & {
+    index: number
+    size?: keyof typeof SLOT_SIZE
+    /** Shows a dot instead of the character. */
+    masked?: boolean
+  }
+>(({ index, className, size = "default", masked = false, ...props }, ref) => {
   const inputOTPContext = React.useContext(OTPInputContext)
   const slot = inputOTPContext.slots[index]
   const char = slot?.char ?? null
@@ -42,15 +53,19 @@ const InputOTPSlot = React.forwardRef<
     <div
       ref={ref}
       className={cn(
-        "border-input relative flex h-10 w-10 items-center justify-center border-y border-r text-sm transition-all",
+        "border-input bg-card relative flex items-center justify-center border-y border-r text-sm transition-all",
         "first:rounded-l-md first:border-l",
         "last:rounded-r-md",
-        isActive && "ring-ring ring-offset-background z-10 ring-2",
+        // Set `aria-invalid` on InputOTP to mark every slot.
+        "group-has-[[aria-invalid=true]]/otp:border-destructive",
+        isActive &&
+          "ring-ring ring-offset-background group-has-[[aria-invalid=true]]/otp:ring-destructive z-10 ring-2",
+        SLOT_SIZE[size],
         className,
       )}
       {...props}
     >
-      {char}
+      {masked && char ? <span className="bg-foreground h-2 w-2 rounded-full" /> : char}
       {hasFakeCaret && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
           <div className="animate-caret-blink bg-foreground h-4 w-px duration-1000" />

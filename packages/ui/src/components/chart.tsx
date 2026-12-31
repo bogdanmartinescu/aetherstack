@@ -16,6 +16,7 @@ import {
   CartesianGrid,
   Tooltip,
   Legend,
+  Label,
   ResponsiveContainer,
   type TooltipProps,
 } from "recharts"
@@ -25,6 +26,8 @@ type ChartRecord = Record<string, string | number>
 
 export interface ChartSeries {
   dataKey: string
+  /** Name in the legend and tooltip. Defaults to `dataKey`. */
+  label?: string
   color?: string
 }
 
@@ -33,10 +36,35 @@ export interface ChartProps {
   series: ChartSeries[]
   height?: number
   className?: string
+  /** What the chart shows. Screen readers announce it. */
+  "aria-label"?: string
   showGrid?: boolean
   showLegend?: boolean
   showXAxis?: boolean
   showYAxis?: boolean
+  /** Field with the text under each point. */
+  xKey?: string
+  /** Turns a value into text for the axis and the tooltip, such as `$1,200`. */
+  valueFormatter?: (value: number) => string
+  /** Shown instead of the chart when `data` is empty. */
+  emptyMessage?: string
+}
+
+export interface BarChartProps extends ChartProps {
+  /** Puts the series on top of each other instead of side by side. */
+  stacked?: boolean
+  /** `horizontal` suits long names. */
+  layout?: "vertical" | "horizontal"
+}
+
+export interface LineChartProps extends ChartProps {
+  /** `linear` joins the points with straight lines, `step` suits values that jump. */
+  curve?: "monotone" | "linear" | "step"
+  showDots?: boolean
+}
+
+export interface AreaChartProps extends LineChartProps {
+  stacked?: boolean
 }
 
 const CHART_COLORS = [
@@ -51,21 +79,96 @@ function resolveColor(series: ChartSeries, index: number): string {
   return series.color ?? CHART_COLORS[index % CHART_COLORS.length] ?? "hsl(var(--chart-1))"
 }
 
-function ChartTooltipContent({ active, payload, label }: TooltipProps<number | string, string>) {
+function chartName(label: string | undefined) {
+  return label === undefined ? {} : { role: "figure", "aria-label": label }
+}
+
+const AXIS = {
+  tickLine: false,
+  axisLine: false,
+  tickMargin: 8,
+  tick: { fill: "hsl(var(--muted-foreground))", fontSize: 12 },
+} as const
+
+function tickFormatter(formatter: ((value: number) => string) | undefined) {
+  return formatter ? { tickFormatter: formatter } : {}
+}
+
+interface ChartTooltipContentProps extends TooltipProps<number | string, string> {
+  valueFormatter?: ((value: number) => string) | undefined
+}
+
+function ChartTooltipContent({ active, payload, label, valueFormatter }: ChartTooltipContentProps) {
   if (!active || !payload?.length) return null
   return (
     <div className="border-border bg-popover text-popover-foreground rounded-md border p-3 shadow-md">
-      {label != null && <p className="text-muted-foreground mb-1.5 text-xs font-medium">{label}</p>}
+      {label != null && label !== "" && (
+        <p className="text-muted-foreground mb-1.5 text-xs font-medium">{label}</p>
+      )}
       {payload.map((entry, i) => (
         <div
           key={`${String(entry.dataKey ?? entry.name)}-${i}`}
           className="flex items-center gap-2 text-sm"
         >
-          <span className="inline-block h-2 w-2 rounded-full" style={{ background: entry.color }} />
+          <span
+            className="inline-block h-2 w-2 rounded-full"
+            style={{ background: entry.color ?? (entry.payload as { fill?: string }).fill }}
+          />
           <span className="font-medium">{entry.name}</span>
-          <span className="text-muted-foreground ml-auto pl-4 font-mono">{entry.value}</span>
+          <span className="text-muted-foreground ml-auto pl-4 tabular-nums">
+            {typeof entry.value === "number" && valueFormatter
+              ? valueFormatter(entry.value)
+              : entry.value}
+          </span>
         </div>
       ))}
+    </div>
+  )
+}
+
+interface ChartLegendProps {
+  payload?: { value?: string; color?: string }[]
+}
+
+/** The text stays in the text colour: some series colours are too light to read. */
+function ChartLegend({ payload = [] }: ChartLegendProps) {
+  return (
+    <ul className="text-muted-foreground flex flex-wrap items-center justify-center gap-x-4 gap-y-1 pt-3 text-xs">
+      {payload.map((entry, i) => (
+        <li key={`${entry.value}-${i}`} className="flex items-center gap-1.5">
+          <span
+            aria-hidden="true"
+            className="h-2 w-2 rounded-full"
+            style={{ background: entry.color }}
+          />
+          {entry.value}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function ChartEmpty({
+  height,
+  label,
+  message,
+  className,
+}: {
+  height: number
+  label: string | undefined
+  message: string
+  className: string | undefined
+}) {
+  return (
+    <div
+      {...chartName(label)}
+      style={{ height }}
+      className={cn(
+        "border-border text-muted-foreground flex w-full items-center justify-center rounded-md border border-dashed text-sm",
+        className,
+      )}
+    >
+      {message}
     </div>
   )
 }
@@ -75,26 +178,74 @@ function BarChart({
   series,
   height = 300,
   className,
+  "aria-label": ariaLabel,
   showGrid = true,
   showLegend = false,
   showXAxis = true,
   showYAxis = true,
-}: ChartProps) {
+  xKey = "name",
+  valueFormatter,
+  emptyMessage = "No data yet",
+  stacked = false,
+  layout = "vertical",
+}: BarChartProps) {
+  if (data.length === 0) {
+    return (
+      <ChartEmpty height={height} label={ariaLabel} className={className} message={emptyMessage} />
+    )
+  }
+  // Recharts names the layout after the direction of the categories, not the bars.
+  const sideways = layout === "horizontal"
+  const end: [number, number, number, number] = sideways ? [0, 4, 4, 0] : [4, 4, 0, 0]
   return (
-    <div className={cn("w-full", className)}>
+    <div {...chartName(ariaLabel)} className={cn("w-full", className)}>
       <ResponsiveContainer width="100%" height={height}>
-        <RechartsBarChart data={data}>
-          {showGrid && <CartesianGrid strokeDasharray="3 3" className="stroke-border" />}
-          {showXAxis && <XAxis dataKey="name" className="fill-muted-foreground text-xs" />}
-          {showYAxis && <YAxis className="fill-muted-foreground text-xs" />}
-          <Tooltip content={<ChartTooltipContent />} />
-          {showLegend && <Legend />}
+        <RechartsBarChart
+          data={data}
+          accessibilityLayer
+          layout={sideways ? "vertical" : "horizontal"}
+        >
+          {showGrid && (
+            <CartesianGrid vertical={sideways} horizontal={!sideways} className="stroke-border" />
+          )}
+          {/* Recharts does not find axes inside a fragment under React 19: keep them direct children. */}
+          {(sideways || showXAxis) && (
+            <XAxis
+              {...(sideways
+                ? { type: "number" as const, hide: !showXAxis, ...tickFormatter(valueFormatter) }
+                : { dataKey: xKey })}
+              {...AXIS}
+            />
+          )}
+          {(sideways || showYAxis) && (
+            <YAxis
+              {...(sideways
+                ? { type: "category" as const, dataKey: xKey, width: 96, hide: !showYAxis }
+                : tickFormatter(valueFormatter))}
+              {...AXIS}
+            />
+          )}
+          <Tooltip
+            cursor={{ fill: "hsl(var(--muted-foreground) / 0.12)" }}
+            content={<ChartTooltipContent valueFormatter={valueFormatter} />}
+          />
+          {showLegend && <Legend content={<ChartLegend />} />}
           {series.map((s, i) => (
             <Bar
               key={s.dataKey}
               dataKey={s.dataKey}
+              name={s.label ?? s.dataKey}
               fill={resolveColor(s, i)}
-              radius={[4, 4, 0, 0]}
+              maxBarSize={40}
+              {...(stacked
+                ? // The line in the card colour keeps neighbours apart without relying on hue.
+                  {
+                    stackId: "stack",
+                    stroke: "hsl(var(--card))",
+                    strokeWidth: 1,
+                    ...(i === series.length - 1 ? { radius: end } : {}),
+                  }
+                : { radius: end })}
             />
           ))}
         </RechartsBarChart>
@@ -108,30 +259,49 @@ function LineChart({
   series,
   height = 300,
   className,
+  "aria-label": ariaLabel,
   showGrid = true,
   showLegend = false,
   showXAxis = true,
   showYAxis = true,
-}: ChartProps) {
+  xKey = "name",
+  valueFormatter,
+  emptyMessage = "No data yet",
+  curve = "monotone",
+  showDots = false,
+}: LineChartProps) {
+  if (data.length === 0) {
+    return (
+      <ChartEmpty height={height} label={ariaLabel} className={className} message={emptyMessage} />
+    )
+  }
   return (
-    <div className={cn("w-full", className)}>
+    <div {...chartName(ariaLabel)} className={cn("w-full", className)}>
       <ResponsiveContainer width="100%" height={height}>
-        <RechartsLineChart data={data}>
-          {showGrid && <CartesianGrid strokeDasharray="3 3" className="stroke-border" />}
-          {showXAxis && <XAxis dataKey="name" className="fill-muted-foreground text-xs" />}
-          {showYAxis && <YAxis className="fill-muted-foreground text-xs" />}
-          <Tooltip content={<ChartTooltipContent />} />
-          {showLegend && <Legend />}
-          {series.map((s, i) => (
-            <Line
-              key={s.dataKey}
-              type="monotone"
-              dataKey={s.dataKey}
-              stroke={resolveColor(s, i)}
-              strokeWidth={2}
-              dot={false}
-            />
-          ))}
+        <RechartsLineChart data={data} accessibilityLayer>
+          {showGrid && <CartesianGrid vertical={false} className="stroke-border" />}
+          {showXAxis && <XAxis dataKey={xKey} {...AXIS} />}
+          {showYAxis && <YAxis {...AXIS} {...tickFormatter(valueFormatter)} />}
+          <Tooltip
+            cursor={{ stroke: "hsl(var(--input))" }}
+            content={<ChartTooltipContent valueFormatter={valueFormatter} />}
+          />
+          {showLegend && <Legend content={<ChartLegend />} />}
+          {series.map((s, i) => {
+            const color = resolveColor(s, i)
+            return (
+              <Line
+                key={s.dataKey}
+                type={curve}
+                dataKey={s.dataKey}
+                name={s.label ?? s.dataKey}
+                stroke={color}
+                strokeWidth={2}
+                dot={showDots ? { r: 3, strokeWidth: 0, fill: color } : false}
+                activeDot={{ r: 5, stroke: "hsl(var(--card))", strokeWidth: 2 }}
+              />
+            )
+          })}
         </RechartsLineChart>
       </ResponsiveContainer>
     </div>
@@ -143,31 +313,50 @@ function AreaChart({
   series,
   height = 300,
   className,
+  "aria-label": ariaLabel,
   showGrid = true,
   showLegend = false,
   showXAxis = true,
   showYAxis = true,
-}: ChartProps) {
+  xKey = "name",
+  valueFormatter,
+  emptyMessage = "No data yet",
+  curve = "monotone",
+  showDots = false,
+  stacked = false,
+}: AreaChartProps) {
+  if (data.length === 0) {
+    return (
+      <ChartEmpty height={height} label={ariaLabel} className={className} message={emptyMessage} />
+    )
+  }
   return (
-    <div className={cn("w-full", className)}>
+    <div {...chartName(ariaLabel)} className={cn("w-full", className)}>
       <ResponsiveContainer width="100%" height={height}>
-        <RechartsAreaChart data={data}>
-          {showGrid && <CartesianGrid strokeDasharray="3 3" className="stroke-border" />}
-          {showXAxis && <XAxis dataKey="name" className="fill-muted-foreground text-xs" />}
-          {showYAxis && <YAxis className="fill-muted-foreground text-xs" />}
-          <Tooltip content={<ChartTooltipContent />} />
-          {showLegend && <Legend />}
+        <RechartsAreaChart data={data} accessibilityLayer>
+          {showGrid && <CartesianGrid vertical={false} className="stroke-border" />}
+          {showXAxis && <XAxis dataKey={xKey} {...AXIS} />}
+          {showYAxis && <YAxis {...AXIS} {...tickFormatter(valueFormatter)} />}
+          <Tooltip
+            cursor={{ stroke: "hsl(var(--input))" }}
+            content={<ChartTooltipContent valueFormatter={valueFormatter} />}
+          />
+          {showLegend && <Legend content={<ChartLegend />} />}
           {series.map((s, i) => {
             const color = resolveColor(s, i)
             return (
               <Area
                 key={s.dataKey}
-                type="monotone"
+                type={curve}
                 dataKey={s.dataKey}
+                name={s.label ?? s.dataKey}
                 stroke={color}
                 fill={color}
                 fillOpacity={0.15}
                 strokeWidth={2}
+                dot={showDots ? { r: 3, strokeWidth: 0, fill: color } : false}
+                activeDot={{ r: 5, stroke: "hsl(var(--card))", strokeWidth: 2 }}
+                {...(stacked ? { stackId: "stack" } : {})}
               />
             )
           })}
@@ -181,23 +370,77 @@ export interface PieChartProps {
   data: { name: string; value: number; color?: string }[]
   height?: number
   className?: string
+  /** What the chart shows. Screen readers announce it. */
+  "aria-label"?: string
   showLegend?: boolean
+  valueFormatter?: (value: number) => string
+  /** Shown instead of the chart when `data` is empty. */
+  emptyMessage?: string
 }
 
-function PieChart({ data, height = 300, className, showLegend = true }: PieChartProps) {
+export interface DonutChartProps extends PieChartProps {
+  /** Large text in the hole, such as the total. */
+  centerValue?: string
+  /** Small text under it. */
+  centerLabel?: string
+}
+
+function RoundChart({
+  data,
+  height = 300,
+  className,
+  "aria-label": ariaLabel,
+  showLegend = true,
+  valueFormatter,
+  emptyMessage = "No data yet",
+  innerRadius,
+  label = false,
+  children,
+}: PieChartProps & { innerRadius?: string; label?: boolean; children?: React.ReactNode }) {
+  if (data.length === 0) {
+    return (
+      <ChartEmpty height={height} label={ariaLabel} className={className} message={emptyMessage} />
+    )
+  }
   return (
-    <div className={cn("w-full", className)}>
+    <div {...chartName(ariaLabel)} className={cn("w-full", className)}>
       <ResponsiveContainer width="100%" height={height}>
         <RechartsPieChart>
-          <Tooltip content={<ChartTooltipContent />} />
-          {showLegend && <Legend />}
-          <Pie data={data} cx="50%" cy="50%" outerRadius="80%" dataKey="value" label>
+          <Tooltip content={<ChartTooltipContent valueFormatter={valueFormatter} />} />
+          {showLegend && <Legend content={<ChartLegend />} />}
+          <Pie
+            data={data}
+            cx="50%"
+            cy="50%"
+            {...(innerRadius === undefined ? {} : { innerRadius })}
+            outerRadius="80%"
+            dataKey="value"
+            stroke="hsl(var(--card))"
+            strokeWidth={2}
+            {...(label
+              ? {
+                  label: ({ value, x, y, textAnchor }: PieLabel) => (
+                    <text
+                      x={x}
+                      y={y}
+                      textAnchor={textAnchor}
+                      dominantBaseline="central"
+                      className="fill-muted-foreground text-xs"
+                    >
+                      {valueFormatter ? valueFormatter(value) : value}
+                    </text>
+                  ),
+                  labelLine: { stroke: "hsl(var(--border))" },
+                }
+              : {})}
+          >
             {data.map((entry, index) => (
               <Cell
                 key={`cell-${index}`}
                 fill={entry.color ?? CHART_COLORS[index % CHART_COLORS.length]}
               />
             ))}
+            {children}
           </Pie>
         </RechartsPieChart>
       </ResponsiveContainer>
@@ -205,45 +448,75 @@ function PieChart({ data, height = 300, className, showLegend = true }: PieChart
   )
 }
 
-function DonutChart({ data, height = 300, className, showLegend = true }: PieChartProps) {
+interface PieLabel {
+  value: number
+  x: number
+  y: number
+  textAnchor: "start" | "middle" | "end"
+}
+
+function PieChart(props: PieChartProps) {
+  return <RoundChart label {...props} />
+}
+
+function DonutChart({ centerValue, centerLabel, ...props }: DonutChartProps) {
+  const center = [centerValue, centerLabel].filter((text) => text !== undefined)
   return (
-    <div className={cn("w-full", className)}>
-      <ResponsiveContainer width="100%" height={height}>
-        <RechartsPieChart>
-          <Tooltip content={<ChartTooltipContent />} />
-          {showLegend && <Legend />}
-          <Pie data={data} cx="50%" cy="50%" innerRadius="50%" outerRadius="80%" dataKey="value">
-            {data.map((entry, index) => (
-              <Cell
-                key={`cell-${index}`}
-                fill={entry.color ?? CHART_COLORS[index % CHART_COLORS.length]}
-              />
-            ))}
-          </Pie>
-        </RechartsPieChart>
-      </ResponsiveContainer>
-    </div>
+    <RoundChart innerRadius="55%" {...props}>
+      {center.length > 0 ? (
+        <Label
+          content={({ viewBox }) => {
+            const { cx, cy } = viewBox as { cx: number; cy: number }
+            const both = center.length === 2
+            return (
+              <text x={cx} y={cy} textAnchor="middle" dominantBaseline="central">
+                {centerValue !== undefined ? (
+                  <tspan
+                    x={cx}
+                    dy={both ? "-0.4em" : 0}
+                    className="fill-foreground text-2xl font-semibold"
+                  >
+                    {centerValue}
+                  </tspan>
+                ) : null}
+                {centerLabel !== undefined ? (
+                  <tspan x={cx} dy={both ? "1.8em" : 0} className="fill-muted-foreground text-xs">
+                    {centerLabel}
+                  </tspan>
+                ) : null}
+              </text>
+            )
+          }}
+        />
+      ) : null}
+    </RoundChart>
   )
 }
 
 interface ChartContainerProps extends React.HTMLAttributes<HTMLDivElement> {
   title?: string
   description?: string
+  /** Buttons or a range picker beside the title. */
+  actions?: React.ReactNode
 }
 
 function ChartContainer({
   title,
   description,
+  actions,
   className,
   children,
   ...props
 }: ChartContainerProps) {
   return (
     <div className={cn("border-border bg-card rounded-lg border p-4", className)} {...props}>
-      {(title || description) && (
-        <div className="mb-4">
-          {title && <p className="text-sm font-semibold">{title}</p>}
-          {description && <p className="text-muted-foreground text-xs">{description}</p>}
+      {(title || description || actions) && (
+        <div className="mb-4 flex items-start justify-between gap-4">
+          <div>
+            {title && <p className="text-sm font-semibold">{title}</p>}
+            {description && <p className="text-muted-foreground text-xs">{description}</p>}
+          </div>
+          {actions}
         </div>
       )}
       {children}

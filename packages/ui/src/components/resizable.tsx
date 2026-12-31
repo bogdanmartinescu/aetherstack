@@ -6,12 +6,7 @@ import { GripVerticalIcon } from "lucide-react"
 import { cn } from "@aetherstack/utils"
 
 function ResizablePanelGroup({ className, ...props }: GroupProps) {
-  return (
-    <Group
-      className={cn("flex h-full w-full data-[panel-group-direction=vertical]:flex-col", className)}
-      {...props}
-    />
-  )
+  return <Group className={cn("h-full w-full", className)} {...props} />
 }
 ResizablePanelGroup.displayName = "ResizablePanelGroup"
 
@@ -25,12 +20,13 @@ function ResizableHandle({ className, withHandle, ...props }: ResizableHandlePro
   return (
     <Separator
       className={cn(
-        "bg-border relative flex w-px items-center justify-center",
+        "bg-border hover:bg-input data-[separator=active]:bg-primary relative flex w-px items-center justify-center transition-colors",
         "after:absolute after:inset-y-0 after:left-1/2 after:w-1 after:-translate-x-1/2",
         "focus-visible:ring-ring focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-offset-1",
-        "data-[panel-group-direction=vertical]:h-px data-[panel-group-direction=vertical]:w-full",
-        "data-[panel-group-direction=vertical]:after:left-0 data-[panel-group-direction=vertical]:after:h-1 data-[panel-group-direction=vertical]:after:w-full data-[panel-group-direction=vertical]:after:-translate-y-1/2 data-[panel-group-direction=vertical]:after:translate-x-0",
-        "[&[data-panel-group-direction=vertical]>div]:rotate-90",
+        // A horizontal line sits between panels that are stacked.
+        "aria-[orientation=horizontal]:h-px aria-[orientation=horizontal]:w-full",
+        "aria-[orientation=horizontal]:after:inset-x-0 aria-[orientation=horizontal]:after:bottom-auto aria-[orientation=horizontal]:after:top-1/2 aria-[orientation=horizontal]:after:h-1 aria-[orientation=horizontal]:after:w-full aria-[orientation=horizontal]:after:-translate-y-1/2 aria-[orientation=horizontal]:after:translate-x-0",
+        "[&[aria-orientation=horizontal]>div]:rotate-90",
         className,
       )}
       {...props}

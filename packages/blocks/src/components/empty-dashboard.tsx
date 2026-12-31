@@ -19,7 +19,7 @@ export function EmptyDashboard({
   return (
     <div
       className={cn(
-        "border-border bg-background relative flex min-h-[480px] w-full flex-col items-center justify-center overflow-hidden rounded-xl border border-dashed p-12",
+        "border-input/60 bg-card relative flex min-h-[480px] w-full flex-col items-center justify-center overflow-hidden rounded-xl border border-dashed p-12",
         className,
       )}
     >
@@ -46,7 +46,7 @@ export function EmptyDashboard({
           strokeWidth="1.25"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="text-muted-foreground/50"
+          className="text-muted-foreground"
           aria-hidden
         >
           <rect x="3" y="3" width="18" height="18" rx="2" />

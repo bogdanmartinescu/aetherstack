@@ -31,6 +31,37 @@ import resizable from "../../../registry-public/public/r/resizable.json"
 import sheet from "../../../registry-public/public/r/sheet.json"
 import sidebar from "../../../registry-public/public/r/sidebar.json"
 import toast from "../../../registry-public/public/r/toast.json"
+import buttonGroup from "../../../registry-public/public/r/button-group.json"
+import input from "../../../registry-public/public/r/input.json"
+import textarea from "../../../registry-public/public/r/textarea.json"
+import label from "../../../registry-public/public/r/label.json"
+import checkbox from "../../../registry-public/public/r/checkbox.json"
+import radioGroup from "../../../registry-public/public/r/radio-group.json"
+import switchItem from "../../../registry-public/public/r/switch.json"
+import slider from "../../../registry-public/public/r/slider.json"
+import select from "../../../registry-public/public/r/select.json"
+import combobox from "../../../registry-public/public/r/combobox.json"
+import toggle from "../../../registry-public/public/r/toggle.json"
+import toggleGroup from "../../../registry-public/public/r/toggle-group.json"
+import calendar from "../../../registry-public/public/r/calendar.json"
+import tooltip from "../../../registry-public/public/r/tooltip.json"
+import hoverCard from "../../../registry-public/public/r/hover-card.json"
+import contextMenu from "../../../registry-public/public/r/context-menu.json"
+import sonner from "../../../registry-public/public/r/sonner.json"
+import tabs from "../../../registry-public/public/r/tabs.json"
+import accordion from "../../../registry-public/public/r/accordion.json"
+import collapsible from "../../../registry-public/public/r/collapsible.json"
+import alert from "../../../registry-public/public/r/alert.json"
+import badge from "../../../registry-public/public/r/badge.json"
+import avatar from "../../../registry-public/public/r/avatar.json"
+import pagination from "../../../registry-public/public/r/pagination.json"
+import progress from "../../../registry-public/public/r/progress.json"
+import skeleton from "../../../registry-public/public/r/skeleton.json"
+import separator from "../../../registry-public/public/r/separator.json"
+import kbd from "../../../registry-public/public/r/kbd.json"
+import scrollArea from "../../../registry-public/public/r/scroll-area.json"
+import table from "../../../registry-public/public/r/table.json"
+import card from "../../../registry-public/public/r/card.json"
 import autocomplete from "../../../registry-public/public/r/autocomplete.json"
 import descriptionList from "../../../registry-public/public/r/description-list.json"
 import numberInput from "../../../registry-public/public/r/number-input.json"
@@ -103,6 +134,68 @@ export const SHEET_SOURCE = toManualSource(sheet)
 export const SIDEBAR_SOURCE = toManualSource(sidebar)
 
 export const TOAST_SOURCE = toManualSource(toast)
+
+export const BUTTON_GROUP_SOURCE = toManualSource(buttonGroup)
+
+export const INPUT_SOURCE = toManualSource(input)
+
+export const TEXTAREA_SOURCE = toManualSource(textarea)
+
+export const LABEL_SOURCE = toManualSource(label)
+
+export const CHECKBOX_SOURCE = toManualSource(checkbox)
+
+export const RADIO_GROUP_SOURCE = toManualSource(radioGroup)
+
+export const SWITCH_SOURCE = toManualSource(switchItem)
+
+export const SLIDER_SOURCE = toManualSource(slider)
+
+export const SELECT_SOURCE = toManualSource(select)
+
+export const COMBOBOX_SOURCE = toManualSource(combobox)
+
+export const TOGGLE_SOURCE = toManualSource(toggle)
+
+export const TOGGLE_GROUP_SOURCE = toManualSource(toggleGroup)
+
+export const CALENDAR_SOURCE = toManualSource(calendar)
+
+export const TOOLTIP_SOURCE = toManualSource(tooltip)
+
+export const HOVER_CARD_SOURCE = toManualSource(hoverCard)
+
+export const CONTEXT_MENU_SOURCE = toManualSource(contextMenu)
+
+export const SONNER_SOURCE = toManualSource(sonner)
+
+export const TABS_SOURCE = toManualSource(tabs)
+
+export const ACCORDION_SOURCE = toManualSource(accordion)
+
+export const COLLAPSIBLE_SOURCE = toManualSource(collapsible)
+
+export const ALERT_SOURCE = toManualSource(alert)
+
+export const BADGE_SOURCE = toManualSource(badge)
+
+export const AVATAR_SOURCE = toManualSource(avatar)
+
+export const PAGINATION_SOURCE = toManualSource(pagination)
+
+export const PROGRESS_SOURCE = toManualSource(progress)
+
+export const SKELETON_SOURCE = toManualSource(skeleton)
+
+export const SEPARATOR_SOURCE = toManualSource(separator)
+
+export const KBD_SOURCE = toManualSource(kbd)
+
+export const SCROLL_AREA_SOURCE = toManualSource(scrollArea)
+
+export const TABLE_SOURCE = toManualSource(table)
+
+export const CARD_SOURCE = toManualSource(card)
 export const AUTOCOMPLETE_SOURCE = toManualSource(autocomplete)
 export const DESCRIPTION_LIST_SOURCE = toManualSource(descriptionList)
 export const NUMBER_INPUT_SOURCE = toManualSource(numberInput)

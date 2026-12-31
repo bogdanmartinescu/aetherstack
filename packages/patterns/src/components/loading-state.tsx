@@ -24,11 +24,24 @@ function Spinner({ className }: { className?: string }) {
 
 // ── LoadingState ──────────────────────────────────────────────────────────────
 
+const LOADING_SIZES = {
+  sm: { root: "gap-2 py-6", spinner: "h-5 w-5", text: "text-xs" },
+  default: { root: "gap-3 py-16", spinner: "h-8 w-8", text: "text-sm" },
+  lg: { root: "gap-4 py-24", spinner: "h-12 w-12", text: "text-base" },
+} as const
+
 export interface LoadingStateProps {
-  /** "spinner" shows a centred spinner; "skeleton" shows skeleton rows */
-  variant?: "spinner" | "skeleton"
-  /** Number of skeleton rows (only used when variant="skeleton") */
+  /**
+   * `spinner` is centred and `inline` puts it beside the text. `skeleton` draws rows of text,
+   * `table` rows and columns, and `cards` a grid: pick the one shaped like what is loading.
+   */
+  variant?: "spinner" | "inline" | "skeleton" | "table" | "cards"
+  /** Number of rows, or of cards. */
   rows?: number
+  /** Number of columns in the `table` variant. */
+  columns?: number
+  /** Size of the spinner and its text. */
+  size?: keyof typeof LOADING_SIZES
   text?: string
   className?: string
 }
@@ -36,12 +49,19 @@ export interface LoadingStateProps {
 export function LoadingState({
   variant = "spinner",
   rows = 4,
+  columns = 4,
+  size = "default",
   text = "Loading…",
   className,
 }: LoadingStateProps) {
   if (variant === "skeleton") {
     return (
-      <div className={cn("space-y-3 p-4", className)} aria-busy="true" aria-label={text}>
+      <div
+        className={cn("space-y-3 p-4", className)}
+        role="status"
+        aria-busy="true"
+        aria-label={text}
+      >
         {Array.from({ length: rows }).map((_, i) => (
           <div key={i} className="flex items-center gap-3">
             {i === 0 && <Skeleton className="h-9 w-9 shrink-0 rounded-full" />}
@@ -57,14 +77,90 @@ export function LoadingState({
     )
   }
 
+  if (variant === "table") {
+    return (
+      <div
+        className={cn("border-border bg-card overflow-hidden rounded-lg border", className)}
+        role="status"
+        aria-busy="true"
+        aria-label={text}
+      >
+        {Array.from({ length: rows + 1 }).map((_, row) => (
+          <div
+            key={row}
+            className={cn(
+              "border-border flex items-center gap-4 border-b px-4 py-3.5 last:border-b-0",
+              row === 0 && "bg-muted/50",
+            )}
+          >
+            {Array.from({ length: columns }).map((_, column) => (
+              <div key={column} className={column === 0 ? "flex-[2]" : "flex-1"}>
+                <Skeleton
+                  className={cn(
+                    "h-4",
+                    row === 0 ? "w-1/2" : (row + column) % 2 ? "w-4/5" : "w-3/5",
+                  )}
+                />
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    )
+  }
+
+  if (variant === "cards") {
+    return (
+      <div
+        className={cn("grid gap-4 sm:grid-cols-2 lg:grid-cols-3", className)}
+        role="status"
+        aria-busy="true"
+        aria-label={text}
+      >
+        {Array.from({ length: rows }).map((_, i) => (
+          <div key={i} className="border-border bg-card space-y-3 rounded-xl border p-5">
+            <Skeleton className="h-4 w-1/2" />
+            <Skeleton className="h-7 w-2/3" />
+            <Skeleton className="h-3 w-5/6" />
+          </div>
+        ))}
+      </div>
+    )
+  }
+
+  const styles = LOADING_SIZES[size]
+
+  if (variant === "inline") {
+    return (
+      <span
+        className={cn(
+          "text-muted-foreground inline-flex items-center gap-2",
+          styles.text,
+          className,
+        )}
+        role="status"
+        aria-busy="true"
+        aria-label={text}
+      >
+        <Spinner className={cn("text-primary", size === "lg" ? "h-5 w-5" : "h-4 w-4")} />
+        {text}
+      </span>
+    )
+  }
+
   return (
     <div
-      className={cn("flex flex-col items-center justify-center gap-3 py-16 text-center", className)}
+      className={cn(
+        "flex flex-col items-center justify-center text-center",
+        styles.root,
+        className,
+      )}
+      role="status"
       aria-busy="true"
       aria-label={text}
     >
-      <Spinner className="text-primary h-8 w-8" />
-      {text && <p className="text-muted-foreground text-sm">{text}</p>}
+      <Spinner className={cn("text-primary", styles.spinner)} />
+      {text && <p className={cn("text-muted-foreground", styles.text)}>{text}</p>}
     </div>
   )
 }

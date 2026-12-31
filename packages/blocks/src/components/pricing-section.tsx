@@ -54,7 +54,7 @@ const XIcon = () => (
     strokeWidth="2"
     strokeLinecap="round"
     strokeLinejoin="round"
-    className="text-muted-foreground/40 shrink-0"
+    className="text-muted-foreground shrink-0"
     aria-hidden
   >
     <path d="M18 6 6 18" />
@@ -68,7 +68,7 @@ function PricingCard({ tier }: { tier: PricingTier }) {
       className={cn(
         "bg-card relative flex flex-col rounded-2xl border p-7 shadow-sm transition-shadow",
         tier.highlighted
-          ? "border-primary ring-primary shadow-lg ring-2"
+          ? "border-primary ring-primary shadow-lg ring-1"
           : "border-border hover:shadow-md",
       )}
     >
@@ -111,9 +111,10 @@ function PricingCard({ tier }: { tier: PricingTier }) {
               <span
                 className={cn(
                   "text-sm",
-                  feature.included ? "text-foreground" : "text-muted-foreground/50 line-through",
+                  feature.included ? "text-foreground" : "text-muted-foreground line-through",
                 )}
               >
+                {!feature.included && <span className="sr-only">Not included: </span>}
                 {feature.text}
               </span>
             </li>

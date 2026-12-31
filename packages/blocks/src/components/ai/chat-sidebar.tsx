@@ -64,6 +64,7 @@ function ChatSidebar({
       <div className="relative">
         <Search className="text-muted-foreground absolute left-2.5 top-2.5 h-4 w-4" />
         <Input
+          aria-label="Search chats"
           placeholder="Search chats…"
           className="pl-8"
           value={search}
@@ -84,23 +85,36 @@ function ChatSidebar({
               <div className="flex flex-1 items-center gap-1">
                 <input
                   autoFocus
+                  aria-label={`Rename ${conv.title}`}
                   value={editValue}
                   onChange={(e) => setEditValue(e.target.value)}
                   onKeyDown={(e) => {
                     if (e.key === "Enter") commitEdit(conv.id)
                     if (e.key === "Escape") setEditingId(null)
                   }}
-                  className="flex-1 bg-transparent text-sm outline-none"
+                  className="min-w-0 flex-1 bg-transparent text-sm outline-none"
                 />
-                <button onClick={() => commitEdit(conv.id)} aria-label="Save">
+                <button
+                  type="button"
+                  onClick={() => commitEdit(conv.id)}
+                  aria-label="Save"
+                  className="flex h-6 w-6 items-center justify-center rounded"
+                >
                   <Check className="text-primary h-3.5 w-3.5" />
                 </button>
-                <button onClick={() => setEditingId(null)} aria-label="Cancel">
+                <button
+                  type="button"
+                  onClick={() => setEditingId(null)}
+                  aria-label="Cancel"
+                  className="flex h-6 w-6 items-center justify-center rounded"
+                >
                   <X className="text-muted-foreground h-3.5 w-3.5" />
                 </button>
               </div>
             ) : (
               <button
+                type="button"
+                aria-current={conv.active ? "true" : undefined}
                 className="flex-1 truncate text-left text-sm"
                 onClick={() => onConversationClick?.(conv.id)}
               >
@@ -112,8 +126,9 @@ function ChatSidebar({
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <button
-                    className="opacity-0 transition-opacity group-hover:opacity-100"
-                    aria-label="More options"
+                    className="hover:bg-accent focus-visible:ring-ring flex h-6 w-6 items-center justify-center rounded transition-opacity focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 group-hover:opacity-100 data-[state=open]:opacity-100 [@media(hover:hover)]:opacity-0"
+                    type="button"
+                    aria-label={`More options for ${conv.title}`}
                   >
                     <MoreHorizontal className="text-muted-foreground h-4 w-4" />
                   </button>

@@ -9,71 +9,10 @@ import {
   TableRow,
   Badge,
   Button,
+  TableEmpty,
 } from "@aetherstack/ui"
 import { ComponentPage } from "@/components/component-page"
-
-const MANUAL_SOURCE = `import * as React from "react"
-import { cn } from "@/lib/utils"
-
-const Table = React.forwardRef<HTMLTableElement, React.HTMLAttributes<HTMLTableElement>>(
-  ({ className, ...props }, ref) => (
-    <div className="relative w-full overflow-auto">
-      <table ref={ref} className={cn("w-full caption-bottom text-sm", className)} {...props} />
-    </div>
-  ),
-)
-Table.displayName = "Table"
-
-const TableHeader = React.forwardRef<HTMLTableSectionElement, React.HTMLAttributes<HTMLTableSectionElement>>(
-  ({ className, ...props }, ref) => (
-    <thead ref={ref} className={cn("[&_tr]:border-b", className)} {...props} />
-  ),
-)
-TableHeader.displayName = "TableHeader"
-
-const TableBody = React.forwardRef<HTMLTableSectionElement, React.HTMLAttributes<HTMLTableSectionElement>>(
-  ({ className, ...props }, ref) => (
-    <tbody ref={ref} className={cn("[&_tr:last-child]:border-0", className)} {...props} />
-  ),
-)
-TableBody.displayName = "TableBody"
-
-const TableFooter = React.forwardRef<HTMLTableSectionElement, React.HTMLAttributes<HTMLTableSectionElement>>(
-  ({ className, ...props }, ref) => (
-    <tfoot ref={ref} className={cn("border-t border-border bg-muted/50 font-medium [&>tr]:last:border-b-0", className)} {...props} />
-  ),
-)
-TableFooter.displayName = "TableFooter"
-
-const TableRow = React.forwardRef<HTMLTableRowElement, React.HTMLAttributes<HTMLTableRowElement>>(
-  ({ className, ...props }, ref) => (
-    <tr ref={ref} className={cn("border-b border-border transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted", className)} {...props} />
-  ),
-)
-TableRow.displayName = "TableRow"
-
-const TableHead = React.forwardRef<HTMLTableCellElement, React.ThHTMLAttributes<HTMLTableCellElement>>(
-  ({ className, ...props }, ref) => (
-    <th ref={ref} className={cn("h-12 px-4 text-left align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pr-0", className)} {...props} />
-  ),
-)
-TableHead.displayName = "TableHead"
-
-const TableCell = React.forwardRef<HTMLTableCellElement, React.TdHTMLAttributes<HTMLTableCellElement>>(
-  ({ className, ...props }, ref) => (
-    <td ref={ref} className={cn("p-4 align-middle [&:has([role=checkbox])]:pr-0", className)} {...props} />
-  ),
-)
-TableCell.displayName = "TableCell"
-
-const TableCaption = React.forwardRef<HTMLTableCaptionElement, React.HTMLAttributes<HTMLTableCaptionElement>>(
-  ({ className, ...props }, ref) => (
-    <caption ref={ref} className={cn("mt-4 text-sm text-muted-foreground", className)} {...props} />
-  ),
-)
-TableCaption.displayName = "TableCaption"
-
-export { Table, TableHeader, TableBody, TableFooter, TableHead, TableRow, TableCell, TableCaption }`
+import { TABLE_SOURCE } from "@/lib/registry-source"
 
 const users = [
   { name: "Alice Chen", email: "alice@acme.com", role: "Admin", status: "Active" },
@@ -156,7 +95,7 @@ export function TableDemo() {
   )
 }`}
       cliInstall={`npx @aetherstack/cli add table`}
-      manualInstallCode={MANUAL_SOURCE}
+      manualInstallCode={TABLE_SOURCE}
       examples={[
         {
           title: "Full table with footer",
@@ -263,12 +202,110 @@ export function TableDemo() {
   </TableCell>
 </TableRow>`,
         },
+        {
+          title: "Compact with a sticky header",
+          description: "Give the container a height, and the header stays while the rows scroll.",
+          preview: (
+            <div className="border-border w-full overflow-hidden rounded-lg border">
+              <Table density="compact" striped stickyHeader containerClassName="max-h-48">
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Order</TableHead>
+                    <TableHead className="text-right">Total</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {Array.from({ length: 12 }, (_, index) => (
+                    <TableRow key={index}>
+                      <TableCell>#{1042 - index}</TableCell>
+                      <TableCell className="text-right tabular-nums">${(index + 3) * 12}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
+          ),
+          code: `<div className="border-border w-full overflow-hidden rounded-lg border">
+  <Table density="compact" striped stickyHeader containerClassName="max-h-48">
+    <TableHeader>
+      <TableRow>
+        <TableHead>Order</TableHead>
+        <TableHead className="text-right">Total</TableHead>
+      </TableRow>
+    </TableHeader>
+    <TableBody>
+      {Array.from({ length: 12 }, (_, index) => (
+        <TableRow key={index}>
+          <TableCell>#{1042 - index}</TableCell>
+          <TableCell className="text-right tabular-nums">\${(index + 3) * 12}</TableCell>
+        </TableRow>
+      ))}
+    </TableBody>
+  </Table>
+</div>`,
+        },
+        {
+          title: "Empty",
+          description: "",
+          preview: (
+            <div className="border-border w-full overflow-hidden rounded-lg border">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Order</TableHead>
+                    <TableHead className="text-right">Total</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  <TableEmpty colSpan={2}>No orders yet</TableEmpty>
+                </TableBody>
+              </Table>
+            </div>
+          ),
+          code: `<div className="border-border w-full overflow-hidden rounded-lg border">
+  <Table>
+    <TableHeader>
+      <TableRow>
+        <TableHead>Order</TableHead>
+        <TableHead className="text-right">Total</TableHead>
+      </TableRow>
+    </TableHeader>
+    <TableBody>
+      <TableEmpty colSpan={2}>No orders yet</TableEmpty>
+    </TableBody>
+  </Table>
+</div>`,
+        },
       ]}
       props={[]}
       propGroups={[
         {
           title: "Table",
           props: [
+            {
+              name: "density",
+              type: '"compact" | "default" | "comfortable"',
+              default: '"default"',
+              description: "Height of the rows.",
+            },
+            {
+              name: "striped",
+              type: "boolean",
+              default: "false",
+              description: "Shades every second row.",
+            },
+            {
+              name: "stickyHeader",
+              type: "boolean",
+              default: "false",
+              description: "Keeps the header in view while the rows scroll.",
+            },
+            {
+              name: "containerClassName",
+              type: "string",
+              description: "Classes for the element that scrolls, such as a height.",
+            },
+
             {
               name: "className",
               type: "string",

@@ -711,13 +711,13 @@ describe("StatItem", () => {
   it("renders positive delta with green indicator", () => {
     const { container } = render(<StatItem label="Revenue" value="$12,400" delta={8.2} />)
     expect(screen.getByText(/8\.2/)).toBeInTheDocument()
-    expect(container.querySelector(".text-green-600")).toBeInTheDocument()
+    expect(container.querySelector(".text-success")).toBeInTheDocument()
   })
 
   it("renders negative delta with red indicator", () => {
     const { container } = render(<StatItem label="Churn" value="2.3%" delta={-1.5} />)
     expect(screen.getByText(/-1\.5/)).toBeInTheDocument()
-    expect(container.querySelector(".text-red-500")).toBeInTheDocument()
+    expect(container.querySelector(".text-destructive")).toBeInTheDocument()
   })
 
   it("renders icon slot", () => {

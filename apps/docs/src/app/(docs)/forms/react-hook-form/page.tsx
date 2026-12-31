@@ -741,7 +741,7 @@ const { fields, append, remove } = useFieldArray({
               <a
                 key={item.href}
                 href={item.href}
-                className="text-muted-foreground hover:text-foreground block text-xs transition-colors"
+                className="text-muted-foreground hover:text-foreground block py-1 text-xs transition-colors"
               >
                 {item.label}
               </a>

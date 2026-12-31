@@ -16,11 +16,26 @@ const ToggleGroupContext = React.createContext<ToggleGroupContextValue>({
 const ToggleGroup = React.forwardRef<
   React.ElementRef<typeof ToggleGroupPrimitive.Root>,
   React.ComponentPropsWithoutRef<typeof ToggleGroupPrimitive.Root> &
-    VariantProps<typeof toggleVariants>
->(({ className, variant, size, children, ...props }, ref) => (
+    VariantProps<typeof toggleVariants> & {
+      /** Joins the items into one bar with shared borders. Looks best with `variant="outline"`. */
+      joined?: boolean
+    }
+>(({ className, variant, size, joined = false, children, ...props }, ref) => (
   <ToggleGroupPrimitive.Root
     ref={ref}
-    className={cn("flex items-center justify-center gap-1", className)}
+    className={cn(
+      "flex justify-center",
+      props.orientation === "vertical" ? "w-fit flex-col items-stretch" : "items-center",
+      joined
+        ? [
+            "gap-0 [&>*:focus-visible]:z-10",
+            props.orientation === "vertical"
+              ? "[&>*:not(:first-child)]:-mt-px [&>*:not(:first-child)]:rounded-t-none [&>*:not(:last-child)]:rounded-b-none"
+              : "[&>*:not(:first-child)]:-ml-px [&>*:not(:first-child)]:rounded-l-none [&>*:not(:last-child)]:rounded-r-none",
+          ]
+        : "gap-1",
+      className,
+    )}
     {...props}
   >
     <ToggleGroupContext.Provider value={{ variant, size }}>{children}</ToggleGroupContext.Provider>

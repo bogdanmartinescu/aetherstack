@@ -113,7 +113,7 @@ function AttachmentChip({
           onClick={onRemove}
           aria-label={`Remove ${name}`}
           className={cn(
-            "text-muted-foreground ml-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded",
+            "text-muted-foreground -my-0.5 ml-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded",
             "ring-offset-background hover:bg-accent hover:text-accent-foreground transition-colors",
             "focus-visible:ring-ring focus-visible:outline-none focus-visible:ring-2",
           )}

@@ -58,7 +58,7 @@ function CommandRef({
                 <span className="text-muted-foreground text-xs">
                   {o.description}
                   {o.default && (
-                    <span className="text-muted-foreground/60 ml-1">(default: {o.default})</span>
+                    <span className="text-muted-foreground ml-1">(default: {o.default})</span>
                   )}
                 </span>
               </div>

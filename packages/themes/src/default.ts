@@ -1,18 +1,20 @@
-import { semanticColors, baseRadius } from "@aetherstack/tokens"
+import { semanticColors, semanticShadows, baseRadius } from "@aetherstack/tokens"
 
 /**
  * Default Aether UI theme.
  *
- * A theme is a flat map of CSS variable name → HSL value string.
+ * A theme is a flat map of CSS variable names to values, for light and dark mode.
  * Use `generateCssVariables()` to turn a theme into a `:root { ... }` block.
  */
 export const defaultTheme = {
   light: {
     ...semanticColors.light,
+    ...semanticShadows.light,
     "--radius": baseRadius,
   },
   dark: {
     ...semanticColors.dark,
+    ...semanticShadows.dark,
     "--radius": baseRadius,
   },
 } as const

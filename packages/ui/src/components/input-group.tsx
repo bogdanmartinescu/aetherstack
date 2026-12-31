@@ -36,7 +36,8 @@ const InputGroup = React.forwardRef<HTMLDivElement, InputGroupProps>(
     <div
       ref={ref}
       className={cn(
-        "flex w-full items-stretch",
+        // Lift the focused item so its ring is not covered by the next one.
+        "flex w-full items-stretch [&>*:focus-visible]:z-10",
         // flatten interior-facing border radii and remove duplicate borders
         "[&>*:not(:first-child)]:rounded-l-none",
         "[&>*:not(:last-child)]:rounded-r-none",

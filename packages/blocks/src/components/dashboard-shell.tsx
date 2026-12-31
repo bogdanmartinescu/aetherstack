@@ -98,7 +98,7 @@ function SidebarNavItem({ item }: { item: DashboardNavItem }) {
         "group flex items-center gap-2.5 rounded-md px-3 py-2 text-sm transition-colors",
         item.active
           ? "bg-sidebar-accent text-sidebar-accent-foreground font-medium"
-          : "text-sidebar-foreground/75 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground",
+          : "text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-foreground",
       )}
     >
       {item.icon && (
@@ -106,7 +106,7 @@ function SidebarNavItem({ item }: { item: DashboardNavItem }) {
       )}
       <span className="flex-1 truncate">{item.label}</span>
       {item.badge !== undefined && (
-        <span className="bg-primary/15 text-primary rounded-full px-1.5 py-0.5 text-[10px] font-medium">
+        <span className="bg-primary/10 text-primary rounded-full px-1.5 py-0.5 text-[11px] font-medium">
           {item.badge}
         </span>
       )}
@@ -157,7 +157,7 @@ export function DashboardShell({
         {navGroups.map((group, gi) => (
           <div key={gi} className="space-y-0.5">
             {group.label && expanded && (
-              <p className="text-sidebar-foreground/75 mb-1 px-3 text-[10px] font-semibold uppercase tracking-wider">
+              <p className="text-sidebar-foreground mb-1 px-3 text-[11px] font-semibold uppercase tracking-wider">
                 {group.label}
               </p>
             )}
@@ -174,7 +174,7 @@ export function DashboardShell({
                     "mx-auto flex h-9 w-9 items-center justify-center rounded-md text-sm transition-colors",
                     item.active
                       ? "bg-sidebar-accent text-sidebar-accent-foreground"
-                      : "text-sidebar-foreground/75 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground",
+                      : "text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-foreground",
                   )}
                 >
                   {item.icon}
@@ -189,17 +189,17 @@ export function DashboardShell({
       <div className="border-sidebar-border border-t p-2">
         {expanded ? (
           <div className="hover:bg-sidebar-accent/50 flex cursor-pointer items-center gap-2.5 rounded-md px-2 py-2 transition-colors">
-            <div className="bg-primary/15 text-primary flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold">
+            <div className="bg-primary/10 text-primary flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold">
               {userName.charAt(0)}
             </div>
             <div className="min-w-0 flex-1">
               <p className="text-sidebar-foreground truncate text-xs font-medium">{userName}</p>
-              <p className="text-sidebar-foreground/75 truncate text-[10px]">{userEmail}</p>
+              <p className="text-sidebar-foreground truncate text-[11px]">{userEmail}</p>
             </div>
-            <LogOut className="text-sidebar-foreground/40 h-3.5 w-3.5 shrink-0" />
+            <LogOut className="text-sidebar-foreground h-3.5 w-3.5 shrink-0" />
           </div>
         ) : (
-          <div className="bg-primary/15 text-primary mx-auto flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-xs font-semibold">
+          <div className="bg-primary/10 text-primary mx-auto flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-xs font-semibold">
             {userName.charAt(0)}
           </div>
         )}

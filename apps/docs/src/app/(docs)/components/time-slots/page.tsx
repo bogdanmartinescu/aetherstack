@@ -54,6 +54,24 @@ export function TimeSlotsDemo() {
       examples={[]}
       props={[
         {
+          name: "defaultValue",
+          type: "string",
+          description: "Slot selected at first when value is left out.",
+        },
+        {
+          name: "emptyMessage",
+          type: "React.ReactNode",
+          default: '"No times available"',
+          description: "Shown when there are no slots.",
+        },
+        {
+          name: "label",
+          type: "string",
+          default: '"Times"',
+          description: "Name of the list for screen readers.",
+        },
+
+        {
           name: "timeZoneLabel",
           type: "string",
           default: "—",

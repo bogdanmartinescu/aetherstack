@@ -1,45 +1,18 @@
 "use client"
 
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  SelectGroup,
+  SelectLabel,
+  SelectSeparator,
+} from "@aetherstack/ui"
 import { ComponentPage } from "@/components/component-page"
+import { SELECT_SOURCE } from "@/lib/registry-source"
 import { SelectPreview } from "@/components/previews/interactive-previews"
-
-const MANUAL_SOURCE = `import * as React from "react"
-import * as SelectPrimitive from "@radix-ui/react-select"
-import { Check, ChevronDown, ChevronUp } from "lucide-react"
-import { cn } from "@/lib/utils"
-
-const Select = SelectPrimitive.Root
-const SelectGroup = SelectPrimitive.Group
-const SelectValue = SelectPrimitive.Value
-
-const SelectTrigger = React.forwardRef<
-  React.ElementRef<typeof SelectPrimitive.Trigger>,
-  React.ComponentPropsWithoutRef<typeof SelectPrimitive.Trigger>
->(({ className, children, ...props }, ref) => (
-  <SelectPrimitive.Trigger
-    ref={ref}
-    className={cn(
-      "flex h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm",
-      "ring-offset-background placeholder:text-muted-foreground",
-      "focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
-      "disabled:cursor-not-allowed disabled:opacity-50",
-      "[&>span]:line-clamp-1",
-      className,
-    )}
-    {...props}
-  >
-    {children}
-    <SelectPrimitive.Icon asChild>
-      <ChevronDown className="h-4 w-4 opacity-50" />
-    </SelectPrimitive.Icon>
-  </SelectPrimitive.Trigger>
-))
-SelectTrigger.displayName = SelectPrimitive.Trigger.displayName
-
-// ... (SelectContent, SelectItem, SelectLabel, SelectSeparator)
-// Full source available at github.com/aetherstack/ui/packages/ui/src/components/select.tsx
-
-export { Select, SelectGroup, SelectValue, SelectTrigger, SelectContent, SelectLabel, SelectItem, SelectSeparator }`
 
 export default function SelectPage() {
   return (
@@ -80,7 +53,7 @@ export function SelectDemo() {
   )
 }`}
       cliInstall={`npx @aetherstack/cli add select`}
-      manualInstallCode={MANUAL_SOURCE}
+      manualInstallCode={SELECT_SOURCE}
       manualSteps={[
         {
           title: "Install dependencies",
@@ -115,7 +88,27 @@ export function SelectDemo() {
         {
           title: "Grouped options",
           description: "Use SelectGroup and SelectLabel to group related options.",
-          preview: <SelectPreview />,
+          preview: (
+            <Select>
+              <SelectTrigger className="w-48" aria-label="Timezone">
+                <SelectValue placeholder="Select timezone" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectGroup>
+                  <SelectLabel>North America</SelectLabel>
+                  <SelectItem value="est">Eastern Time (ET)</SelectItem>
+                  <SelectItem value="cst">Central Time (CT)</SelectItem>
+                  <SelectItem value="pst">Pacific Time (PT)</SelectItem>
+                </SelectGroup>
+                <SelectSeparator />
+                <SelectGroup>
+                  <SelectLabel>Europe</SelectLabel>
+                  <SelectItem value="gmt">London (GMT)</SelectItem>
+                  <SelectItem value="cet">Paris (CET)</SelectItem>
+                </SelectGroup>
+              </SelectContent>
+            </Select>
+          ),
           code: `<Select>
   <SelectTrigger className="w-48" aria-label="Timezone">
     <SelectValue placeholder="Select timezone" />
@@ -160,12 +153,65 @@ export function ControlledSelect() {
         },
         {
           title: "Disabled items",
-          preview: <SelectPreview />,
+          preview: (
+            <Select defaultValue="active">
+              <SelectTrigger className="w-48" aria-label="Status">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="active">Active</SelectItem>
+                <SelectItem value="draft" disabled>
+                  Draft (coming soon)
+                </SelectItem>
+                <SelectItem value="archived">Archived</SelectItem>
+              </SelectContent>
+            </Select>
+          ),
           code: `<SelectContent>
   <SelectItem value="active">Active</SelectItem>
   <SelectItem value="draft" disabled>Draft (coming soon)</SelectItem>
   <SelectItem value="archived">Archived</SelectItem>
 </SelectContent>`,
+        },
+        {
+          title: "Sizes and descriptions",
+          description: "The trigger shows only the label of the chosen item.",
+          preview: (
+            <div className="w-full max-w-sm">
+              <Select defaultValue="editor">
+                <SelectTrigger size="sm" aria-label="Role">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="viewer" description="Can read everything">
+                    Viewer
+                  </SelectItem>
+                  <SelectItem value="editor" description="Can change content">
+                    Editor
+                  </SelectItem>
+                  <SelectItem value="admin" description="Can manage people and billing">
+                    Admin
+                  </SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          ),
+          code: `<Select defaultValue="editor">
+  <SelectTrigger size="sm" aria-label="Role">
+    <SelectValue />
+  </SelectTrigger>
+  <SelectContent>
+    <SelectItem value="viewer" description="Can read everything">
+      Viewer
+    </SelectItem>
+    <SelectItem value="editor" description="Can change content">
+      Editor
+    </SelectItem>
+    <SelectItem value="admin" description="Can manage people and billing">
+      Admin
+    </SelectItem>
+  </SelectContent>
+</Select>`,
         },
       ]}
       props={[]}
@@ -198,6 +244,13 @@ export function ControlledSelect() {
           title: "SelectTrigger",
           props: [
             {
+              name: "size",
+              type: '"sm" | "default" | "lg"',
+              default: '"default"',
+              description: "36, 40 or 44px tall, matching Button and Input.",
+            },
+
+            {
               name: "className",
               type: "string",
               description: "Use w-* to control width. Defaults to w-full.",
@@ -207,6 +260,12 @@ export function ControlledSelect() {
         {
           title: "SelectItem",
           props: [
+            {
+              name: "description",
+              type: "React.ReactNode",
+              description: "Second line in the list. The trigger shows only the label.",
+            },
+
             { name: "value", type: "string", required: true, description: "The item value." },
             {
               name: "disabled",

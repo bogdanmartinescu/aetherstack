@@ -15,6 +15,7 @@
     "@aetherstack/blocks": "workspace:*",
     "@aetherstack/icons": "workspace:*",
     "@aetherstack/patterns": "workspace:*",
+    "@aetherstack/themes": "workspace:*",
     "@aetherstack/tokens": "workspace:*",
     "@aetherstack/ui": "workspace:*",
     "@aetherstack/utils": "workspace:*",

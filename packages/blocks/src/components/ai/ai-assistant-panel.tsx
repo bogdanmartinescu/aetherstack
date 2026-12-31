@@ -30,6 +30,7 @@ function AIAssistantPanel({
     >
       <SheetContent
         side={side}
+        aria-describedby={undefined}
         className={cn("flex w-[420px] max-w-full flex-col p-0 sm:max-w-[420px]", className)}
       >
         <SheetHeader className="border-border border-b py-3 pl-4 pr-12 text-left">

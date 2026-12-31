@@ -14,6 +14,7 @@ import {
   Button,
 } from "@aetherstack/ui"
 import { ComponentPage } from "@/components/component-page"
+import { COMBOBOX_SOURCE } from "@/lib/registry-source"
 
 const FRUITS = ["Apple", "Banana", "Cherry", "Date", "Elderberry"]
 
@@ -135,52 +136,6 @@ function MultiSelectComboboxDemo() {
   )
 }
 
-const MANUAL_SOURCE = `"use client"
-
-import * as React from "react"
-import { Command as CommandPrimitive } from "cmdk"
-import * as PopoverPrimitive from "@radix-ui/react-popover"
-import { Check } from "lucide-react"
-import { cn } from "@/lib/utils"
-
-const ComboboxInput = React.forwardRef<...>(({ className, ...props }, ref) => (
-  <CommandPrimitive.Input
-    ref={ref}
-    className={cn(
-      "flex h-10 w-full rounded-md bg-transparent px-3 py-2 text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50",
-      className,
-    )}
-    {...props}
-  />
-))
-
-// ... ComboboxList, ComboboxEmpty, ComboboxGroup, ComboboxItem
-
-const ComboboxContent = React.forwardRef<...>(({ className, children, ...props }, ref) => (
-  <PopoverPrimitive.Portal>
-    <PopoverPrimitive.Content
-      ref={ref}
-      className={cn(
-        "z-50 w-[--radix-popover-trigger-width] overflow-hidden rounded-md border border-border bg-popover p-0 text-popover-foreground shadow-md outline-none data-[state=open]:animate-in data-[state=closed]:animate-out ...",
-        className,
-      )}
-      sideOffset={4}
-      {...props}
-    >
-      <CommandPrimitive>{children}</CommandPrimitive>
-    </PopoverPrimitive.Content>
-  </PopoverPrimitive.Portal>
-))
-
-const Combobox = PopoverPrimitive.Root
-const ComboboxTrigger = PopoverPrimitive.Trigger
-
-export {
-  Combobox, ComboboxTrigger, ComboboxContent,
-  ComboboxInput, ComboboxList, ComboboxEmpty,
-  ComboboxGroup, ComboboxItem,
-}`
-
 export default function ComboboxPage() {
   return (
     <ComponentPage
@@ -246,7 +201,7 @@ export function ComboboxDemo() {
   )
 }`}
       cliInstall={`npx @aetherstack/cli add combobox`}
-      manualInstallCode={MANUAL_SOURCE}
+      manualInstallCode={COMBOBOX_SOURCE}
       manualSteps={[
         {
           title: "Install dependencies",
@@ -406,6 +361,19 @@ export function MultiCombobox() {
         },
       ]}
       props={[
+        {
+          name: "ComboboxContent commandProps",
+          type: "React.ComponentProps<typeof Command>",
+          description:
+            "Set shouldFilter: false when a server does the search, filter for your own ranking, or loop to wrap the arrow keys.",
+        },
+        {
+          name: "ComboboxLoading",
+          type: "component",
+          description: "Message in the list while options are being fetched.",
+        },
+        { name: "ComboboxSeparator", type: "component", description: "Line between groups." },
+
         {
           name: "Combobox",
           type: "PopoverPrimitive.Root",

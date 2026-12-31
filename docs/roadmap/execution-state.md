@@ -283,6 +283,15 @@ Record milestone, all required task IDs, exact suite/results, known limitations,
 - Evidence: format, typecheck, lint, test, build, `verify-docs-output` (172 routes) and `verify-registry-output` pass locally. A Playwright sweep of all 172 routes at 390px found no page overflow, clipped table or console error.
 - Open: select, drawer and combobox pages still show abridged manual-install source.
 
+### Checkpoint 2026-12-31 — light and dark themes, contrast and visual refresh
+
+- Requested by the owner; no backlog ID. Built on PRs 39, 42, 43 and 44.
+- Tokens: new light and dark values in `packages/tokens/src/colors.ts`, plus status colours and elevation shadows. Edit colours there and run `pnpm --filter @aetherstack/scripts sync-theme`, which copies them into the six stylesheets. A test fails when a stylesheet is out of date.
+- Contrast: tests in `packages/tokens` and `packages/themes` hold text to 4.5:1, and field borders and focus rings to 3:1, for all five presets in both modes.
+- Components: hardcoded palette colours replaced by `success`, `warning`, `info` and `destructive`; faded text removed; small controls raised to 24px; Sonner follows dark mode.
+- New `/themes` docs page and `themePresets` in `@aetherstack/themes`.
+- Rule for new components: use the theme colours only, never a Tailwind palette colour such as `emerald-500`, and never fade text with opacity.
+
 ### Checkpoint 2026-12-31 — published CLI clean install (M0-10)
 
 - Branch: `claude/project-thread-wgt982`, based on `main` at `68c0df8`.
@@ -310,3 +319,8 @@ Record milestone, all required task IDs, exact suite/results, known limitations,
 - #46 integrates main into `43d0daa`. Retained both checkpoint histories and moved Wave 1 links into the shared docs navigation. Corrected the standalone Breadcrumb install command. Registry validation initially failed on the missing `time-slots` dependency. Declared `@aetherstack/utils` and regenerated public files.
 - Node 22.24.0 and pnpm 9.1.0. Passed `pnpm install --frozen-lockfile`, `pnpm --filter @aetherstack/scripts validate-registry` (160 public items, existing Pro warnings), `pnpm --filter @aetherstack/scripts build-registry`, `pnpm typecheck` (16 tasks), `node scripts/verify-cli-docs.mjs`, targeted Prettier and a nine-entry navigation/route/manifest check. Included the icons build from #45 so standalone consumer checks can pack the compiled entry point. Check CircleCI on each new head for the full release matrix.
 - #46 follow-up at `6e04c80`: `pnpm lint` (4 tasks) and `pnpm test` (18 tasks including dependency builds) passed. Converted the patterns inventory to a Markdown list to preserve line breaks without trailing whitespace.
+
+### Checkpoint 2026-12-31 — INT-046 / PR #45
+
+- Integrated #46 (`072cd6e`) into #45 (`dd52bb0`). Kept the shared docs source imports, sortable header buttons, density options, logical padding, checkbox sizes and indeterminate icon. Preserved both toggle-group dependencies and regenerated the public registry from source.
+- Added axe examples for Breadcrumb, Bulk Action Bar, Data Grid and Filter Builder. Passed `pnpm install --frozen-lockfile`, `pnpm --filter @aetherstack/scripts validate-registry` (160 public items), `pnpm --filter @aetherstack/scripts build-registry`, `pnpm --filter @aetherstack/patterns test` (341 tests, including 44 accessibility suite cases) and `pnpm typecheck` (16 tasks). Full CI is required on the updated PR.

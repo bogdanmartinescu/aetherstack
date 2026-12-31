@@ -33,13 +33,13 @@ interface AgentWorkspaceProps {
 function StepIcon({ status }: { status: AgentStep["status"] }) {
   switch (status) {
     case "pending":
-      return <span className="border-muted-foreground/40 h-4 w-4 shrink-0 rounded-full border-2" />
+      return <span className="border-input h-4 w-4 shrink-0 rounded-full border-2" />
     case "running":
       return (
         <span className="border-primary h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-t-transparent" />
       )
     case "done":
-      return <CheckCircle className="h-4 w-4 shrink-0 text-green-500" />
+      return <CheckCircle className="text-success h-4 w-4 shrink-0" />
     case "error":
       return <XCircle className="text-destructive h-4 w-4 shrink-0" />
   }
@@ -52,6 +52,8 @@ function StepItem({ step, index }: { step: AgentStep; index: number }) {
   return (
     <div className="border-border overflow-hidden rounded-lg border">
       <button
+        type="button"
+        aria-expanded={hasDetails ? open : undefined}
         className="hover:bg-accent/50 flex w-full items-center gap-3 px-4 py-3 text-sm transition-colors"
         onClick={() => hasDetails && setOpen((o) => !o)}
         disabled={!hasDetails}
@@ -155,6 +157,8 @@ function AgentWorkspace({
             <Card>
               <CardHeader className="pb-2">
                 <button
+                  type="button"
+                  aria-expanded={reasoningOpen}
                   className="text-muted-foreground hover:text-foreground flex w-full items-center gap-2 text-sm font-medium transition-colors"
                   onClick={() => setReasoningOpen((o) => !o)}
                 >

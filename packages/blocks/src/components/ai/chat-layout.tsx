@@ -36,7 +36,7 @@ function ChatLayout({
             open={sidebarOpen}
             {...(onSidebarToggle !== undefined ? { onOpenChange: onSidebarToggle } : {})}
           >
-            <SheetContent side="left" className="w-60 p-0">
+            <SheetContent side="left" className="w-60 p-0" aria-describedby={undefined}>
               <SheetHeader className="sr-only">
                 <SheetTitle>Navigation</SheetTitle>
               </SheetHeader>

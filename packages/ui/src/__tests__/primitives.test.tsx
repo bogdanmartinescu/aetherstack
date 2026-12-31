@@ -225,7 +225,7 @@ describe("Card", () => {
 
   it("applies card border and background classes", () => {
     const { container } = render(<Card>Test</Card>)
-    expect(container.firstChild).toHaveClass("rounded-lg", "border", "bg-card")
+    expect(container.firstChild).toHaveClass("rounded-xl", "border", "bg-card")
   })
 })
 
@@ -1334,5 +1334,12 @@ describe("VisuallyHidden", () => {
     const { container } = render(<VisuallyHidden>Hidden</VisuallyHidden>)
     const el = container.firstChild as HTMLElement
     expect(el).toBeInTheDocument()
+  })
+})
+
+describe("Badge status variants", () => {
+  it.each(["success", "warning", "info"] as const)("draws %s from its theme colour", (variant) => {
+    const { container } = render(<Badge variant={variant}>Status</Badge>)
+    expect(container.firstChild).toHaveClass(`text-${variant}`, `bg-${variant}/10`)
   })
 })

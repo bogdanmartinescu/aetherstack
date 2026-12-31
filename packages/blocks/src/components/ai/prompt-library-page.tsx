@@ -36,7 +36,8 @@ interface PromptLibraryPageProps {
   prompts: Prompt[]
   categories?: string[]
   onInsert?: (content: string) => void
-  onSave?: (prompt: NewPrompt) => void
+  /** `id` is set when an existing prompt was edited, and absent for a new one. */
+  onSave?: (prompt: NewPrompt & { id?: string }) => void
   onDelete?: (id: string) => void
   className?: string
 }
@@ -51,6 +52,7 @@ function PromptLibraryPage({
   onDelete,
   className,
 }: PromptLibraryPageProps) {
+  const formId = React.useId()
   const [activeCategory, setActiveCategory] = React.useState<string | null>(null)
   const [search, setSearch] = React.useState("")
   const [dialogOpen, setDialogOpen] = React.useState(false)
@@ -90,7 +92,7 @@ function PromptLibraryPage({
   }
 
   function handleSave() {
-    onSave?.(form)
+    onSave?.(editingPrompt ? { ...form, id: editingPrompt.id } : form)
     setDialogOpen(false)
   }
 
@@ -101,6 +103,8 @@ function PromptLibraryPage({
           Categories
         </p>
         <button
+          type="button"
+          aria-pressed={activeCategory === null}
           onClick={() => setActiveCategory(null)}
           className={cn(
             "rounded-md px-2 py-1.5 text-left text-sm transition-colors",
@@ -112,6 +116,8 @@ function PromptLibraryPage({
         {allCategories.map((cat) => (
           <button
             key={cat}
+            type="button"
+            aria-pressed={activeCategory === cat}
             onClick={() => setActiveCategory(cat === activeCategory ? null : cat)}
             className={cn(
               "rounded-md px-2 py-1.5 text-left text-sm transition-colors",
@@ -128,6 +134,7 @@ function PromptLibraryPage({
           <div className="relative flex-1">
             <Search className="text-muted-foreground absolute left-2.5 top-2.5 h-4 w-4" />
             <Input
+              aria-label="Search prompts"
               placeholder="Search prompts…"
               className="pl-8"
               value={search}
@@ -175,7 +182,7 @@ function PromptLibraryPage({
                       size="icon"
                       className="h-8 w-8"
                       onClick={() => void navigator.clipboard.writeText(p.content)}
-                      aria-label="Copy"
+                      aria-label={`Copy ${p.title}`}
                     >
                       <Copy className="h-3.5 w-3.5" />
                     </Button>
@@ -185,7 +192,7 @@ function PromptLibraryPage({
                         size="icon"
                         className="h-8 w-8"
                         onClick={() => openEdit(p)}
-                        aria-label="Edit"
+                        aria-label={`Edit ${p.title}`}
                       >
                         <Pencil className="h-3.5 w-3.5" />
                       </Button>
@@ -196,7 +203,7 @@ function PromptLibraryPage({
                         size="icon"
                         className="text-destructive hover:text-destructive h-8 w-8"
                         onClick={() => onDelete(p.id)}
-                        aria-label="Delete"
+                        aria-label={`Delete ${p.title}`}
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </Button>
@@ -210,38 +217,42 @@ function PromptLibraryPage({
       </div>
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="max-w-lg">
+        <DialogContent className="max-w-lg" aria-describedby={undefined}>
           <DialogHeader>
             <DialogTitle>{editingPrompt ? "Edit prompt" : "New prompt"}</DialogTitle>
           </DialogHeader>
           <div className="flex flex-col gap-4 py-2">
             <div className="flex flex-col gap-1.5">
-              <Label>Title</Label>
+              <Label htmlFor={`${formId}-title`}>Title</Label>
               <Input
+                id={`${formId}-title`}
                 value={form.title}
                 onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))}
                 placeholder="Give it a name"
               />
             </div>
             <div className="flex flex-col gap-1.5">
-              <Label>Description</Label>
+              <Label htmlFor={`${formId}-description`}>Description</Label>
               <Input
+                id={`${formId}-description`}
                 value={form.description ?? ""}
                 onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
                 placeholder="Short description (optional)"
               />
             </div>
             <div className="flex flex-col gap-1.5">
-              <Label>Category</Label>
+              <Label htmlFor={`${formId}-category`}>Category</Label>
               <Input
+                id={`${formId}-category`}
                 value={form.category ?? ""}
                 onChange={(e) => setForm((f) => ({ ...f, category: e.target.value }))}
                 placeholder="e.g. Writing"
               />
             </div>
             <div className="flex flex-col gap-1.5">
-              <Label>Prompt</Label>
+              <Label htmlFor={`${formId}-content`}>Prompt</Label>
               <Textarea
+                id={`${formId}-content`}
                 value={form.content}
                 onChange={(e) => setForm((f) => ({ ...f, content: e.target.value }))}
                 placeholder="Write your prompt here…"

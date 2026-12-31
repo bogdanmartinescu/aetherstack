@@ -142,6 +142,7 @@ export type {
   KanbanColumnProps,
   KanbanCardProps,
   KanbanItem,
+  KanbanDirection,
 } from "./components/kanban"
 
 // Color Picker

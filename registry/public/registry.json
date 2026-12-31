@@ -376,7 +376,8 @@
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/utils",
-        "class-variance-authority"
+        "class-variance-authority",
+        "lucide-react"
       ],
       "files": [
         {
@@ -589,7 +590,8 @@
       "author": "aetherstack",
       "dependencies": [
         "class-variance-authority",
-        "@aetherstack/utils"
+        "@aetherstack/utils",
+        "@radix-ui/react-slot"
       ],
       "files": [
         {
@@ -741,7 +743,8 @@
       "description": "Segmented row of buttons with shared border treatment.",
       "author": "aetherstack",
       "dependencies": [
-        "@aetherstack/utils"
+        "@aetherstack/utils",
+        "@radix-ui/react-slot"
       ],
       "files": [
         {
@@ -1123,7 +1126,8 @@
       "description": "Show and hide a content region with a trigger.",
       "author": "aetherstack",
       "dependencies": [
-        "@radix-ui/react-collapsible"
+        "@radix-ui/react-collapsible",
+        "@aetherstack/utils"
       ],
       "files": [
         {
@@ -3023,7 +3027,8 @@
       "dependencies": [
         "@aetherstack/utils",
         "lucide-react",
-        "class-variance-authority"
+        "class-variance-authority",
+        "@radix-ui/react-slot"
       ],
       "files": [
         {
@@ -3067,7 +3072,8 @@
       ],
       "registryDependencies": [
         "input",
-        "button"
+        "button",
+        "label"
       ],
       "files": [
         {
@@ -3096,10 +3102,12 @@
       "description": "Score a password and generate one that passes the rules.",
       "author": "aetherstack",
       "dependencies": [
-        "@aetherstack/utils"
+        "@aetherstack/utils",
+        "lucide-react"
       ],
       "registryDependencies": [
-        "button"
+        "button",
+        "visually-hidden"
       ],
       "files": [
         {
@@ -3827,7 +3835,8 @@
       ],
       "registryDependencies": [
         "button",
-        "separator"
+        "separator",
+        "sheet"
       ],
       "files": [
         {
@@ -4639,7 +4648,10 @@
           "button"
         ],
         "slots": []
-      }
+      },
+      "dependencies": [
+        "@aetherstack/utils"
+      ]
     },
     {
       "name": "timeline-feed",
@@ -4687,7 +4699,10 @@
         ],
         "composition": [],
         "slots": []
-      }
+      },
+      "dependencies": [
+        "@aetherstack/utils"
+      ]
     },
     {
       "name": "toast",

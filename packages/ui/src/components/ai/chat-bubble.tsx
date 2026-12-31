@@ -25,7 +25,7 @@ function ChatBubble({
       <div data-role="system" className={cn("flex justify-center px-4", className)}>
         <div className="bg-muted text-muted-foreground max-w-[80%] rounded-full px-3 py-1 text-center text-xs [overflow-wrap:anywhere]">
           {content}
-          {timestamp && <span className="ml-2 opacity-70">{timestamp}</span>}
+          {timestamp && <span className="ml-2">{timestamp}</span>}
         </div>
       </div>
     )

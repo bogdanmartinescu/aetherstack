@@ -32,6 +32,7 @@ function AISettingsPanel({
   onSystemPromptChange,
   className,
 }: AISettingsPanelProps) {
+  const systemPromptId = React.useId()
   const [open, setOpen] = React.useState(false)
 
   return (
@@ -39,7 +40,13 @@ function AISettingsPanel({
       <CardHeader className="pb-3">
         <div className="flex items-center justify-between">
           <CardTitle className="text-sm font-medium">Model settings</CardTitle>
-          <Button variant="ghost" size="sm" onClick={() => setOpen((o) => !o)}>
+          <Button
+            variant="ghost"
+            size="sm"
+            aria-expanded={open}
+            aria-label={`${open ? "Hide" : "Show"} model settings`}
+            onClick={() => setOpen((o) => !o)}
+          >
             {open ? "Hide" : "Show"}
           </Button>
         </div>
@@ -82,8 +89,11 @@ function AISettingsPanel({
           </div>
 
           <div className="flex flex-col gap-2">
-            <Label className="text-sm">System prompt</Label>
+            <Label htmlFor={systemPromptId} className="text-sm">
+              System prompt
+            </Label>
             <Textarea
+              id={systemPromptId}
               value={systemPrompt}
               onChange={(e) => onSystemPromptChange?.(e.target.value)}
               placeholder="You are a helpful assistant…"

@@ -3,7 +3,7 @@
 import * as React from "react"
 import { Menu } from "lucide-react"
 import { cn } from "@aetherstack/utils"
-import { Button, Sheet, SheetContent, SheetTrigger } from "@aetherstack/ui"
+import { Button, Sheet, SheetContent, SheetTitle, SheetTrigger } from "@aetherstack/ui"
 
 export interface MarketingNavbarNavItem {
   label: string
@@ -75,42 +75,47 @@ export function MarketingNavbar({
         </div>
 
         {/* Mobile hamburger */}
-        <div className="flex md:hidden">
-          <Sheet>
-            <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" aria-label="Open menu">
-                <Menu className="h-5 w-5" />
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="right" className="w-64">
-              <div className="flex items-center gap-2 pb-6">
-                {logo}
-                {brand && <span className="text-foreground text-base font-bold">{brand}</span>}
-              </div>
-              <nav aria-label="Mobile marketing navigation">
-                <ul className="space-y-1">
-                  {navItems.map((item) => (
-                    <li key={item.href}>
-                      <a
-                        href={item.href}
-                        className="text-muted-foreground hover:bg-accent hover:text-accent-foreground flex w-full items-center rounded-md px-3 py-2 text-sm transition-colors"
-                      >
-                        {item.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-              {cta && (
-                <div className="mt-6">
-                  <Button asChild variant={cta.variant ?? "default"} className="w-full">
-                    <a href={cta.href}>{cta.label}</a>
-                  </Button>
+        {(navItems.length > 0 || cta) && (
+          <div className="flex md:hidden">
+            <Sheet>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon" aria-label="Open menu">
+                  <Menu className="h-5 w-5" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right" className="w-64" aria-describedby={undefined}>
+                <SheetTitle className="sr-only">Menu</SheetTitle>
+                <div className="flex items-center gap-2 pb-6">
+                  {logo}
+                  {brand && <span className="text-foreground text-base font-bold">{brand}</span>}
                 </div>
-              )}
-            </SheetContent>
-          </Sheet>
-        </div>
+                {navItems.length > 0 && (
+                  <nav aria-label="Mobile marketing navigation">
+                    <ul className="space-y-1">
+                      {navItems.map((item) => (
+                        <li key={item.href}>
+                          <a
+                            href={item.href}
+                            className="text-muted-foreground hover:bg-accent hover:text-accent-foreground flex w-full items-center rounded-md px-3 py-2 text-sm transition-colors"
+                          >
+                            {item.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </nav>
+                )}
+                {cta && (
+                  <div className="mt-6">
+                    <Button asChild variant={cta.variant ?? "default"} className="w-full">
+                      <a href={cta.href}>{cta.label}</a>
+                    </Button>
+                  </div>
+                )}
+              </SheetContent>
+            </Sheet>
+          </div>
+        )}
       </div>
     </header>
   )

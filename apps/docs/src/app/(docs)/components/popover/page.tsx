@@ -108,8 +108,38 @@ export default function PopoverPage() {
 <PopoverContent align="center">…</PopoverContent>
 <PopoverContent align="end">…</PopoverContent>`,
         },
+        {
+          title: "With an arrow",
+          preview: (
+            <div className="w-full max-w-sm">
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button variant="outline">What is this?</Button>
+                </PopoverTrigger>
+                <PopoverContent showArrow className="text-sm">
+                  Credits are used each time you generate an image.
+                </PopoverContent>
+              </Popover>
+            </div>
+          ),
+          code: `<Popover>
+  <PopoverTrigger asChild>
+    <Button variant="outline">What is this?</Button>
+  </PopoverTrigger>
+  <PopoverContent showArrow className="text-sm">
+    Credits are used each time you generate an image.
+  </PopoverContent>
+</Popover>`,
+        },
       ]}
       props={[
+        {
+          name: "PopoverContent showArrow",
+          type: "boolean",
+          default: "false",
+          description: "Points a small arrow at the trigger.",
+        },
+
         {
           name: "align",
           type: '"start" | "center" | "end"',
