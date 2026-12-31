@@ -657,6 +657,40 @@
       }
     },
     {
+      "name": "bulk-action-bar",
+      "type": "registry:pattern",
+      "title": "Bulk Action Bar",
+      "description": "Actions for selected rows or items, with a count, select all and clear.",
+      "author": "aetherstack",
+      "dependencies": [
+        "@aetherstack/utils",
+        "@aetherstack/ui",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "packages/patterns/src/components/bulk-action-bar.tsx",
+          "type": "registry:pattern",
+          "target": "components/patterns/bulk-action-bar.tsx"
+        }
+      ],
+      "ai": {
+        "intent": "Act on several selected rows or items at once",
+        "prompts": [
+          "add bulk actions to a table",
+          "show actions when rows are selected",
+          "add a floating selection bar"
+        ],
+        "composition": [
+          "data-grid",
+          "button"
+        ],
+        "slots": [
+          "children"
+        ]
+      }
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
@@ -1442,6 +1476,48 @@
       }
     },
     {
+      "name": "data-grid",
+      "type": "registry:pattern",
+      "title": "Data Grid",
+      "description": "Data table with row selection, column controls, server-side sorting and paging, and virtualized long lists.",
+      "author": "aetherstack",
+      "dependencies": [
+        "@aetherstack/utils",
+        "@aetherstack/ui",
+        "lucide-react",
+        "@tanstack/react-virtual"
+      ],
+      "files": [
+        {
+          "path": "packages/patterns/src/components/data-grid.tsx",
+          "type": "registry:pattern",
+          "target": "components/patterns/data-grid.tsx"
+        }
+      ],
+      "ai": {
+        "intent": "Show large or server-side data sets with sorting, paging, row selection and column controls",
+        "prompts": [
+          "add a data grid",
+          "add a table with row selection",
+          "add a server-side paginated table",
+          "show thousands of rows",
+          "let users hide table columns"
+        ],
+        "composition": [
+          "filter-builder",
+          "bulk-action-bar",
+          "search-input",
+          "dropdown-menu"
+        ],
+        "slots": [
+          "toolbar",
+          "rowActions",
+          "emptyState",
+          "error"
+        ]
+      }
+    },
+    {
       "name": "data-table",
       "type": "registry:pattern",
       "title": "Data Table",
@@ -1913,6 +1989,42 @@
           "accept",
           "multiple",
           "maxSize"
+        ]
+      }
+    },
+    {
+      "name": "filter-builder",
+      "type": "registry:pattern",
+      "title": "Filter Builder",
+      "description": "Build filters from field, condition and value, and match all or any of them.",
+      "author": "aetherstack",
+      "dependencies": [
+        "@aetherstack/utils",
+        "@aetherstack/ui",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "packages/patterns/src/components/filter-builder.tsx",
+          "type": "registry:pattern",
+          "target": "components/patterns/filter-builder.tsx"
+        }
+      ],
+      "ai": {
+        "intent": "Let people combine several filter conditions over a data set",
+        "prompts": [
+          "add advanced filters",
+          "add a filter builder",
+          "filter a table by several conditions"
+        ],
+        "composition": [
+          "data-grid",
+          "popover",
+          "select",
+          "input"
+        ],
+        "slots": [
+          "fields"
         ]
       }
     },

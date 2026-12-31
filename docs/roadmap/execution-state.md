@@ -273,3 +273,10 @@ Record milestone, all required task IDs, exact suite/results, known limitations,
 - Changes: `apps/docs/src/lib/seo.ts` builds metadata from the registry manifest; one `layout.tsx` per docs route (171) supplies a unique title, description, canonical, Open Graph and Twitter data plus BreadcrumbList JSON-LD; home page gets WebSite and SoftwareSourceCode JSON-LD; `metadataBase`, viewport and theme colour in the root layout; `og.png` and `icon.svg`; sitemap uses canonical trailing-slash URLs without `lastmod`; non-default fonts no longer preload; security headers on both Workers; registry site gets metadata, `robots.txt`, a sitemap and `X-Robots-Tag: noindex` on `/r/*`; `scripts/verify-docs-output.mjs` now fails the build on missing, duplicate or malformed metadata.
 - Owner decision needed: `/pricing` advertises paid Pro tiers and prices ($49–$199) for products that do not exist and contradicts the MIT licence. It is set to `noindex` and removed from the sitemap; its body copy is unchanged.
 - Not verified here: no install, build or test could run; CircleCI `verify` (including the new metadata assertions against the exported HTML) is the first real check. A Content-Security-Policy was not added because the site relies on inline scripts.
+
+### Checkpoint 2026-12-31 — M1 component gaps, Wave 1: data table set
+
+- Branch: `claude/project-thread-o7fcrm`, based on `claude/m1-03-component-fixes` (PR #44).
+- Changes: new patterns `data-grid`, `filter-builder` and `bulk-action-bar`, with docs pages, registry entries and tests (registry 151 → 154). `data-table` headers sort from the keyboard, `checkbox` has an indeterminate look, and `table` checkbox columns keep their padding in right-to-left layouts.
+- Decision: `data-grid` depends only on `@tanstack/react-virtual`. TanStack Table 9 is ESM-only, and `@aetherstack/patterns` also ships CommonJS.
+- Next: the rest of Wave 1 (Number Input, Time Picker, Autocomplete, Tree, Description List, standalone Breadcrumb).

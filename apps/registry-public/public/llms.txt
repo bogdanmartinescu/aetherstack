@@ -646,7 +646,7 @@ Aether UI uses a four-layer architecture:
 - Intent: Expose text to screen readers without showing it on screen
   Prompts: add visually hidden text | add a screen reader only label
 
-## Patterns (39)
+## Patterns (42)
 
 ## Activity Feed
 - Name: activity-feed
@@ -677,6 +677,15 @@ Aether UI uses a four-layer architecture:
 - Source: https://registry.aether-ui.dev/r/ai-settings-panel.json
 - Intent: Use the Ai Settings Panel component.
   Prompts: add a ai settings panel
+
+## Bulk Action Bar
+- Name: bulk-action-bar
+- Install: aether-ui add bulk-action-bar
+- Source: https://registry.aether-ui.dev/r/bulk-action-bar.json
+- Intent: Act on several selected rows or items at once
+  Slots: children
+  Often used with: data-grid, button
+  Prompts: add bulk actions to a table | show actions when rows are selected | add a floating selection bar
 
 ## Chat Message List
 - Name: chat-message-list
@@ -724,6 +733,15 @@ Aether UI uses a four-layer architecture:
 - Intent: Use the Conversation Thread component.
   Prompts: add a conversation thread
 
+## Data Grid
+- Name: data-grid
+- Install: aether-ui add data-grid
+- Source: https://registry.aether-ui.dev/r/data-grid.json
+- Intent: Show large or server-side data sets with sorting, paging, row selection and column controls
+  Slots: toolbar, rowActions, emptyState, error
+  Often used with: filter-builder, bulk-action-bar, search-input, dropdown-menu
+  Prompts: add a data grid | add a table with row selection | add a server-side paginated table
+
 ## Data Table
 - Name: data-table
 - Install: aether-ui add data-table
@@ -766,6 +784,15 @@ Aether UI uses a four-layer architecture:
   Slots: onFilesSelected, accept, multiple, maxSize
   Often used with: button
   Prompts: add a file upload | add a drag and drop zone | add a file picker
+
+## Filter Builder
+- Name: filter-builder
+- Install: aether-ui add filter-builder
+- Source: https://registry.aether-ui.dev/r/filter-builder.json
+- Intent: Let people combine several filter conditions over a data set
+  Slots: fields
+  Often used with: data-grid, popover, select, input
+  Prompts: add advanced filters | add a filter builder | filter a table by several conditions
 
 ## Form Field
 - Name: form-field

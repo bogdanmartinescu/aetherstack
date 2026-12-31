@@ -1,0 +1,35 @@
+{
+  "name": "bulk-action-bar",
+  "type": "registry:pattern",
+  "title": "Bulk Action Bar",
+  "description": "Actions for selected rows or items, with a count, select all and clear.",
+  "author": "aetherstack",
+  "dependencies": [
+    "@aetherstack/utils",
+    "@aetherstack/ui",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "packages/patterns/src/components/bulk-action-bar.tsx",
+      "type": "registry:pattern",
+      "target": "components/patterns/bulk-action-bar.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { X } from \"lucide-react\"\nimport { cn } from \"@aetherstack/utils\"\nimport { Button } from \"@aetherstack/ui\"\n\nexport interface BulkActionBarProps {\n  /** Number of selected items. The bar shows only when it is above 0. */\n  selectedCount: number\n  onClear: () => void\n  /** Total number of items. With `onSelectAll`, offers to select them all. */\n  totalCount?: number\n  onSelectAll?: () => void\n  /** Action buttons for the selected items. */\n  children?: React.ReactNode\n  /** `floating` pins the bar to the bottom of the screen. */\n  position?: \"inline\" | \"floating\"\n  /** Accessible name of the bar. */\n  label?: string\n  selectedLabel?: (count: number) => string\n  selectAllLabel?: (total: number) => string\n  clearLabel?: string\n  className?: string\n}\n\nexport function BulkActionBar({\n  selectedCount,\n  onClear,\n  totalCount,\n  onSelectAll,\n  children,\n  position = \"inline\",\n  label = \"Bulk actions\",\n  selectedLabel = (count) => `${count} selected`,\n  selectAllLabel = (total) => `Select all ${total}`,\n  clearLabel = \"Clear selection\",\n  className,\n}: BulkActionBarProps) {\n  const isOpen = selectedCount > 0\n  const barRef = React.useRef<HTMLDivElement>(null)\n  const returnFocusRef = React.useRef<HTMLElement | null>(null)\n\n  // Remember what had focus outside the bar, usually a row's checkbox.\n  React.useEffect(() => {\n    if (!isOpen) return\n    const remember = () => {\n      const active = document.activeElement\n      if (active instanceof HTMLElement && !barRef.current?.contains(active)) {\n        returnFocusRef.current = active === document.body ? null : active\n      }\n    }\n    remember()\n    document.addEventListener(\"focusin\", remember)\n    return () => document.removeEventListener(\"focusin\", remember)\n  }, [isOpen])\n\n  // The bar disappears with its buttons, so send keyboard focus back.\n  const handleClear = () => {\n    onClear()\n    if (returnFocusRef.current?.isConnected) returnFocusRef.current.focus()\n  }\n\n  return (\n    <>\n      <span role=\"status\" className=\"sr-only\">\n        {isOpen ? selectedLabel(selectedCount) : \"\"}\n      </span>\n      {isOpen && (\n        <div\n          ref={barRef}\n          role=\"region\"\n          aria-label={label}\n          className={cn(\n            \"border-border bg-popover text-popover-foreground flex flex-wrap items-center gap-2 rounded-md border px-3 py-2 text-sm\",\n            position === \"floating\" &&\n              \"motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-2 fixed inset-x-4 bottom-4 z-40 mx-auto w-fit max-w-[calc(100%-2rem)] shadow-lg\",\n            className,\n          )}\n        >\n          <Button\n            variant=\"ghost\"\n            size=\"icon-xs\"\n            aria-label={clearLabel}\n            onClick={handleClear}\n            className=\"-ms-1\"\n          >\n            <X aria-hidden=\"true\" />\n          </Button>\n          <span className=\"font-medium tabular-nums\">{selectedLabel(selectedCount)}</span>\n          {onSelectAll && totalCount !== undefined && selectedCount < totalCount && (\n            <Button variant=\"link\" size=\"xs\" onClick={onSelectAll} className=\"px-1\">\n              {selectAllLabel(totalCount)}\n            </Button>\n          )}\n          {children && (\n            <div className=\"ms-auto flex flex-wrap items-center gap-2 ps-2\">{children}</div>\n          )}\n        </div>\n      )}\n    </>\n  )\n}\n"
+    }
+  ],
+  "ai": {
+    "intent": "Act on several selected rows or items at once",
+    "prompts": [
+      "add bulk actions to a table",
+      "show actions when rows are selected",
+      "add a floating selection bar"
+    ],
+    "composition": [
+      "data-grid",
+      "button"
+    ],
+    "slots": [
+      "children"
+    ]
+  }
+}

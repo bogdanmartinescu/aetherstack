@@ -53,6 +53,35 @@ export type {
   ActiveFilter,
 } from "./components/table-toolbar"
 
+export { BulkActionBar } from "./components/bulk-action-bar"
+export type { BulkActionBarProps } from "./components/bulk-action-bar"
+
+export {
+  FilterBuilder,
+  FilterBuilderButton,
+  applyFilters,
+  getActiveConditions,
+  EMPTY_FILTER_GROUP,
+} from "./components/filter-builder"
+export type {
+  FilterBuilderProps,
+  FilterBuilderButtonProps,
+  FilterBuilderLabels,
+  FilterField,
+  FilterFieldType,
+  FilterOperator,
+  FilterCondition,
+  FilterGroup,
+} from "./components/filter-builder"
+
+export { DataGrid } from "./components/data-grid"
+export type {
+  DataGridProps,
+  DataGridColumn,
+  DataGridSort,
+  DataGridLabels,
+} from "./components/data-grid"
+
 // Navigation
 export { NavItem, NavGroup, SidebarNav } from "./components/nav"
 export type { NavItemProps, NavGroupProps, SidebarNavProps } from "./components/nav"

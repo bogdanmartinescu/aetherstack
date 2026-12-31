@@ -125,11 +125,7 @@ export function DataTable<T extends Record<string, unknown>>({
               {columns.map((col) => (
                 <TableHead
                   key={String(col.key)}
-                  className={cn(
-                    col.sortable && "hover:bg-muted/50 cursor-pointer select-none",
-                    col.className,
-                  )}
-                  onClick={col.sortable ? () => handleSort(col.key) : undefined}
+                  className={col.className}
                   aria-sort={
                     sortKey === col.key
                       ? sortDir === "asc"
@@ -140,22 +136,26 @@ export function DataTable<T extends Record<string, unknown>>({
                         : undefined
                   }
                 >
-                  <span className="flex items-center gap-1.5">
-                    {col.header}
-                    {col.sortable && (
-                      <span className="text-muted-foreground" aria-hidden="true">
-                        {sortKey === col.key ? (
-                          sortDir === "asc" ? (
-                            <ChevronUp className="h-3.5 w-3.5" />
-                          ) : (
-                            <ChevronDown className="h-3.5 w-3.5" />
-                          )
+                  {col.sortable ? (
+                    <button
+                      type="button"
+                      onClick={() => handleSort(col.key)}
+                      className="hover:text-foreground focus-visible:ring-ring -mx-2 inline-flex h-8 items-center gap-1.5 rounded-md px-2 font-medium focus-visible:outline-none focus-visible:ring-2"
+                    >
+                      {col.header}
+                      {sortKey === col.key ? (
+                        sortDir === "asc" ? (
+                          <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
                         ) : (
-                          <ChevronsUpDown className="h-3.5 w-3.5 opacity-50" />
-                        )}
-                      </span>
-                    )}
-                  </span>
+                          <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+                        )
+                      ) : (
+                        <ChevronsUpDown className="h-3.5 w-3.5" aria-hidden="true" />
+                      )}
+                    </button>
+                  ) : (
+                    col.header
+                  )}
                 </TableHead>
               ))}
             </TableRow>

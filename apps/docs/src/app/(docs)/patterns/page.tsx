@@ -95,6 +95,11 @@ const PATTERNS = [
         desc: "Sortable, searchable, paginated table built on the Table primitive.",
       },
       {
+        slug: "data-grid",
+        label: "Data Grid",
+        desc: "Row selection, column controls, server-side data and long lists.",
+      },
+      {
         slug: "activity-feed",
         label: "Activity Feed",
         desc: "Chronological timeline of events with user avatars and relative timestamps.",
@@ -104,6 +109,16 @@ const PATTERNS = [
   {
     category: "Toolbars",
     items: [
+      {
+        slug: "filter-builder",
+        label: "Filter Builder",
+        desc: "Combine conditions by field, and match all or any of them.",
+      },
+      {
+        slug: "bulk-action-bar",
+        label: "Bulk Action Bar",
+        desc: "Actions for the selected rows, with a count and clear button.",
+      },
       {
         slug: "table-toolbar",
         label: "Table Toolbar",

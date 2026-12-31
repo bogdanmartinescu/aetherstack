@@ -124,7 +124,7 @@ Do not:
 
 ## Current Phase Context
 
-**Authoritative sequencing:** [ROADMAP.md](ROADMAP.md) and [docs/roadmap/execution-state.md](docs/roadmap/execution-state.md) supersede the historical phase notes below. As of M0, the public registry has **151** items (78 ui / 39 patterns / 34 blocks), matching source modules.
+**Authoritative sequencing:** [ROADMAP.md](ROADMAP.md) and [docs/roadmap/execution-state.md](docs/roadmap/execution-state.md) supersede the historical phase notes below. The public registry has **154** items (78 ui / 42 patterns / 34 blocks), matching source modules.
 
 **Phases 1–6 complete · Phase 7 / M0 in progress · Phase 7.5 tracks remain in the backlog**
 

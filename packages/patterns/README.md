@@ -1,6 +1,6 @@
 # @aetherstack/patterns
 
-> Aether UI — 39 higher-level UI patterns built on `@aetherstack/ui` primitives.
+> Aether UI — 42 higher-level UI patterns built on `@aetherstack/ui` primitives.
 
 Part of the [Aetherstack](https://aether-ui.dev) design system monorepo.
 
@@ -56,13 +56,13 @@ export function UsersPage() {
 }
 ```
 
-## Patterns (29)
+## Patterns (32)
 
-**Data display:** DataTable, MetricCard, StatGroup  
+**Data display:** DataTable, DataGrid, MetricCard, StatGroup  
 **Commands:** CommandPalette  
 **Navigation:** PageHeader (+ Breadcrumb), SectionHeader (+ SettingsSection), SidebarNav (+ NavItem, NavGroup)  
 **Forms:** FormField, InlineEdit  
-**Filtering:** TableToolbar (+ FilterToolbar), MultiSelect, DateRangePicker, SearchInput  
+**Filtering:** TableToolbar (+ FilterToolbar), FilterBuilder, BulkActionBar, MultiSelect, DateRangePicker, SearchInput  
 **State:** EmptyState, LoadingState, ErrorState  
 **Task management:** Kanban, Stepper, SortableList  
 **File handling:** FileDropzone, UploadProgress  
@@ -102,7 +102,7 @@ See [aether-ui.dev/patterns](https://aether-ui.dev/patterns).
 
 ## Documentation
 
-- [Pattern reference](https://aether-ui.dev/patterns) — all 39 patterns with props, usage, and examples
+- [Pattern reference](https://aether-ui.dev/patterns) — all 42 patterns with props, usage, and examples
 - [Component reference](https://aether-ui.dev/components) — underlying UI primitives
 - [Installation guide](https://aether-ui.dev/installation) — project setup
 - [CLI reference](https://aether-ui.dev/cli) — `aether-ui add`, `init`, `generate`

@@ -27,12 +27,12 @@ is not built on top of shadcn/ui.
 
 ## What's shipped
 
-Counts match the public registry (`registry/public/registry.json` — **151** items):
+Counts match the public registry (`registry/public/registry.json` — **154** items):
 
 | Layer                              | Core | + AI-native | Total  |
 | ---------------------------------- | ---- | ----------- | ------ |
 | Primitives (`@aetherstack/ui`)     | 64   | 14          | **78** |
-| Patterns (`@aetherstack/patterns`) | 29   | 10          | **39** |
+| Patterns (`@aetherstack/patterns`) | 32   | 10          | **42** |
 | Blocks (`@aetherstack/blocks`)     | 25   | 9           | **34** |
 
 All items carry AI metadata, are installable via the CLI, and have per-item registry JSON. AI-native
