@@ -7,6 +7,8 @@ import { RadioGroup, RadioGroupItem } from "./radio-group"
 export interface SegmentedOption {
   value: string
   label: string
+  /** Shown before the label. */
+  icon?: React.ReactNode
   disabled?: boolean
 }
 
@@ -16,8 +18,19 @@ export interface SegmentedControlProps {
   defaultValue?: string
   onValueChange?: (value: string) => void
   "aria-label": string
+  size?: "sm" | "default" | "lg"
+  /** Stretches the control to the width of its container. */
+  fullWidth?: boolean
+  /** Disables every option. */
+  disabled?: boolean
   className?: string
 }
+
+const SEGMENT_SIZE = {
+  sm: "h-7 px-2.5 text-xs",
+  default: "h-8 px-3 text-sm",
+  lg: "h-9 px-4 text-sm",
+} as const
 
 function enabledIndexAt(
   options: readonly SegmentedOption[],
@@ -39,6 +52,9 @@ export function SegmentedControl({
   value,
   defaultValue,
   onValueChange,
+  size = "default",
+  fullWidth = false,
+  disabled = false,
   className,
   "aria-label": ariaLabel,
 }: SegmentedControlProps) {
@@ -62,7 +78,7 @@ export function SegmentedControl({
   )
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-    if (onValueChange === undefined) return
+    if (disabled || onValueChange === undefined) return
     if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return
 
     if (resolvedValue === undefined) return
@@ -87,9 +103,15 @@ export function SegmentedControl({
   return (
     <RadioGroup
       aria-label={ariaLabel}
-      className={cn("bg-muted relative inline-grid gap-0 rounded-lg p-1", className)}
+      className={cn(
+        "bg-muted relative gap-0 rounded-lg p-1",
+        fullWidth ? "grid w-full" : "inline-grid",
+        disabled && "opacity-50",
+        className,
+      )}
       style={{ gridTemplateColumns: `repeat(${count}, minmax(0, 1fr))` }}
       onKeyDown={handleKeyDown}
+      disabled={disabled}
       {...(resolvedValue !== undefined ? { value: resolvedValue } : {})}
       {...(radioValueChange !== undefined ? { onValueChange: radioValueChange } : {})}
     >
@@ -113,14 +135,24 @@ export function SegmentedControl({
           key={option.value}
           value={option.value}
           className={cn(
-            "relative z-10 aspect-auto h-8 w-auto rounded-md border-0 bg-transparent px-3",
-            "text-muted-foreground hover:text-foreground text-sm font-medium shadow-none",
+            "relative z-10 aspect-auto w-auto rounded-md border-0 bg-transparent after:hidden",
+            "text-muted-foreground hover:text-foreground font-medium shadow-none",
+            "[&_svg]:size-4 [&_svg]:shrink-0",
+            SEGMENT_SIZE[size],
+            disabled && "disabled:opacity-100",
             "data-[state=checked]:text-foreground data-[state=checked]:bg-transparent",
             "[&>span[data-state]]:hidden",
           )}
           {...(option.disabled === true ? { disabled: true } : {})}
         >
-          {option.label}
+          {option.icon ? (
+            <span className="inline-flex items-center justify-center gap-2">
+              <span aria-hidden="true">{option.icon}</span>
+              {option.label}
+            </span>
+          ) : (
+            option.label
+          )}
         </RadioGroupItem>
       ))}
     </RadioGroup>

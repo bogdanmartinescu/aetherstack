@@ -31,6 +31,18 @@ export function SocialButtonDemo() {
       examples={[]}
       props={[
         {
+          name: "icon",
+          type: "React.ReactNode",
+          description: "The provider's logo, in place of its first letter.",
+        },
+        {
+          name: "disabled",
+          type: "boolean",
+          default: "false",
+          description: "Disables the button.",
+        },
+
+        {
           name: "provider",
           type: "SocialProvider",
           required: true,

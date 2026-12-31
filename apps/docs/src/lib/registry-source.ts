@@ -31,6 +31,19 @@ import resizable from "../../../registry-public/public/r/resizable.json"
 import sheet from "../../../registry-public/public/r/sheet.json"
 import sidebar from "../../../registry-public/public/r/sidebar.json"
 import toast from "../../../registry-public/public/r/toast.json"
+import buttonGroup from "../../../registry-public/public/r/button-group.json"
+import input from "../../../registry-public/public/r/input.json"
+import textarea from "../../../registry-public/public/r/textarea.json"
+import label from "../../../registry-public/public/r/label.json"
+import checkbox from "../../../registry-public/public/r/checkbox.json"
+import radioGroup from "../../../registry-public/public/r/radio-group.json"
+import switchItem from "../../../registry-public/public/r/switch.json"
+import slider from "../../../registry-public/public/r/slider.json"
+import select from "../../../registry-public/public/r/select.json"
+import combobox from "../../../registry-public/public/r/combobox.json"
+import toggle from "../../../registry-public/public/r/toggle.json"
+import toggleGroup from "../../../registry-public/public/r/toggle-group.json"
+import calendar from "../../../registry-public/public/r/calendar.json"
 
 interface RegistryItemJson {
   files: { content: string }[]
@@ -98,3 +111,29 @@ export const SHEET_SOURCE = toManualSource(sheet)
 export const SIDEBAR_SOURCE = toManualSource(sidebar)
 
 export const TOAST_SOURCE = toManualSource(toast)
+
+export const BUTTON_GROUP_SOURCE = toManualSource(buttonGroup)
+
+export const INPUT_SOURCE = toManualSource(input)
+
+export const TEXTAREA_SOURCE = toManualSource(textarea)
+
+export const LABEL_SOURCE = toManualSource(label)
+
+export const CHECKBOX_SOURCE = toManualSource(checkbox)
+
+export const RADIO_GROUP_SOURCE = toManualSource(radioGroup)
+
+export const SWITCH_SOURCE = toManualSource(switchItem)
+
+export const SLIDER_SOURCE = toManualSource(slider)
+
+export const SELECT_SOURCE = toManualSource(select)
+
+export const COMBOBOX_SOURCE = toManualSource(combobox)
+
+export const TOGGLE_SOURCE = toManualSource(toggle)
+
+export const TOGGLE_GROUP_SOURCE = toManualSource(toggleGroup)
+
+export const CALENDAR_SOURCE = toManualSource(calendar)

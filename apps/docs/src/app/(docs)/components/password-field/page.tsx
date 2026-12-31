@@ -35,8 +35,44 @@ export function PasswordFieldDemo() {
           filename: "terminal",
         },
       ]}
-      examples={[]}
+      examples={[
+        {
+          title: "Help text and error",
+          description: "Both are linked to the field for screen readers.",
+          preview: (
+            <div className="w-full max-w-sm">
+              <PasswordField
+                label="New password"
+                autoComplete="new-password"
+                required
+                description="Use at least 8 characters."
+                error="This password is too short."
+              />
+            </div>
+          ),
+          code: `<PasswordField
+  label="New password"
+  autoComplete="new-password"
+  required
+  description="Use at least 8 characters."
+  error="This password is too short."
+/>`,
+        },
+      ]}
       props={[
+        { name: "description", type: "React.ReactNode", description: "Help text under the field." },
+        {
+          name: "error",
+          type: "React.ReactNode",
+          description: "Error under the field. It also marks the field as invalid.",
+        },
+        {
+          name: "...props",
+          type: "InputProps",
+          description:
+            "Everything Input takes, including ref, required, placeholder, onBlur and fieldSize.",
+        },
+
         {
           name: "label",
           type: "string",

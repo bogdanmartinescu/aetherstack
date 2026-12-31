@@ -66,9 +66,12 @@ export {
   ComboboxInput,
   ComboboxList,
   ComboboxEmpty,
+  ComboboxLoading,
+  ComboboxSeparator,
   ComboboxGroup,
   ComboboxItem,
 } from "./components/combobox"
+export type { ComboboxContentProps } from "./components/combobox"
 
 export {
   ContextMenu,
@@ -126,6 +129,7 @@ export { ScrollArea, ScrollBar } from "./components/scroll-area"
 export { Separator } from "./components/separator"
 
 export { Slider } from "./components/slider"
+export type { SliderProps, SliderMark } from "./components/slider"
 
 export {
   ToastProvider,
@@ -160,6 +164,7 @@ export {
 } from "./components/card"
 
 export { Checkbox } from "./components/checkbox"
+export type { CheckboxProps } from "./components/checkbox"
 
 export {
   Dialog,
@@ -181,6 +186,7 @@ export { Label } from "./components/label"
 export type { LabelProps } from "./components/label"
 
 export { RadioGroup, RadioGroupItem } from "./components/radio-group"
+export type { RadioGroupItemProps } from "./components/radio-group"
 
 export {
   Select,
@@ -194,6 +200,7 @@ export {
   SelectScrollUpButton,
   SelectScrollDownButton,
 } from "./components/select"
+export type { SelectTriggerProps, SelectItemProps } from "./components/select"
 
 export {
   Sheet,
@@ -212,6 +219,7 @@ export type { SheetContentProps } from "./components/sheet"
 export { Skeleton } from "./components/skeleton"
 
 export { Switch } from "./components/switch"
+export type { SwitchProps } from "./components/switch"
 
 export {
   Table,
@@ -234,8 +242,8 @@ export { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from "./comp
 // Phase 7.5 additions
 export { AspectRatio } from "./components/aspect-ratio"
 
-export { ButtonGroup } from "./components/button-group"
-export type { ButtonGroupProps } from "./components/button-group"
+export { ButtonGroup, ButtonGroupText, ButtonGroupSeparator } from "./components/button-group"
+export type { ButtonGroupProps, ButtonGroupTextProps } from "./components/button-group"
 
 export {
   Carousel,
@@ -321,7 +329,7 @@ export { StatusDot } from "./components/status-dot"
 export type { StatusDotProps, StatusDotStatus } from "./components/status-dot"
 
 export { Tag, TagGroup } from "./components/tag"
-export type { TagProps, TagGroupProps, TagItem } from "./components/tag"
+export type { TagProps, TagGroupProps, TagItem, TagVariant } from "./components/tag"
 
 export { PriorityBars } from "./components/priority-bars"
 export type { PriorityBarsProps, PriorityBarsPriority } from "./components/priority-bars"
