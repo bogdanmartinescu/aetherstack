@@ -8,7 +8,6 @@ export default function PromptInputPage() {
     <PatternPage
       name="PromptInput"
       description="A multi-line textarea with a submit button designed for AI chat interfaces, supporting loading states and attachment slots."
-      packageName="@aetherstack/ui"
       preview={<PromptInputPreview />}
       importCode={`import { PromptInput } from "@aetherstack/ui"`}
       usageCode={`const [value, setValue] = React.useState("")

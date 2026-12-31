@@ -367,6 +367,14 @@ describe("MultiSelect", () => {
     expect(onValueChange).toHaveBeenCalledWith(["react"])
   })
 
+  it("only applies disabled styles to disabled options", async () => {
+    const user = userEvent.setup()
+    render(<MultiSelect options={options} />)
+    await user.click(screen.getByRole("combobox"))
+    const option = screen.getByRole("option", { name: /React/ })
+    expect(option.className).not.toContain("data-[disabled]:")
+  })
+
   it("shows selected values as badges", () => {
     render(<MultiSelect options={options} value={["react", "vue"]} />)
     expect(screen.getByText("React")).toBeInTheDocument()

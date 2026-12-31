@@ -31,21 +31,21 @@ export function InstallCommand({ command, className }: { command: string; classN
   return (
     <div
       className={cn(
-        "border-border bg-muted/50 inline-flex h-10 items-center gap-3 rounded-md border pl-4 pr-1 font-mono text-sm",
+        "border-border bg-muted/50 inline-flex h-10 min-w-0 items-center gap-3 rounded-md border pl-4 pr-1 font-mono text-sm",
         className,
       )}
     >
       <span aria-hidden="true" className="text-muted-foreground select-none">
         $
       </span>
-      <code className="text-foreground">{command}</code>
+      <code className="text-foreground min-w-0 overflow-x-auto whitespace-nowrap">{command}</code>
       <Button
         variant="ghost"
         size="sm"
         icon={copied ? <Check /> : <Copy />}
         aria-label={copied ? "Copied" : `Copy “${command}”`}
         onClick={copy}
-        className="ml-auto"
+        className="ml-auto shrink-0"
       />
       <span className="sr-only" aria-live="polite">
         {copied ? "Copied to clipboard" : ""}

@@ -274,6 +274,15 @@ Record milestone, all required task IDs, exact suite/results, known limitations,
 - Owner decision needed: `/pricing` advertises paid Pro tiers and prices ($49–$199) for products that do not exist and contradicts the MIT licence. It is set to `noindex` and removed from the sitemap; its body copy is unchanged.
 - Not verified here: no install, build or test could run; CircleCI `verify` (including the new metadata assertions against the exported HTML) is the first real check. A Content-Security-Policy was not added because the site relies on inline scripts.
 
+### Checkpoint 2026-12-31 — docs site usability pass
+
+- Branch: `claude/project-thread-h9an52`, based on `main` at `68c0df8`. Requested by the owner; no backlog ID.
+- Component fix: Combobox, MultiSelect and CommandPalette options were dimmed and ignored mouse clicks, because cmdk 1.x renders `data-disabled="false"` and `data-[disabled]:` matched it. Regression tests, changeset and regenerated registry items included; needs an npm release to reach package users.
+- Docs fixes: current page is highlighted in the sidebar (trailing slash mismatch); phones get search, all sections and theme settings; props tables stack on phones (they were cut off on about 95 pages); index pages gain a filter, the 33 missing AI items and registry-derived counts; new on-this-page and previous/next navigation; install command moved to the top of each page.
+- Corrected install commands for breadcrumb, filter-toolbar and settings-section, which named items the registry does not have.
+- Evidence: format, typecheck, lint, test, build, `verify-docs-output` (172 routes) and `verify-registry-output` pass locally. A Playwright sweep of all 172 routes at 390px found no page overflow, clipped table or console error.
+- Open: select, drawer and combobox pages still show abridged manual-install source.
+
 ### Checkpoint 2026-12-31 — published CLI clean install (M0-10)
 
 - Branch: `claude/project-thread-wgt982`, based on `main` at `68c0df8`.

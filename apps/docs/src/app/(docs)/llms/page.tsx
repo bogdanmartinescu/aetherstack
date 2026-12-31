@@ -313,7 +313,7 @@ aether-ui generate "data table with users" --dry-run`}
       <Prose>
         <p>The following prompts resolve deterministically to a complete set of components:</p>
       </Prose>
-      <div className="border-border overflow-hidden rounded-lg border">
+      <div className="border-border overflow-x-auto rounded-lg border">
         <table className="w-full text-sm">
           <thead className="bg-muted/50">
             <tr className="border-border text-muted-foreground border-b text-left text-xs font-medium">
@@ -407,7 +407,7 @@ Key facts:
 
       {/* MCP Server config reference */}
       <SectionHeading>Environment Variables</SectionHeading>
-      <div className="border-border overflow-hidden rounded-lg border">
+      <div className="border-border overflow-x-auto rounded-lg border">
         <table className="w-full text-sm">
           <thead className="bg-muted/50">
             <tr className="border-border text-muted-foreground border-b text-left text-xs font-medium">

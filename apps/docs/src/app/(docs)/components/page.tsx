@@ -1,4 +1,6 @@
 import Link from "next/link"
+import { Catalog } from "@/components/catalog"
+import { REGISTRY_STATS, aiCatalogGroup } from "@/lib/registry-stats"
 
 const components = [
   {
@@ -7,7 +9,7 @@ const components = [
       {
         name: "Button",
         href: "/components/button",
-        description: "Triggers an action. 6 variants, 4 sizes, asChild.",
+        description: "Triggers an action. 7 variants, 4 sizes, asChild.",
       },
       {
         name: "Button Group",
@@ -345,15 +347,18 @@ const components = [
   },
 ]
 
+const groups = [...components, aiCatalogGroup("AI Primitives")]
+
 export default function ComponentsPage() {
   return (
     <div className="max-w-3xl">
       <div className="mb-10">
         <h1 className="text-foreground mb-3 text-4xl font-bold tracking-tight">Components</h1>
         <p className="text-muted-foreground mb-4 text-lg">
-          65 token-driven, fully accessible, open-code primitives — including AI-native components
-          for streaming UIs, chat interfaces, and agent-powered applications. Each component ships
-          as plain TypeScript source that you install via the CLI and own outright.
+          {REGISTRY_STATS.primitives} token-driven, fully accessible, open-code primitives —
+          including AI-native components for streaming UIs, chat interfaces, and agent-powered
+          applications. Each component ships as plain TypeScript source that you install via the CLI
+          and own outright.
         </p>
         <p className="text-muted-foreground text-sm">
           Components are organised into four layers: primitives (this page), patterns, blocks, and
@@ -366,44 +371,7 @@ export default function ComponentsPage() {
         </p>
       </div>
 
-      {/* Quick stats */}
-      <div className="mb-12 grid grid-cols-3 gap-4">
-        {[
-          { label: "Primitives", value: "65" },
-          { label: "Radix primitives", value: "20" },
-          { label: "Test coverage", value: "105 tests" },
-        ].map((stat) => (
-          <div key={stat.label} className="border-border bg-muted/50 rounded-lg border px-4 py-4">
-            <p className="text-foreground text-2xl font-bold">{stat.value}</p>
-            <p className="text-muted-foreground text-xs">{stat.label}</p>
-          </div>
-        ))}
-      </div>
-
-      {/* Component list */}
-      <div className="space-y-10">
-        {components.map((section) => (
-          <div key={section.category}>
-            <h2 className="text-muted-foreground mb-4 text-xs font-semibold uppercase tracking-wider">
-              {section.category}
-            </h2>
-            <div className="grid gap-2 sm:grid-cols-2">
-              {section.items.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="border-border bg-card hover:border-primary/40 hover:bg-muted/50 group flex flex-col gap-1 rounded-lg border p-4 transition-colors"
-                >
-                  <span className="text-foreground group-hover:text-primary text-sm font-medium transition-colors">
-                    {item.name}
-                  </span>
-                  <span className="text-muted-foreground text-xs">{item.description}</span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
+      <Catalog groups={groups} noun="components" />
 
       {/* AI-native callout */}
       <div className="border-primary/20 bg-primary/5 mt-12 rounded-lg border p-5">
