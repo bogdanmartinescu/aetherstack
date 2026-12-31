@@ -1,4 +1,5 @@
 import { defineConfig } from "tsup"
+import { restoreClientDirectives } from "../../tooling/scripts/src/lib/client-directives"
 
 export default defineConfig({
   entry: [
@@ -19,6 +20,8 @@ export default defineConfig({
   clean: true,
   sourcemap: true,
   treeshake: true,
+  metafile: true,
+  onSuccess: async () => restoreClientDirectives(),
   external: [
     "react",
     "react-dom",

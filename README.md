@@ -63,6 +63,7 @@ CircleCI is the exclusive verification and deployment runner. See the
 | Doc                                                                                        | Purpose                                                            |
 | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
 | [`docs/architecture/overview.md`](docs/architecture/overview.md)                           | Repo layout, dependency graph, naming glossary                     |
+| [`docs/architecture/supported-versions.md`](docs/architecture/supported-versions.md)       | React, Next.js and Vite versions tested on every pull request      |
 | [`docs/architecture/engineering-standards.md`](docs/architecture/engineering-standards.md) | Coding, API, styling, a11y, and review standards — source of truth |
 | [`docs/roadmap/build-plan.md`](docs/roadmap/build-plan.md)                                 | Phased roadmap and acceptance criteria                             |
 | [`docs/product/positioning.md`](docs/product/positioning.md)                               | Product vision and audience                                        |
