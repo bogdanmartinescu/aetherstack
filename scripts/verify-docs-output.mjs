@@ -53,8 +53,13 @@ for (const item of registry.items) {
     html.includes("data-doc-preview") && html.includes('aria-label="Preview controls"'),
     `Missing interactive preview on ${route}`,
   )
+  // Syntax tokens split a command across spans. Require the exact command
+  // inside one rendered code element, excluding serialized React payloads.
+  const commands = Array.from(html.matchAll(/<code\b[^>]*>([\s\S]*?)<\/code>/g), ([, source]) =>
+    source.replace(/<[^>]*>/g, "").trim(),
+  )
   assert.ok(
-    html.includes(`npx @aetherstack/cli add ${item.name}<`),
+    commands.includes(`npx @aetherstack/cli add ${item.name}`),
     `Missing install command on ${route}`,
   )
 }

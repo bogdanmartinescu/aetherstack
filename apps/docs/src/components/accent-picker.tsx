@@ -58,7 +58,7 @@ export function AccentPicker({ inline = false }: { inline?: boolean }) {
       <Popover>
         <PopoverTrigger
           type="button"
-          aria-label={"Accent color, " + name}
+          aria-label={(inline ? "All colors, " : "Accent color, ") + name}
           className="border-border bg-card hover:bg-muted focus-visible:ring-ring inline-flex min-h-9 min-w-9 items-center justify-center gap-2 rounded-md border px-2 text-sm focus-visible:outline-none focus-visible:ring-2"
         >
           {inline ? (

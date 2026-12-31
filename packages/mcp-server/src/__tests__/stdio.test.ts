@@ -159,6 +159,7 @@ describe("MCP stdio handshake (M0-05)", () => {
       })
       expect(JSON.stringify(charts)).toContain("npx @aetherstack/cli add chart")
       for (const [description, names] of [
+        ["build a pricing table", ["plan-pricing-table", "usage-pricing-table"]],
         ["build an e-commerce storefront", ["product-card", "variant-picker", "order-summary"]],
         ["build a product landing page", ["announcement-bar", "feature-tabs", "how-it-works"]],
       ] as const) {

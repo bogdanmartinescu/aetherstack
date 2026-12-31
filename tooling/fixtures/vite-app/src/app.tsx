@@ -1,5 +1,11 @@
 import { useState } from "react"
-import { LoginBlock, ProductCard, VariantPicker } from "@aetherstack/blocks"
+import {
+  LoginBlock,
+  ProductCard,
+  VariantPicker,
+  PlanPricingTable,
+  UsagePricingTable,
+} from "@aetherstack/blocks"
 import { AetherMark, Check } from "@aetherstack/icons"
 import { MetricCard } from "@aetherstack/patterns"
 import {
@@ -43,6 +49,18 @@ export function App() {
       <AetherMark aria-hidden={false} aria-label="Aether" />
       <Check role="img" aria-label="Lucide check" />
       <MetricCard label="Revenue" value="42" />
+      <PlanPricingTable
+        title="Subscriptions"
+        plans={[
+          { id: "studio", name: "Studio", monthly: { price: "$29" }, annual: { price: "$290" } },
+        ]}
+      />
+      <UsagePricingTable
+        title="Rates"
+        unit="export"
+        rates={[{ upTo: null, price: "$1" }]}
+        quantity={20}
+      />
       <DistributionChart
         aria-label="Channels"
         data={[

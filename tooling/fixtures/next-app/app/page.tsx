@@ -4,6 +4,8 @@ import {
   HowItWorks,
   LoginBlock,
   OrderSummary,
+  PlanPricingTable,
+  UsagePricingTable,
 } from "@aetherstack/blocks"
 import { ConversationStarter, MetricCard } from "@aetherstack/patterns"
 import {
@@ -69,6 +71,18 @@ export default function Page() {
             ),
           },
         ]}
+      />
+      <PlanPricingTable
+        title="Subscriptions"
+        plans={[
+          { id: "studio", name: "Studio", monthly: { price: "$29" }, annual: { price: "$290" } },
+        ]}
+      />
+      <UsagePricingTable
+        title="Rates"
+        unit="export"
+        rates={[{ upTo: null, price: "$1" }]}
+        quantity={20}
       />
       <RangeChart aria-label="Delivery" data={[{ label: "Days", low: 2, high: 4 }]} />
       <WaterfallChart

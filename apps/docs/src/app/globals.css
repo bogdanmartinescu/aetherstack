@@ -139,3 +139,49 @@
 [data-font="figtree"] {
   --font-sans: var(--font-figtree);
 }
+
+/* Prism scopes the categories to source text. Keep code colors independent
+   from the visitor's selected accent. */
+.code-syntax {
+  --syntax-keyword: #7336b8;
+  --syntax-function: #1857ae;
+  --syntax-string: #08684d;
+  --syntax-value: #9c4116;
+  --syntax-property: #a22b61;
+  --syntax-muted: #645e73;
+}
+.dark .code-syntax {
+  --syntax-keyword: #c5a1ff;
+  --syntax-function: #85c4ff;
+  --syntax-string: #72dfb9;
+  --syntax-value: #ffb080;
+  --syntax-property: #ffa3cd;
+  --syntax-muted: #aea5bf;
+}
+.code-syntax :is(.keyword, .operator, .important, .selector) {
+  color: var(--syntax-keyword);
+}
+.code-syntax :is(.tag, .class-name, .function, .builtin) {
+  color: var(--syntax-function);
+}
+.code-syntax :is(.property, .attr-name, .parameter) {
+  color: var(--syntax-property);
+}
+.code-syntax :is(.string, .attr-value, .template-string) {
+  color: var(--syntax-string);
+}
+.code-syntax :is(.number, .boolean, .constant) {
+  color: var(--syntax-value);
+}
+.code-syntax :is(.comment, .punctuation, .code-gutter) {
+  color: var(--syntax-muted);
+}
+.code-syntax .code-gutter::before {
+  content: attr(data-line);
+  position: absolute;
+  inset-inline-start: -2rem;
+  text-align: right;
+  width: 2ch;
+  margin-inline-end: 1rem;
+  user-select: none;
+}

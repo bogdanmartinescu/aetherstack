@@ -5567,6 +5567,81 @@
           "variant-picker"
         ]
       }
+    },
+    {
+      "name": "plan-pricing-table",
+      "type": "registry:block",
+      "title": "Plan Pricing Table",
+      "description": "Compare subscription plans with a monthly or annual billing switch and optional plan links.",
+      "author": "aetherstack",
+      "dependencies": [
+        "@aetherstack/ui",
+        "@aetherstack/utils"
+      ],
+      "registryDependencies": [
+        "button",
+        "badge"
+      ],
+      "files": [
+        {
+          "path": "packages/blocks/src/components/plan-pricing-table.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/plan-pricing-table.tsx"
+        }
+      ],
+      "ai": {
+        "intent": "Compare subscription plans with a monthly or annual billing switch and optional plan links.",
+        "prompts": [
+          "add a plan pricing table",
+          "show monthly and annual subscription prices",
+          "build a pricing table"
+        ],
+        "composition": [
+          "pricing-comparison"
+        ],
+        "slots": [
+          "title",
+          "plans",
+          "defaultPeriod",
+          "onPeriodChange"
+        ]
+      }
+    },
+    {
+      "name": "usage-pricing-table",
+      "type": "registry:block",
+      "title": "Usage Pricing Table",
+      "description": "Show volume pricing bands and mark the rate that applies to a whole quantity.",
+      "author": "aetherstack",
+      "dependencies": [
+        "@aetherstack/utils"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "packages/blocks/src/components/usage-pricing-table.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/usage-pricing-table.tsx"
+        }
+      ],
+      "ai": {
+        "intent": "Show volume pricing bands and mark the rate that applies to a whole quantity.",
+        "prompts": [
+          "add a usage pricing table",
+          "show volume pricing",
+          "build a pricing table"
+        ],
+        "composition": [
+          "plan-pricing-table"
+        ],
+        "slots": [
+          "title",
+          "unit",
+          "rates",
+          "quantity",
+          "locale"
+        ]
+      }
     }
   ]
 }

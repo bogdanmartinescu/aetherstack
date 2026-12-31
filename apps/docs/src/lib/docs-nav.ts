@@ -218,6 +218,8 @@ export const nav: NavGroup[] = [
       { label: "FAQ Section", href: "/blocks/faq-section" },
       { label: "Logo Cloud", href: "/blocks/logo-cloud" },
       { label: "Stats Section", href: "/blocks/stats-section" },
+      { label: "Plan Pricing Table", href: "/blocks/plan-pricing-table" },
+      { label: "Usage Pricing Table", href: "/blocks/usage-pricing-table" },
       { label: "Pricing Comparison", href: "/blocks/pricing-comparison" },
       { label: "Waitlist", href: "/blocks/waitlist-block" },
       { label: "Changelog", href: "/blocks/changelog-block" },

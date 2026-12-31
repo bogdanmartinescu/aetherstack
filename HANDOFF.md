@@ -33,14 +33,14 @@ Production last served 151. See the [execution state](docs/roadmap/execution-sta
   the configured output path. [PR #48](https://github.com/bogdanmartinescu/aetherstack/pull/48)
   merged into main as `85ae6fb` after passing [CircleCI verify 116](https://app.circleci.com/workflow/ad935955-be3f-4f27-8132-78ae04e6b8d5/job/0c5aeb8e-b5f6-4abe-a64f-8fc8fcbd7c92) at `c999aa9`.
 - [PR #49](https://github.com/bogdanmartinescu/aetherstack/pull/49) on `feat/library-review-commerce`
-  builds on #48. CircleCI job 117 passed at `14dd73a` before the LIB-003 follow-up.
-  The branch manifest has **166 items** across
-  83 primitives, 43 patterns and 40 blocks. See the [library review](docs/roadmap/audits/library-review.md)
+  builds on #48. CircleCI passed at `14dd73a` and `314bffd` before the LIB-004 and LIB-005 follow-up.
+  The branch manifest has **168 items** across
+  83 primitives, 43 patterns and 42 blocks. See the [library review](docs/roadmap/audits/library-review.md)
   for MCP discovery, the new charts, landing and commerce examples, preview controls and verification.
-  LIB-003 adds 22-size preview coverage, four more accents, three more chart types and
-  alternative layouts for landing and storefront blocks. All 3,652 Chrome preview checks and
-  340 axe scans passed locally. Check the latest CI revision before
-  merging. Production acceptance is still open.
+  LIB-004 restores the homepage layout from `14dd73a` with accent controls in the hero.
+  Syntax highlighting uses Prism in the docs app. LIB-005 adds Plan Pricing Table and Usage
+  Pricing Table with sample prices. The tables display offers supplied by the host. Check the
+  latest CI revision before merging. Production acceptance is still open.
 
 Navigation now lives in `apps/docs/src/lib/docs-nav.ts`. Preserve the Wave 1 examples in the
 accessibility suites. Resolve registry changes in source and run `build-registry` to regenerate the public files.

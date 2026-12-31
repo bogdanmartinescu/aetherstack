@@ -92,6 +92,16 @@ const BLOCKS = [
         desc: "Partner/trusted-by logo grid with optional greyscale filter.",
       },
       {
+        slug: "plan-pricing-table",
+        label: "Plan Pricing Table",
+        desc: "Compare subscription plans with a monthly or annual billing switch and optional plan links.",
+      },
+      {
+        slug: "usage-pricing-table",
+        label: "Usage Pricing Table",
+        desc: "Show volume pricing bands and mark the rate that applies to a whole quantity.",
+      },
+      {
         slug: "stats-section",
         label: "Stats Section",
         desc: "Marketing statistics row with large bold numbers and labels.",

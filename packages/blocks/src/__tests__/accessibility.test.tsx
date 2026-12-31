@@ -221,6 +221,31 @@ const examples: Record<string, React.ReactElement> = {
       ]}
     />
   ),
+  "plan-pricing-table": (
+    <blocks.PlanPricingTable
+      title="Subscriptions"
+      plans={[
+        {
+          id: "studio",
+          name: "Studio",
+          badge: "Popular",
+          monthly: { price: "$29", action: { label: "Choose", href: "/studio" } },
+          annual: { price: "$290" },
+        },
+      ]}
+    />
+  ),
+  "usage-pricing-table": (
+    <blocks.UsagePricingTable
+      title="Rates"
+      unit="export"
+      rates={[
+        { upTo: 100, price: "$1" },
+        { upTo: null, price: "$0.50" },
+      ]}
+      quantity={20}
+    />
+  ),
   "pricing-comparison": (
     <blocks.PricingComparison
       tiers={[

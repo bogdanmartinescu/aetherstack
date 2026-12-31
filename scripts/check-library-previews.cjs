@@ -83,6 +83,72 @@ async function inspect(page, item) {
   return findings
 }
 
+async function checkCode(page) {
+  await page.addScriptTag({ path: require.resolve("axe-core/axe.min.js") })
+  for (const mode of ["light", "dark"]) {
+    await page.emulateMedia({ colorScheme: mode })
+    await page.waitForFunction((mode) => document.documentElement.classList.contains(mode), mode)
+    const issues = await page.evaluate(async () => {
+      const { violations } = await window.axe.run(document, {
+        runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
+        resultTypes: ["violations"],
+      })
+      return violations.flatMap((v) => v.nodes.map((n) => [v.id, n.target]))
+    })
+    assert.deepEqual(issues, [])
+    for (const lang of ["tsx", "json", "bash"]) {
+      const sample = page.locator('pre[data-language="' + lang + '"]')
+      await sample.scrollIntoViewIfNeeded()
+      assert.ok(
+        await sample.evaluate((pre) => pre.scrollWidth <= pre.clientWidth + 1),
+        lang + " overflows the code pane",
+      )
+      const result = await sample.evaluate(async (pre) => {
+        const tokens = [...pre.querySelectorAll("code span:not(.code-gutter)")]
+        const colors = new Set(tokens.map((node) => getComputedStyle(node).color))
+        const { violations } = await window.axe.run(pre, {
+          runOnly: { type: "rule", values: ["color-contrast"] },
+        })
+        return {
+          count: colors.size,
+          issues: violations.flatMap((v) => v.nodes.map((n) => n.failureSummary)),
+        }
+      })
+      assert.ok(result.count >= 3, mode + " " + lang + " has too few syntax colors")
+      assert.deepEqual(
+        result.issues,
+        [],
+        mode + " " + lang + " contrast: " + result.issues.join(" "),
+      )
+    }
+  }
+  const tsx = page.locator('pre[data-language="tsx"] code')
+  const original = await tsx.textContent()
+  assert.ok(
+    original.startsWith("import { ArrowRight }") &&
+      original.includes("\n\nexport function SaveBar"),
+  )
+  assert.equal(await tsx.locator(".code-gutter").count(), original.split("\n").length)
+  const copy = page.getByRole("button", { name: "Copy components/save-bar.tsx" })
+  await copy.click()
+  await page.waitForFunction(() => window.getSelection().toString().length > 0)
+  assert.equal(await page.evaluate(() => window.getSelection().toString()), original)
+  const config = JSON.parse(await page.locator('pre[data-language="json"] code').textContent())
+  assert.equal(config.mcpServers["aether-ui"].command, "npx")
+  await page.evaluate(() =>
+    Object.defineProperty(navigator, "clipboard", {
+      value: {
+        writeText: async (text) => {
+          window.copiedCode = text
+        },
+      },
+    }),
+  )
+  await copy.click()
+  await page.waitForFunction(() => window.copiedCode)
+  assert.equal(await page.evaluate(() => window.copiedCode), original)
+}
+
 async function checkLanding(browser) {
   const page = await browser.newPage({ reducedMotion: "reduce" })
   const errors = []
@@ -91,7 +157,7 @@ async function checkLanding(browser) {
   const button = (name) => page.getByRole("button", { name, exact: true })
   const tab = (name) => page.getByRole("tab", { name, exact: true })
   await page.addInitScript(() =>
-    Object.defineProperty(navigator, "clipboard", { value: undefined }),
+    Object.defineProperty(navigator, "clipboard", { value: undefined, configurable: true }),
   )
   await page.goto(base)
   for (const { width, height, theme } of screens) {
@@ -106,7 +172,7 @@ async function checkLanding(browser) {
   }
   await page.setViewportSize({ width: 320, height: 568 })
   await button("Jade").click()
-  await button("Accent color, Jade").click()
+  await button("All colors, Jade").click()
   const picker = page.getByRole("group", { name: "Accent colors", exact: true })
   const colors = await picker
     .locator("button > span")
@@ -115,7 +181,7 @@ async function checkLanding(browser) {
   await picker.getByRole("button", { name: "Plum" }).click()
   await page.keyboard.press("Escape")
   await page.reload()
-  await button("Accent color, Plum").click()
+  await button("All colors, Plum").click()
   await button("Use default").click()
   await page.keyboard.press("Escape")
   assert.equal(await page.locator("html").getAttribute("data-accent"), null)
@@ -127,6 +193,19 @@ async function checkLanding(browser) {
     .getByText(/Copy unavailable/)
     .first()
     .waitFor()
+  const subscriptions = page.getByRole("table", { name: "Workspace plans" })
+  await page.getByRole("radio", { name: "Monthly" }).focus()
+  await page.keyboard.press("ArrowRight")
+  assert.match(await subscriptions.innerText(), /\$290/)
+  await tab("Usage").click()
+  const volume = page.getByRole("slider", { name: "Monthly exports" })
+  await volume.focus()
+  await page.keyboard.press("End")
+  assert.match(await page.locator('tr[aria-current="true"]').innerText(), /\$0\.18/)
+  await page.keyboard.press("Home")
+  assert.match(await page.locator('tr[aria-current="true"]').innerText(), /\$0\.40/)
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+  await checkCode(page)
   await button("7 days").click()
   await page.getByText("$6,940", { exact: true }).waitFor()
   await button("Show share").click()
@@ -180,6 +259,7 @@ async function run() {
     await page.close()
   }
   try {
+    if (process.argv.includes("--landing")) return await checkLanding(browser)
     await Promise.all([
       worker(),
       worker(),

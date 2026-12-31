@@ -76,7 +76,6 @@ function Report() {
           ))}
         </div>
         <Sparkline
-          variant="area"
           aria-label="Daily sales"
           data={data}
           valueFormatter={usd.format}

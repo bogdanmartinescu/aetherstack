@@ -1,13 +1,15 @@
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
 import Link from "next/link"
-import { ArrowRight, LayoutTemplate } from "lucide-react"
-import { Badge, Button, CodeBlock, Switch } from "@aetherstack/ui"
+import { ArrowRight, Check, LayoutTemplate } from "lucide-react"
+import { Badge, Button, Switch } from "@aetherstack/ui"
 import { MetricCard } from "@aetherstack/patterns"
 import { DocsSearch } from "@/components/docs-search"
 import { GitHubIcon, MobileNav } from "@/components/docs-sidebar"
 import { ThemeToggle } from "@/components/theme-font-controls"
+import { CodeBlock } from "@/components/code-block"
 import { AccentPicker } from "@/components/accent-picker"
+import { PricingExamples } from "@/components/landing/pricing-examples"
 import { ProductDemo } from "@/components/landing/product-demo"
 import { InstallCommand } from "@/components/landing/install-command"
 import { JsonLd } from "@/components/json-ld"
@@ -44,9 +46,14 @@ const SWATCHES = [
 const INSTALLED_FILE = `import { ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
-export function SaveBar({ saving }: { saving: boolean }) {
+type SaveBarProps = { saving: boolean }
+
+export function SaveBar({ saving }: SaveBarProps) {
   return (
-    <Button loading={saving} iconRight={<ArrowRight />}>
+    <Button
+      loading={saving}
+      iconRight={<ArrowRight />}
+    >
       Save changes
     </Button>
   )
@@ -101,6 +108,26 @@ export default function HomePage() {
       <main>
         <Hero />
         <Layers />
+        <section className="border-border bg-muted/30 border-b">
+          <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-14 sm:px-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16 lg:py-20">
+            <div>
+              <SectionHeading
+                eyebrow="Pricing blocks"
+                title="Show what each plan costs"
+                description="Switch between monthly and annual prices, or adjust usage to see how volume changes the rate. Both examples use sample prices."
+              />
+              <Link
+                href="/blocks/pricing-comparison"
+                className="text-primary mt-5 inline-flex items-center gap-2 text-sm font-medium hover:underline"
+              >
+                Compare plan features <ArrowRight className="size-4" aria-hidden />
+              </Link>
+            </div>
+            <div className="min-w-0">
+              <PricingExamples />
+            </div>
+          </div>
+        </section>
         <InstallSection />
         <AiSection />
         <ClosingCta />
@@ -159,19 +186,20 @@ function SiteHeader() {
 // ── Hero ──────────────────────────────────────────────────────────────────────
 
 function Hero() {
-  const sections = [
-    { count: REGISTRY_STATS.primitives, label: "Components", href: "/components" },
-    { count: REGISTRY_STATS.patterns, label: "Patterns", href: "/patterns" },
-    { count: REGISTRY_STATS.blocks, label: "Blocks", href: "/blocks" },
-    { count: 10, label: "Charts", href: "/charts" },
+  const facts = [
+    `${REGISTRY_STATS.primitives} primitives`,
+    `${REGISTRY_STATS.patterns} patterns`,
+    `${REGISTRY_STATS.blocks} blocks`,
+    "MIT licensed",
   ]
+
   return (
     <section className="border-border relative overflow-hidden border-b">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 inset-y-0 top-0 bg-[radial-gradient(ellipse_at_80%_50%,hsl(var(--primary)/0.09),transparent_55%)]"
       />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-10 sm:px-6 sm:py-12 lg:min-h-[650px] lg:grid-cols-[minmax(0,1fr)_minmax(0,500px)]">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-10 sm:px-6 sm:py-14 lg:min-h-[700px] lg:grid-cols-[minmax(0,1fr)_minmax(0,46%)] xl:grid-cols-[minmax(0,1fr)_500px]">
         <div className="min-w-0">
           <Link
             className="text-primary mb-6 inline-flex items-center gap-2 text-sm font-medium underline-offset-4 hover:underline"
@@ -179,12 +207,12 @@ function Hero() {
           >
             Explore the registry with MCP <ArrowRight className="size-4" aria-hidden />
           </Link>
-          <h1 className="max-w-xl text-balance text-[clamp(2.45rem,4.1vw,3.8rem)] font-semibold leading-[1.04] tracking-[-0.05em]">
+          <h1 className="max-w-xl text-balance text-[clamp(2.25rem,10vw,3.8rem)] font-semibold leading-[1.04] tracking-[-0.05em] lg:text-[clamp(3.4rem,5vw,4.4rem)]">
             React components <span className="text-primary">you can edit.</span>
           </h1>
           <p className="text-muted-foreground mt-6 max-w-lg text-lg leading-relaxed">
-            Start with {REGISTRY_STATS.total} open-source components, patterns and blocks. Copy the
-            TypeScript into your project and customize it with Tailwind.
+            Build dashboards, storefronts and AI interfaces with {REGISTRY_STATS.total} components,
+            patterns and blocks. Copy the TypeScript with one command and style it with Tailwind.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <Button size="lg" asChild iconRight={<ArrowRight />}>
@@ -192,8 +220,16 @@ function Hero() {
             </Button>
             <InstallCommand command="npx @aetherstack/cli init" />
           </div>
-          <div className="mt-8 space-y-2">
-            <p className="text-muted-foreground text-xs font-medium">Try an accent color</p>
+          <ul className="text-muted-foreground mt-7 grid grid-cols-2 gap-x-3 gap-y-2 text-sm sm:flex sm:flex-wrap sm:gap-x-5">
+            {facts.map((fact) => (
+              <li key={fact} className="flex items-center gap-1.5">
+                <Check className="text-primary h-3.5 w-3.5" aria-hidden="true" />
+                {fact}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span className="text-muted-foreground text-sm">Accent color</span>
             <AccentPicker inline />
           </div>
         </div>
@@ -201,30 +237,6 @@ function Hero() {
           <ProductDemo />
         </div>
       </div>
-      <nav aria-label="Explore the library" className="border-border bg-card relative border-t">
-        <div className="divide-border mx-auto grid max-w-6xl grid-cols-2 sm:grid-cols-4 sm:divide-x">
-          {sections.map(({ label, count, href }) => (
-            <Link
-              className="hover:bg-accent focus-visible:ring-ring group flex flex-wrap items-center justify-between gap-1 px-4 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset sm:px-6 sm:py-6"
-              href={href}
-              key={href}
-            >
-              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <span className="text-xl font-semibold tabular-nums tracking-tight sm:text-2xl">
-                  {count}
-                </span>
-                <span className="text-muted-foreground group-hover:text-accent-foreground text-sm">
-                  {label}
-                </span>
-              </div>
-              <ArrowRight
-                className="text-muted-foreground hidden size-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-1 lg:block"
-                aria-hidden
-              />
-            </Link>
-          ))}
-        </div>
-      </nav>
     </section>
   )
 }
@@ -237,10 +249,10 @@ function Layers() {
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
         <SectionHeading
           eyebrow="Architecture"
-          title="From theme tokens to complete pages"
+          title="One system, four layers. Use as much as you need."
           description="Start with a button, combine it with a form pattern, or install a whole settings page."
         />
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <LayerCard
             step="01"
             title="Tokens"
@@ -396,7 +408,7 @@ function InstallSection() {
         <div>
           <SectionHeading
             eyebrow="Open code"
-            title="Copy the source, not a dependency."
+            title="Make the source your own."
             description="Works with Next.js, Vite, Remix, Astro and TanStack Start. The registry format follows the shadcn/ui convention."
           />
           <ol className="mt-10 space-y-6">
@@ -415,9 +427,9 @@ function InstallSection() {
         </div>
         <CodeBlock
           code={INSTALLED_FILE}
-          language="tsx"
+          lang="tsx"
           filename="components/save-bar.tsx"
-          highlightLines={[6]}
+          numbered
           className="min-w-0"
         />
       </div>
@@ -452,11 +464,11 @@ function AiSection() {
     <section className="border-border bg-muted/30 border-b">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2">
         <div className="order-2 min-w-0 lg:order-1">
-          <CodeBlock code={MCP_CONFIG} language="json" filename=".cursor/mcp.json" />
+          <CodeBlock code={MCP_CONFIG} lang="json" filename=".cursor/mcp.json" numbered />
           <div className="mt-3">
             <CodeBlock
               code={`npx @aetherstack/cli generate "a billing page with usage meters and an invoice table"`}
-              language="bash"
+              lang="bash"
             />
           </div>
         </div>

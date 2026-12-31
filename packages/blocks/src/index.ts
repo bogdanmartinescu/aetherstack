@@ -140,3 +140,13 @@ export { ProductCard, type ProductCardProps } from "./components/product-card"
 export { VariantPicker, type VariantPickerProps } from "./components/variant-picker"
 
 export { OrderSummary, type OrderSummaryProps } from "./components/order-summary"
+
+export { PlanPricingTable } from "./components/plan-pricing-table"
+export type {
+  BillingPeriod,
+  PlanPrice,
+  PricingPlan,
+  PlanPricingTableProps,
+} from "./components/plan-pricing-table"
+export { UsagePricingTable } from "./components/usage-pricing-table"
+export type { UsageRate, UsagePricingTableProps } from "./components/usage-pricing-table"

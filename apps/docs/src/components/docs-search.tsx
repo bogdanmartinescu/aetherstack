@@ -58,7 +58,7 @@ export function DocsSearch() {
         type="button"
         onClick={() => setOpen(true)}
         className="border-border bg-muted/40 text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring flex h-9 items-center gap-2 rounded-md border px-2.5 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 lg:h-8 lg:px-3"
-        aria-label="Search documentation"
+        aria-keyshortcuts="Meta+k Control+k"
       >
         <Search className="h-3.5 w-3.5" aria-hidden="true" />
         <span>Search</span>

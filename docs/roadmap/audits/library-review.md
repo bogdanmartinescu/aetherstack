@@ -1,6 +1,6 @@
 # Public library review · 2026-12-31
 
-LIB-001 and LIB-002 cover the public catalog on `feat/library-review-commerce` based on PR #48.
+LIB-001 through LIB-005 cover the public catalog on `feat/library-review-commerce` based on PR #48.
 The owner requested the selected marketing and store components ahead of the remaining waves.
 M0 still needs release and production evidence.
 
@@ -10,7 +10,7 @@ M0 still needs release and production evidence.
 | -------- | ------: | ----------------------------------------------------------------------------------------------------- |
 | UI       |      83 | Guide, preview, install command, registry files, keyboard and accessibility suites                    |
 | Patterns |      43 | Same checks, including date ranges, profile menus and AI response actions                             |
-| Blocks   |      40 | Same checks, including fixed-height previews, mobile navigation and the six new entries               |
+| Blocks   |      42 | Same checks, including fixed-height previews, mobile navigation and the eight new entries             |
 | MCP      | 4 tools | Stdio handshake, packaged server, multi-term search, command output, invalid inputs and empty results |
 
 Registry generation owns the public JSON and both copies of llms.txt. Forty-six descriptions
@@ -82,6 +82,30 @@ All 5,717 workspace tests passed, including 27 MCP tests. The packaged server re
 plans covering the three store components for “build an e-commerce storefront” and the three
 marketing components for “build a product landing page”.
 
+## Homepage and pricing · LIB-004 and LIB-005
+
+The hero follows the Before screenshot at `14dd73a`, including the large headline, checklist,
+line chart and interactive tabs. Five swatches and All colors expose the 16 accent choices.
+The docs app uses Prism to highlight examples. The package and registry source stay independent
+of the docs renderer. The shell grammar targets common installation commands. Unrecognized
+languages use plain text. The TSX and JSON examples wrap on small screens and use CSS numbers
+so copying preserves the source.
+
+The homepage features examples for `plan-pricing-table` and `usage-pricing-table`. Both have
+their own guides, public registry manifests and exported block types. The first uses native radio
+controls for monthly and annual offers. The second applies a single rate to the full quantity.
+All amounts are examples. Neither block calculates invoices or processes payments.
+
+The focused browser checks cover both themes, mobile code wrapping, token contrast, copying
+with and without clipboard access, switching the billing period with arrow keys and moving the
+usage slider with Home and End. Chrome resolved the 20 internal landing destinations locally.
+The first full-page axe pass flagged Search and All colors. After the label fixes both example
+states and both pricing guides passed at 390 × 844 and 1366 × 900.
+
+The complete LIB-005 scan passed 3,696 preview checks across the 168 guides at 22 sizes. The
+two axe sizes covered 168 defaults and four additional examples each for 344 scans. Full-page
+and syntax-specific checks on the homepage are separate. All 7,030 workspace tests passed.
+
 ## Repeating the checks
 
 After a workspace build, `node scripts/verify-docs-output.mjs` requires a guide, controls and matching
@@ -98,6 +122,8 @@ tools_dir="$(mktemp -d)"
 npm install --prefix "$tools_dir" --no-audit --no-fund playwright-core@1.66.1 axe-core@4.14.1
 NODE_PATH="$tools_dir/node_modules" node scripts/check-library-previews.cjs
 ```
+
+Append `--landing` for the focused homepage and preview controls flow.
 
 The audit checks preview rendering, horizontal overflow, page exceptions, presence of the three
 controls and axe WCAG 2.0 and 2.1 A/AA rules on the default preview and new block examples in a light mobile and dark

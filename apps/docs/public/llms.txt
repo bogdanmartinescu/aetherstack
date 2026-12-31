@@ -1035,7 +1035,7 @@ Aether UI uses a four-layer architecture:
 - Intent: A microphone button that captures speech using the browser's Web Speech API and returns a transcript string via the onTranscript callback.
   Prompts: add a voice input
 
-## Blocks (40)
+## Blocks (42)
 
 ## Account Settings
 - Name: account-settings
@@ -1264,6 +1264,15 @@ Aether UI uses a four-layer architecture:
   Often used with: product-card, variant-picker
   Prompts: add an order summary | build an e-commerce storefront | show a cart total before checkout
 
+## Plan Pricing Table
+- Name: plan-pricing-table
+- Install: aether-ui add plan-pricing-table
+- Source: https://registry.aether-ui.dev/r/plan-pricing-table.json
+- Intent: Compare subscription plans with a monthly or annual billing switch and optional plan links.
+  Slots: title, plans, defaultPeriod, onPeriodChange
+  Often used with: pricing-comparison
+  Prompts: add a plan pricing table | show monthly and annual subscription prices | build a pricing table
+
 ## Pricing Comparison
 - Name: pricing-comparison
 - Install: aether-ui add pricing-comparison
@@ -1327,6 +1336,15 @@ Aether UI uses a four-layer architecture:
 - Source: https://registry.aether-ui.dev/r/testimonials-section.json
 - Intent: A social proof grid of customer quotes with star rating, blockquote, avatar, name, and role.
   Prompts: add a testimonials section
+
+## Usage Pricing Table
+- Name: usage-pricing-table
+- Install: aether-ui add usage-pricing-table
+- Source: https://registry.aether-ui.dev/r/usage-pricing-table.json
+- Intent: Show volume pricing bands and mark the rate that applies to a whole quantity.
+  Slots: title, unit, rates, quantity, locale
+  Often used with: plan-pricing-table
+  Prompts: add a usage pricing table | show volume pricing | build a pricing table
 
 ## User Profile Page
 - Name: user-profile-page

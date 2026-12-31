@@ -27,13 +27,13 @@ is not built on top of shadcn/ui.
 
 ## Workspace catalog
 
-Counts match the local public registry (`registry/public/registry.json` — **166** items):
+Counts match the local public registry (`registry/public/registry.json` — **168** items):
 
 | Layer                              | Core | + AI-native | Total  |
 | ---------------------------------- | ---- | ----------- | ------ |
 | Primitives (`@aetherstack/ui`)     | 69   | 14          | **83** |
 | Patterns (`@aetherstack/patterns`) | 33   | 10          | **43** |
-| Blocks (`@aetherstack/blocks`)     | 31   | 9           | **40** |
+| Blocks (`@aetherstack/blocks`)     | 33   | 9           | **42** |
 
 All items carry AI metadata, are installable via the CLI, and have per-item registry JSON. AI-native
 items (`@aether/ai-*`) are SDK-agnostic — they accept plain strings and `AsyncIterable<string>`;
@@ -96,7 +96,7 @@ aetherstack/
 │   ├── tokens/           — Design tokens (colors, spacing, typography, …)
 │   ├── ui/               — Core component library (69 + 14 AI primitives)
 │   ├── patterns/         — Higher-level UI compositions (33 + 10 AI patterns)
-│   ├── blocks/           — Full page-section blocks (31 + 9 AI blocks)
+│   ├── blocks/           — Full page-section blocks (33 + 9 AI blocks)
 │   ├── themes/           — CSS variable theme collections
 │   ├── icons/            — Icon set (lucide-react + custom Aether icons)
 │   ├── utils/            — Shared utilities
@@ -227,7 +227,7 @@ See [`apps/docs/src/app/(docs)/llms`](apps/docs/src/app/%28docs%29/llms) or your
 | `@aetherstack/tokens`            | 0.1.1             | Design tokens — colors, spacing, typography, radius, shadows     |
 | `@aetherstack/ui`                | 0.5.1             | Core UI components — 69 primitives + 14 AI-native primitives     |
 | `@aetherstack/patterns`          | 0.3.2             | Higher-level compositions — 33 patterns + 10 AI-native patterns  |
-| `@aetherstack/blocks`            | 0.3.2             | Full page-section layout blocks — 31 blocks + 9 AI-native blocks |
+| `@aetherstack/blocks`            | 0.3.2             | Full page-section layout blocks — 33 blocks + 9 AI-native blocks |
 | `@aetherstack/themes`            | 0.0.3             | CSS variable theme collections                                   |
 | `@aetherstack/utils`             | 0.1.1             | `cn()` and shared utility functions                              |
 | `@aetherstack/icons`             | 0.0.1             | React icons and brand marks                                      |

@@ -55,7 +55,7 @@ export function BlockPage({
 
       {/* Preview */}
       <section className="mb-10">
-        <PreviewFrame scale={previewScale} height={previewHeight}>
+        <PreviewFrame scale={previewScale} height={previewHeight === "auto" ? "" : previewHeight}>
           {preview}
         </PreviewFrame>
       </section>

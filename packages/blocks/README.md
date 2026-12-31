@@ -1,6 +1,6 @@
 # @aetherstack/blocks
 
-> Aether UI — 40 full-section layout blocks for SaaS, marketing, and AI-powered products.
+> Aether UI — 42 full-section layout blocks for SaaS, marketing, and AI-powered products.
 
 Part of the [Aetherstack](https://aether-ui.dev) design system monorepo.
 
@@ -62,7 +62,8 @@ export default function SettingsPage() {
 **Billing:** BillingOverview  
 **Onboarding:** OnboardingChecklist  
 **Notifications:** NotificationCenter  
-**Marketing:** AppHeader, MarketingNavbar, FooterSection, LandingHero, FeaturesSection, TestimonialsSection, CTASection, FAQSection, LogoCloud, StatsSection, PricingSection, PricingComparison  
+**Marketing:** AppHeader, MarketingNavbar, FooterSection, LandingHero, FeaturesSection, TestimonialsSection, CTASection, FAQSection, LogoCloud, StatsSection, PricingSection, PricingComparison, PlanPricingTable, UsagePricingTable
+
 **Pages:** UserProfilePage, ErrorPage, WaitlistBlock, ChangelogBlock
 
 ## AI-native blocks (9)
@@ -96,7 +97,7 @@ See [aether-ui.dev/blocks](https://aether-ui.dev/blocks).
 
 ## Documentation
 
-- [Block reference](https://aether-ui.dev/blocks) — all 40 blocks with props, usage, and examples
+- [Block reference](https://aether-ui.dev/blocks) — all 42 blocks with props, usage, and examples
 - [Pattern reference](https://aether-ui.dev/patterns) — composable patterns used inside blocks
 - [Installation guide](https://aether-ui.dev/installation) — project setup
 - [CLI reference](https://aether-ui.dev/cli) — `aether-ui add`, `init`, `generate`
@@ -108,3 +109,9 @@ MIT — see [LICENSE](../../LICENSE)
 ## Landing and storefront options
 
 `AnnouncementBar` supports solid, soft and outline variants. `FeatureTabs` supports underline, pills and outline variants with the same keyboard navigation. Use `layout="split"` on `LandingHero` or `layout="row"` on `ProductCard` for alternative layouts. The existing defaults are preserved.
+
+## Pricing tables
+
+`PlanPricingTable` switches between your formatted monthly and annual prices. Offer links and discount labels belong to each billing period. Use `onPeriodChange` to synchronize an external summary.
+
+`UsagePricingTable` shows a volume rate for a positive whole quantity. Supply strictly increasing inclusive `upTo` values and end with `null`. Invalid schedules throw a RangeError and empty lists render nothing. One rate applies to every unit. The table displays prices supplied by the host and performs no billing or checkout.

@@ -76,3 +76,10 @@ it("renders chart values and updates the price from a radio group", async () => 
 it("renders channel shares using the installed UI package", () => {
   expect(screen.getByRole("figure", { name: "Channels" }).textContent).toContain("(75%)")
 })
+
+it("changes billing periods and identifies the current volume rate", async () => {
+  const user = userEvent.setup()
+  await user.click(screen.getByRole("radio", { name: "Annual" }))
+  expect(screen.getByRole("table", { name: "Subscriptions" }).textContent).toContain("$290")
+  expect(screen.getByRole("table", { name: "Rates" }).textContent).toContain("Current rate")
+})
