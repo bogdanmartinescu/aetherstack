@@ -20,6 +20,7 @@ export {
   AlertDialogAction,
   AlertDialogCancel,
 } from "./components/alert-dialog"
+export type { AlertDialogContentProps, AlertDialogActionProps } from "./components/alert-dialog"
 
 export { Collapsible, CollapsibleTrigger, CollapsibleContent } from "./components/collapsible"
 
@@ -47,6 +48,7 @@ export {
   PopoverAnchor,
   PopoverClose,
 } from "./components/popover"
+export type { PopoverContentProps } from "./components/popover"
 
 export { Spinner, spinnerVariants } from "./components/spinner"
 export type { SpinnerProps } from "./components/spinner"
@@ -110,6 +112,7 @@ export {
 } from "./components/dropdown-menu"
 
 export { HoverCard, HoverCardTrigger, HoverCardContent } from "./components/hover-card"
+export type { HoverCardContentProps } from "./components/hover-card"
 
 export {
   Pagination,
@@ -145,7 +148,12 @@ export {
   toast,
   VARIANT_ICONS,
 } from "./components/toast"
-export type { ToastProps, ToastActionElement } from "./components/toast"
+export type {
+  ToastProps,
+  ToastActionElement,
+  ToasterProps,
+  ToastPosition,
+} from "./components/toast"
 
 export { Toggle, toggleVariants } from "./components/toggle"
 export { ToggleGroup, ToggleGroupItem } from "./components/toggle-group"
@@ -178,6 +186,7 @@ export {
   DialogTitle,
   DialogDescription,
 } from "./components/dialog"
+export type { DialogContentProps } from "./components/dialog"
 
 export { Input } from "./components/input"
 export type { InputProps } from "./components/input"
@@ -238,6 +247,7 @@ export { Textarea } from "./components/textarea"
 export type { TextareaProps } from "./components/textarea"
 
 export { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from "./components/tooltip"
+export type { TooltipContentProps } from "./components/tooltip"
 
 // Phase 7.5 additions
 export { AspectRatio } from "./components/aspect-ratio"

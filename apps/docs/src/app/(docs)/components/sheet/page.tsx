@@ -150,6 +150,25 @@ export function SheetDemo() {
           title: "SheetContent",
           props: [
             {
+              name: "size",
+              type: '"sm" | "default" | "lg" | "xl"',
+              default: '"default"',
+              description: "Width of a left or right sheet: 320, 384, 512 or 672px.",
+            },
+            {
+              name: "showCloseButton",
+              type: "boolean",
+              default: "true",
+              description: "Hides the X when false. Give people another way to close it.",
+            },
+            {
+              name: "closeLabel",
+              type: "string",
+              default: '"Close"',
+              description: "Name of the X for screen readers.",
+            },
+
+            {
               name: "side",
               type: '"top" | "right" | "bottom" | "left"',
               default: '"right"',

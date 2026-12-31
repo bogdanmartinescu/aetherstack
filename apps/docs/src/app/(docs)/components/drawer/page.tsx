@@ -112,8 +112,45 @@ export default function DrawerPage() {
   <DrawerContent>…</DrawerContent>
 </Drawer>`,
         },
+        {
+          title: "From the side",
+          description: "Drag it back to the edge to close it.",
+          preview: (
+            <div className="w-full max-w-sm">
+              <Drawer direction="right">
+                <DrawerTrigger asChild>
+                  <Button variant="outline">Open filters</Button>
+                </DrawerTrigger>
+                <DrawerContent>
+                  <DrawerHeader>
+                    <DrawerTitle>Filters</DrawerTitle>
+                    <DrawerDescription>Narrow down the list.</DrawerDescription>
+                  </DrawerHeader>
+                </DrawerContent>
+              </Drawer>
+            </div>
+          ),
+          code: `<Drawer direction="right">
+  <DrawerTrigger asChild>
+    <Button variant="outline">Open filters</Button>
+  </DrawerTrigger>
+  <DrawerContent>
+    <DrawerHeader>
+      <DrawerTitle>Filters</DrawerTitle>
+      <DrawerDescription>Narrow down the list.</DrawerDescription>
+    </DrawerHeader>
+  </DrawerContent>
+</Drawer>`,
+        },
       ]}
       props={[
+        {
+          name: "direction",
+          type: '"bottom" | "top" | "left" | "right"',
+          default: '"bottom"',
+          description: "Edge the drawer comes from.",
+        },
+
         {
           name: "shouldScaleBackground",
           type: "boolean",

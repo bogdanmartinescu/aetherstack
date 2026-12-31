@@ -4,11 +4,29 @@ import * as React from "react"
 import { Drawer as DrawerPrimitive } from "vaul"
 import { cn } from "@aetherstack/utils"
 
+type DrawerDirection = "top" | "bottom" | "left" | "right"
+
+const DrawerDirectionContext = React.createContext<DrawerDirection>("bottom")
+
+const DRAWER_DIRECTION: Record<DrawerDirection, string> = {
+  bottom: "inset-x-0 bottom-0 mt-24 max-h-[85dvh] h-auto rounded-t-xl",
+  top: "inset-x-0 top-0 mb-24 max-h-[85dvh] h-auto rounded-b-xl",
+  left: "inset-y-0 left-0 w-3/4 rounded-r-xl sm:max-w-sm",
+  right: "inset-y-0 right-0 w-3/4 rounded-l-xl sm:max-w-sm",
+}
+
 const Drawer = ({
   shouldScaleBackground = true,
+  direction = "bottom",
   ...props
 }: React.ComponentProps<typeof DrawerPrimitive.Root>) => (
-  <DrawerPrimitive.Root shouldScaleBackground={shouldScaleBackground} {...props} />
+  <DrawerDirectionContext.Provider value={direction}>
+    <DrawerPrimitive.Root
+      shouldScaleBackground={shouldScaleBackground}
+      direction={direction}
+      {...props}
+    />
+  </DrawerDirectionContext.Provider>
 )
 Drawer.displayName = "Drawer"
 
@@ -32,22 +50,30 @@ DrawerOverlay.displayName = DrawerPrimitive.Overlay.displayName
 const DrawerContent = React.forwardRef<
   React.ElementRef<typeof DrawerPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof DrawerPrimitive.Content>
->(({ className, children, ...props }, ref) => (
-  <DrawerPortal>
-    <DrawerOverlay />
-    <DrawerPrimitive.Content
-      ref={ref}
-      className={cn(
-        "border-border bg-popover text-popover-foreground fixed inset-x-0 bottom-0 z-50 mt-24 flex h-auto flex-col rounded-t-xl border shadow-lg",
-        className,
-      )}
-      {...props}
-    >
-      <div className="bg-input mx-auto mt-3 h-1 w-10 rounded-full" />
-      {children}
-    </DrawerPrimitive.Content>
-  </DrawerPortal>
-))
+>(({ className, children, ...props }, ref) => {
+  const direction = React.useContext(DrawerDirectionContext)
+  const bar = <div className="bg-input mx-auto my-3 h-1 w-10 shrink-0 rounded-full" />
+
+  return (
+    <DrawerPortal>
+      <DrawerOverlay />
+      <DrawerPrimitive.Content
+        ref={ref}
+        className={cn(
+          "border-border bg-popover text-popover-foreground fixed z-50 flex flex-col border shadow-lg",
+          DRAWER_DIRECTION[direction],
+          className,
+        )}
+        {...props}
+      >
+        {direction === "bottom" && bar}
+        {/* Tall content scrolls here, so the bar stays in view. */}
+        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">{children}</div>
+        {direction === "top" && bar}
+      </DrawerPrimitive.Content>
+    </DrawerPortal>
+  )
+})
 DrawerContent.displayName = "DrawerContent"
 
 const DrawerHeader = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
