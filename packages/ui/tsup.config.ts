@@ -1,5 +1,6 @@
 import { basename, extname } from "node:path"
 import { defineConfig } from "tsup"
+import { restoreClientDirectives } from "../../tooling/scripts/src/lib/client-directives"
 
 /**
  * Emit flat `dist/<name>.{js,mjs,d.ts}` paths so they match `publishConfig.exports`
@@ -89,6 +90,8 @@ export default defineConfig({
   clean: true,
   sourcemap: true,
   treeshake: true,
+  metafile: true,
+  onSuccess: async () => restoreClientDirectives(),
   external: [
     "react",
     "react-dom",

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * M0-07: Pack publishable artifacts and prove they install/build in isolated
- * Next.js and Vite fixtures. Also smoke-tests `aether-ui add` against a local
+ * Next.js and Vite fixtures on every supported React major (M1-01). Also smoke-tests `aether-ui add` against a local
  * registry static server.
  *
  * Usage (from repo root):
@@ -30,7 +30,58 @@ const REPO_ROOT = resolve(__dirname, "../../..")
 const FIXTURES_DIR = join(REPO_ROOT, "tooling/fixtures")
 const REGISTRY_DIR = join(REPO_ROOT, "apps/registry-public/public/r")
 
-const PACKAGES_TO_PACK = ["utils", "ui", "cli"] as const
+const PACKAGES_TO_PACK = ["utils", "icons", "ui", "patterns", "blocks", "cli"] as const
+const FIXTURE_PACKAGES = ["utils", "icons", "ui", "patterns", "blocks"].map(
+  (name) => `@aetherstack/${name}`,
+)
+
+interface FixtureVariant {
+  label: string
+  template: "next-app" | "vite-app"
+  reactMajor: "18" | "19"
+  /** Dependency ranges that replace the ones in the fixture's package.json. */
+  versions: Record<string, string>
+}
+
+/** Keep in step with docs/architecture/supported-versions.md. */
+const REACT_18 = {
+  react: "^18.3.1",
+  "react-dom": "^18.3.1",
+  "@types/react": "^18.3.1",
+  "@types/react-dom": "^18.3.0",
+}
+const REACT_19 = {
+  react: "^19.0.0",
+  "react-dom": "^19.0.0",
+  "@types/react": "^19.0.0",
+  "@types/react-dom": "^19.0.0",
+}
+const FIXTURE_VARIANTS: FixtureVariant[] = [
+  {
+    label: "next14-react18",
+    template: "next-app",
+    reactMajor: "18",
+    versions: { ...REACT_18, next: "^14.2.0" },
+  },
+  {
+    label: "next16-react19",
+    template: "next-app",
+    reactMajor: "19",
+    versions: { ...REACT_19, next: "^16.0.0" },
+  },
+  {
+    label: "vite5-react18",
+    template: "vite-app",
+    reactMajor: "18",
+    versions: { ...REACT_18, vite: "^5.4.0", "@vitejs/plugin-react": "^4.3.0", vitest: "^3.2.0" },
+  },
+  {
+    label: "vite8-react19",
+    template: "vite-app",
+    reactMajor: "19",
+    versions: { ...REACT_19, vite: "^8.0.0", "@vitejs/plugin-react": "^6.0.0", vitest: "^5.0.0" },
+  },
+]
 
 function log(message: string): void {
   process.stdout.write(`${message}\n`)
@@ -48,6 +99,8 @@ function run(command: string, args: string[], cwd: string, env?: NodeJS.ProcessE
 function buildPackages(): void {
   run("pnpm", ["--filter", "@aetherstack/utils", "build"], REPO_ROOT)
   run("pnpm", ["--filter", "@aetherstack/ui", "build"], REPO_ROOT)
+  run("pnpm", ["--filter", "@aetherstack/patterns", "build"], REPO_ROOT)
+  run("pnpm", ["--filter", "@aetherstack/blocks", "build"], REPO_ROOT)
   run("pnpm", ["--filter", "@aetherstack/cli", "build"], REPO_ROOT)
   run("pnpm", ["--filter", "@aetherstack/scripts", "build-registry"], REPO_ROOT)
 }
@@ -75,7 +128,8 @@ function assertNoWorkspaceSpecs(tarballDir: string, artifacts: PackedArtifact[])
       if (pkg.publishConfig) {
         throw new Error(`${artifact.name}: packed package.json still has publishConfig`)
       }
-      if (pkg.main?.endsWith(".ts")) {
+      // icons has no build step yet and ships its TypeScript source.
+      if (pkg.main?.endsWith(".ts") && artifact.name !== "@aetherstack/icons") {
         throw new Error(
           `${artifact.name}: packed main still points at TypeScript source (${pkg.main})`,
         )
@@ -94,29 +148,71 @@ function assertNoWorkspaceSpecs(tarballDir: string, artifacts: PackedArtifact[])
 }
 
 function installFixture(
-  fixtureName: "next-app" | "vite-app",
+  variant: FixtureVariant,
   workRoot: string,
   artifacts: PackedArtifact[],
 ): string {
-  const template = join(FIXTURES_DIR, fixtureName)
-  const dest = join(workRoot, fixtureName)
-  cpSync(template, dest, { recursive: true })
+  const dest = join(workRoot, variant.label)
+  cpSync(join(FIXTURES_DIR, variant.template), dest, { recursive: true })
 
-  const utils = artifacts.find((a) => a.name === "@aetherstack/utils")
-  const ui = artifacts.find((a) => a.name === "@aetherstack/ui")
-  if (!utils || !ui) throw new Error("Missing packed utils/ui artifacts")
+  const manifestPath = join(dest, "package.json")
+  const manifest = JSON.parse(readFileSync(manifestPath, "utf-8")) as {
+    dependencies: Record<string, string>
+    devDependencies: Record<string, string>
+  }
+  for (const [name, range] of Object.entries(variant.versions)) {
+    const group = [manifest.dependencies, manifest.devDependencies].find((deps) => name in deps)
+    if (!group) throw new Error(`${variant.label}: ${name} is not in the fixture's package.json`)
+    group[name] = range
+  }
+  writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n")
+
+  const tarballs = FIXTURE_PACKAGES.map((name) => {
+    const artifact = artifacts.find((a) => a.name === name)
+    if (!artifact) throw new Error(`Missing packed ${name} artifact`)
+    return artifact.tarball
+  })
 
   // Use npm for fixture installs so local pnpm 10+/12 "ignored builds" policies
-  // (e.g. esbuild) cannot block CI-equivalent consumer verification.
-  run("npm", ["install", "--no-fund", "--no-audit"], dest)
-  run("npm", ["install", "--no-fund", "--no-audit", utils.tarball], dest)
-  run("npm", ["install", "--no-fund", "--no-audit", ui.tarball], dest)
+  // (e.g. esbuild) cannot block CI-equivalent consumer verification. npm also
+  // fails on peer dependency conflicts, which is part of what this verifies.
+  run("npm", ["install", "--no-fund", "--no-audit", ...tarballs], dest)
+
+  const installed = JSON.parse(
+    readFileSync(join(dest, "node_modules/react/package.json"), "utf-8"),
+  ) as { version: string }
+  if (installed.version.split(".")[0] !== variant.reactMajor) {
+    throw new Error(
+      `${variant.label}: expected React ${variant.reactMajor}, got ${installed.version}`,
+    )
+  }
   return dest
 }
 
-function buildFixture(fixtureDir: string): void {
-  run("npm", ["run", "build"], fixtureDir)
-  log(`✓ build ok — ${fixtureDir}`)
+function verifyFixture(variant: FixtureVariant, dir: string): void {
+  run("npm", ["run", "build"], dir, { NEXT_TELEMETRY_DISABLED: "1" })
+
+  if (variant.template === "vite-app") {
+    run("npm", ["test"], dir, { VITE_EXPECTED_REACT_MAJOR: variant.reactMajor })
+  } else {
+    assertServerRendered(dir)
+  }
+  log(`✓ ${variant.label}`)
+}
+
+/** The page is prerendered, so its HTML proves the server render succeeded. */
+function assertServerRendered(dir: string): void {
+  const html = readFileSync(join(dir, ".next/server/app/index.html"), "utf-8")
+  for (const text of [
+    "Server-styled link",
+    "Server badge",
+    "First panel",
+    "Server metric",
+    "Server starter",
+    "Open dialog",
+  ]) {
+    if (!html.includes(text)) throw new Error(`Prerendered page is missing "${text}"`)
+  }
 }
 
 /**
@@ -242,11 +338,9 @@ function main(): void {
     const artifacts = packArtifacts(tarballDir)
     assertNoWorkspaceSpecs(tarballDir, artifacts)
 
-    const nextDir = installFixture("next-app", workRoot, artifacts)
-    buildFixture(nextDir)
-
-    const viteDir = installFixture("vite-app", workRoot, artifacts)
-    buildFixture(viteDir)
+    for (const variant of FIXTURE_VARIANTS) {
+      verifyFixture(variant, installFixture(variant, workRoot, artifacts))
+    }
 
     const { child, baseUrl } = startRegistryServer(workRoot)
     try {
@@ -256,7 +350,7 @@ function main(): void {
     }
 
     log("")
-    log("M0-07 consumer-install: all checks passed.")
+    log("consumer-install: all checks passed.")
   } finally {
     // Keep artifacts on failure for debugging when KEEP_CONSUMER_WORK=1.
     if (process.env["KEEP_CONSUMER_WORK"] === "1") {
