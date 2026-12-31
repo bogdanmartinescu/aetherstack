@@ -1,13 +1,9 @@
 # CF-01: Registry Worker runbook
 
-Status (2026-11-21): **preview deployed; production Custom Domain configured**.
-PR #29 added the Worker and CI checks.
-[CircleCI pipeline #11](https://app.circleci.com/pipelines/gh/bogdanmartinescu/aetherstack/11/details?useNewPipelines=true)
-ran `verify`, `approve_registry_preview`, and `deploy_registry`.
-The preview homepage loaded, the owner confirmed registry JSON was accessible,
-and Cloudflare's DNS view shows `registry.aether-ui.dev` as a Worker-managed
-hostname for `aether-ui-registry`. Production HTTP/CLI release acceptance is
-not yet fully recorded.
+On 2026-12-31 UTC, [CircleCI pipeline #103](https://app.circleci.com/workflow/754ca95c-4993-4d22-80ff-6da7b9b8f7d2/job/214dcc3f-b05b-4e75-a1ec-c04531b24d18)
+deployed `9852615` on both registry hostnames. The final version is
+`7ed90470-ab37-4d7c-b922-bc9807316257`. The pre-rollout version was
+`e1451547-7e8d-4ea1-adfc-a58194f0c28b`. Check current versions before any future rollback.
 
 See the [deployment operations guide](./README.md) for shared CircleCI,
 Custom Domain, and rollback procedures.
@@ -63,6 +59,11 @@ If an update breaks the registry, roll back to the last known-good Worker
 deployment in Cloudflare and verify preview and production routes. Treat DNS
 rollback separately from deployment rollback.
 
-**M0-08 remains open** until a clean external consumer installs a component
-using the actually published `@aetherstack/cli` package against the production
-registry and successfully builds.
+## Latest production verification
+
+The first smoke check saw an older `data-table.json` alongside the new manifest.
+If this happens again, compare both hostnames to the exact release before
+deciding whether to retry. Check the per-item files even when the item count matches.
+The retry passed, and both endpoints matched the release. The published CLI
+installed and compiled Button, Dialog, Data Table and eleven other items in a clean
+React project. See [LIB-007](../roadmap/execution-state.md#lib-007--pr-49-production-rollout).
