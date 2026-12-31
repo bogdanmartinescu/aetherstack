@@ -4,9 +4,9 @@ Initialized 2026-11-20. Historical checkpoint entries below preserve prior obser
 
 - Active milestone: M0 — truth, stability and public distribution.
 - Most recent deployment work: registry Worker PR #29 / CircleCI #11; docs Worker PR #31 / CircleCI #20; custom domains visible in Cloudflare.
-- Next task: run and record production registry/docs smoke tests, verify an actual published CLI consumer, and reconcile release gate M0-08/M0-10. Next Worker migrations: demo and access-restricted Studio.
+- Next task: fix the CLI install findings in the 2026-12-31 checkpoint (install directory, undeclared dependencies), then record production registry/docs smoke tests and re-evaluate M0-08/M0-10. Next Worker migrations: demo and access-restricted Studio.
 - Current infrastructure baseline: `main` at `dd9e3c6` (2026-11-21); registry and docs Workers deployed via approved CircleCI pipelines. Historical 2026-11-20 Vercel 404 is superseded.
-- Known remaining risks: npm release organization permissions and package/version drift; clean external CLI install is unverified. Cloudflare Workers + CircleCI supersede the old Vercel and GitHub Actions deployment paths.
+- Known remaining risks: the published CLI installs outside the configured directory, and `@aetherstack/ui` does not accept React 19 as a peer (M1-01). All public packages match npm as of 2026-12-31, including CLI 0.1.3. Cloudflare Workers + CircleCI supersede the old Vercel and GitHub Actions deployment paths.
 - Commercial status: M4 discovery only; paid kit implementation and M6 require explicit owner approval and demand evidence.
 - Publishing status: no release or external submission authority granted by this plan.
 
@@ -282,3 +282,16 @@ Record milestone, all required task IDs, exact suite/results, known limitations,
 - Corrected install commands for breadcrumb, filter-toolbar and settings-section, which named items the registry does not have.
 - Evidence: format, typecheck, lint, test, build, `verify-docs-output` (172 routes) and `verify-registry-output` pass locally. A Playwright sweep of all 172 routes at 390px found no page overflow, clipped table or console error.
 - Open: select, drawer and combobox pages still show abridged manual-install source.
+
+### Checkpoint 2026-12-31 — published CLI clean install (M0-10)
+
+- Branch: `claude/project-thread-wgt982`, based on `main` at `68c0df8`.
+- Correction: the "PREPARED, NOT PUBLISHED" status in the 2026-11-21 CLI 0.1.3 checkpoint is superseded. `npm view` shows `@aetherstack/cli@0.1.3` was published 2026-11-21T18:00:45Z, and all 10 public packages on npm match the versions on `main`.
+- Method: installed `@aetherstack/cli@0.1.3` from npm in a new Vite React TypeScript app (React 19.3), then ran `init` and `add button dialog data-table`. The registry was `main`'s committed `apps/registry-public/public` served from localhost, because this session's network policy denies `registry.aether-ui.dev`. This is not a production registry test.
+- Works: `--version`, `init`, and `add` all exit 0. Imported `button` and `dialog` produced no type errors after installing the listed dependencies.
+- Finding 1: `aliases.components` is ignored. All 151 items set `target`, and `resolveTarget` in `packages/cli/src/lib/installer.ts` returns it unchanged, so files land in `components/...` at the project root although `aether.json` says `src/components/ui`.
+- Finding 2: `data-table` imports `@aetherstack/ui`, but its declared dependencies omit it, so the printed install command is incomplete and the build fails with TS2307. A scan of import lines found the same class of gap in 12 of 151 items (10 missing `@aetherstack/ui`, 1 `react-dom`, 1 with both `class-variance-authority` and `@radix-ui/react-toggle`). This contradicts the 2026-11-21 static review.
+- Finding 3: `npm install @aetherstack/ui` fails with ERESOLVE on React 19 because its peer range is `^18.0.0`. The app built with `--legacy-peer-deps`; runtime behaviour was not tested. Tracked by M1-01.
+- Not run: production smoke tests for `registry.aether-ui.dev` and `aether-ui.dev`, and a React 18 clean install outside the existing fixtures.
+- Status: M0-08 and M0-10 stay open.
+- Next: fix findings 1 and 2 with regression tests, release the CLI with owner approval, then repeat this install against the production registry.
