@@ -33,33 +33,35 @@ interface CodeToken {
 
 type CodeLanguage = "script" | "json" | "shell" | "css"
 
-const LANGUAGE_ALIASES: Readonly<Record<string, CodeLanguage>> = {
-  js: "script",
-  jsx: "script",
-  mjs: "script",
-  cjs: "script",
-  ts: "script",
-  tsx: "script",
-  mts: "script",
-  cts: "script",
-  javascript: "script",
-  typescript: "script",
-  html: "script",
-  astro: "script",
-  vue: "script",
-  svelte: "script",
-  json: "json",
-  jsonc: "json",
-  json5: "json",
-  bash: "shell",
-  sh: "shell",
-  shell: "shell",
-  zsh: "shell",
-  terminal: "shell",
-  console: "shell",
-  css: "css",
-  scss: "css",
-}
+const LANGUAGE_ALIASES: ReadonlyMap<string, CodeLanguage> = new Map(
+  Object.entries({
+    js: "script",
+    jsx: "script",
+    mjs: "script",
+    cjs: "script",
+    ts: "script",
+    tsx: "script",
+    mts: "script",
+    cts: "script",
+    javascript: "script",
+    typescript: "script",
+    html: "script",
+    astro: "script",
+    vue: "script",
+    svelte: "script",
+    json: "json",
+    jsonc: "json",
+    json5: "json",
+    bash: "shell",
+    sh: "shell",
+    shell: "shell",
+    zsh: "shell",
+    terminal: "shell",
+    console: "shell",
+    css: "css",
+    scss: "css",
+  } satisfies Record<string, CodeLanguage>),
+)
 
 const SCRIPT_KEYWORDS = new Set([
   "as",
@@ -398,7 +400,7 @@ const RULES_BY_LANGUAGE: Readonly<Record<CodeLanguage, readonly ScanRule[]>> = {
 
 function resolveLanguage(language: string | undefined): CodeLanguage | undefined {
   if (!language) return undefined
-  return LANGUAGE_ALIASES[language.toLowerCase()]
+  return LANGUAGE_ALIASES.get(language.toLowerCase())
 }
 
 /**

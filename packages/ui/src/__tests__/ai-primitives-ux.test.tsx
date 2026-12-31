@@ -384,9 +384,11 @@ const Next = 1`
   })
 
   it("returns plain text for unknown languages", () => {
-    expect(highlightCode("const a = 1", "klingon")).toEqual([
-      { type: "plain", text: "const a = 1" },
-    ])
+    for (const language of ["klingon", "constructor", "__proto__"]) {
+      expect(highlightCode("const a = 1", language)).toEqual([
+        { type: "plain", text: "const a = 1" },
+      ])
+    }
   })
 
   it("never changes the text it renders", () => {
