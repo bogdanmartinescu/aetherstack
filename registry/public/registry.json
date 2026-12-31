@@ -48,7 +48,8 @@
       "description": "Profile settings form with avatar, name, email, and bio fields.",
       "author": "aetherstack",
       "dependencies": [
-        "@aetherstack/utils"
+        "@aetherstack/utils",
+        "@aetherstack/ui"
       ],
       "files": [
         {
@@ -624,7 +625,8 @@
       "description": "Current plan, usage meters, and billing management block.",
       "author": "aetherstack",
       "dependencies": [
-        "@aetherstack/utils"
+        "@aetherstack/utils",
+        "@aetherstack/ui"
       ],
       "files": [
         {
@@ -760,7 +762,10 @@
           "selected",
           "mode"
         ]
-      }
+      },
+      "registryDependencies": [
+        "button"
+      ]
     },
     {
       "name": "card",
@@ -1110,7 +1115,8 @@
       "description": "Hex color input with preset swatches and native color picker.",
       "author": "aetherstack",
       "dependencies": [
-        "@aetherstack/utils"
+        "@aetherstack/utils",
+        "@aetherstack/ui"
       ],
       "files": [
         {
@@ -1187,7 +1193,8 @@
       "dependencies": [
         "cmdk",
         "@aetherstack/utils",
-        "lucide-react"
+        "lucide-react",
+        "@aetherstack/ui"
       ],
       "files": [
         {
@@ -1447,7 +1454,8 @@
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/utils",
-        "lucide-react"
+        "lucide-react",
+        "@aetherstack/ui"
       ],
       "files": [
         {
@@ -2212,7 +2220,8 @@
       "description": "Drag-and-drop kanban columns using native HTML5 drag events.",
       "author": "aetherstack",
       "dependencies": [
-        "@aetherstack/utils"
+        "@aetherstack/utils",
+        "@aetherstack/ui"
       ],
       "files": [
         {
@@ -2781,7 +2790,8 @@
       "description": "In-app notification feed with read/unread state and dismiss actions.",
       "author": "aetherstack",
       "dependencies": [
-        "@aetherstack/utils"
+        "@aetherstack/utils",
+        "@aetherstack/ui"
       ],
       "files": [
         {
@@ -2818,7 +2828,8 @@
       "description": "Step-by-step onboarding widget with progress tracking and checkbox steps.",
       "author": "aetherstack",
       "dependencies": [
-        "@aetherstack/utils"
+        "@aetherstack/utils",
+        "@aetherstack/ui"
       ],
       "files": [
         {
@@ -2922,7 +2933,10 @@
           "PaginationLink",
           "PaginationEllipsis"
         ]
-      }
+      },
+      "registryDependencies": [
+        "button"
+      ]
     },
     {
       "name": "password-field",
@@ -3055,7 +3069,8 @@
       "description": "Responsive pricing tier cards for marketing and landing pages.",
       "author": "aetherstack",
       "dependencies": [
-        "@aetherstack/utils"
+        "@aetherstack/utils",
+        "@aetherstack/ui"
       ],
       "files": [
         {
@@ -4315,7 +4330,8 @@
       "description": "Team member management with invite form, role management, and member list.",
       "author": "aetherstack",
       "dependencies": [
-        "@aetherstack/utils"
+        "@aetherstack/utils",
+        "@aetherstack/ui"
       ],
       "files": [
         {
@@ -4636,7 +4652,9 @@
       "author": "aetherstack",
       "dependencies": [
         "@radix-ui/react-toggle-group",
-        "@aetherstack/utils"
+        "@aetherstack/utils",
+        "@radix-ui/react-toggle",
+        "class-variance-authority"
       ],
       "files": [
         {

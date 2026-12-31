@@ -222,7 +222,7 @@ function cliAddSmoke(workRoot: string, artifacts: PackedArtifact[], registryUrl:
   const cliBin = join(project, "node_modules", "@aetherstack", "cli", "dist", "index.js")
   run(process.execPath, [cliBin, "add", "button", "--registry", registryUrl], project)
 
-  const installed = join(project, "components/ui/button.tsx")
+  const installed = join(project, "src/components/ui/button.tsx")
   if (!existsSync(installed)) {
     throw new Error(`CLI add button did not write ${installed}`)
   }

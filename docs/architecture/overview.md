@@ -154,7 +154,8 @@ User runs: npx @aetherstack/cli add button
   1. Reads aether.json in project root for config (registry URL, target dirs)
   2. Fetches /r/button.json (or falls back to /r/registry.json manifest)
   3. Validates item against @aetherstack/registry-schema
-  4. Writes component files to configured aliases.components directory
+  4. Writes primitives to the configured aliases.components directory; patterns and
+     blocks go in sibling patterns/ and blocks/ directories
   5. Prints any npm/registry dependencies to install manually
 ```
 
