@@ -65,3 +65,21 @@ it("updates controlled state from a switch", async () => {
   await userEvent.setup().click(screen.getByRole("switch", { name: "Notifications" }))
   expect(screen.getByText("Notifications on")).toBeTruthy()
 })
+
+it("renders chart values and updates the price from a radio group", async () => {
+  expect(screen.getByRole("figure", { name: "Daily sales" }).textContent).toContain("Tue: 18")
+  expect(screen.getByText("$24")).toBeTruthy()
+  await userEvent.setup().click(screen.getByText("Team"))
+  expect(screen.getByText("$68")).toBeTruthy()
+})
+
+it("renders channel shares using the installed UI package", () => {
+  expect(screen.getByRole("figure", { name: "Channels" }).textContent).toContain("(75%)")
+})
+
+it("changes billing periods and identifies the current volume rate", async () => {
+  const user = userEvent.setup()
+  await user.click(screen.getByRole("radio", { name: "Annual" }))
+  expect(screen.getByRole("table", { name: "Subscriptions" }).textContent).toContain("$290")
+  expect(screen.getByRole("table", { name: "Rates" }).textContent).toContain("Current rate")
+})

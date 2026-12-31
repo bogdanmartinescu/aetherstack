@@ -2,7 +2,7 @@
   "name": "model-selector",
   "type": "registry:pattern",
   "title": "Model Selector",
-  "description": "Model Selector component.",
+  "description": "A dropdown component for selecting an AI model from a list.",
   "author": "aetherstack",
   "dependencies": [
     "@aetherstack/ui",
@@ -21,7 +21,7 @@
     }
   ],
   "ai": {
-    "intent": "Use the Model Selector component.",
+    "intent": "A dropdown component for selecting an AI model from a list.",
     "prompts": [
       "add a model selector"
     ],

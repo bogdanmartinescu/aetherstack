@@ -1,6 +1,5 @@
 "use client"
 
-import type { Metadata } from "next"
 import { Popover, PopoverContent, PopoverTrigger, Button } from "@aetherstack/ui"
 import { ComponentPage } from "@/components/component-page"
 

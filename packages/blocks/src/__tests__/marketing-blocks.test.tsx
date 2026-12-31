@@ -138,6 +138,15 @@ describe("MarketingNavbar on phones", () => {
     expect(within(menu).getByRole("link", { name: "Sign up" })).toHaveAttribute("href", "/signup")
   })
 
+  it("closes after following a same-page link", async () => {
+    const user = userEvent.setup()
+    render(<MarketingNavbar brand="Acme" navItems={[{ label: "Plans", href: "#plans" }]} />)
+    await user.click(screen.getByRole("button", { name: "Open menu" }))
+    const menu = await screen.findByRole("dialog", { name: "Menu" })
+    await user.click(within(menu).getByRole("link", { name: "Plans" }))
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument())
+  })
+
   it("has no menu button when there is nothing to put in it", () => {
     render(<MarketingNavbar brand="Acme" />)
     expect(screen.queryByRole("button")).not.toBeInTheDocument()

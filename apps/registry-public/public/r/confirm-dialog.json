@@ -2,7 +2,7 @@
   "name": "confirm-dialog",
   "type": "registry:pattern",
   "title": "Confirm Dialog",
-  "description": "Confirm Dialog component.",
+  "description": "A reusable confirmation dialog for destructive or irreversible actions.",
   "author": "aetherstack",
   "dependencies": [
     "@aetherstack/ui",
@@ -22,7 +22,7 @@
     }
   ],
   "ai": {
-    "intent": "Use the Confirm Dialog component.",
+    "intent": "A reusable confirmation dialog for destructive or irreversible actions.",
     "prompts": [
       "add a confirm dialog"
     ],

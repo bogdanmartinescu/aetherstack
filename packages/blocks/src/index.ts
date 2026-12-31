@@ -128,3 +128,25 @@ export type {
 
 // AI-native blocks (Phase 7.5 Track D)
 export * from "./components/ai"
+
+export { AnnouncementBar, type AnnouncementBarProps } from "./components/announcement-bar"
+
+export { FeatureTabs, type FeatureTabsProps } from "./components/feature-tabs"
+
+export { HowItWorks, type HowItWorksProps } from "./components/how-it-works"
+
+export { ProductCard, type ProductCardProps } from "./components/product-card"
+
+export { VariantPicker, type VariantPickerProps } from "./components/variant-picker"
+
+export { OrderSummary, type OrderSummaryProps } from "./components/order-summary"
+
+export { PlanPricingTable } from "./components/plan-pricing-table"
+export type {
+  BillingPeriod,
+  PlanPrice,
+  PricingPlan,
+  PlanPricingTableProps,
+} from "./components/plan-pricing-table"
+export { UsagePricingTable } from "./components/usage-pricing-table"
+export type { UsageRate, UsagePricingTableProps } from "./components/usage-pricing-table"

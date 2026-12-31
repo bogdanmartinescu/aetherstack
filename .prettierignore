@@ -4,6 +4,7 @@ out
 build
 .next
 .turbo
+.wrangler
 *.tsbuildinfo
 pnpm-lock.yaml
 CHANGELOG.md

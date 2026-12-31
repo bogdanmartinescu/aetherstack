@@ -1,0 +1,40 @@
+{
+  "name": "variant-picker",
+  "type": "registry:block",
+  "title": "Variant Picker",
+  "description": "Select a product option with native radios and show unavailable variants.",
+  "author": "aetherstack",
+  "dependencies": [
+    "@aetherstack/utils"
+  ],
+  "files": [
+    {
+      "path": "packages/blocks/src/components/variant-picker.tsx",
+      "type": "registry:block",
+      "target": "components/blocks/variant-picker.tsx",
+      "content": "\"use client\"\n\nimport { cn } from \"@aetherstack/utils\"\n\nexport interface VariantPickerProps {\n  name: string\n  label: string\n  options: readonly { value: string; label: string; disabled?: boolean }[]\n  value?: string\n  defaultValue?: string\n  onValueChange?: (value: string) => void\n  required?: boolean\n  className?: string\n}\n\nexport function VariantPicker({\n  name,\n  label,\n  options,\n  value,\n  defaultValue,\n  onValueChange,\n  required,\n  className,\n}: VariantPickerProps) {\n  return (\n    <fieldset className={cn(\"min-w-0\", className)}>\n      <legend className=\"text-foreground mb-2 text-sm font-medium\">{label}</legend>\n      <div className=\"flex flex-wrap gap-2\">\n        {options.map((option) => (\n          <label key={option.value} className=\"min-w-0\">\n            <input\n              type=\"radio\"\n              name={name}\n              value={option.value}\n              disabled={option.disabled}\n              required={required}\n              {...(value === undefined\n                ? { defaultChecked: defaultValue === option.value }\n                : { checked: value === option.value })}\n              onChange={(event) => onValueChange?.(event.currentTarget.value)}\n              className=\"peer sr-only\"\n            />\n            <span className=\"border-input text-foreground hover:bg-muted peer-checked:bg-primary peer-checked:text-primary-foreground peer-checked:border-primary peer-focus-visible:ring-ring ring-offset-background peer-disabled:text-muted-foreground flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-md border px-3 text-sm [overflow-wrap:anywhere] peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-disabled:cursor-not-allowed peer-disabled:line-through motion-safe:transition-colors\">\n              {option.label}\n            </span>\n          </label>\n        ))}\n      </div>\n    </fieldset>\n  )\n}\n"
+    }
+  ],
+  "ai": {
+    "intent": "Select a product option with native radios and show unavailable variants.",
+    "prompts": [
+      "add a variant picker",
+      "build an e-commerce storefront",
+      "let a shopper select size or color",
+      "select a product option with native radios and show unavailable variants"
+    ],
+    "slots": [
+      "name",
+      "label",
+      "options",
+      "value",
+      "defaultValue",
+      "onValueChange",
+      "required"
+    ],
+    "composition": [
+      "product-card",
+      "order-summary"
+    ]
+  }
+}

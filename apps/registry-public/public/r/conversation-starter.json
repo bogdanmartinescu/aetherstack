@@ -2,7 +2,7 @@
   "name": "conversation-starter",
   "type": "registry:pattern",
   "title": "Conversation Starter",
-  "description": "Conversation Starter component.",
+  "description": "An empty-state component shown before a conversation begins.",
   "author": "aetherstack",
   "dependencies": [
     "@aetherstack/utils"
@@ -16,7 +16,7 @@
     }
   ],
   "ai": {
-    "intent": "Use the Conversation Starter component.",
+    "intent": "An empty-state component shown before a conversation begins.",
     "prompts": [
       "add a conversation starter"
     ],

@@ -59,7 +59,7 @@ export function UsagePage() {
   )
 }`}
       preview={
-        <div className="h-full overflow-auto p-4">
+        <div className="p-4">
           <AIUsageDashboard
             stats={DEMO_STATS}
             tokensByModel={DEMO_MODELS}

@@ -1,8 +1,8 @@
 {
   "name": "ai-usage-dashboard",
   "type": "registry:block",
-  "title": "Ai Usage Dashboard",
-  "description": "Ai Usage Dashboard component.",
+  "title": "AI Usage Dashboard",
+  "description": "A monitoring dashboard for AI API consumption.",
   "author": "aetherstack",
   "dependencies": [
     "@aetherstack/ui",
@@ -20,7 +20,7 @@
     }
   ],
   "ai": {
-    "intent": "Use the Ai Usage Dashboard component.",
+    "intent": "A monitoring dashboard for AI API consumption.",
     "prompts": [
       "add a ai usage dashboard"
     ],

@@ -2,7 +2,7 @@
   "name": "voice-input",
   "type": "registry:pattern",
   "title": "Voice Input",
-  "description": "Voice Input component.",
+  "description": "A microphone button that captures speech using the browser's Web Speech API and returns a transcript string via the onTranscript callback.",
   "author": "aetherstack",
   "dependencies": [
     "@aetherstack/utils",
@@ -17,7 +17,7 @@
     }
   ],
   "ai": {
-    "intent": "Use the Voice Input component.",
+    "intent": "A microphone button that captures speech using the browser's Web Speech API and returns a transcript string via the onTranscript callback.",
     "prompts": [
       "add a voice input"
     ],

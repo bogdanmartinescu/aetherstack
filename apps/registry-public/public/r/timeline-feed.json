@@ -2,7 +2,7 @@
   "name": "timeline-feed",
   "type": "registry:pattern",
   "title": "Timeline Feed",
-  "description": "Timeline Feed component.",
+  "description": "A vertical timeline with date markers and event entries.",
   "author": "aetherstack",
   "dependencies": [
     "@aetherstack/utils"
@@ -16,7 +16,7 @@
     }
   ],
   "ai": {
-    "intent": "Use the Timeline Feed component.",
+    "intent": "A vertical timeline with date markers and event entries.",
     "prompts": [
       "add a timeline feed"
     ],

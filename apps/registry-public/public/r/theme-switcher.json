@@ -2,7 +2,7 @@
   "name": "theme-switcher",
   "type": "registry:pattern",
   "title": "Theme Switcher",
-  "description": "Theme Switcher component.",
+  "description": "A light/dark/system theme toggle.",
   "author": "aetherstack",
   "dependencies": [
     "@aetherstack/ui",
@@ -23,7 +23,7 @@
     }
   ],
   "ai": {
-    "intent": "Use the Theme Switcher component.",
+    "intent": "A light/dark/system theme toggle.",
     "prompts": [
       "add a theme switcher"
     ],

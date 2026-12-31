@@ -27,7 +27,7 @@ export default function PaginationPage() {
         <Pagination>
           <PaginationContent>
             <PaginationItem>
-              <PaginationPrevious href="#" />
+              <PaginationPrevious compact href="#" />
             </PaginationItem>
             <PaginationItem>
               <PaginationLink href="#">1</PaginationLink>
@@ -47,7 +47,7 @@ export default function PaginationPage() {
               <PaginationLink href="#">5</PaginationLink>
             </PaginationItem>
             <PaginationItem>
-              <PaginationNext href="#" />
+              <PaginationNext compact href="#" />
             </PaginationItem>
           </PaginationContent>
         </Pagination>
@@ -66,7 +66,7 @@ export function PaginationDemo() {
     <Pagination>
       <PaginationContent>
         <PaginationItem>
-          <PaginationPrevious href="#" />
+          <PaginationPrevious compact href="#" />
         </PaginationItem>
         <PaginationItem>
           <PaginationLink href="#">1</PaginationLink>
@@ -84,7 +84,7 @@ export function PaginationDemo() {
           <PaginationLink href="#">5</PaginationLink>
         </PaginationItem>
         <PaginationItem>
-          <PaginationNext href="#" />
+          <PaginationNext compact href="#" />
         </PaginationItem>
       </PaginationContent>
     </Pagination>
@@ -112,7 +112,7 @@ export function PaginationDemo() {
             <Pagination>
               <PaginationContent>
                 <PaginationItem>
-                  <PaginationPrevious href="#" />
+                  <PaginationPrevious compact href="#" />
                 </PaginationItem>
                 <PaginationItem>
                   <PaginationLink href="#">1</PaginationLink>
@@ -132,7 +132,7 @@ export function PaginationDemo() {
                   <PaginationLink href="#">5</PaginationLink>
                 </PaginationItem>
                 <PaginationItem>
-                  <PaginationNext href="#" />
+                  <PaginationNext compact href="#" />
                 </PaginationItem>
               </PaginationContent>
             </Pagination>
@@ -171,7 +171,7 @@ export function PaginationDemo() {
             <Pagination>
               <PaginationContent>
                 <PaginationItem>
-                  <PaginationPrevious href="#" />
+                  <PaginationPrevious compact href="#" />
                 </PaginationItem>
                 <PaginationItem>
                   <PaginationLink href="#">1</PaginationLink>
@@ -197,7 +197,7 @@ export function PaginationDemo() {
                   <PaginationLink href="#">24</PaginationLink>
                 </PaginationItem>
                 <PaginationItem>
-                  <PaginationNext href="#" />
+                  <PaginationNext compact href="#" />
                 </PaginationItem>
               </PaginationContent>
             </Pagination>

@@ -2,7 +2,7 @@
   "name": "logo-cloud",
   "type": "registry:block",
   "title": "Logo Cloud",
-  "description": "Logo Cloud component.",
+  "description": "A partner or trusted-by logo grid with an optional headline and configurable greyscale filter.",
   "author": "aetherstack",
   "dependencies": [
     "@aetherstack/utils"
@@ -16,7 +16,7 @@
     }
   ],
   "ai": {
-    "intent": "Use the Logo Cloud component.",
+    "intent": "A partner or trusted-by logo grid with an optional headline and configurable greyscale filter.",
     "prompts": [
       "add a logo cloud"
     ],

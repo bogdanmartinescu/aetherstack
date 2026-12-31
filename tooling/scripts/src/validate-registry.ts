@@ -86,6 +86,22 @@ for (const { label, path } of registries) {
   // Enforce AI metadata for public registry items (Phase 5 requirement).
   // Pro registry items are excluded — they may ship AI metadata later.
   if (label === "public") {
+    const names = new Set<string>()
+    for (const { name } of registry.items) {
+      if (names.has(name)) {
+        console.error(`  Duplicate public registry name: ${name}`)
+        registryFailed = true
+      }
+      names.add(name)
+    }
+    for (const item of registry.items) {
+      for (const related of item.ai?.composition ?? []) {
+        if (!names.has(related)) {
+          console.error(`  Unknown related component: ${item.name} → ${related}`)
+          registryFailed = true
+        }
+      }
+    }
     const missingAi = registry.items.filter(
       (item) => !item.ai && !AI_METADATA_EXEMPT.includes(item.name),
     )

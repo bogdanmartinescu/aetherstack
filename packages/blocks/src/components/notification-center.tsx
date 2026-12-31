@@ -24,10 +24,25 @@ export interface NotificationCenterProps {
   className?: string
 }
 
-function relativeTime(timestamp: Date | string): string {
-  const ts = typeof timestamp === "string" ? new Date(timestamp).getTime() : timestamp.getTime()
-  // Not a date, so already worded by the caller ("Yesterday").
-  if (Number.isNaN(ts)) return typeof timestamp === "string" ? timestamp : ""
+// The server and initial browser render must agree even if the page was exported days ago.
+const subscribeToHydration = () => () => {}
+function NotificationTime({ timestamp }: { timestamp: Date | string }) {
+  const hydrated = React.useSyncExternalStore(
+    subscribeToHydration,
+    () => true,
+    () => false,
+  )
+  const date = typeof timestamp === "string" ? new Date(timestamp) : timestamp
+  if (Number.isNaN(date.getTime())) return typeof timestamp === "string" ? timestamp : null
+  const iso = date.toISOString()
+  return (
+    <time dateTime={iso} title={iso}>
+      {hydrated ? relativeTime(date.getTime()) : iso.slice(0, 10)}
+    </time>
+  )
+}
+
+function relativeTime(ts: number): string {
   const diffMs = Date.now() - ts
   const diffSec = Math.floor(diffMs / 1000)
   const diffMin = Math.floor(diffSec / 60)
@@ -159,7 +174,9 @@ export function NotificationItem({
             {notification.description}
           </p>
         )}
-        <p className="text-muted-foreground mt-1 text-xs">{relativeTime(notification.timestamp)}</p>
+        <p className="text-muted-foreground mt-1 text-xs">
+          <NotificationTime timestamp={notification.timestamp} />
+        </p>
       </div>
 
       {/* Actions */}

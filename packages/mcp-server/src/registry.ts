@@ -23,21 +23,22 @@ export async function loadRegistry(): Promise<Registry> {
   let source: string
 
   if (registryUrl) {
-    source = registryUrl
+    const url = new URL(registryUrl)
+    source = url.origin
     let res: Response
     try {
       res = await fetch(registryUrl, { signal: AbortSignal.timeout(10_000) })
-    } catch (err) {
-      throw new Error(
-        `Failed to reach registry at ${registryUrl}: ${err instanceof Error ? err.message : String(err)}`,
-      )
+    } catch {
+      throw new Error(`Failed to reach registry at ${source}`)
     }
     if (!res.ok) {
-      throw new Error(
-        `Failed to fetch registry from ${registryUrl}: ${res.status} ${res.statusText}`,
-      )
+      throw new Error(`Failed to fetch registry from ${source}: ${res.status}`)
     }
-    raw = await res.json()
+    try {
+      raw = await res.json()
+    } catch {
+      throw new Error(`Invalid registry JSON from ${source}`)
+    }
   } else if (registryFile) {
     source = registryFile
     const absolute = resolve(registryFile)
@@ -75,6 +76,13 @@ export async function loadRegistry(): Promise<Registry> {
     )
   }
 
+  const names = new Set<string>()
+  for (const item of parsed.data.items) {
+    if (!/^[a-z0-9][a-z0-9_-]*$/i.test(item.name) || names.has(item.name)) {
+      throw new Error("Invalid registry format: unsafe or duplicate item name")
+    }
+    names.add(item.name)
+  }
   _cached = parsed.data
   return _cached
 }

@@ -1,8 +1,8 @@
 {
   "name": "ai-settings",
   "type": "registry:block",
-  "title": "Ai Settings",
-  "description": "Ai Settings component.",
+  "title": "AI Settings",
+  "description": "A fully controlled settings panel with three cards: API Configuration (key with show/hide toggle and model selector), Generation Parameters (temperature and max-tokens sliders), and System Prompt (resizable textarea).",
   "author": "aetherstack",
   "dependencies": [
     "@aetherstack/ui",
@@ -27,7 +27,7 @@
     }
   ],
   "ai": {
-    "intent": "Use the Ai Settings component.",
+    "intent": "A fully controlled settings panel with three cards: API Configuration (key with show/hide toggle and model selector), Generation Parameters (temperature and max-tokens sliders), and System Prompt (resizable textarea).",
     "prompts": [
       "add a ai settings"
     ],

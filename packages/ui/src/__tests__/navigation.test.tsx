@@ -124,6 +124,18 @@ describe("Collapsible", () => {
 describe("Calendar", () => {
   const june10 = new Date(2024, 5, 10)
 
+  it("includes the visible day in static grid labels and respects custom labels", () => {
+    const { rerender } = render(<Calendar defaultMonth={june10} />)
+    expect(screen.getByRole("gridcell", { name: /June 10, 2024/ })).toHaveTextContent("10")
+    rerender(
+      <Calendar
+        defaultMonth={june10}
+        labels={{ labelGridcell: (date) => "Day " + date.getDate() }}
+      />,
+    )
+    expect(screen.getByRole("gridcell", { name: "Day 10" })).toHaveTextContent("10")
+  })
+
   it("moves by day and week from the keyboard, across months, and picks with Enter", async () => {
     const user = userEvent.setup()
     const onSelect = vi.fn()

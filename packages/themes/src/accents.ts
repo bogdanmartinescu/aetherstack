@@ -49,6 +49,10 @@ export const accentColors: readonly AccentColor[] = [
   accent("amber", "Amber", 36, "96% 28%", "92% 56%"),
   accent("orange", "Orange", 22, "92% 35%", "92% 65%"),
   accent("pink", "Pink", 332, "76% 42%", "88% 75%"),
+  accent("cobalt", "Cobalt", 230, "88% 45%", "95% 78%"),
+  accent("jade", "Jade", 161, "88% 23%", "64% 55%"),
+  accent("copper", "Copper", 17, "66% 33%", "82% 72%"),
+  accent("plum", "Plum", 283, "52% 38%", "74% 78%"),
   accent("fuchsia", "Fuchsia", 300, "66% 39%", "78% 73%"),
   {
     id: "neutral",

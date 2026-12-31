@@ -1,5 +1,7 @@
 "use client"
 
+import { compactChartExamples } from "@/components/compact-chart-examples"
+
 import { BarChart, LineChart, AreaChart, DonutChart } from "@aetherstack/ui"
 import { ComponentPage } from "@/components/component-page"
 import { CHART_SOURCE } from "@/lib/registry-source"
@@ -28,9 +30,9 @@ export default function ChartPage() {
   return (
     <ComponentPage
       name="Chart"
-      description="Recharts wrapper components with token-based colors and sensible defaults. Ships Bar, Line, Area, Pie, and Donut chart variants — all responsive by default."
+      description="Explore trends, proportions and signed values with responsive charts, from compact sparklines to multi-series dashboards."
       features={[
-        "Bar, Line, Area, Pie, and Donut variants",
+        "Bar, line, area, pie, donut, sparkline, horizontal bar, distribution, range and waterfall",
         "Responsive by default (100% width)",
         "Token-based color palette via CSS variables",
         "Accepts series array with optional per-series colors",
@@ -76,6 +78,7 @@ export function ChartDemo() {
         },
       ]}
       examples={[
+        ...compactChartExamples,
         {
           title: "Bar chart",
           description: "Display categorical data as vertical bars.",
@@ -263,6 +266,29 @@ export function ChartDemo() {
       ]}
       props={[
         {
+          name: "data",
+          type: "readonly { label: string; value: number }[]",
+          description:
+            "Finite values for Sparkline and HorizontalBarChart, nonnegative weights for DistributionChart and signed changes for WaterfallChart.",
+        },
+        {
+          name: "emptyMessage",
+          type: "string",
+          default: '"No data"',
+          description: "Compact chart fallback if there are no finite points.",
+        },
+        {
+          name: "variant",
+          type: '"line" | "area"',
+          default: '"line"',
+          description: "Sparkline can fill the space below the line.",
+        },
+        {
+          name: "RangeChart data",
+          type: "{ label: string; low: number; high: number }[]",
+          description: "Finite endpoints in ascending order. Equal endpoints appear as a marker.",
+        },
+        {
           name: "xKey",
           type: "string",
           default: '"name"',
@@ -276,7 +302,7 @@ export function ChartDemo() {
         {
           name: "aria-label",
           type: "string",
-          description: "What the chart shows, for screen readers.",
+          description: "What the chart shows, required for all five compact charts.",
         },
         {
           name: "stacked",

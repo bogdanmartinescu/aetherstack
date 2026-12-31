@@ -1,0 +1,37 @@
+{
+  "name": "usage-pricing-table",
+  "type": "registry:block",
+  "title": "Usage Pricing Table",
+  "description": "Show volume pricing bands and mark the rate that applies to a whole quantity.",
+  "author": "aetherstack",
+  "dependencies": [
+    "@aetherstack/utils"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "packages/blocks/src/components/usage-pricing-table.tsx",
+      "type": "registry:block",
+      "target": "components/blocks/usage-pricing-table.tsx",
+      "content": "import { cn } from \"@aetherstack/utils\"\n\nexport interface UsageRate {\n  /** Inclusive upper quantity. The last row must use null for no upper limit. */\n  upTo: number | null\n  price: string\n}\nexport interface UsagePricingTableProps {\n  title: string\n  unit: string\n  rates: readonly UsageRate[]\n  /** Positive whole units determine the current band. This is not a bill calculator. */\n  quantity?: number\n  locale?: string\n  className?: string\n}\n\n/** Volume rates apply to the entire quantity, unlike progressive marginal prices. */\nexport function UsagePricingTable({\n  title,\n  unit,\n  rates,\n  quantity,\n  locale = \"en-US\",\n  className,\n}: UsagePricingTableProps) {\n  if (!rates.length) return null\n  let next = 1\n  const rows = []\n  for (const [index, rate] of rates.entries()) {\n    const limit = rate.upTo\n    if (\n      limit === null\n        ? index !== rates.length - 1\n        : index === rates.length - 1 ||\n          !Number.isSafeInteger(limit) ||\n          limit < next ||\n          limit === Number.MAX_SAFE_INTEGER\n    )\n      throw new RangeError(\n        \"Use ascending positive whole-unit limits and finish with an open-ended rate.\",\n      )\n    const active =\n      quantity !== undefined &&\n      Number.isSafeInteger(quantity) &&\n      quantity >= next &&\n      (limit === null || quantity <= limit)\n    const start = next.toLocaleString(locale)\n    const range =\n      limit === null\n        ? start + \"+\"\n        : limit === next\n          ? start\n          : start + \" – \" + limit.toLocaleString(locale)\n    rows.push(\n      <tr\n        key={next}\n        aria-current={active ? \"true\" : undefined}\n        className={cn(\"border-border border-t\", active && \"bg-primary/5\")}\n      >\n        <th scope=\"row\" className=\"px-4 py-3 text-start font-normal tabular-nums\">\n          <div className=\"flex flex-wrap items-center gap-x-3 gap-y-1\">\n            {range}\n            {active && <span className=\"text-primary text-xs font-semibold\">Current rate</span>}\n          </div>\n        </th>\n        <td className={cn(\"px-4 py-3 text-end font-medium tabular-nums\", active && \"text-primary\")}>\n          {rate.price}\n        </td>\n      </tr>,\n    )\n    if (limit !== null) next = limit + 1\n  }\n  return (\n    <div\n      className={cn(\n        \"border-border bg-card text-card-foreground w-full overflow-hidden rounded-xl border [overflow-wrap:anywhere]\",\n        className,\n      )}\n    >\n      <table className=\"w-full table-fixed text-sm\">\n        <caption className=\"p-4 text-start text-base font-semibold\">{title}</caption>\n        <thead className=\"bg-muted/50 text-muted-foreground\">\n          <tr>\n            <th scope=\"col\" className=\"w-3/5 px-4 py-2 text-start font-medium\">\n              Volume\n            </th>\n            <th scope=\"col\" className=\"px-4 py-2 text-end font-medium\">\n              Per {unit}\n            </th>\n          </tr>\n        </thead>\n        <tbody>{rows}</tbody>\n      </table>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "ai": {
+    "intent": "Show volume pricing bands and mark the rate that applies to a whole quantity.",
+    "prompts": [
+      "add a usage pricing table",
+      "show volume pricing",
+      "build a pricing table"
+    ],
+    "composition": [
+      "plan-pricing-table"
+    ],
+    "slots": [
+      "title",
+      "unit",
+      "rates",
+      "quantity",
+      "locale"
+    ]
+  }
+}

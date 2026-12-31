@@ -19,6 +19,7 @@ describe("DateRangePicker", () => {
 
     expect(onValueChange).toHaveBeenCalledWith({ from, to: new Date(2024, 5, 14) })
     expect(trigger.textContent).not.toBe(before)
+    expect(trigger).toHaveAccessibleName(trigger.textContent + ", open date range picker")
   })
 
   it("leaves the range to the parent when value is passed", async () => {

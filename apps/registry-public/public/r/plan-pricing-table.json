@@ -1,0 +1,40 @@
+{
+  "name": "plan-pricing-table",
+  "type": "registry:block",
+  "title": "Plan Pricing Table",
+  "description": "Compare subscription plans with a monthly or annual billing switch and optional plan links.",
+  "author": "aetherstack",
+  "dependencies": [
+    "@aetherstack/ui",
+    "@aetherstack/utils"
+  ],
+  "registryDependencies": [
+    "button",
+    "badge"
+  ],
+  "files": [
+    {
+      "path": "packages/blocks/src/components/plan-pricing-table.tsx",
+      "type": "registry:block",
+      "target": "components/blocks/plan-pricing-table.tsx",
+      "content": "\"use client\"\n\nimport { useId, useState } from \"react\"\nimport { Badge, Button } from \"@aetherstack/ui\"\nimport { cn } from \"@aetherstack/utils\"\n\nexport type BillingPeriod = \"monthly\" | \"annual\"\nexport interface PlanPrice {\n  /** Full, formatted charge for this billing period. */\n  price: string\n  detail?: string\n  action?: { label: string; href: string }\n}\nexport interface PricingPlan {\n  id: string\n  name: string\n  description?: string\n  badge?: string\n  monthly: PlanPrice\n  annual: PlanPrice\n}\nexport interface PlanPricingTableProps {\n  title: string\n  plans: readonly PricingPlan[]\n  defaultPeriod?: BillingPeriod\n  onPeriodChange?: (period: BillingPeriod) => void\n  className?: string\n}\n\n/** Switch complete, host-supplied offers without guessing currency or discount rules. */\nexport function PlanPricingTable({\n  title,\n  plans,\n  defaultPeriod = \"monthly\",\n  onPeriodChange,\n  className,\n}: PlanPricingTableProps) {\n  const [period, setPeriod] = useState(defaultPeriod)\n  const name = useId()\n  if (!plans.length) return null\n  return (\n    <div\n      className={cn(\n        \"border-border bg-card text-card-foreground w-full min-w-0 overflow-hidden rounded-xl border [overflow-wrap:anywhere]\",\n        className,\n      )}\n    >\n      <div className=\"flex flex-wrap items-center justify-between gap-3 p-4\">\n        <h3 id={name} className=\"text-base font-semibold\">\n          {title}\n        </h3>\n        <fieldset className=\"bg-muted flex min-w-0 flex-wrap gap-1 rounded-lg p-1\">\n          <legend className=\"sr-only\">Billing period</legend>\n          {([\"monthly\", \"annual\"] as const).map((value) => (\n            <label key={value} className=\"cursor-pointer\">\n              <input\n                type=\"radio\"\n                name={name}\n                className=\"peer sr-only\"\n                value={value}\n                checked={period === value}\n                onChange={() => {\n                  setPeriod(value)\n                  onPeriodChange?.(value)\n                }}\n              />\n              <span className=\"text-muted-foreground peer-checked:bg-background peer-checked:text-foreground peer-focus-visible:ring-ring block rounded-md px-3 py-2 text-sm font-medium peer-checked:shadow-sm peer-focus-visible:ring-2\">\n                {value === \"monthly\" ? \"Monthly\" : \"Annual\"}\n              </span>\n            </label>\n          ))}\n        </fieldset>\n      </div>\n      <table aria-labelledby={name} className=\"w-full table-fixed text-sm\">\n        <thead className=\"text-muted-foreground bg-muted/50\">\n          <tr>\n            <th scope=\"col\" className=\"w-[46%] px-4 py-2 text-start font-medium\">\n              Plan\n            </th>\n            <th scope=\"col\" className=\"px-4 py-2 text-end font-medium\" aria-live=\"polite\">\n              {period === \"monthly\" ? \"Per month\" : \"Per year\"}\n            </th>\n          </tr>\n        </thead>\n        <tbody>\n          {plans.map((plan) => {\n            const { price, detail, action } = plan[period]\n            return (\n              <tr\n                key={plan.id}\n                className={cn(\"border-border border-t\", plan.badge && \"bg-primary/5\")}\n              >\n                <th scope=\"row\" className=\"p-4 text-start align-middle font-normal\">\n                  <div className=\"flex flex-wrap items-center gap-2\">\n                    <span className=\"font-semibold\">{plan.name}</span>\n                    {plan.badge && <Badge className=\"whitespace-normal\">{plan.badge}</Badge>}\n                  </div>\n                  {plan.description && (\n                    <div className=\"text-muted-foreground mt-1 text-xs leading-5\">\n                      {plan.description}\n                    </div>\n                  )}\n                </th>\n                <td className=\"p-4 text-end\">\n                  <div className=\"flex flex-wrap items-center justify-end gap-x-5 gap-y-2\">\n                    <div>\n                      <div className=\"text-xl font-semibold tabular-nums tracking-tight\">\n                        {price}\n                      </div>\n                      {detail && <div className=\"text-muted-foreground text-xs\">{detail}</div>}\n                    </div>\n                    {action && (\n                      <Button\n                        size=\"sm\"\n                        variant={plan.badge ? \"default\" : \"outline\"}\n                        asChild\n                        className=\"h-auto min-h-9 max-w-full whitespace-normal\"\n                      >\n                        <a\n                          href={action.href}\n                          aria-label={`${action.label} ${plan.name} · ${period}`}\n                        >\n                          {action.label}\n                        </a>\n                      </Button>\n                    )}\n                  </div>\n                </td>\n              </tr>\n            )\n          })}\n        </tbody>\n      </table>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "ai": {
+    "intent": "Compare subscription plans with a monthly or annual billing switch and optional plan links.",
+    "prompts": [
+      "add a plan pricing table",
+      "show monthly and annual subscription prices",
+      "build a pricing table"
+    ],
+    "composition": [
+      "pricing-comparison"
+    ],
+    "slots": [
+      "title",
+      "plans",
+      "defaultPeriod",
+      "onPeriodChange"
+    ]
+  }
+}

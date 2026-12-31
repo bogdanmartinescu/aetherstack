@@ -1,45 +1,30 @@
 "use client"
 
-import * as React from "react"
+import { useCopy } from "../use-copy"
 import { Check, Copy } from "lucide-react"
 import { Button } from "@aetherstack/ui"
 import { cn } from "@aetherstack/utils"
 
 export function InstallCommand({ command, className }: { command: string; className?: string }) {
-  const [copied, setCopied] = React.useState(false)
-  const timeout = React.useRef<ReturnType<typeof setTimeout> | null>(null)
-
-  React.useEffect(
-    () => () => {
-      if (timeout.current) clearTimeout(timeout.current)
-    },
-    [],
-  )
-
-  function copy() {
-    if (!navigator.clipboard) return
-    navigator.clipboard.writeText(command).then(
-      () => {
-        setCopied(true)
-        if (timeout.current) clearTimeout(timeout.current)
-        timeout.current = setTimeout(() => setCopied(false), 2000)
-      },
-      () => setCopied(false),
-    )
-  }
-
+  const { code, copy, copied, manual, message } = useCopy(command)
   return (
     <div
       className={cn(
-        "border-border bg-muted/50 inline-flex h-10 min-w-0 items-center gap-3 rounded-md border pl-4 pr-1 font-mono text-sm",
+        "border-border bg-muted/50 inline-grid min-h-10 min-w-0 max-w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 rounded-md border pl-4 pr-1 font-mono text-sm",
         className,
       )}
     >
       <span aria-hidden="true" className="text-muted-foreground select-none">
         $
       </span>
-      <code className="text-foreground min-w-0 overflow-x-auto whitespace-nowrap">{command}</code>
+      <code
+        ref={code}
+        className="text-foreground min-w-0 whitespace-pre-wrap py-1.5 [overflow-wrap:anywhere]"
+      >
+        {command}
+      </code>
       <Button
+        type="button"
         variant="ghost"
         size="sm"
         icon={copied ? <Check /> : <Copy />}
@@ -47,8 +32,11 @@ export function InstallCommand({ command, className }: { command: string; classN
         onClick={copy}
         className="ml-auto shrink-0"
       />
-      <span className="sr-only" aria-live="polite">
-        {copied ? "Copied to clipboard" : ""}
+      <span
+        className={manual ? "col-span-full w-full pb-2 font-sans text-xs" : "sr-only"}
+        aria-live="polite"
+      >
+        {message}
       </span>
     </div>
   )

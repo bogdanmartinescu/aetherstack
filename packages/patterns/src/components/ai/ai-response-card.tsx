@@ -43,7 +43,7 @@ function AIResponseCard({
   }
 
   return (
-    <Card className={cn("", className)}>
+    <Card className={cn("min-w-0 [overflow-wrap:anywhere]", className)}>
       {(model ?? timestamp) && (
         <CardHeader className="pb-3">
           <div className="text-muted-foreground flex items-center gap-2 text-xs">
@@ -64,14 +64,15 @@ function AIResponseCard({
           )}
         </div>
       </CardContent>
-      <CardFooter className="justify-between gap-2">
-        <div className="flex items-center gap-1">
+      <CardFooter className="flex-wrap justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-1">
           {feedbackProps && (
             <>
               <Button
                 variant="ghost"
                 size="icon"
-                className="h-7 w-7"
+                type="button"
+                className="h-9 w-9"
                 onClick={() => {
                   setThumbs("up")
                   feedbackProps.onThumbsUp?.()
@@ -88,7 +89,8 @@ function AIResponseCard({
               <Button
                 variant="ghost"
                 size="icon"
-                className="h-7 w-7"
+                type="button"
+                className="h-9 w-9"
                 onClick={() => {
                   setThumbs("down")
                   feedbackProps.onThumbsDown?.()
@@ -105,14 +107,14 @@ function AIResponseCard({
             </>
           )}
         </div>
-        <div className="flex items-center gap-1">
+        <div className="flex flex-wrap items-center gap-1">
           {onRegenerate && (
-            <Button variant="ghost" size="sm" onClick={onRegenerate}>
+            <Button type="button" variant="ghost" size="sm" onClick={onRegenerate}>
               <RefreshCw className="mr-1.5 h-3.5 w-3.5" />
               Regenerate
             </Button>
           )}
-          <Button variant="ghost" size="sm" onClick={handleCopy}>
+          <Button type="button" variant="ghost" size="sm" onClick={handleCopy}>
             <Copy className="mr-1.5 h-3.5 w-3.5" />
             {copied ? "Copied" : "Copy"}
           </Button>

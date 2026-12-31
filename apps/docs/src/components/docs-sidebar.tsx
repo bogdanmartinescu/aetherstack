@@ -17,6 +17,7 @@ import { getSection, isWithin, nav, normalizePath, topNav } from "@/lib/docs-nav
 import { DocsPager } from "./docs-pager"
 import { DocsSearch } from "./docs-search"
 import { DocsToc } from "./docs-toc"
+import { AccentPicker } from "./accent-picker"
 import { ThemeToggle, FontPicker } from "./theme-font-controls"
 
 const GITHUB_URL = "https://github.com/bogdanmartinescu/aetherstack"
@@ -190,8 +191,9 @@ export function MobileNav({ className }: { className?: string }) {
           </nav>
           <DocsSidebar />
         </div>
-        <div className="border-border flex shrink-0 items-center justify-between gap-2 border-t p-4">
+        <div className="border-border flex shrink-0 flex-wrap items-center justify-between gap-2 border-t p-4">
           <ThemeToggle />
+          <AccentPicker />
           <FontPicker side="top" />
         </div>
       </SheetContent>
@@ -243,6 +245,7 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
             <DocsSearch />
 
             <div className="hidden items-center gap-2 lg:flex">
+              <AccentPicker />
               <FontPicker />
               <ThemeToggle />
             </div>

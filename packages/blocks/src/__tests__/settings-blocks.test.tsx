@@ -1,3 +1,4 @@
+import { renderToString } from "react-dom/server"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { render, screen, waitFor, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
@@ -86,6 +87,16 @@ describe("NotificationCenter", () => {
     const [first, , third] = screen.getAllByRole("listitem")
     expect(first).toHaveTextContent("Unread: Build failed")
     expect(third).not.toHaveTextContent("Unread")
+  })
+
+  it("renders a stable time before hydration even across a day boundary", () => {
+    const page = <NotificationCenter notifications={notifications} />
+    const html = renderToString(page)
+    expect(html).toContain('dateTime="2026-03-10T11:55:00.000Z"')
+    vi.setSystemTime(new Date("2026-03-11T12:00:00Z"))
+    expect(renderToString(page)).toBe(html)
+    render(page)
+    expect(screen.getAllByRole("listitem")[0]).toHaveTextContent("1 day ago")
   })
 
   it("says how long ago each one arrived", () => {

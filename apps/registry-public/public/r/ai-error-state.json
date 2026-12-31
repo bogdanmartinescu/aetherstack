@@ -1,8 +1,8 @@
 {
   "name": "ai-error-state",
   "type": "registry:pattern",
-  "title": "Ai Error State",
-  "description": "Ai Error State component.",
+  "title": "AI Error State",
+  "description": "A contextual error display for AI-specific failure modes.",
   "author": "aetherstack",
   "dependencies": [
     "@aetherstack/ui",
@@ -21,7 +21,7 @@
     }
   ],
   "ai": {
-    "intent": "Use the Ai Error State component.",
+    "intent": "A contextual error display for AI-specific failure modes.",
     "prompts": [
       "add a ai error state"
     ],

@@ -46,7 +46,7 @@ export function ModelComparison() {
   )
 }`}
       preview={
-        <div className="h-full overflow-auto p-4">
+        <div className="p-4">
           <CompareOutput outputs={DEMO_OUTPUTS} />
         </div>
       }

@@ -4,6 +4,26 @@ import { aiCatalogGroup } from "@/lib/registry-stats"
 
 const BLOCKS = [
   {
+    category: "Commerce",
+    items: [
+      {
+        slug: "product-card",
+        label: "Product Card",
+        desc: "Show a product link, price, media and availability with separate purchase controls.",
+      },
+      {
+        slug: "variant-picker",
+        label: "Variant Picker",
+        desc: "Select a product option with native radios and show unavailable variants.",
+      },
+      {
+        slug: "order-summary",
+        label: "Order Summary",
+        desc: "Review cart items, discounts, shipping and the final total supplied by your store.",
+      },
+    ],
+  },
+  {
     category: "App navigation",
     items: [
       {
@@ -26,6 +46,21 @@ const BLOCKS = [
   {
     category: "Marketing",
     items: [
+      {
+        slug: "announcement-bar",
+        label: "Announcement Bar",
+        desc: "Display a site-wide update and an optional link to the details.",
+      },
+      {
+        slug: "feature-tabs",
+        label: "Feature Tabs",
+        desc: "Switch between product features and interactive previews with keyboard navigation.",
+      },
+      {
+        slug: "how-it-works",
+        label: "How It Works",
+        desc: "Explain a workflow in a responsive ordered list of steps.",
+      },
       {
         slug: "landing-hero",
         label: "Landing Hero",
@@ -55,6 +90,16 @@ const BLOCKS = [
         slug: "logo-cloud",
         label: "Logo Cloud",
         desc: "Partner/trusted-by logo grid with optional greyscale filter.",
+      },
+      {
+        slug: "plan-pricing-table",
+        label: "Plan Pricing Table",
+        desc: "Compare subscription plans with a monthly or annual billing switch and optional plan links.",
+      },
+      {
+        slug: "usage-pricing-table",
+        label: "Usage Pricing Table",
+        desc: "Show volume pricing bands and mark the rate that applies to a whole quantity.",
       },
       {
         slug: "stats-section",

@@ -3,8 +3,7 @@
  * ordered lists of Aether UI registry items to install.
  *
  * This is intentionally keyword-based and deterministic; no LLM is required.
- * The `aether-ui generate` CLI command and the `compose_block` MCP tool both
- * delegate to this module so the resolution logic lives in one place.
+ * Keep recipe behavior aligned with packages/cli/src/lib/generate.ts.
  */
 import type { Registry, RegistryItem } from "@aetherstack/registry-schema"
 
@@ -58,10 +57,10 @@ export default function DashboardPage() {
     <DashboardShell>
       <PageHeader title="Dashboard" description="Overview of your workspace" />
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <MetricCard label="Total Users" value="2,340" trend="+12%" />
-        <MetricCard label="Revenue" value="$48,200" trend="+8%" />
-        <MetricCard label="Active Sessions" value="134" trend="-3%" />
-        <MetricCard label="Conversion Rate" value="3.2%" trend="+0.4%" />
+        <MetricCard label="Total Users" value="2,340" change="+12%" trend="up" />
+        <MetricCard label="Revenue" value="$48,200" change="+8%" trend="up" />
+        <MetricCard label="Active Sessions" value="134" change="-3%" trend="down" />
+        <MetricCard label="Conversion Rate" value="3.2%" change="+0.4%" trend="up" />
       </div>
     </DashboardShell>
   )
@@ -78,7 +77,7 @@ export default function LoginPage() {
   return <LoginBlock />
 }`,
     notes:
-      "login-block is a self-contained login screen. Pass onSubmit and onForgotPassword props to wire it to your auth logic.",
+      "login-block is a self-contained login screen. Pass onSubmit and forgotPasswordHref props to wire it to your auth logic.",
   },
   {
     keywords: ["sign up", "signup page", "registration page", "register page", "create account"],
@@ -103,7 +102,6 @@ export default function SignupPage() {
     starterCode: `import { SectionHeader, SettingsSection } from "@/components/patterns/section-header"
 import { FormField, FormLabel, FormControl, FormDescription } from "@/components/patterns/form-field"
 import { Input } from "@/components/ui/input"
-import { Switch } from "@/components/ui/switch"
 import { Button } from "@/components/ui/button"
 
 export default function SettingsPage() {
@@ -111,7 +109,7 @@ export default function SettingsPage() {
     <div className="space-y-8 max-w-2xl">
       <SectionHeader title="Profile" description="Update your personal information" />
       <SettingsSection
-        header={<SectionHeader title="Display Name" />}
+        title="Display name"
         footer={<Button>Save changes</Button>}
       >
         <FormField>
@@ -138,7 +136,7 @@ import { Badge } from "@/components/ui/badge"
 export default function UsersTable() {
   return (
     <div className="space-y-4">
-      <TableToolbar placeholder="Search users…" />
+      <TableToolbar title="Users" />
       <Table>
         <TableHeader>
           <TableRow>
@@ -168,6 +166,7 @@ export default function UsersTable() {
 // ---------------------------------------------------------------------------
 
 const KEYWORD_MAP: Array<{ keywords: string[]; component: string }> = [
+  { keywords: ["chart", "sparkline", "waterfall"], component: "chart" },
   { keywords: ["button", "cta", "action", "submit", "click"], component: "button" },
   { keywords: ["card", "panel", "surface", "container"], component: "card" },
   { keywords: ["table", "list", "rows", "grid", "data"], component: "table" },
@@ -197,13 +196,24 @@ const KEYWORD_MAP: Array<{ keywords: string[]; component: string }> = [
 // ---------------------------------------------------------------------------
 
 export function resolveGenerate(description: string, registry: Registry): GeneratePlan {
-  const lower = description.toLowerCase()
+  const lower = description.trim().toLowerCase()
+  if (!lower) return { components: [], notes: "Describe the interface you want to build." }
+  const exact = registry.items.find((item) => item.name.toLowerCase() === lower)
+  if (exact) return { components: [exact.name] }
 
   // Check canonical recipes first
   for (const recipe of RECIPES) {
     if (recipe.keywords.some((kw) => lower.includes(kw))) {
+      const components = filterToRegistryItems(recipe.components, registry)
+      if (components.length !== recipe.components.length) {
+        return {
+          components,
+          notes:
+            "This registry lacks some recipe items. Starter code was omitted to avoid unavailable imports.",
+        }
+      }
       return {
-        components: filterToRegistryItems(recipe.components, registry),
+        components,
         starterCode: recipe.starterCode,
         notes: recipe.notes,
       }

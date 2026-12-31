@@ -19,7 +19,11 @@ Pagination.displayName = "Pagination"
 
 const PaginationContent = React.forwardRef<HTMLUListElement, React.ComponentProps<"ul">>(
   ({ className, ...props }, ref) => (
-    <ul ref={ref} className={cn("flex flex-row items-center gap-1", className)} {...props} />
+    <ul
+      ref={ref}
+      className={cn("flex flex-row flex-wrap items-center justify-center gap-1", className)}
+      {...props}
+    />
   ),
 )
 PaginationContent.displayName = "PaginationContent"
@@ -115,7 +119,7 @@ function PaginationPrevious({
       className={cn("gap-1 pl-2.5", compact && "max-sm:px-2.5", className)}
       {...props}
     >
-      <ChevronLeftIcon className="h-4 w-4" />
+      <ChevronLeftIcon className="h-4 w-4 rtl:rotate-180" />
       <span className={cn(compact && "max-sm:hidden")}>{label}</span>
     </PaginationLink>
   )
@@ -136,7 +140,7 @@ function PaginationNext({
       {...props}
     >
       <span className={cn(compact && "max-sm:hidden")}>{label}</span>
-      <ChevronRightIcon className="h-4 w-4" />
+      <ChevronRightIcon className="h-4 w-4 rtl:rotate-180" />
     </PaginationLink>
   )
 }
@@ -149,7 +153,7 @@ function PaginationEllipsis({ className, ...props }: React.ComponentProps<"span"
       className={cn("flex h-9 w-9 items-center justify-center", className)}
       {...props}
     >
-      <MoreHorizontalIcon className="h-4 w-4" />
+      <MoreHorizontalIcon className="h-4 w-4 rtl:rotate-180" />
       <span className="sr-only">More pages</span>
     </span>
   )

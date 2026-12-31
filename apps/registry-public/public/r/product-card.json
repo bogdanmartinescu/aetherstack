@@ -1,0 +1,41 @@
+{
+  "name": "product-card",
+  "type": "registry:block",
+  "title": "Product Card",
+  "description": "Show a product link, price, media and availability with separate purchase controls.",
+  "author": "aetherstack",
+  "dependencies": [
+    "@aetherstack/utils"
+  ],
+  "files": [
+    {
+      "path": "packages/blocks/src/components/product-card.tsx",
+      "type": "registry:block",
+      "target": "components/blocks/product-card.tsx",
+      "content": "import type { ReactNode } from \"react\"\nimport { cn } from \"@aetherstack/utils\"\n\nexport interface ProductCardProps {\n  layout?: \"stacked\" | \"row\"\n  name: string\n  href: string\n  price: ReactNode\n  media?: ReactNode\n  description?: string\n  availability?: string\n  actions?: ReactNode\n  className?: string\n}\n\n/** Actions sit outside the product link so buttons and form controls stay independent. */\nexport function ProductCard({\n  layout = \"stacked\",\n  name,\n  href,\n  price,\n  media,\n  description,\n  availability,\n  actions,\n  className,\n}: ProductCardProps) {\n  return (\n    <article\n      className={cn(\n        \"bg-card text-card-foreground border-border flex min-w-0 flex-col overflow-hidden rounded-xl border [overflow-wrap:anywhere]\",\n        media && layout === \"row\" && \"grid grid-cols-[minmax(4rem,30%)_minmax(0,1fr)] items-start\",\n        className,\n      )}\n    >\n      {media && (\n        <div\n          className={cn(\n            \"bg-muted overflow-hidden [&>img]:aspect-[4/3] [&>img]:w-full [&>img]:object-cover\",\n            layout === \"row\" && \"h-full [&>img]:h-full\",\n          )}\n        >\n          {media}\n        </div>\n      )}\n      <div className={cn(\"flex min-w-0 flex-1 flex-col gap-3 p-5\", layout === \"row\" && \"p-3\")}>\n        <div className=\"flex flex-wrap items-baseline justify-between gap-2\">\n          <h3 className=\"font-semibold\">\n            <a\n              href={href}\n              className=\"focus-visible:ring-ring rounded-sm underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2\"\n            >\n              {name}\n            </a>\n          </h3>\n          <div className=\"font-medium tabular-nums\">{price}</div>\n        </div>\n        {description && (\n          <p className=\"text-muted-foreground text-sm leading-relaxed\">{description}</p>\n        )}\n        {availability && <p className=\"text-muted-foreground text-xs\">{availability}</p>}\n        {actions && <div className=\"mt-auto pt-1\">{actions}</div>}\n      </div>\n    </article>\n  )\n}\n"
+    }
+  ],
+  "ai": {
+    "intent": "Show a product link, price, media and availability with separate purchase controls.",
+    "prompts": [
+      "add a product card",
+      "build an e-commerce storefront",
+      "display a product in a shop grid",
+      "show a product link, price, media and availability with separate purchase controls"
+    ],
+    "slots": [
+      "name",
+      "href",
+      "price",
+      "media",
+      "description",
+      "availability",
+      "actions",
+      "layout"
+    ],
+    "composition": [
+      "variant-picker",
+      "order-summary"
+    ]
+  }
+}

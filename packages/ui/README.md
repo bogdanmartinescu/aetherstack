@@ -118,3 +118,16 @@ See [aether-ui.dev/installation](https://aether-ui.dev/installation).
 ## License
 
 MIT — see [LICENSE](../../LICENSE)
+
+## Compact charts
+
+Import `Sparkline`, `HorizontalBarChart`, `DistributionChart` or `WaterfallChart` from `@aetherstack/ui`. Each accepts an
+`aria-label`, an ordered array of `{ label, value }` points in `data` and an optional
+`valueFormatter`. Non-finite values are omitted. Use `emptyMessage` to customize
+the fallback. The sparkline treats observations as equally spaced. Horizontal
+bars share a zero baseline for positive and negative values.
+Use `variant="area"` to fill the sparkline. Distribution shows each nonnegative
+value as a share of the total and falls back when the total is zero. Waterfall
+adds each signed change to a running balance starting at zero. For intervals,
+use `RangeChart` with `{ label, low, high }` points. It skips reversed or
+non-finite endpoints and marks single values.

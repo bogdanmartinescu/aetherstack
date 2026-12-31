@@ -4,7 +4,7 @@ import { ThemeShowcase } from "@/components/theme-showcase"
 export const metadata = pageMetadata({
   title: "Themes",
   description:
-    "Five ready-made Aether UI themes and twelve accent colors, each with a light and a dark mode that meets WCAG AA contrast.",
+    "Five ready-made Aether UI themes and sixteen accent colors, each with a light and a dark mode that meets WCAG AA contrast.",
   path: "/themes/",
 })
 

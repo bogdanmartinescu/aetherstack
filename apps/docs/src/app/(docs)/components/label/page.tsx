@@ -15,15 +15,20 @@ export default function LabelPage() {
         "Works with all form primitives: Input, Textarea, Checkbox, RadioGroup, Switch, Select",
       ]}
       preview={
-        <div className="space-y-2">
+        <div className="w-full max-w-64 space-y-2">
           <Label htmlFor="label-preview">Email address</Label>
-          <Input id="label-preview" type="email" placeholder="you@example.com" className="w-64" />
+          <Input
+            id="label-preview"
+            type="email"
+            placeholder="you@example.com"
+            className="w-full max-w-64"
+          />
         </div>
       }
       previewCode={`import { Label } from "@/components/ui/label"
 import { Input } from "@/components/ui/input"
 
-<div className="space-y-2">
+<div className="w-full max-w-64 space-y-2">
   <Label htmlFor="email">Email address</Label>
   <Input id="email" type="email" placeholder="you@example.com" />
 </div>`}
@@ -45,7 +50,7 @@ import { Input } from "@/components/ui/input"
               <Input id="ex-email" type="email" placeholder="you@example.com" />
             </div>
           ),
-          code: `<div className="space-y-2">
+          code: `<div className="w-full max-w-64 space-y-2">
   <Label htmlFor="email">Email</Label>
   <Input id="email" type="email" placeholder="you@example.com" />
 </div>`,
@@ -74,7 +79,7 @@ import { Input } from "@/components/ui/input"
               <Input id="dis-ex" placeholder="Cannot edit" disabled />
             </div>
           ),
-          code: `<div className="space-y-2">
+          code: `<div className="w-full max-w-64 space-y-2">
   <Label htmlFor="field">Disabled field</Label>
   <Input id="field" placeholder="Cannot edit" disabled />
 </div>`,

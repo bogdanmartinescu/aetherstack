@@ -2,7 +2,7 @@
   "name": "chat-sidebar",
   "type": "registry:block",
   "title": "Chat Sidebar",
-  "description": "Chat Sidebar component.",
+  "description": "A conversation list sidebar with a new-chat button, live search filter, inline rename editing, and per-item delete via a dropdown menu.",
   "author": "aetherstack",
   "dependencies": [
     "@aetherstack/ui",
@@ -23,7 +23,7 @@
     }
   ],
   "ai": {
-    "intent": "Use the Chat Sidebar component.",
+    "intent": "A conversation list sidebar with a new-chat button, live search filter, inline rename editing, and per-item delete via a dropdown menu.",
     "prompts": [
       "add a chat sidebar"
     ],

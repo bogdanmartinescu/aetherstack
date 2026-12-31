@@ -2,7 +2,7 @@
   "name": "upload-progress",
   "type": "registry:pattern",
   "title": "Upload Progress",
-  "description": "Upload Progress component.",
+  "description": "File upload progress display with status icons and a remove action.",
   "author": "aetherstack",
   "dependencies": [
     "@aetherstack/ui",
@@ -23,7 +23,7 @@
     }
   ],
   "ai": {
-    "intent": "Use the Upload Progress component.",
+    "intent": "File upload progress display with status icons and a remove action.",
     "prompts": [
       "add a upload progress"
     ],

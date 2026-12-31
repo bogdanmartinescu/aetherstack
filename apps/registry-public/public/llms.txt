@@ -148,6 +148,7 @@ Aether UI uses a four-layer architecture:
 - Install: aether-ui add chart
 - Source: https://registry.aether-ui.dev/r/chart.json
 - Intent: Render a token-styled chart for dashboard metrics
+  Slots: data, series, valueFormatter, aria-label, emptyMessage, variant
   Prompts: add a chart | add a bar chart | add a line chart
 
 ## Chat Bubble
@@ -461,7 +462,7 @@ Aether UI uses a four-layer architecture:
 - Source: https://registry.aether-ui.dev/r/separator.json
 - Intent: Visually separate groups of content with a thin divider line
   Slots: orientation
-  Often used with: dropdown-menu, card, sidebar-nav
+  Often used with: dropdown-menu, card, nav
   Prompts: add a divider | add a separator | separate content sections
 
 ## Sheet
@@ -631,7 +632,7 @@ Aether UI uses a four-layer architecture:
 - Source: https://registry.aether-ui.dev/r/toggle.json
 - Intent: A pressable button that toggles between active and inactive states
   Slots: pressed, onPressedChange, variant, size
-  Often used with: toggle-group, toolbar
+  Often used with: toggle-group, table-toolbar
   Prompts: add a toggle button | add a press-to-activate button | add a bold/italic toggle
 
 ## Toggle Group
@@ -700,25 +701,25 @@ Aether UI uses a four-layer architecture:
   Often used with: avatar, notification-center
   Prompts: add an activity feed | show recent events | add an audit log
 
-## Ai Error State
+## AI Error State
 - Name: ai-error-state
 - Install: aether-ui add ai-error-state
 - Source: https://registry.aether-ui.dev/r/ai-error-state.json
-- Intent: Use the Ai Error State component.
+- Intent: A contextual error display for AI-specific failure modes.
   Prompts: add a ai error state
 
-## Ai Response Card
+## AI Response Card
 - Name: ai-response-card
 - Install: aether-ui add ai-response-card
 - Source: https://registry.aether-ui.dev/r/ai-response-card.json
-- Intent: Use the Ai Response Card component.
+- Intent: A self-contained card that displays an AI-generated response.
   Prompts: add a ai response card
 
-## Ai Settings Panel
+## AI Settings Panel
 - Name: ai-settings-panel
 - Install: aether-ui add ai-settings-panel
 - Source: https://registry.aether-ui.dev/r/ai-settings-panel.json
-- Intent: Use the Ai Settings Panel component.
+- Intent: A settings panel for controlling AI generation parameters.
   Prompts: add a ai settings panel
 
 ## Breadcrumb
@@ -743,7 +744,7 @@ Aether UI uses a four-layer architecture:
 - Name: chat-message-list
 - Install: aether-ui add chat-message-list
 - Source: https://registry.aether-ui.dev/r/chat-message-list.json
-- Intent: Use the Chat Message List component.
+- Intent: A chat message list with user and assistant bubbles, avatars, and timestamps.
   Prompts: add a chat message list
 
 ## Color Picker
@@ -768,21 +769,21 @@ Aether UI uses a four-layer architecture:
 - Name: confirm-dialog
 - Install: aether-ui add confirm-dialog
 - Source: https://registry.aether-ui.dev/r/confirm-dialog.json
-- Intent: Use the Confirm Dialog component.
+- Intent: A reusable confirmation dialog for destructive or irreversible actions.
   Prompts: add a confirm dialog
 
 ## Conversation Starter
 - Name: conversation-starter
 - Install: aether-ui add conversation-starter
 - Source: https://registry.aether-ui.dev/r/conversation-starter.json
-- Intent: Use the Conversation Starter component.
+- Intent: An empty-state component shown before a conversation begins.
   Prompts: add a conversation starter
 
 ## Conversation Thread
 - Name: conversation-thread
 - Install: aether-ui add conversation-thread
 - Source: https://registry.aether-ui.dev/r/conversation-thread.json
-- Intent: Use the Conversation Thread component.
+- Intent: A scrollable message thread that renders user and assistant messages.
   Prompts: add a conversation thread
 
 ## Data Grid
@@ -807,7 +808,7 @@ Aether UI uses a four-layer architecture:
 - Name: date-range-picker
 - Install: aether-ui add date-range-picker
 - Source: https://registry.aether-ui.dev/r/date-range-picker.json
-- Intent: Use the Date Range Picker component.
+- Intent: A date range selector composing Calendar in range mode with a Popover trigger.
   Prompts: add a date range picker
 
 ## Empty State
@@ -859,7 +860,7 @@ Aether UI uses a four-layer architecture:
 - Name: inline-edit
 - Install: aether-ui add inline-edit
 - Source: https://registry.aether-ui.dev/r/inline-edit.json
-- Intent: Use the Inline Edit component.
+- Intent: Click-to-edit text field with save on Enter and cancel on Escape.
   Prompts: add a inline edit
 
 ## Kanban Board
@@ -893,14 +894,14 @@ Aether UI uses a four-layer architecture:
 - Name: model-selector
 - Install: aether-ui add model-selector
 - Source: https://registry.aether-ui.dev/r/model-selector.json
-- Intent: Use the Model Selector component.
+- Intent: A dropdown component for selecting an AI model from a list.
   Prompts: add a model selector
 
 ## Multi Select
 - Name: multi-select
 - Install: aether-ui add multi-select
 - Source: https://registry.aether-ui.dev/r/multi-select.json
-- Intent: Use the Multi Select component.
+- Intent: A combobox-style multi-select with removable tag chips and search.
   Prompts: add a multi select
 
 ## Sidebar Nav
@@ -916,7 +917,7 @@ Aether UI uses a four-layer architecture:
 - Name: notification-bell
 - Install: aether-ui add notification-bell
 - Source: https://registry.aether-ui.dev/r/notification-bell.json
-- Intent: Use the Notification Bell component.
+- Intent: A bell icon with an unread count badge and a dropdown notification panel.
   Prompts: add a notification bell
 
 ## Page Header
@@ -932,28 +933,28 @@ Aether UI uses a four-layer architecture:
 - Name: profile-dropdown
 - Install: aether-ui add profile-dropdown
 - Source: https://registry.aether-ui.dev/r/profile-dropdown.json
-- Intent: Use the Profile Dropdown component.
+- Intent: A user avatar trigger with name, role, and a dropdown of nav links and a sign-out action.
   Prompts: add a profile dropdown
 
 ## Prompt Builder
 - Name: prompt-builder
 - Install: aether-ui add prompt-builder
 - Source: https://registry.aether-ui.dev/r/prompt-builder.json
-- Intent: Use the Prompt Builder component.
+- Intent: An interactive multi-turn prompt editor that lets users construct system, user, and assistant conversation turns.
   Prompts: add a prompt builder
 
 ## Prompt Library
 - Name: prompt-library
 - Install: aether-ui add prompt-library
 - Source: https://registry.aether-ui.dev/r/prompt-library.json
-- Intent: Use the Prompt Library component.
+- Intent: A searchable, filterable library of reusable prompts.
   Prompts: add a prompt library
 
 ## Search Input
 - Name: search-input
 - Install: aether-ui add search-input
 - Source: https://registry.aether-ui.dev/r/search-input.json
-- Intent: Use the Search Input component.
+- Intent: An enhanced search field with a clear button, loading spinner, and optional keyboard shortcut hint.
   Prompts: add a search input
 
 ## Section Header
@@ -969,7 +970,7 @@ Aether UI uses a four-layer architecture:
 - Name: sortable-list
 - Install: aether-ui add sortable-list
 - Source: https://registry.aether-ui.dev/r/sortable-list.json
-- Intent: Use the Sortable List component.
+- Intent: A drag-and-drop sortable list with keyboard accessibility powered by dnd-kit.
   Prompts: add a sortable list
 
 ## Stat Group
@@ -1003,38 +1004,38 @@ Aether UI uses a four-layer architecture:
 - Name: theme-switcher
 - Install: aether-ui add theme-switcher
 - Source: https://registry.aether-ui.dev/r/theme-switcher.json
-- Intent: Use the Theme Switcher component.
+- Intent: A light/dark/system theme toggle.
   Prompts: add a theme switcher
 
 ## Timeline Feed
 - Name: timeline-feed
 - Install: aether-ui add timeline-feed
 - Source: https://registry.aether-ui.dev/r/timeline-feed.json
-- Intent: Use the Timeline Feed component.
+- Intent: A vertical timeline with date markers and event entries.
   Prompts: add a timeline feed
 
 ## Tool Call Sequence
 - Name: tool-call-sequence
 - Install: aether-ui add tool-call-sequence
 - Source: https://registry.aether-ui.dev/r/tool-call-sequence.json
-- Intent: Use the Tool Call Sequence component.
+- Intent: A collapsible step list that visualises the status and details of sequential AI tool calls.
   Prompts: add a tool call sequence
 
 ## Upload Progress
 - Name: upload-progress
 - Install: aether-ui add upload-progress
 - Source: https://registry.aether-ui.dev/r/upload-progress.json
-- Intent: Use the Upload Progress component.
+- Intent: File upload progress display with status icons and a remove action.
   Prompts: add a upload progress
 
 ## Voice Input
 - Name: voice-input
 - Install: aether-ui add voice-input
 - Source: https://registry.aether-ui.dev/r/voice-input.json
-- Intent: Use the Voice Input component.
+- Intent: A microphone button that captures speech using the browser's Web Speech API and returns a transcript string via the onTranscript callback.
   Prompts: add a voice input
 
-## Blocks (34)
+## Blocks (42)
 
 ## Account Settings
 - Name: account-settings
@@ -1049,42 +1050,51 @@ Aether UI uses a four-layer architecture:
 - Name: agent-workspace
 - Install: aether-ui add agent-workspace
 - Source: https://registry.aether-ui.dev/r/agent-workspace.json
-- Intent: Use the Agent Workspace component.
+- Intent: A visual workspace that tracks agent task execution in real time.
   Prompts: add a agent workspace
 
-## Ai Assistant Panel
+## AI Assistant Panel
 - Name: ai-assistant-panel
 - Install: aether-ui add ai-assistant-panel
 - Source: https://registry.aether-ui.dev/r/ai-assistant-panel.json
-- Intent: Use the Ai Assistant Panel component.
+- Intent: A 420 px wide slide-over Sheet panel for embedding an AI chat assistant alongside any page content.
   Prompts: add a ai assistant panel
 
-## Ai Onboarding
+## AI Onboarding
 - Name: ai-onboarding
 - Install: aether-ui add ai-onboarding
 - Source: https://registry.aether-ui.dev/r/ai-onboarding.json
-- Intent: Use the Ai Onboarding component.
+- Intent: A multi-step onboarding flow built on the Stepper pattern.
   Prompts: add a ai onboarding
 
-## Ai Settings
+## AI Settings
 - Name: ai-settings
 - Install: aether-ui add ai-settings
 - Source: https://registry.aether-ui.dev/r/ai-settings.json
-- Intent: Use the Ai Settings component.
+- Intent: A fully controlled settings panel with three cards: API Configuration (key with show/hide toggle and model selector), Generation Parameters (temperature and max-tokens sliders), and System Prompt (resizable textarea).
   Prompts: add a ai settings
 
-## Ai Usage Dashboard
+## AI Usage Dashboard
 - Name: ai-usage-dashboard
 - Install: aether-ui add ai-usage-dashboard
 - Source: https://registry.aether-ui.dev/r/ai-usage-dashboard.json
-- Intent: Use the Ai Usage Dashboard component.
+- Intent: A monitoring dashboard for AI API consumption.
   Prompts: add a ai usage dashboard
+
+## Announcement Bar
+- Name: announcement-bar
+- Install: aether-ui add announcement-bar
+- Source: https://registry.aether-ui.dev/r/announcement-bar.json
+- Intent: Display a site-wide update and an optional link to the details.
+  Slots: children, action, variant
+  Often used with: feature-tabs, how-it-works
+  Prompts: add an announcement bar | build a product landing page | show a shipping announcement
 
 ## App Header
 - Name: app-header
 - Install: aether-ui add app-header
 - Source: https://registry.aether-ui.dev/r/app-header.json
-- Intent: Use the App Header component.
+- Intent: A sticky application top navigation bar with logo, nav links that highlight the active route, and a right-side actions slot.
   Prompts: add a app header
 
 ## Billing Overview
@@ -1100,35 +1110,35 @@ Aether UI uses a four-layer architecture:
 - Name: changelog-block
 - Install: aether-ui add changelog-block
 - Source: https://registry.aether-ui.dev/r/changelog-block.json
-- Intent: Use the Changelog Block component.
+- Intent: A release notes timeline with version badge, date, title, optional description, tags, and grouped change lists (added, changed, fixed, removed).
   Prompts: add a changelog block
 
 ## Chat Layout
 - Name: chat-layout
 - Install: aether-ui add chat-layout
 - Source: https://registry.aether-ui.dev/r/chat-layout.json
-- Intent: Use the Chat Layout component.
+- Intent: A full-page chat shell that composes a persistent desktop sidebar, a sticky header bar, a scrollable main content area, and an optional footer slot.
   Prompts: add a chat layout
 
 ## Chat Sidebar
 - Name: chat-sidebar
 - Install: aether-ui add chat-sidebar
 - Source: https://registry.aether-ui.dev/r/chat-sidebar.json
-- Intent: Use the Chat Sidebar component.
+- Intent: A conversation list sidebar with a new-chat button, live search filter, inline rename editing, and per-item delete via a dropdown menu.
   Prompts: add a chat sidebar
 
 ## Compare Output
 - Name: compare-output
 - Install: aether-ui add compare-output
 - Source: https://registry.aether-ui.dev/r/compare-output.json
-- Intent: Use the Compare Output component.
+- Intent: A responsive grid for placing two or more AI model responses side by side.
   Prompts: add a compare output
 
-## Cta Section
+## CTA Section
 - Name: cta-section
 - Install: aether-ui add cta-section
 - Source: https://registry.aether-ui.dev/r/cta-section.json
-- Intent: Use the Cta Section component.
+- Intent: A full-width call-to-action banner with headline, subheading, and primary and secondary CTA buttons.
   Prompts: add a cta section
 
 ## Dashboard Shell
@@ -1153,36 +1163,56 @@ Aether UI uses a four-layer architecture:
 - Name: error-page
 - Install: aether-ui add error-page
 - Source: https://registry.aether-ui.dev/r/error-page.json
-- Intent: Use the Error Page component.
+- Intent: A full-page error state for 404, 500, or any custom error code.
   Prompts: add a error page
 
-## Faq Section
+## FAQ Section
 - Name: faq-section
 - Install: aether-ui add faq-section
 - Source: https://registry.aether-ui.dev/r/faq-section.json
-- Intent: Use the Faq Section component.
+- Intent: An FAQ accordion section with optional eyebrow, headline, and subheading.
   Prompts: add a faq section
+
+## Feature Tabs
+- Name: feature-tabs
+- Install: aether-ui add feature-tabs
+- Source: https://registry.aether-ui.dev/r/feature-tabs.json
+- Intent: Switch between product features and interactive previews with keyboard navigation.
+  Slots: label, features, variant
+  Often used with: announcement-bar, how-it-works
+  Prompts: add feature tabs | build a product landing page | compare features in a tabbed demo
 
 ## Features Section
 - Name: features-section
 - Install: aether-ui add features-section
 - Source: https://registry.aether-ui.dev/r/features-section.json
-- Intent: Use the Features Section component.
+- Intent: A features showcase with optional eyebrow, headline, and subheading, followed by a responsive card grid.
   Prompts: add a features section
 
 ## Footer Section
 - Name: footer-section
 - Install: aether-ui add footer-section
 - Source: https://registry.aether-ui.dev/r/footer-section.json
-- Intent: Use the Footer Section component.
+- Intent: A multi-column site footer with brand tagline, link columns, social links, legal links, and a copyright line.
   Prompts: add a footer section
+
+## How It Works
+- Name: how-it-works
+- Install: aether-ui add how-it-works
+- Source: https://registry.aether-ui.dev/r/how-it-works.json
+- Intent: Explain a workflow in a responsive ordered list of steps.
+  Slots: title, steps
+  Often used with: announcement-bar, feature-tabs
+  Prompts: add a how it works section | build a product landing page | explain onboarding steps
 
 ## Landing Hero
 - Name: landing-hero
 - Install: aether-ui add landing-hero
 - Source: https://registry.aether-ui.dev/r/landing-hero.json
-- Intent: Use the Landing Hero component.
-  Prompts: add a landing hero
+- Intent: A hero section with headline, subheading, dual CTAs, and an optional media slot.
+  Slots: headline, eyebrow, subheading, primaryCta, secondaryCta, media, layout
+  Often used with: feature-tabs, announcement-bar, how-it-works
+  Prompts: add a landing hero | build a split landing hero
 
 ## Login
 - Name: login-block
@@ -1197,14 +1227,14 @@ Aether UI uses a four-layer architecture:
 - Name: logo-cloud
 - Install: aether-ui add logo-cloud
 - Source: https://registry.aether-ui.dev/r/logo-cloud.json
-- Intent: Use the Logo Cloud component.
+- Intent: A partner or trusted-by logo grid with an optional headline and configurable greyscale filter.
   Prompts: add a logo cloud
 
 ## Marketing Navbar
 - Name: marketing-navbar
 - Install: aether-ui add marketing-navbar
 - Source: https://registry.aether-ui.dev/r/marketing-navbar.json
-- Intent: Use the Marketing Navbar component.
+- Intent: A sticky marketing site navigation bar with logo, centred nav links, and a CTA button.
   Prompts: add a marketing navbar
 
 ## Notification Center
@@ -1225,11 +1255,29 @@ Aether UI uses a four-layer architecture:
   Often used with: checkbox, progress, stepper
   Prompts: add an onboarding checklist | add a getting started guide | add setup steps
 
+## Order Summary
+- Name: order-summary
+- Install: aether-ui add order-summary
+- Source: https://registry.aether-ui.dev/r/order-summary.json
+- Intent: Review cart items, discounts, shipping and the final total supplied by your store.
+  Slots: lines, total, title, totalLabel, children
+  Often used with: product-card, variant-picker
+  Prompts: add an order summary | build an e-commerce storefront | show a cart total before checkout
+
+## Plan Pricing Table
+- Name: plan-pricing-table
+- Install: aether-ui add plan-pricing-table
+- Source: https://registry.aether-ui.dev/r/plan-pricing-table.json
+- Intent: Compare subscription plans with a monthly or annual billing switch and optional plan links.
+  Slots: title, plans, defaultPeriod, onPeriodChange
+  Often used with: pricing-comparison
+  Prompts: add a plan pricing table | show monthly and annual subscription prices | build a pricing table
+
 ## Pricing Comparison
 - Name: pricing-comparison
 - Install: aether-ui add pricing-comparison
 - Source: https://registry.aether-ui.dev/r/pricing-comparison.json
-- Intent: Use the Pricing Comparison component.
+- Intent: A feature comparison table across pricing tiers.
   Prompts: add a pricing comparison
 
 ## Pricing Section
@@ -1241,11 +1289,20 @@ Aether UI uses a four-layer architecture:
   Often used with: badge, button, card
   Prompts: add a pricing section | add pricing plans | show subscription tiers
 
+## Product Card
+- Name: product-card
+- Install: aether-ui add product-card
+- Source: https://registry.aether-ui.dev/r/product-card.json
+- Intent: Show a product link, price, media and availability with separate purchase controls.
+  Slots: name, href, price, media, description, availability, actions, layout
+  Often used with: variant-picker, order-summary
+  Prompts: add a product card | build an e-commerce storefront | display a product in a shop grid
+
 ## Prompt Library Page
 - Name: prompt-library-page
 - Install: aether-ui add prompt-library-page
 - Source: https://registry.aether-ui.dev/r/prompt-library-page.json
-- Intent: Use the Prompt Library Page component.
+- Intent: A full-page layout for managing a prompt library.
   Prompts: add a prompt library page
 
 ## Sign Up
@@ -1261,7 +1318,7 @@ Aether UI uses a four-layer architecture:
 - Name: stats-section
 - Install: aether-ui add stats-section
 - Source: https://registry.aether-ui.dev/r/stats-section.json
-- Intent: Use the Stats Section component.
+- Intent: A marketing statistics row displaying large bold numbers with labels and optional descriptions.
   Prompts: add a stats section
 
 ## Team Settings
@@ -1277,21 +1334,39 @@ Aether UI uses a four-layer architecture:
 - Name: testimonials-section
 - Install: aether-ui add testimonials-section
 - Source: https://registry.aether-ui.dev/r/testimonials-section.json
-- Intent: Use the Testimonials Section component.
+- Intent: A social proof grid of customer quotes with star rating, blockquote, avatar, name, and role.
   Prompts: add a testimonials section
+
+## Usage Pricing Table
+- Name: usage-pricing-table
+- Install: aether-ui add usage-pricing-table
+- Source: https://registry.aether-ui.dev/r/usage-pricing-table.json
+- Intent: Show volume pricing bands and mark the rate that applies to a whole quantity.
+  Slots: title, unit, rates, quantity, locale
+  Often used with: plan-pricing-table
+  Prompts: add a usage pricing table | show volume pricing | build a pricing table
 
 ## User Profile Page
 - Name: user-profile-page
 - Install: aether-ui add user-profile-page
 - Source: https://registry.aether-ui.dev/r/user-profile-page.json
-- Intent: Use the User Profile Page component.
+- Intent: A user profile block with a cover banner, avatar, bio, location/website/email meta, a stats row, and tabbed content sections.
   Prompts: add a user profile page
+
+## Variant Picker
+- Name: variant-picker
+- Install: aether-ui add variant-picker
+- Source: https://registry.aether-ui.dev/r/variant-picker.json
+- Intent: Select a product option with native radios and show unavailable variants.
+  Slots: name, label, options, value, defaultValue, onValueChange, required
+  Often used with: product-card, order-summary
+  Prompts: add a variant picker | build an e-commerce storefront | let a shopper select size or color
 
 ## Waitlist Block
 - Name: waitlist-block
 - Install: aether-ui add waitlist-block
 - Source: https://registry.aether-ui.dev/r/waitlist-block.json
-- Intent: Use the Waitlist Block component.
+- Intent: An email waitlist signup section with headline, subheading, email input, and submit button.
   Prompts: add a waitlist block
 
 ## Compose a SaaS Dashboard

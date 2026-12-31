@@ -2,7 +2,7 @@
   "name": "prompt-library-page",
   "type": "registry:block",
   "title": "Prompt Library Page",
-  "description": "Prompt Library Page component.",
+  "description": "A full-page layout for managing a prompt library.",
   "author": "aetherstack",
   "dependencies": [
     "@aetherstack/ui",
@@ -27,7 +27,7 @@
     }
   ],
   "ai": {
-    "intent": "Use the Prompt Library Page component.",
+    "intent": "A full-page layout for managing a prompt library.",
     "prompts": [
       "add a prompt library page"
     ],

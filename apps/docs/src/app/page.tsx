@@ -2,12 +2,15 @@ import type { Metadata } from "next"
 import type { ReactNode } from "react"
 import Link from "next/link"
 import { ArrowRight, Check, LayoutTemplate } from "lucide-react"
-import { Badge, Button, CodeBlock, Switch } from "@aetherstack/ui"
+import { Badge, Button, Switch } from "@aetherstack/ui"
 import { MetricCard } from "@aetherstack/patterns"
 import { DocsSearch } from "@/components/docs-search"
 import { GitHubIcon, MobileNav } from "@/components/docs-sidebar"
 import { ThemeToggle } from "@/components/theme-font-controls"
-import { HeroChatDemo } from "@/components/landing/hero-chat-demo"
+import { CodeBlock } from "@/components/code-block"
+import { AccentPicker } from "@/components/accent-picker"
+import { PricingExamples } from "@/components/landing/pricing-examples"
+import { ProductDemo } from "@/components/landing/product-demo"
 import { InstallCommand } from "@/components/landing/install-command"
 import { JsonLd } from "@/components/json-ld"
 import { REGISTRY_BLOCKS, REGISTRY_STATS } from "@/lib/registry-stats"
@@ -28,6 +31,7 @@ const NAV_LINKS = [
   { label: "Components", href: "/components" },
   { label: "Patterns", href: "/patterns" },
   { label: "Blocks", href: "/blocks" },
+  { label: "Charts", href: "/charts" },
   { label: "AI & MCP", href: "/llms" },
 ] as const
 
@@ -42,9 +46,14 @@ const SWATCHES = [
 const INSTALLED_FILE = `import { ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
-export function SaveBar({ saving }: { saving: boolean }) {
+type SaveBarProps = { saving: boolean }
+
+export function SaveBar({ saving }: SaveBarProps) {
   return (
-    <Button loading={saving} iconRight={<ArrowRight />}>
+    <Button
+      loading={saving}
+      iconRight={<ArrowRight />}
+    >
       Save changes
     </Button>
   )
@@ -99,6 +108,26 @@ export default function HomePage() {
       <main>
         <Hero />
         <Layers />
+        <section className="border-border bg-muted/30 border-b">
+          <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-14 sm:px-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16 lg:py-20">
+            <div>
+              <SectionHeading
+                eyebrow="Pricing blocks"
+                title="Show what each plan costs"
+                description="Switch between monthly and annual prices, or adjust usage to see how volume changes the rate. Both examples use sample prices."
+              />
+              <Link
+                href="/blocks/pricing-comparison"
+                className="text-primary mt-5 inline-flex items-center gap-2 text-sm font-medium hover:underline"
+              >
+                Compare plan features <ArrowRight className="size-4" aria-hidden />
+              </Link>
+            </div>
+            <div className="min-w-0">
+              <PricingExamples />
+            </div>
+          </div>
+        </section>
         <InstallSection />
         <AiSection />
         <ClosingCta />
@@ -123,7 +152,7 @@ function SiteHeader() {
           </span>
           Aether UI
         </Link>
-        <nav aria-label="Main" className="hidden items-center gap-5 text-sm md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-5 text-sm lg:flex">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
@@ -147,7 +176,7 @@ function SiteHeader() {
           <Button size="sm" asChild className="hidden md:inline-flex">
             <Link href="/introduction">Get started</Link>
           </Button>
-          <MobileNav className="md:hidden" />
+          <MobileNav className="lg:hidden" />
         </div>
       </div>
     </header>
@@ -161,7 +190,6 @@ function Hero() {
     `${REGISTRY_STATS.primitives} primitives`,
     `${REGISTRY_STATS.patterns} patterns`,
     `${REGISTRY_STATS.blocks} blocks`,
-    `${AI_PRIMITIVE_COUNT} AI components`,
     "MIT licensed",
   ]
 
@@ -169,36 +197,30 @@ function Hero() {
     <section className="border-border relative overflow-hidden border-b">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[480px] bg-[radial-gradient(ellipse_at_top,hsl(var(--primary)/0.12),transparent_65%)]"
+        className="pointer-events-none absolute inset-x-0 inset-y-0 top-0 bg-[radial-gradient(ellipse_at_80%_50%,hsl(var(--primary)/0.09),transparent_55%)]"
       />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)] lg:py-24">
-        <div className="motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-500">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-10 sm:px-6 sm:py-14 lg:min-h-[700px] lg:grid-cols-[minmax(0,1fr)_minmax(0,46%)] xl:grid-cols-[minmax(0,1fr)_500px]">
+        <div className="min-w-0">
           <Link
+            className="text-primary mb-6 inline-flex items-center gap-2 text-sm font-medium underline-offset-4 hover:underline"
             href="/llms"
-            className="border-border bg-muted/60 text-muted-foreground hover:text-foreground group mb-6 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium transition-colors"
           >
-            <span className="bg-primary h-1.5 w-1.5 rounded-full" aria-hidden="true" />
-            MCP server for AI coding agents
-            <ArrowRight
-              className="h-3 w-3 transition-transform motion-safe:group-hover:translate-x-0.5"
-              aria-hidden="true"
-            />
+            Explore the registry with MCP <ArrowRight className="size-4" aria-hidden />
           </Link>
-          <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl lg:text-[3.5rem] lg:leading-[1.05]">
-            UI for SaaS and AI products, installed as code you own.
+          <h1 className="max-w-xl text-balance text-[clamp(2.25rem,10vw,3.8rem)] font-semibold leading-[1.04] tracking-[-0.05em] lg:text-[clamp(3.4rem,5vw,4.4rem)]">
+            React components <span className="text-primary">you can edit.</span>
           </h1>
-          <p className="text-muted-foreground mt-6 max-w-xl text-lg">
-            Aether UI is an open-code design system for React and Tailwind. One command copies
-            accessible, token-themed components into your repo as plain TypeScript, ready to edit
-            and easy for your AI agent to read.
+          <p className="text-muted-foreground mt-6 max-w-lg text-lg leading-relaxed">
+            Build dashboards, storefronts and AI interfaces with {REGISTRY_STATS.total} components,
+            patterns and blocks. Copy the TypeScript with one command and style it with Tailwind.
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <Button size="lg" asChild iconRight={<ArrowRight />}>
               <Link href="/components">Browse components</Link>
             </Button>
             <InstallCommand command="npx @aetherstack/cli init" />
           </div>
-          <ul className="text-muted-foreground mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          <ul className="text-muted-foreground mt-7 grid grid-cols-2 gap-x-3 gap-y-2 text-sm sm:flex sm:flex-wrap sm:gap-x-5">
             {facts.map((fact) => (
               <li key={fact} className="flex items-center gap-1.5">
                 <Check className="text-primary h-3.5 w-3.5" aria-hidden="true" />
@@ -206,9 +228,13 @@ function Hero() {
               </li>
             ))}
           </ul>
+          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span className="text-muted-foreground text-sm">Accent color</span>
+            <AccentPicker inline />
+          </div>
         </div>
-        <div className="motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-700">
-          <HeroChatDemo />
+        <div className="min-w-0">
+          <ProductDemo />
         </div>
       </div>
     </section>
@@ -224,9 +250,9 @@ function Layers() {
         <SectionHeading
           eyebrow="Architecture"
           title="One system, four layers. Use as much as you need."
-          description="Every layer builds only on the ones below it, so you can drop in a single button or a whole settings page without pulling in the rest."
+          description="Start with a button, combine it with a form pattern, or install a whole settings page."
         />
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <LayerCard
             step="01"
             title="Tokens"
@@ -256,14 +282,16 @@ function Layers() {
           <LayerCard
             step="02"
             title="Primitives"
-            description={`${REGISTRY_STATS.primitives} accessible building blocks on Radix, with every state handled.`}
+            description={`${REGISTRY_STATS.primitives} accessible building blocks on Radix, with keyboard support and focus styles.`}
             href="/components"
             linkLabel="Browse primitives"
           >
             <div className="flex flex-wrap items-center gap-2">
-              <Button size="xs">Save</Button>
-              <Button size="xs" variant="outline">
-                Cancel
+              <Button size="xs" asChild>
+                <Link href="/components/button">Button</Link>
+              </Button>
+              <Button size="xs" variant="outline" asChild>
+                <Link href="/components/input">Input</Link>
               </Button>
               <Button size="xs" variant="secondary" loading>
                 Saving
@@ -380,7 +408,7 @@ function InstallSection() {
         <div>
           <SectionHeading
             eyebrow="Open code"
-            title="Copy the source, not a dependency."
+            title="Make the source your own."
             description="Works with Next.js, Vite, Remix, Astro and TanStack Start. The registry format follows the shadcn/ui convention."
           />
           <ol className="mt-10 space-y-6">
@@ -399,9 +427,9 @@ function InstallSection() {
         </div>
         <CodeBlock
           code={INSTALLED_FILE}
-          language="tsx"
+          lang="tsx"
           filename="components/save-bar.tsx"
-          highlightLines={[6]}
+          numbered
           className="min-w-0"
         />
       </div>
@@ -421,7 +449,7 @@ function AiSection() {
     },
     {
       title: "An MCP server for your editor",
-      description: `Cursor and Claude can list, read and install components through ${MCP_TOOLS.length} tools: ${MCP_TOOLS.join(", ")}.`,
+      description: `Your assistant can search, inspect dependencies and prepare install commands with ${MCP_TOOLS.length} read-only tools. You decide what to run.`,
       href: "/llms",
     },
     {
@@ -436,11 +464,11 @@ function AiSection() {
     <section className="border-border bg-muted/30 border-b">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2">
         <div className="order-2 min-w-0 lg:order-1">
-          <CodeBlock code={MCP_CONFIG} language="json" filename=".cursor/mcp.json" />
+          <CodeBlock code={MCP_CONFIG} lang="json" filename=".cursor/mcp.json" numbered />
           <div className="mt-3">
             <CodeBlock
               code={`npx @aetherstack/cli generate "a billing page with usage meters and an invoice table"`}
-              language="bash"
+              lang="bash"
             />
           </div>
         </div>
@@ -521,6 +549,7 @@ function SiteFooter() {
     {
       heading: "Resources",
       links: [
+        { label: "Charts", href: "/charts" },
         { label: "AI & MCP", href: "/llms" },
         { label: "Pricing", href: "/pricing" },
         { label: "GitHub", href: GITHUB_URL },

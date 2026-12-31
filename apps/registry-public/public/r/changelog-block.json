@@ -2,7 +2,7 @@
   "name": "changelog-block",
   "type": "registry:block",
   "title": "Changelog Block",
-  "description": "Changelog Block component.",
+  "description": "A release notes timeline with version badge, date, title, optional description, tags, and grouped change lists (added, changed, fixed, removed).",
   "author": "aetherstack",
   "dependencies": [
     "@aetherstack/ui",
@@ -21,7 +21,7 @@
     }
   ],
   "ai": {
-    "intent": "Use the Changelog Block component.",
+    "intent": "A release notes timeline with version badge, date, title, optional description, tags, and grouped change lists (added, changed, fixed, removed).",
     "prompts": [
       "add a changelog block"
     ],

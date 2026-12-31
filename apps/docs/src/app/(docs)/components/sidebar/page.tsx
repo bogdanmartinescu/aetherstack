@@ -9,7 +9,6 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarTrigger,
-  SidebarGroupLabel,
   SidebarMenuBadge,
   SidebarMenuSub,
 } from "@aetherstack/ui"

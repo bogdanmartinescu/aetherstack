@@ -1,5 +1,7 @@
 "use client"
 
+import { compactChartExamples } from "@/components/compact-chart-examples"
+
 import {
   AreaChart,
   Area,
@@ -47,10 +49,10 @@ const weeklyStats = [
 ]
 
 const planDistribution = [
-  { name: "Enterprise", value: 12, color: "hsl(269 74% 57%)" },
-  { name: "Pro", value: 38, color: "hsl(269 74% 70%)" },
-  { name: "Starter", value: 35, color: "hsl(269 74% 82%)" },
-  { name: "Free", value: 15, color: "hsl(0 0% 85%)" },
+  { name: "Enterprise", value: 12, color: "hsl(var(--chart-1))" },
+  { name: "Pro", value: 38, color: "hsl(var(--chart-2))" },
+  { name: "Starter", value: 35, color: "hsl(var(--chart-3))" },
+  { name: "Free", value: 15, color: "hsl(var(--chart-4))" },
 ]
 
 // ── Shared tooltip style ──────────────────────────────────────────────────────
@@ -118,16 +120,22 @@ export default function ChartsPage() {
         {/* Install */}
         <div className="mt-6">
           <p className="text-foreground mb-2 text-sm font-medium">Installation</p>
-          <CodeBlock code="pnpm add recharts" filename="terminal" />
+          <CodeBlock code="npx @aetherstack/cli add chart" filename="terminal" />
         </div>
       </div>
 
       <div className="space-y-14">
+        {compactChartExamples.map(({ title, description, code, preview }) => (
+          <ChartSection key={title} title={title} description={description} code={code}>
+            {preview}
+          </ChartSection>
+        ))}
         {/* ── Area Chart ─────────────────────────────────────────────────── */}
         <ChartSection
           title="Area Chart"
           description="Great for showing trends over time. Use gradient fills to add visual depth."
           code={`"use client"
+
 import {
   AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
 } from "recharts"
@@ -135,7 +143,6 @@ import {
 const data = [
   { month: "Jan", revenue: 18400 },
   { month: "Feb", revenue: 21200 },
-  // ...
 ]
 
 export function RevenueAreaChart() {
@@ -162,12 +169,12 @@ export function RevenueAreaChart() {
             <AreaChart data={monthlyRevenue}>
               <defs>
                 <linearGradient id="colorRevenue" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="hsl(269 74% 57%)" stopOpacity={0.25} />
-                  <stop offset="95%" stopColor="hsl(269 74% 57%)" stopOpacity={0} />
+                  <stop offset="5%" stopColor="hsl(var(--chart-1))" stopOpacity={0.25} />
+                  <stop offset="95%" stopColor="hsl(var(--chart-1))" stopOpacity={0} />
                 </linearGradient>
                 <linearGradient id="colorUsers" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="hsl(269 74% 70%)" stopOpacity={0.2} />
-                  <stop offset="95%" stopColor="hsl(269 74% 70%)" stopOpacity={0} />
+                  <stop offset="5%" stopColor="hsl(var(--chart-2))" stopOpacity={0.2} />
+                  <stop offset="95%" stopColor="hsl(var(--chart-2))" stopOpacity={0} />
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
@@ -204,7 +211,7 @@ export function RevenueAreaChart() {
                 type="monotone"
                 dataKey="revenue"
                 name="Revenue ($)"
-                stroke="hsl(269 74% 57%)"
+                stroke="hsl(var(--chart-1))"
                 strokeWidth={2}
                 fill="url(#colorRevenue)"
               />
@@ -213,7 +220,7 @@ export function RevenueAreaChart() {
                 type="monotone"
                 dataKey="users"
                 name="Users"
-                stroke="hsl(269 74% 70%)"
+                stroke="hsl(var(--chart-2))"
                 strokeWidth={2}
                 fill="url(#colorUsers)"
               />
@@ -226,6 +233,7 @@ export function RevenueAreaChart() {
           title="Bar Chart"
           description="Compare values across categories or time periods. Supports grouped bars for multi-series."
           code={`"use client"
+
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer,
 } from "recharts"
@@ -233,7 +241,6 @@ import {
 const data = [
   { day: "Mon", sessions: 1420, conversions: 68 },
   { day: "Tue", sessions: 1860, conversions: 92 },
-  // ...
 ]
 
 export function WeeklyBarChart() {
@@ -246,7 +253,7 @@ export function WeeklyBarChart() {
         <Tooltip contentStyle={{ backgroundColor: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: "0.5rem" }} />
         <Legend wrapperStyle={{ fontSize: "12px" }} />
         <Bar dataKey="sessions" name="Sessions" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
-        <Bar dataKey="conversions" name="Conversions" fill="hsl(var(--muted))" radius={[4, 4, 0, 0]} />
+        <Bar dataKey="conversions" name="Conversions" fill="hsl(var(--chart-3))" radius={[4, 4, 0, 0]} />
       </BarChart>
     </ResponsiveContainer>
   )
@@ -277,13 +284,13 @@ export function WeeklyBarChart() {
               <Bar
                 dataKey="sessions"
                 name="Sessions"
-                fill="hsl(269 74% 57%)"
+                fill="hsl(var(--chart-1))"
                 radius={[4, 4, 0, 0]}
               />
               <Bar
                 dataKey="conversions"
                 name="Conversions"
-                fill="hsl(269 74% 82%)"
+                fill="hsl(var(--chart-3))"
                 radius={[4, 4, 0, 0]}
               />
             </BarChart>
@@ -295,11 +302,12 @@ export function WeeklyBarChart() {
           title="Line Chart"
           description="Track multiple metrics simultaneously with distinct line styles. Ideal for comparison over time."
           code={`"use client"
+
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer,
 } from "recharts"
 
-export function MultiLineChart({ data }: { data: typeof monthlyRevenue }) {
+export function MultiLineChart({ data }: { data: { month: string; revenue: number; users: number }[] }) {
   return (
     <ResponsiveContainer width="100%" height={280}>
       <LineChart data={data}>
@@ -351,17 +359,17 @@ export function MultiLineChart({ data }: { data: typeof monthlyRevenue }) {
                 type="monotone"
                 dataKey="revenue"
                 name="Revenue"
-                stroke="hsl(269 74% 57%)"
+                stroke="hsl(var(--chart-1))"
                 strokeWidth={2.5}
                 dot={false}
-                activeDot={{ r: 5, fill: "hsl(269 74% 57%)" }}
+                activeDot={{ r: 5, fill: "hsl(var(--chart-1))" }}
               />
               <Line
                 yAxisId="right"
                 type="monotone"
                 dataKey="users"
                 name="Users"
-                stroke="hsl(0 0% 60%)"
+                stroke="hsl(var(--chart-2))"
                 strokeWidth={2}
                 strokeDasharray="5 5"
                 dot={false}
@@ -376,14 +384,15 @@ export function MultiLineChart({ data }: { data: typeof monthlyRevenue }) {
           title="Pie / Donut Chart"
           description="Show part-to-whole relationships. Use the innerRadius prop to create a donut variant."
           code={`"use client"
+
 import {
   PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer,
 } from "recharts"
 
 const data = [
   { name: "Enterprise", value: 12, color: "hsl(var(--primary))" },
-  { name: "Pro",        value: 38, color: "hsl(269 74% 70%)" },
-  { name: "Starter",   value: 35, color: "hsl(269 74% 82%)" },
+  { name: "Pro",        value: 38, color: "hsl(var(--chart-2))" },
+  { name: "Starter",   value: 35, color: "hsl(var(--chart-3))" },
   { name: "Free",      value: 15, color: "hsl(var(--muted))" },
 ]
 

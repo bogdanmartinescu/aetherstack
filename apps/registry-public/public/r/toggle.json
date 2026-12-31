@@ -26,7 +26,7 @@
     ],
     "composition": [
       "toggle-group",
-      "toolbar"
+      "table-toolbar"
     ],
     "slots": [
       "pressed",

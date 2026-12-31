@@ -1,8 +1,8 @@
 {
   "name": "ai-onboarding",
   "type": "registry:block",
-  "title": "Ai Onboarding",
-  "description": "Ai Onboarding component.",
+  "title": "AI Onboarding",
+  "description": "A multi-step onboarding flow built on the Stepper pattern.",
   "author": "aetherstack",
   "dependencies": [
     "@aetherstack/patterns",
@@ -23,7 +23,7 @@
     }
   ],
   "ai": {
-    "intent": "Use the Ai Onboarding component.",
+    "intent": "A multi-step onboarding flow built on the Stepper pattern.",
     "prompts": [
       "add a ai onboarding"
     ],

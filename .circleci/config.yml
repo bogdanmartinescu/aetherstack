@@ -80,6 +80,9 @@ jobs:
           name: Verify exported public registry
           command: node scripts/verify-registry-output.mjs
       - run:
+          name: Reject stale deployment fixtures
+          command: node --test scripts/deployed-build.test.mjs
+      - run:
           name: Verify exported documentation routes
           command: node scripts/verify-docs-output.mjs
       - run:
@@ -129,7 +132,7 @@ jobs:
             "$WRANGLER_PREFIX/bin/wrangler" deploy --config apps/registry-public/wrangler.jsonc
       - run:
           name: Smoke-test deployed registry
-          command: node scripts/smoke-registry.mjs "$REGISTRY_SMOKE_BASE_URL"
+          command: node scripts/smoke-registry.mjs "$REGISTRY_SMOKE_BASE_URL" --expect-build
 
   deploy_docs:
     executor: node
@@ -167,7 +170,7 @@ jobs:
             "$WRANGLER_PREFIX/bin/wrangler" deploy --config apps/docs/wrangler.jsonc
       - run:
           name: Smoke-test deployed documentation
-          command: node scripts/smoke-docs.mjs "$DOCS_SMOKE_BASE_URL"
+          command: node scripts/smoke-docs.mjs "$DOCS_SMOKE_BASE_URL" --expect-build
 
   publish_npm:
     executor: node

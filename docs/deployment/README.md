@@ -1,6 +1,6 @@
 # Cloudflare Workers + CircleCI deployment operations
 
-Operational snapshot: **2026-11-21**. This is the starting point for current
+Operational snapshot: **2026-12-31**. This is the starting point for current
 deployment operations. Historical Vercel procedures are retained only in
 [`m0-08-cdn-runbook.md`](../roadmap/audits/m0-08-cdn-runbook.md) for audit
 purposes; do not use them to deploy.
@@ -76,6 +76,19 @@ one of these Boolean parameters, then approve the hold job after `verify`:
 Leave unrelated Boolean parameters `false`. The npm job uses a dedicated
 context and is **not** part of a website deploy. A deployment passes only
 when its deploy job and HTTP smoke test succeed.
+
+For a docs change that uses new registry entries, deploy the registry first.
+Confirm the expected files on the canonical registry before approving the docs
+pipeline for the same revision. If the registry check fails, hold the docs.
+The preview and custom domain serve the same Worker, so either approval
+can affect public traffic. Record the current Worker version before each rollout.
+
+The deploy jobs pass `--expect-build` to the smoke scripts. Run that option
+only with the outputs from the deployment job. It compares the registry
+manifest, selected CLI files and AI discovery text, or checks the Next build
+ID on the homepage and the pricing and feature guides. A separate local
+rebuild can produce a different ID even at the same commit. The commands
+below without that flag check availability independently of the build.
 
 ## DNS cutover and recovery
 

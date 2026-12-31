@@ -18,7 +18,7 @@ tools can find and use them. The goal is a professional library for building man
 
 ## Right now
 
-**M0 is still open.** On 2026-12-31, `main` reached `7241ed7` with **160 registry items**.
+**M0 is still open.** On 2026-12-31, `main` reached `85ae6fb` with **160 registry items**.
 Production last served 151. See the [execution state](docs/roadmap/execution-state.md) for the checks.
 
 ### Integration status
@@ -30,7 +30,23 @@ Production last served 151. See the [execution state](docs/roadmap/execution-sta
 - [#47](https://github.com/bogdanmartinescu/aetherstack/pull/47) merged into the theme branch
   after #45 had landed. Its tests and docs are missing from `7241ed7`. The follow-up branch
   `fix/int-046-complete-stack` includes those changes and corrects the packed CLI test to check
-  the configured output path. Check its CircleCI result before the owner merges it into main.
+  the configured output path. [PR #48](https://github.com/bogdanmartinescu/aetherstack/pull/48)
+  merged into main as `85ae6fb` after passing [CircleCI verify 116](https://app.circleci.com/workflow/ad935955-be3f-4f27-8132-78ae04e6b8d5/job/0c5aeb8e-b5f6-4abe-a64f-8fc8fcbd7c92) at `c999aa9`.
+- [PR #49](https://github.com/bogdanmartinescu/aetherstack/pull/49) on `feat/library-review-commerce`
+  builds on #48. CircleCI passed at `005116e` before the LIB-006 deployment review.
+  The branch manifest has **168 items** across
+  83 primitives, 43 patterns and 42 blocks. See the [library review](docs/roadmap/audits/library-review.md)
+  for MCP discovery, the new charts, landing and commerce examples, preview controls and verification.
+  LIB-004 restores the homepage layout from `14dd73a` with accent controls in the hero.
+  Syntax highlighting uses Prism in the docs app. LIB-005 adds Plan Pricing Table and Usage
+  Pricing Table with sample prices. The tables display offers supplied by the host.
+- LIB-006 fixes broken dashboard and auth preview links, registry response headers and
+  Feature Tabs compatibility with the published UI package. All eight new guides use local
+  imports from CLI output. Check the latest CircleCI revision before merging.
+  After owner approval, [deploy the registry first](docs/deployment/README.md)
+  and confirm the 168-item manifest and new source files before deploying the docs at the
+  same revision. The Worker preview and custom domain serve the same deployment.
+  No version bumps, production upload or npm publication were made.
 
 Navigation now lives in `apps/docs/src/lib/docs-nav.ts`. Preserve the Wave 1 examples in the
 accessibility suites. Resolve registry changes in source and run `build-registry` to regenerate the public files.
@@ -114,6 +130,11 @@ The full rules are in the [engineering standards](docs/architecture/engineering-
 | 6. Booking                     | M2        | 4     | Event Calendar, Availability Editor, Booking Flow, Time Zone Select                                                                                                                                                                                                          |
 | 7. Content and developer sites | M2        | 5     | Article Layout, Blog Index, Table of Contents, Docs Layout, Log Viewer                                                                                                                                                                                                       |
 
+The owner brought six entries forward for this review. Announcement Bar, Feature Tabs and How It
+Works belong to Wave 4. Product Card, Variant Picker and Order Summary belong to Wave 5. Count each
+once toward the 222 target. The two compact charts extend the existing chart item. With these changes
+56 entries remain, including 14 landing and 11 store entries.
+
 Wave 4 also gives the existing landing blocks more layouts: hero, navigation, features, pricing, testimonials,
 logos, stats, call to action, FAQ and footer.
 
@@ -121,7 +142,7 @@ Payment fields in Wave 5 stay an empty slot for a payment provider, so the libra
 
 ## What comes next
 
-1. Confirm the #47 follow-up has landed on main and CircleCI verification passes.
+1. Review #48 first. Then confirm the library review diff against main and verify CircleCI before merging.
 2. Complete the approved deployments, npm release and M0 verification above.
 3. Build Wave 2, then Waves 3 and 4.
 4. Continue M1 in the [backlog](docs/roadmap/platform-backlog.md), starting with M1-04.

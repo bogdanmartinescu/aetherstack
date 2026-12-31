@@ -2,7 +2,7 @@
   "name": "multi-select",
   "type": "registry:pattern",
   "title": "Multi Select",
-  "description": "Multi Select component.",
+  "description": "A combobox-style multi-select with removable tag chips and search.",
   "author": "aetherstack",
   "dependencies": [
     "@aetherstack/ui",
@@ -24,7 +24,7 @@
     }
   ],
   "ai": {
-    "intent": "Use the Multi Select component.",
+    "intent": "A combobox-style multi-select with removable tag chips and search.",
     "prompts": [
       "add a multi select"
     ],

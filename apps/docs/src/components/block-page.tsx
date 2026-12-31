@@ -1,3 +1,4 @@
+import { PreviewFrame } from "./preview-frame"
 import type { ReactNode } from "react"
 import { CodeBlock } from "./code-block"
 import { InstallCommand } from "./landing/install-command"
@@ -9,6 +10,7 @@ export interface BlockPageProps {
   name: string
   description: string
   category: string
+  variations?: { title: string; example: ReactNode; code: string }[]
   preview: ReactNode
   /** Scale factor for the preview (default 1 = full-size, 0.5 = 50% scaled) */
   previewScale?: number
@@ -25,6 +27,7 @@ export function BlockPage({
   name,
   description,
   category,
+  variations,
   preview,
   previewScale = 1,
   previewHeight = "420px",
@@ -43,31 +46,18 @@ export function BlockPage({
             {category}
           </span>
         </div>
-        <h1 className="text-foreground mb-3 text-4xl font-bold tracking-tight">{name}</h1>
+        <h1 className="text-foreground mb-3 text-balance text-3xl font-semibold tracking-tight [overflow-wrap:anywhere] sm:text-4xl">
+          {name}
+        </h1>
         <p className="text-muted-foreground text-lg">{description}</p>
-        {cliInstall && <InstallCommand command={cliInstall} className="mt-5 flex" />}
+        {cliInstall && <InstallCommand command={cliInstall} className="mt-5 grid" />}
       </div>
 
       {/* Preview */}
       <section className="mb-10">
-        <div data-doc-preview className="border-border overflow-hidden rounded-lg border">
-          <div className="bg-muted/20 relative overflow-hidden" style={{ height: previewHeight }}>
-            {previewScale !== 1 ? (
-              <div
-                className="absolute left-0 top-0 origin-top-left"
-                style={{
-                  width: `${100 / previewScale}%`,
-                  height: `${100 / previewScale}%`,
-                  transform: `scale(${previewScale})`,
-                }}
-              >
-                {preview}
-              </div>
-            ) : (
-              <div className="h-full w-full overflow-auto">{preview}</div>
-            )}
-          </div>
-        </div>
+        <PreviewFrame scale={previewScale} height={previewHeight === "auto" ? "" : previewHeight}>
+          {preview}
+        </PreviewFrame>
       </section>
 
       {/* Import */}
@@ -81,6 +71,14 @@ export function BlockPage({
         <h2 className="text-foreground mb-4 text-2xl font-semibold tracking-tight">Usage</h2>
         <CodeBlock code={usageCode} filename={`${name.toLowerCase().replace(/\s/g, "-")}.tsx`} />
       </section>
+
+      {variations?.map(({ title, example, code }) => (
+        <section data-doc-variation key={title} className="mb-10 min-w-0 space-y-4">
+          <h2 className="text-foreground text-2xl font-semibold tracking-tight">{title}</h2>
+          <div className="bg-card border-border overflow-auto rounded-xl border">{example}</div>
+          <CodeBlock code={code} filename="variation.tsx" />
+        </section>
+      ))}
 
       {/* Props */}
       <section className="mb-10">

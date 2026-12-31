@@ -1,0 +1,36 @@
+{
+  "name": "announcement-bar",
+  "type": "registry:block",
+  "title": "Announcement Bar",
+  "description": "Display a site-wide update and an optional link to the details.",
+  "author": "aetherstack",
+  "dependencies": [
+    "@aetherstack/utils"
+  ],
+  "files": [
+    {
+      "path": "packages/blocks/src/components/announcement-bar.tsx",
+      "type": "registry:block",
+      "target": "components/blocks/announcement-bar.tsx",
+      "content": "import type { ReactNode } from \"react\"\nimport { cn } from \"@aetherstack/utils\"\n\nexport interface AnnouncementBarProps {\n  variant?: \"solid\" | \"soft\" | \"outline\"\n  children: ReactNode\n  action?: { href: string; label: string }\n  className?: string\n}\n\nexport function AnnouncementBar({\n  variant = \"solid\",\n  children,\n  action,\n  className,\n}: AnnouncementBarProps) {\n  return (\n    <div\n      className={cn(\n        \"flex flex-wrap items-center justify-center gap-x-4 gap-y-1 px-4 py-2 text-center text-sm [overflow-wrap:anywhere]\",\n        variant === \"solid\" && \"bg-primary text-primary-foreground\",\n        variant === \"soft\" && \"bg-accent text-accent-foreground\",\n        variant === \"outline\" && \"bg-background border-border text-foreground border-y\",\n        className,\n      )}\n    >\n      <span>{children}</span>\n      {action && (\n        <a\n          className=\"rounded-sm py-1 font-medium underline underline-offset-4 hover:decoration-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2\"\n          href={action.href}\n        >\n          {action.label}\n        </a>\n      )}\n    </div>\n  )\n}\n"
+    }
+  ],
+  "ai": {
+    "intent": "Display a site-wide update and an optional link to the details.",
+    "prompts": [
+      "add an announcement bar",
+      "build a product landing page",
+      "show a shipping announcement",
+      "display a site-wide update and an optional link to the details"
+    ],
+    "slots": [
+      "children",
+      "action",
+      "variant"
+    ],
+    "composition": [
+      "feature-tabs",
+      "how-it-works"
+    ]
+  }
+}

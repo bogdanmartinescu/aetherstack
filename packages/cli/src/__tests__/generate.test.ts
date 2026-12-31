@@ -77,3 +77,13 @@ describe("resolveGenerate", () => {
     expect(plan.components).toContain("dialog")
   })
 })
+
+describe("catalog-aware composition", () => {
+  it("does not suggest starter imports missing from a custom registry", () => {
+    expect(resolveGenerate("settings page", ITEMS.slice(0, 3)).starterCode).toBeUndefined()
+  })
+  it("honors exact multi-word registry names and ignores blank requests", () => {
+    expect(resolveGenerate("  metric-card  ", ITEMS).components).toEqual(["metric-card"])
+    expect(resolveGenerate("   ", ITEMS).components).toEqual([])
+  })
+})

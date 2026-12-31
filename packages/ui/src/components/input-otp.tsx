@@ -12,7 +12,7 @@ const InputOTP = React.forwardRef<
   <OTPInput
     ref={ref}
     containerClassName={cn(
-      "group/otp flex items-center gap-2 has-[:disabled]:opacity-50",
+      "group/otp flex max-w-full items-center gap-1 min-[360px]:gap-2 has-[:disabled]:opacity-50",
       containerClassName,
     )}
     className={cn("disabled:cursor-not-allowed", className)}
@@ -23,7 +23,7 @@ InputOTP.displayName = "InputOTP"
 
 const InputOTPGroup = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
-    <div ref={ref} className={cn("flex items-center", className)} {...props} />
+    <div ref={ref} className={cn("flex min-w-0 items-center", className)} {...props} />
   ),
 )
 InputOTPGroup.displayName = "InputOTPGroup"

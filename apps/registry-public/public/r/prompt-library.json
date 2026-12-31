@@ -2,7 +2,7 @@
   "name": "prompt-library",
   "type": "registry:pattern",
   "title": "Prompt Library",
-  "description": "Prompt Library component.",
+  "description": "A searchable, filterable library of reusable prompts.",
   "author": "aetherstack",
   "dependencies": [
     "@aetherstack/ui",
@@ -24,7 +24,7 @@
     }
   ],
   "ai": {
-    "intent": "Use the Prompt Library component.",
+    "intent": "A searchable, filterable library of reusable prompts.",
     "prompts": [
       "add a prompt library"
     ],

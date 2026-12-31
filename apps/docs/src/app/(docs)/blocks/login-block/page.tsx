@@ -1,4 +1,4 @@
-import { LoginBlock } from "@aetherstack/blocks"
+import { AuthPreview } from "@/components/auth-preview"
 import { BlockPage } from "@/components/block-page"
 
 export default function LoginBlockPage() {
@@ -8,24 +8,23 @@ export default function LoginBlockPage() {
       category="Auth"
       description="A centered login card with email, password, remember-me checkbox, and forgot-password link. Includes inline field validation. Optionally renders a split-panel layout with a custom left side."
       cliInstall="npx @aetherstack/cli add login-block"
-      previewHeight="480px"
+      previewHeight="auto"
       importCode={`import { LoginBlock } from "@aetherstack/blocks"`}
-      usageCode={`import { LoginBlock } from "@aetherstack/blocks"
+      usageCode={`import type { ComponentProps } from "react"
+import { LoginBlock } from "@aetherstack/blocks"
 
-export default function LoginPage() {
+export default function LoginPage({ onSubmit }: Required<Pick<ComponentProps<typeof LoginBlock>, "onSubmit">>) {
   return (
     <LoginBlock
       appName="Acme"
       tagline="Welcome back — sign in to continue."
-      onSubmit={async ({ email, password }) => {
-        await signIn(email, password)
-      }}
+      onSubmit={onSubmit}
       signUpHref="/signup"
       forgotPasswordHref="/forgot-password"
     />
   )
 }`}
-      preview={<LoginBlock appName="Acme" tagline="Welcome back — sign in to continue." />}
+      preview={<AuthPreview />}
       props={[
         {
           name: "appName",

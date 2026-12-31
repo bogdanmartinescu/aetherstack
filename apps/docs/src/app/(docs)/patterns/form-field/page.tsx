@@ -1,3 +1,4 @@
+import { PreviewFrame } from "@/components/preview-frame"
 import { CodeBlock } from "@/components/code-block"
 import { FormFieldPreview } from "./previews"
 
@@ -16,17 +17,9 @@ export default function FormFieldPage() {
 
       {/* Preview */}
       <section className="mb-10">
-        <div data-doc-preview className="border-border overflow-hidden rounded-lg border">
-          <div className="bg-background/60 flex min-h-[220px] items-center justify-center p-8">
-            <FormFieldPreview />
-          </div>
-          <div className="border-border bg-muted/50 border-t px-4 py-3">
-            <p className="text-muted-foreground font-mono text-xs">
-              import {"{"} FormField, FormLabel, FormControl, FormDescription, FormMessage {"}"}{" "}
-              from &quot;@aetherstack/patterns&quot;
-            </p>
-          </div>
-        </div>
+        <PreviewFrame>
+          <FormFieldPreview />
+        </PreviewFrame>
       </section>
 
       {/* Installation */}

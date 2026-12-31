@@ -1,3 +1,4 @@
+import { PreviewFrame } from "./preview-frame"
 import type { ReactNode } from "react"
 import { DocTabs } from "./doc-tabs"
 import { CodeBlock } from "./code-block"
@@ -60,7 +61,9 @@ export function ComponentPage({
     <div className="max-w-3xl">
       {/* ── Header ─────────────────────────────────────────────────────── */}
       <div className="mb-10">
-        <h1 className="text-foreground mb-3 text-4xl font-bold tracking-tight">{name}</h1>
+        <h1 className="text-foreground mb-3 text-balance text-3xl font-semibold tracking-tight [overflow-wrap:anywhere] sm:text-4xl">
+          {name}
+        </h1>
         <p className="text-muted-foreground text-lg">{description}</p>
         {radixSource && (
           <p className="text-muted-foreground mt-2 text-sm">
@@ -76,7 +79,7 @@ export function ComponentPage({
             .
           </p>
         )}
-        <InstallCommand command={cliInstall} className="mt-5 flex" />
+        <InstallCommand command={cliInstall} className="mt-5 grid" />
       </div>
 
       {/* ── Top-level tabs: Preview | Installation ───────────────────── */}
@@ -87,13 +90,7 @@ export function ComponentPage({
             label: "Preview",
             content: (
               <div className="space-y-4">
-                {/* Hero preview */}
-                <div className="border-border bg-card overflow-hidden rounded-lg border">
-                  <div className="bg-background/60 flex min-h-[180px] items-center justify-center overflow-x-auto p-4 [justify-content:safe_center] sm:p-8">
-                    {preview}
-                  </div>
-                </div>
-
+                <PreviewFrame>{preview}</PreviewFrame>
                 {/* Hero code */}
                 <CodeBlock code={previewCode} filename={`${fileName}.tsx`} />
               </div>

@@ -25,21 +25,21 @@ is not built on top of shadcn/ui.
 
 ---
 
-## What's shipped
+## Workspace catalog
 
-Counts match the public registry (`registry/public/registry.json` — **160** items):
+Counts match the local public registry (`registry/public/registry.json` — **168** items):
 
 | Layer                              | Core | + AI-native | Total  |
 | ---------------------------------- | ---- | ----------- | ------ |
 | Primitives (`@aetherstack/ui`)     | 69   | 14          | **83** |
 | Patterns (`@aetherstack/patterns`) | 33   | 10          | **43** |
-| Blocks (`@aetherstack/blocks`)     | 25   | 9           | **34** |
+| Blocks (`@aetherstack/blocks`)     | 33   | 9           | **42** |
 
 All items carry AI metadata, are installable via the CLI, and have per-item registry JSON. AI-native
 items (`@aether/ai-*`) are SDK-agnostic — they accept plain strings and `AsyncIterable<string>`;
 consumers wire their own AI SDK.
 
-Core packages are published to npm under the `@aetherstack` org (see versions in the package table below).
+The table below describes the workspace. The live registry and published packages may lag the source on this branch.
 
 ---
 
@@ -95,8 +95,8 @@ aetherstack/
 │   ├── config-tailwind/
 │   ├── tokens/           — Design tokens (colors, spacing, typography, …)
 │   ├── ui/               — Core component library (69 + 14 AI primitives)
-│   ├── patterns/         — Higher-level UI compositions (29 + 10 AI patterns)
-│   ├── blocks/           — Full page-section blocks (25 + 9 AI blocks)
+│   ├── patterns/         — Higher-level UI compositions (33 + 10 AI patterns)
+│   ├── blocks/           — Full page-section blocks (33 + 9 AI blocks)
 │   ├── themes/           — CSS variable theme collections
 │   ├── icons/            — Icon set (lucide-react + custom Aether icons)
 │   ├── utils/            — Shared utilities
@@ -222,21 +222,22 @@ See [`apps/docs/src/app/(docs)/llms`](apps/docs/src/app/%28docs%29/llms) or your
 
 ## Package Overview
 
-| Package                          | npm      | Description                                                      |
-| -------------------------------- | -------- | ---------------------------------------------------------------- |
-| `@aetherstack/tokens`            | ✅ 0.1.1 | Design tokens — colors, spacing, typography, radius, shadows     |
-| `@aetherstack/ui`                | ✅ 0.4.0 | Core UI components — 69 primitives + 14 AI-native primitives     |
-| `@aetherstack/patterns`          | ✅ 0.3.0 | Higher-level compositions — 29 patterns + 10 AI-native patterns  |
-| `@aetherstack/blocks`            | ✅ 0.3.0 | Full page-section layout blocks — 25 blocks + 9 AI-native blocks |
-| `@aetherstack/themes`            | ✅ 0.0.3 | CSS variable theme collections                                   |
-| `@aetherstack/utils`             | ✅ 0.1.1 | `cn()` and shared utility functions                              |
-| `@aetherstack/registry-schema`   | ✅ 0.0.2 | Zod schemas and TypeScript types for registry data + AI metadata |
-| `@aetherstack/mcp-server`        | ✅ 0.1.1 | stdio MCP server for AI agent integration                        |
-| `@aetherstack/cli`               | ✅ 0.1.1 | `aether-ui` CLI — `init`, `add`, `list`, `generate` commands     |
-| `@aetherstack/registry-build`    | internal | Registry validation and build utilities                          |
-| `@aetherstack/eslint-config`     | internal | Shared ESLint configurations                                     |
-| `@aetherstack/typescript-config` | internal | Shared TypeScript configurations                                 |
-| `@aetherstack/tailwind-config`   | internal | Shared Tailwind CSS base configuration                           |
+| Package                          | Workspace version | Description                                                      |
+| -------------------------------- | ----------------- | ---------------------------------------------------------------- |
+| `@aetherstack/tokens`            | 0.1.1             | Design tokens — colors, spacing, typography, radius, shadows     |
+| `@aetherstack/ui`                | 0.5.1             | Core UI components — 69 primitives + 14 AI-native primitives     |
+| `@aetherstack/patterns`          | 0.3.2             | Higher-level compositions — 33 patterns + 10 AI-native patterns  |
+| `@aetherstack/blocks`            | 0.3.2             | Full page-section layout blocks — 33 blocks + 9 AI-native blocks |
+| `@aetherstack/themes`            | 0.0.3             | CSS variable theme collections                                   |
+| `@aetherstack/utils`             | 0.1.1             | `cn()` and shared utility functions                              |
+| `@aetherstack/icons`             | 0.0.1             | React icons and brand marks                                      |
+| `@aetherstack/registry-schema`   | 0.0.2             | Zod schemas and TypeScript types for registry data + AI metadata |
+| `@aetherstack/mcp-server`        | 0.1.2             | stdio MCP server for AI agent integration                        |
+| `@aetherstack/cli`               | 0.1.3             | `aether-ui` CLI — `init`, `add`, `list`, `generate` commands     |
+| `@aetherstack/registry-build`    | internal          | Registry validation and build utilities                          |
+| `@aetherstack/eslint-config`     | internal          | Shared ESLint configurations                                     |
+| `@aetherstack/typescript-config` | internal          | Shared TypeScript configurations                                 |
+| `@aetherstack/tailwind-config`   | internal          | Shared Tailwind CSS base configuration                           |
 
 ---
 

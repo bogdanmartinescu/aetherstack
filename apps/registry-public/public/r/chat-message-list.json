@@ -2,7 +2,7 @@
   "name": "chat-message-list",
   "type": "registry:pattern",
   "title": "Chat Message List",
-  "description": "Chat Message List component.",
+  "description": "A chat message list with user and assistant bubbles, avatars, and timestamps.",
   "author": "aetherstack",
   "dependencies": [
     "@aetherstack/ui",
@@ -20,7 +20,7 @@
     }
   ],
   "ai": {
-    "intent": "Use the Chat Message List component.",
+    "intent": "A chat message list with user and assistant bubbles, avatars, and timestamps.",
     "prompts": [
       "add a chat message list"
     ],

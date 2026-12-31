@@ -18,6 +18,83 @@ const noop = () => undefined
  * the coverage test below.
  */
 const examples: Record<string, React.ReactElement> = {
+  "announcement-bar": (
+    <blocks.AnnouncementBar action={{ href: "/charts", label: "Explore charts" }}>
+      New chart examples are available.
+    </blocks.AnnouncementBar>
+  ),
+  "feature-tabs": (
+    <blocks.FeatureTabs
+      label="Product features"
+      features={[
+        { id: "search", label: "Search", content: <p>Find components by name or purpose.</p> },
+        {
+          id: "install",
+          label: "Install",
+          content: <p>Copy source files into your project with the CLI.</p>,
+        },
+      ]}
+    />
+  ),
+  "how-it-works": (
+    <blocks.HowItWorks
+      title="From preview to project"
+      steps={[
+        {
+          id: "choose",
+          title: "Choose a block",
+          description: "Try the controls in a live example.",
+        },
+        {
+          id: "install",
+          title: "Install the source",
+          description: "Run the install command in your project.",
+        },
+        {
+          id: "edit",
+          title: "Make it yours",
+          description: "Edit the copied file and apply your theme.",
+        },
+      ]}
+    />
+  ),
+  "product-card": (
+    <blocks.ProductCard
+      name="Studio notebook"
+      href="#details"
+      price="$24.00"
+      description="A5 format, 160 dotted pages."
+      availability="In stock"
+      actions={
+        <details id="details">
+          <summary className="cursor-pointer">Product details</summary>Recycled paper with a linen
+          cover.
+        </details>
+      }
+    />
+  ),
+  "variant-picker": (
+    <blocks.VariantPicker
+      name="size"
+      label="Notebook size"
+      defaultValue="a5"
+      options={[
+        { value: "a6", label: "A6" },
+        { value: "a5", label: "A5" },
+        { value: "a4", label: "A4", disabled: true },
+      ]}
+    />
+  ),
+  "order-summary": (
+    <blocks.OrderSummary
+      lines={[
+        { id: "item", label: "Studio notebook × 2", amount: "$48.00" },
+        { id: "shipping", label: "Shipping", amount: "$5.00" },
+        { id: "discount", label: "Member discount", amount: "−$8.00" },
+      ]}
+      total="$45.00"
+    />
+  ),
   "account-settings": (
     <blocks.AccountSettings
       defaultValues={{ name: "Ana Pop", email: "ana@example.com", bio: "Designer" }}
@@ -142,6 +219,31 @@ const examples: Record<string, React.ReactElement> = {
         { id: "1", title: "Create a project", completed: true },
         { id: "2", title: "Invite your team", description: "Up to 5", href: "/docs/team" },
       ]}
+    />
+  ),
+  "plan-pricing-table": (
+    <blocks.PlanPricingTable
+      title="Subscriptions"
+      plans={[
+        {
+          id: "studio",
+          name: "Studio",
+          badge: "Popular",
+          monthly: { price: "$29", action: { label: "Choose", href: "/studio" } },
+          annual: { price: "$290" },
+        },
+      ]}
+    />
+  ),
+  "usage-pricing-table": (
+    <blocks.UsagePricingTable
+      title="Rates"
+      unit="export"
+      rates={[
+        { upTo: 100, price: "$1" },
+        { upTo: null, price: "$0.50" },
+      ]}
+      quantity={20}
     />
   ),
   "pricing-comparison": (

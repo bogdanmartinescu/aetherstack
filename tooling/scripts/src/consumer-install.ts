@@ -256,6 +256,10 @@ function assertServerRendered(dir: string): void {
     "First panel",
     "Server metric",
     "Server starter",
+    "Free digital delivery",
+    "Choose a license",
+    "Team license",
+    "Online orders",
     "Open dialog",
   ]) {
     if (!html.includes(text)) throw new Error(`Prerendered page is missing "${text}"`)

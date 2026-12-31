@@ -1,6 +1,22 @@
-import { LoginBlock } from "@aetherstack/blocks"
+import {
+  AnnouncementBar,
+  FeatureTabs,
+  HowItWorks,
+  LoginBlock,
+  OrderSummary,
+  PlanPricingTable,
+  UsagePricingTable,
+} from "@aetherstack/blocks"
 import { ConversationStarter, MetricCard } from "@aetherstack/patterns"
-import { Badge, badgeVariants, Card, CardContent } from "@aetherstack/ui"
+import {
+  Badge,
+  badgeVariants,
+  Card,
+  CardContent,
+  HorizontalBarChart,
+  RangeChart,
+  WaterfallChart,
+} from "@aetherstack/ui"
 import { Button, buttonVariants } from "@aetherstack/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@aetherstack/ui/tabs"
 import { InteractiveDemo } from "./interactive-demo"
@@ -34,6 +50,51 @@ export default function Page() {
       <ConversationStarter
         title="Server starter"
         suggestions={[{ label: "Ask a question", prompt: "Hello" }]}
+      />
+      <AnnouncementBar variant="soft">Free digital delivery</AnnouncementBar>
+      <HowItWorks
+        title="How to order"
+        steps={[{ id: "choose", title: "Choose a license", description: "Pick a size." }]}
+      />
+      <FeatureTabs
+        variant="pills"
+        label="Orders"
+        features={[
+          {
+            id: "summary",
+            label: "Summary",
+            content: (
+              <OrderSummary
+                lines={[{ id: "license", label: "Team license", amount: "$68" }]}
+                total="$68"
+              />
+            ),
+          },
+        ]}
+      />
+      <PlanPricingTable
+        title="Subscriptions"
+        plans={[
+          { id: "studio", name: "Studio", monthly: { price: "$29" }, annual: { price: "$290" } },
+        ]}
+      />
+      <UsagePricingTable
+        title="Rates"
+        unit="export"
+        rates={[{ upTo: null, price: "$1" }]}
+        quantity={20}
+      />
+      <RangeChart aria-label="Delivery" data={[{ label: "Days", low: 2, high: 4 }]} />
+      <WaterfallChart
+        aria-label="Balance"
+        data={[
+          { label: "Orders", value: 42 },
+          { label: "Refunds", value: -4 },
+        ]}
+      />
+      <HorizontalBarChart
+        aria-label="Order volume"
+        data={[{ label: "Online orders", value: 12 }]}
       />
       <InteractiveDemo />
       <div id="login">

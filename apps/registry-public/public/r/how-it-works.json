@@ -1,0 +1,35 @@
+{
+  "name": "how-it-works",
+  "type": "registry:block",
+  "title": "How It Works",
+  "description": "Explain a workflow in a responsive ordered list of steps.",
+  "author": "aetherstack",
+  "dependencies": [
+    "@aetherstack/utils"
+  ],
+  "files": [
+    {
+      "path": "packages/blocks/src/components/how-it-works.tsx",
+      "type": "registry:block",
+      "target": "components/blocks/how-it-works.tsx",
+      "content": "import type { ReactNode } from \"react\"\nimport { cn } from \"@aetherstack/utils\"\n\nexport interface HowItWorksProps {\n  title: string\n  steps: readonly { id: string; title: string; description: ReactNode }[]\n  className?: string\n}\n\nexport function HowItWorks({ title, steps, className }: HowItWorksProps) {\n  if (!steps.length) return null\n  return (\n    <section\n      className={cn(\"text-foreground space-y-6 px-5 py-10 [overflow-wrap:anywhere]\", className)}\n    >\n      <h2 className=\"text-balance text-2xl font-semibold tracking-tight\">{title}</h2>\n      <ol className=\"grid gap-6 [grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))]\">\n        {steps.map((step, index) => (\n          <li className=\"border-border border-t pt-4\" key={step.id}>\n            <span aria-hidden=\"true\" className=\"text-primary font-mono text-sm\">\n              {String(index + 1).padStart(2, \"0\")}\n            </span>\n            <h3 className=\"mt-3 font-semibold\">{step.title}</h3>\n            <div className=\"text-muted-foreground mt-1 text-sm leading-relaxed\">\n              {step.description}\n            </div>\n          </li>\n        ))}\n      </ol>\n    </section>\n  )\n}\n"
+    }
+  ],
+  "ai": {
+    "intent": "Explain a workflow in a responsive ordered list of steps.",
+    "prompts": [
+      "add a how it works section",
+      "build a product landing page",
+      "explain onboarding steps",
+      "explain a workflow in a responsive ordered list of steps"
+    ],
+    "slots": [
+      "title",
+      "steps"
+    ],
+    "composition": [
+      "announcement-bar",
+      "feature-tabs"
+    ]
+  }
+}

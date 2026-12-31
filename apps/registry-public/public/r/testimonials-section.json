@@ -2,7 +2,7 @@
   "name": "testimonials-section",
   "type": "registry:block",
   "title": "Testimonials Section",
-  "description": "Testimonials Section component.",
+  "description": "A social proof grid of customer quotes with star rating, blockquote, avatar, name, and role.",
   "author": "aetherstack",
   "dependencies": [
     "@aetherstack/ui",
@@ -22,7 +22,7 @@
     }
   ],
   "ai": {
-    "intent": "Use the Testimonials Section component.",
+    "intent": "A social proof grid of customer quotes with star rating, blockquote, avatar, name, and role.",
     "prompts": [
       "add a testimonials section"
     ],
