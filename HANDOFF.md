@@ -18,20 +18,19 @@ tools can find and use them. The goal is a professional library for building man
 
 ## Right now
 
-**M0 is still open.** On 2026-12-31, `main` was at `0e636ca` with 151 registry items.
-PRs #39–42 landed on main. #37 closed without merging. #43 and #44 merged into
-intermediate branches. Their Tailwind 4 support and component fixes reach main through #46.
+**M0 is still open.** On 2026-12-31, `main` reached `7241ed7` with **160 registry items**.
+Production last served 151. See the [execution state](docs/roadmap/execution-state.md) for the checks.
 
-### Review and merge order
+### Integration status
 
-Use merge commits for this stack so Git preserves shared history. Before each owner merge, check
-the target branch and the latest CircleCI run. Retarget the next PR to main after its parent lands.
-
-| Order | Pull request                                                   | Review against                       | Scope                                                                          |
-| ----- | -------------------------------------------------------------- | ------------------------------------ | ------------------------------------------------------------------------------ |
-| 1     | [#46](https://github.com/bogdanmartinescu/aetherstack/pull/46) | `main`                               | Tailwind 4, component audit fixes and nine Wave 1 registry entries (160 total) |
-| 2     | [#45](https://github.com/bogdanmartinescu/aetherstack/pull/45) | `claude/project-thread-o7fcrm` (#46) | Themes, component variants, pattern and block tests                            |
-| 3     | [#47](https://github.com/bogdanmartinescu/aetherstack/pull/47) | `claude/themes-and-contrast` (#45)   | Component interaction and accessibility tests                                  |
+- PRs #39–42 landed on main. #37 closed without merging.
+- [#46](https://github.com/bogdanmartinescu/aetherstack/pull/46) brought Wave 1, Tailwind 4 (#43),
+  the audit fixes (#44) and the theme work from [#45](https://github.com/bogdanmartinescu/aetherstack/pull/45)
+  into main. There are nine new registry entries.
+- [#47](https://github.com/bogdanmartinescu/aetherstack/pull/47) merged into the theme branch
+  after #45 had landed. Its tests and docs are missing from `7241ed7`. The follow-up branch
+  `fix/int-046-complete-stack` includes those changes and corrects the packed CLI test to check
+  the configured output path. Check its CircleCI result before the owner merges it into main.
 
 Navigation now lives in `apps/docs/src/lib/docs-nav.ts`. Preserve the Wave 1 examples in the
 accessibility suites. Resolve registry changes in source and run `build-registry` to regenerate the public files.
@@ -93,7 +92,7 @@ Code is layered: `tokens`, then `ui`, `patterns` and `blocks`. A layer may impor
 - Use theme colours only (`primary`, `success`, `muted-foreground`), never palette colours such as `emerald-500`,
   and never fade text with opacity.
 - Avoid `dark:` classes in shared components, because a consumer can't override them.
-- After 45 merges, edit colours only in `packages/tokens/src/colors.ts`, then run
+- Edit colours only in `packages/tokens/src/colors.ts`, then run
   `pnpm --filter @aetherstack/scripts sync-theme` and `build-registry`.
 - Components must work by keyboard, on phones, in right-to-left languages and with reduced motion.
 - Never edit generated files in `apps/registry-public/public` by hand.
@@ -122,7 +121,7 @@ Payment fields in Wave 5 stay an empty slot for a payment provider, so the libra
 
 ## What comes next
 
-1. Merge the open pull requests in the order above.
+1. Confirm the #47 follow-up has landed on main and CircleCI verification passes.
 2. Complete the approved deployments, npm release and M0 verification above.
 3. Build Wave 2, then Waves 3 and 4.
 4. Continue M1 in the [backlog](docs/roadmap/platform-backlog.md), starting with M1-04.

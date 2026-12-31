@@ -321,6 +321,7 @@ function cliAddSmoke(workRoot: string, artifacts: PackedArtifact[], registryUrl:
   if (!cli) throw new Error("Missing packed CLI artifact")
 
   const project = join(workRoot, "cli-consumer")
+  const components = "src/components/ui"
   mkdirSync(project, { recursive: true })
   writeFileSync(
     join(project, "package.json"),
@@ -333,7 +334,7 @@ function cliAddSmoke(workRoot: string, artifacts: PackedArtifact[], registryUrl:
       {
         registry: registryUrl,
         aliases: {
-          components: "src/components/ui",
+          components,
           utils: "src/lib",
         },
       },
@@ -365,9 +366,12 @@ function cliAddSmoke(workRoot: string, artifacts: PackedArtifact[], registryUrl:
   const cliBin = join(project, "node_modules", "@aetherstack", "cli", "dist", "index.js")
   run(process.execPath, [cliBin, "add", "button", "--registry", registryUrl], project)
 
-  const installed = join(project, "components/ui/button.tsx")
+  const installed = join(project, components, "button.tsx")
   if (!existsSync(installed)) {
     throw new Error(`CLI add button did not write ${installed}`)
+  }
+  if (existsSync(join(project, "components/ui/button.tsx"))) {
+    throw new Error("CLI add button also wrote outside the configured components directory")
   }
   log(`✓ CLI add button wrote ${installed}`)
 }

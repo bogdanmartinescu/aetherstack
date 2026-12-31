@@ -3,7 +3,7 @@
 Initialized 2026-11-20. Historical checkpoint entries below preserve prior observations; the most recent status is recorded at the end of this file.
 
 - Active milestone: M0 — truth, stability and public distribution.
-- INT-046 (IN_PROGRESS) reconciles PRs #46, #45 and #47 with main at `0e636ca`. Scope includes docs navigation, registry sources and generated output, component behaviour, themes, tests and HANDOFF.md.
+- INT-046 resolved the conflicts on #46, #45 and #47. Main at `7241ed7` includes #45 and #46 with 160 registry items. INT-047 brings the remaining #47 changes to main via `fix/int-046-complete-stack` and fixes the M0-10-CLI-01 consumer check.
 - Baseline on 2026-12-31: clean main, 151 registry items. CircleCI verify passed on main and the three original PR heads. Trial merges showed 5 conflicts for #46 against main, 3 for #45 against main and 6 for #47 against #45.
 - Acceptance requires a clean PR stack, all nine Wave 1 entries in navigation and the registry, deterministic generation, retained theme and interaction coverage, and passing release checks. No main merge, deployment or npm release.
 - M0-08 / M0-10 remain open. Deploy the corrected registry with approval, release the pending changesets with approval, then repeat the published CLI clean install against production and run `pnpm m0-rc-verify`.
@@ -332,3 +332,13 @@ Record milestone, all required task IDs, exact suite/results, known limitations,
 - `pnpm --filter @aetherstack/scripts validate-registry` and `pnpm --filter @aetherstack/scripts build-registry` passed. The generated registry matches #45 byte for byte. All 160 JSON items match the aggregate manifest. All relative file links in the changed Markdown guides resolve.
 - `pnpm --filter @aetherstack/ui test` initially passed 575 of 580 tests, including all 84 accessibility suite cases. Four carousel cases needed the new Embla snap methods in the test double. The chart test now checks the visible tooltip value after keyboard navigation independently of font styling. `pnpm --filter @aetherstack/ui test -- display.test.tsx navigation.test.tsx` passed all 46 cases after the fixes.
 - Check the latest CircleCI verify job on each PR before merging. Deployment and published CLI verification remain separate M0 gates.
+
+### Checkpoint 2026-12-31 — INT-046 integration checks
+
+- GitHub reported all three PRs mergeable after pushes to #46 (`072cd6e`), #45 (`d4ce03a`) and #47 (`a52d477`). Each base is an ancestor of its child. `git diff --check` passed for all three ranges. No changes were pushed to main.
+- At `a52d477`, Node 22.24.0 and pnpm 9.1.0, `pnpm typecheck` (16 tasks), `pnpm lint` (4), `pnpm test` (5,690 tests across 11 packages) and `pnpm build` (14 tasks) passed. The first `pnpm format:check` overlapped the Next.js build and flagged its generated semicolon in `next-env.d.ts`. After restoring the generated files to their committed formatting the full check passed.
+- Passed `node scripts/verify-registry-output.mjs` (160 items), `node scripts/verify-docs-output.mjs` (181 routes), `node scripts/verify-cli-docs.mjs` and `node scripts/verify-npm-packages.mjs --offline` (10 tarballs).
+- INT-047 (IN_PROGRESS) on `fix/int-046-complete-stack`. Pulling main at `7241ed7` showed #45 and #46 landed, but #47 was merged separately into the theme branch at `b26e2ba`. Its tree matches the tested `a52d477`. Integrate that branch with main and refresh HANDOFF.md.
+- M0-10-CLI-01 (IN_PROGRESS). All four `pnpm consumer-install` framework fixtures passed. The CLI wrote `src/components/ui/button.tsx` as configured but the test still asserted the old root path. Update `tooling/scripts/src/consumer-install.ts` to require the configured path and reject a duplicate at the old location. Repeat the full matrix without changing CLI behaviour.
+- INT-047 and M0-10-CLI-01 — VERIFIED locally. The rerun of `pnpm consumer-install` passed Next 14 and Vite 5 with React 18/Tailwind 3, Next 16 and Vite 8 with React 19/Tailwind 4, and packed CLI installation from a local registry. Button landed in `src/components/ui` with no duplicate at the old location. Also passed `pnpm --filter @aetherstack/scripts typecheck`, `pnpm --filter @aetherstack/scripts test` (176 tests), targeted Prettier, relative Markdown links and `git diff --check`. Registry regeneration left no diff.
+- Next gate is CircleCI on the follow-up branch and owner review against main. M0-08 and M0-10 remain open pending the release and production checks above.
