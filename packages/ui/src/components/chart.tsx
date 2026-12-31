@@ -33,6 +33,8 @@ export interface ChartProps {
   series: ChartSeries[]
   height?: number
   className?: string
+  /** What the chart shows. Screen readers announce it. */
+  "aria-label"?: string
   showGrid?: boolean
   showLegend?: boolean
   showXAxis?: boolean
@@ -49,6 +51,10 @@ const CHART_COLORS = [
 
 function resolveColor(series: ChartSeries, index: number): string {
   return series.color ?? CHART_COLORS[index % CHART_COLORS.length] ?? "hsl(var(--chart-1))"
+}
+
+function chartName(label: string | undefined) {
+  return label === undefined ? {} : { role: "figure", "aria-label": label }
 }
 
 function ChartTooltipContent({ active, payload, label }: TooltipProps<number | string, string>) {
@@ -75,15 +81,16 @@ function BarChart({
   series,
   height = 300,
   className,
+  "aria-label": ariaLabel,
   showGrid = true,
   showLegend = false,
   showXAxis = true,
   showYAxis = true,
 }: ChartProps) {
   return (
-    <div className={cn("w-full", className)}>
+    <div {...chartName(ariaLabel)} className={cn("w-full", className)}>
       <ResponsiveContainer width="100%" height={height}>
-        <RechartsBarChart data={data}>
+        <RechartsBarChart data={data} accessibilityLayer>
           {showGrid && <CartesianGrid strokeDasharray="3 3" className="stroke-border" />}
           {showXAxis && <XAxis dataKey="name" className="fill-muted-foreground text-xs" />}
           {showYAxis && <YAxis className="fill-muted-foreground text-xs" />}
@@ -108,15 +115,16 @@ function LineChart({
   series,
   height = 300,
   className,
+  "aria-label": ariaLabel,
   showGrid = true,
   showLegend = false,
   showXAxis = true,
   showYAxis = true,
 }: ChartProps) {
   return (
-    <div className={cn("w-full", className)}>
+    <div {...chartName(ariaLabel)} className={cn("w-full", className)}>
       <ResponsiveContainer width="100%" height={height}>
-        <RechartsLineChart data={data}>
+        <RechartsLineChart data={data} accessibilityLayer>
           {showGrid && <CartesianGrid strokeDasharray="3 3" className="stroke-border" />}
           {showXAxis && <XAxis dataKey="name" className="fill-muted-foreground text-xs" />}
           {showYAxis && <YAxis className="fill-muted-foreground text-xs" />}
@@ -143,15 +151,16 @@ function AreaChart({
   series,
   height = 300,
   className,
+  "aria-label": ariaLabel,
   showGrid = true,
   showLegend = false,
   showXAxis = true,
   showYAxis = true,
 }: ChartProps) {
   return (
-    <div className={cn("w-full", className)}>
+    <div {...chartName(ariaLabel)} className={cn("w-full", className)}>
       <ResponsiveContainer width="100%" height={height}>
-        <RechartsAreaChart data={data}>
+        <RechartsAreaChart data={data} accessibilityLayer>
           {showGrid && <CartesianGrid strokeDasharray="3 3" className="stroke-border" />}
           {showXAxis && <XAxis dataKey="name" className="fill-muted-foreground text-xs" />}
           {showYAxis && <YAxis className="fill-muted-foreground text-xs" />}
@@ -181,12 +190,20 @@ export interface PieChartProps {
   data: { name: string; value: number; color?: string }[]
   height?: number
   className?: string
+  /** What the chart shows. Screen readers announce it. */
+  "aria-label"?: string
   showLegend?: boolean
 }
 
-function PieChart({ data, height = 300, className, showLegend = true }: PieChartProps) {
+function PieChart({
+  data,
+  height = 300,
+  className,
+  "aria-label": ariaLabel,
+  showLegend = true,
+}: PieChartProps) {
   return (
-    <div className={cn("w-full", className)}>
+    <div {...chartName(ariaLabel)} className={cn("w-full", className)}>
       <ResponsiveContainer width="100%" height={height}>
         <RechartsPieChart>
           <Tooltip content={<ChartTooltipContent />} />
@@ -205,9 +222,15 @@ function PieChart({ data, height = 300, className, showLegend = true }: PieChart
   )
 }
 
-function DonutChart({ data, height = 300, className, showLegend = true }: PieChartProps) {
+function DonutChart({
+  data,
+  height = 300,
+  className,
+  "aria-label": ariaLabel,
+  showLegend = true,
+}: PieChartProps) {
   return (
-    <div className={cn("w-full", className)}>
+    <div {...chartName(ariaLabel)} className={cn("w-full", className)}>
       <ResponsiveContainer width="100%" height={height}>
         <RechartsPieChart>
           <Tooltip content={<ChartTooltipContent />} />

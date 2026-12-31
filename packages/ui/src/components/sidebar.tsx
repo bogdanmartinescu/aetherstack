@@ -197,12 +197,13 @@ const SidebarTrigger = React.forwardRef<
   HTMLButtonElement,
   React.ComponentPropsWithoutRef<typeof Button>
 >(({ className, onClick, ...props }, ref) => {
-  const { toggle } = useSidebar()
+  const { open, toggle } = useSidebar()
   return (
     <Button
       ref={ref}
       variant="ghost"
       size="icon"
+      aria-expanded={open}
       className={cn("h-7 w-7", className)}
       onClick={(e) => {
         onClick?.(e)

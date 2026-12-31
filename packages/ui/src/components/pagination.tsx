@@ -46,6 +46,8 @@ function PaginationLink({
   return (
     <a
       aria-current={isActive ? "page" : undefined}
+      // An anchor without an href is not a link to screen readers unless it says so.
+      role={isDisabled ? "link" : undefined}
       aria-disabled={isDisabled || undefined}
       tabIndex={isDisabled ? -1 : undefined}
       href={isDisabled ? undefined : href}
