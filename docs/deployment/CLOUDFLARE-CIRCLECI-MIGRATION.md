@@ -50,7 +50,7 @@ Install the pinned version with `npm install --global --prefix "$HOME/.local/pnp
 
 Routine CircleCI verification reads public npm packages without an authentication token. Do not reference an unset `NPM_TOKEN` in the repository-level `.npmrc`.
 
-The manually authorized package release job obtains `NPM_TOKEN` from the restricted `aether-npm-release` context. It writes a private `$HOME/.npmrc` and validates publishing permissions before invoking Changesets. No ordinary pull request is allowed to publish packages.
+The `publish_npm` job runs only on `main`, after `verify`, and publishes package versions that are missing from npm. It authenticates with npm trusted publishing, or with `NPM_TOKEN` from the restricted `aether-npm-release` context for packages that do not have a trusted publisher yet. No pull request branch can publish packages.
 
 ## CF-01: Deploy the public registry first
 
@@ -131,7 +131,7 @@ Pin Wrangler in the lockfile and execute it from CircleCI. Avoid installing an u
 
 Run HTTP and content smoke tests after each deployment. Introduce monorepo path filtering only when shared-package dependencies, registry generation, and the lockfile are correctly accounted for.
 
-Keep npm releases separate from web deployments. The CircleCI package-publishing job remains manually authorized and is blocked until npm organization publishing permissions are confirmed.
+Keep npm releases separate from web deployments. The CircleCI package-publishing job runs automatically when a version bump reaches `main`; see [NPM-RELEASE-RUNBOOK.md](./NPM-RELEASE-RUNBOOK.md).
 
 ## CF-06: Perform DNS and custom-domain cutover
 
@@ -163,7 +163,7 @@ The documentation and demo must function on canonical domains. Studio must have 
 
 Deployment jobs must use restricted credentials and produce reproducible releases with recorded commit identifiers and tested rollback procedures.
 
-GitHub branch protection must require CircleCI rather than GitHub Actions. npm publication must remain manually gated until appropriate credentials and ownership are confirmed.
+GitHub branch protection must require CircleCI rather than GitHub Actions. npm publication is gated by review of the version bump, so `main` protection is also the npm release gate.
 
 Update `docs/roadmap/execution-state.md` and the M0 release-candidate verification records with evidence from actual CircleCI runs and live Cloudflare endpoints. M0 is not complete while external registry or npm release gates are blocked.
 

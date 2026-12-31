@@ -27,6 +27,7 @@ maintainer-driven.
 
 - User-facing package changes require a Changeset.
 - Publishing to npm and deploying production CDN endpoints require maintainer authorization.
+  For npm, that authorization is merging the version pull request, which publishes automatically.
 - Immutable registry artefacts must not be silently rewritten; prefer new versions and aliases
   (see future M2 versioning ADR).
 

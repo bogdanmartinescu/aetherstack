@@ -131,7 +131,21 @@ try {
       ...collectExportTargets(packed.exports),
     ].filter((value) => value.startsWith("./"))
 
+    // Workspace code resolves `exports` to source while npm users get
+    // `publishConfig.exports`, so a gap between the two only breaks after release.
+    const publishedSubpaths = Object.keys(packed.exports ?? {})
+    for (const subpath of Object.keys(manifest.exports ?? {})) {
+      assert.ok(
+        publishedSubpaths.includes(subpath),
+        `${manifest.name} exports ${subpath} in the workspace but not in publishConfig.exports`,
+      )
+    }
+
     for (const entrypoint of entrypoints) {
+      assert.ok(
+        !/(?<!\.d)\.[cm]?tsx?$/.test(entrypoint),
+        `${manifest.name} publishes TypeScript source as an entrypoint: ${entrypoint}`,
+      )
       const normalized = entrypoint.slice(2)
       assert.ok(
         files.has(normalized),

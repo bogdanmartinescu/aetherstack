@@ -90,6 +90,41 @@
         "require": "./dist/accordion.js",
         "types": "./dist/accordion.d.ts"
       },
+      "./alert": {
+        "import": "./dist/alert.mjs",
+        "require": "./dist/alert.js",
+        "types": "./dist/alert.d.ts"
+      },
+      "./alert-dialog": {
+        "import": "./dist/alert-dialog.mjs",
+        "require": "./dist/alert-dialog.js",
+        "types": "./dist/alert-dialog.d.ts"
+      },
+      "./collapsible": {
+        "import": "./dist/collapsible.mjs",
+        "require": "./dist/collapsible.js",
+        "types": "./dist/collapsible.d.ts"
+      },
+      "./drawer": {
+        "import": "./dist/drawer.mjs",
+        "require": "./dist/drawer.js",
+        "types": "./dist/drawer.d.ts"
+      },
+      "./kbd": {
+        "import": "./dist/kbd.mjs",
+        "require": "./dist/kbd.js",
+        "types": "./dist/kbd.d.ts"
+      },
+      "./popover": {
+        "import": "./dist/popover.mjs",
+        "require": "./dist/popover.js",
+        "types": "./dist/popover.d.ts"
+      },
+      "./spinner": {
+        "import": "./dist/spinner.mjs",
+        "require": "./dist/spinner.js",
+        "types": "./dist/spinner.d.ts"
+      },
       "./animated-number": {
         "import": "./dist/animated-number.mjs",
         "require": "./dist/animated-number.js",

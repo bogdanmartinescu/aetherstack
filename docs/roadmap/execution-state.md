@@ -26,7 +26,7 @@ status, use the latest checkpoint at the end of this file.
 | M0-06   | DONE                                  | PR #13 → `main` (via #17)                 | counts/versions reconciled                                    | docs route gaps closed in follow-up (context-menu, code-block) |
 | M0-07   | DONE                                  | PR #14 → `main` (via #17)                 | consumer-install fixtures + CI                                | —                                                              |
 | M0-08   | BLOCKED                               | runbook + `vercel.json` + deploy workflow | live still 404; GHA deploy gated on `ENABLE_REGISTRY_DEPLOY`  | Owner: Vercel project + secrets/var + smoke                    |
-| REL-001 | BLOCKED                               | `release.yml` publish gated               | Release on main tried npm publish → E404 for `@aetherstack/*` | Owner: npm org publish rights; manual workflow_dispatch        |
+| REL-001 | IN PROGRESS                           | `publish_npm` in `.circleci/config.yml`   | 2026-11-21 release ran on CircleCI; now publishes on PR merge | Owner: npm trusted publishers; first automatic release         |
 | M0-09   | DONE                                  | PR #15 → `main` (via #17)                 | governance docs + repo metadata                               | Sponsors enablement owner action                               |
 | M0-10   | VERIFIED (local) / BLOCKED (external) | PR #16 → stack; stack → `main` PR #17     | local RC 8 PASS; CDN + npm BLOCKED                            | Owner CDN + release authority; re-run `pnpm m0-rc-verify`      |
 
