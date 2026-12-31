@@ -6,7 +6,6 @@ export default function StreamingTextPage() {
     <PatternPage
       name="StreamingText"
       description="Renders a string or async token stream character by character, ideal for AI response streaming."
-      packageName="@aetherstack/ui"
       preview={<StreamingTextPreview />}
       importCode={`import { StreamingText } from "@aetherstack/ui"`}
       usageCode={`async function* makeStream() {

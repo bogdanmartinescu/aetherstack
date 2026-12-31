@@ -6,7 +6,6 @@ export default function ThinkingIndicatorPage() {
     <PatternPage
       name="ThinkingIndicator"
       description="Animated dots with a label used to signal that an AI model is processing or loading."
-      packageName="@aetherstack/ui"
       preview={<ThinkingIndicator />}
       importCode={`import { ThinkingIndicator } from "@aetherstack/ui"`}
       usageCode={`<ThinkingIndicator />

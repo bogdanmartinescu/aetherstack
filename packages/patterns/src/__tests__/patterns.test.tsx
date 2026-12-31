@@ -890,6 +890,22 @@ describe("CommandPalette", () => {
     expect(screen.getByText("Settings")).toBeInTheDocument()
     expect(screen.getByText("Help")).toBeInTheDocument()
   })
+
+  // cmdk renders data-disabled="false" on enabled items, so a bare
+  // data-[disabled]: variant dims them and blocks pointer events.
+  it("only applies disabled styles to disabled items", () => {
+    render(
+      <CommandPalette>
+        <CommandPaletteList>
+          <CommandItem>Settings</CommandItem>
+        </CommandPaletteList>
+      </CommandPalette>,
+    )
+    const item = screen.getByText("Settings")
+    expect(item).toHaveAttribute("data-disabled", "false")
+    expect(item.className).not.toContain("data-[disabled]:")
+    expect(item.className).toContain("data-[disabled=true]:pointer-events-none")
+  })
 })
 
 // ─── KanbanBoard ──────────────────────────────────────────────────────────────

@@ -14,15 +14,7 @@ import {
   Button,
 } from "@aetherstack/ui"
 import { ComponentPage } from "@/components/component-page"
-
-const SOURCE = `import * as AlertDialogPrimitive from "@radix-ui/react-alert-dialog"
-import { buttonVariants } from "@/components/ui/button"
-import { cn } from "@/lib/utils"
-
-const AlertDialog = AlertDialogPrimitive.Root
-const AlertDialogTrigger = AlertDialogPrimitive.Trigger
-
-// ... (see full source in registry)`
+import { ALERT_DIALOG_SOURCE } from "@/lib/registry-source"
 
 export default function AlertDialogPage() {
   return (
@@ -80,7 +72,7 @@ export default function AlertDialogPage() {
   </AlertDialogContent>
 </AlertDialog>`}
       cliInstall="npx @aetherstack/cli add alert-dialog"
-      manualInstallCode={SOURCE}
+      manualInstallCode={ALERT_DIALOG_SOURCE}
       manualSteps={[
         {
           title: "Install dependencies",

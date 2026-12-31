@@ -6,7 +6,6 @@ export default function SourceCardPage() {
     <PatternPage
       name="SourceCard"
       description="Displays a cited source link with title, domain, and optional excerpt — used in AI responses with web search grounding."
-      packageName="@aetherstack/ui"
       preview={
         <div className="flex w-full max-w-sm flex-col gap-2">
           <SourceCard

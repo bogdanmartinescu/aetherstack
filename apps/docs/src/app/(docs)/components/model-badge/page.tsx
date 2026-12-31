@@ -6,7 +6,6 @@ export default function ModelBadgePage() {
     <PatternPage
       name="ModelBadge"
       description="A compact badge that displays the AI model name with an optional provider prefix."
-      packageName="@aetherstack/ui"
       preview={
         <div className="flex flex-wrap items-center gap-2">
           <ModelBadge model="gpt-4o" provider="openai" />
