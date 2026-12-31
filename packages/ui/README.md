@@ -74,11 +74,20 @@ import {
 
 ## CSS setup
 
-This package requires a Tailwind CSS setup with the Aether UI token variables. Add to your `globals.css`:
+With Tailwind CSS 4, import the theme after Tailwind in your main stylesheet:
+
+```css
+@import "tailwindcss";
+@import "@aetherstack/ui/tailwind.css";
+```
+
+With Tailwind CSS 3, import `globals.css`, which already contains the `@tailwind` directives:
 
 ```css
 @import "@aetherstack/ui/globals.css";
 ```
+
+Tailwind CSS 3 also needs the Aether UI theme and the package path in `tailwind.config.ts`. Copy the config from the [Tailwind CSS guide](https://github.com/bogdanmartinescu/aetherstack/blob/main/docs/architecture/tailwind-4.md#tailwind-css-3).
 
 Or install components via the CLI for a fully configured setup:
 

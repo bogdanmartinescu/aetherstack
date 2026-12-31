@@ -1,6 +1,6 @@
 # Supported versions
 
-The published packages (`@aetherstack/ui`, `patterns`, `blocks` and `icons`) support React 18 and React 19.
+The published packages (`@aetherstack/ui`, `patterns`, `blocks` and `icons`) support React 18 and React 19, with Tailwind CSS 3.4 or 4.1 and later.
 
 `pnpm consumer-install` packs `utils`, `icons`, `ui`, `patterns` and `blocks`, then installs them with npm into a clean app for each row below. CI runs it on every pull request. The rows are defined in `FIXTURE_VARIANTS` in [`tooling/scripts/src/consumer-install.ts`](../../tooling/scripts/src/consumer-install.ts).
 
@@ -11,7 +11,7 @@ The published packages (`@aetherstack/ui`, `patterns`, `blocks` and `icons`) sup
 | Vite 5                 | 18.3  | Type check, production build, dialog, tabs and switch interaction tests |
 | Vite 8                 | 19    | Type check, production build, dialog, tabs and switch interaction tests |
 
-All rows use Tailwind CSS 3.4. Tailwind CSS 4 is tracked by M1-02. The repository's own component tests run on React 18.
+The React 18 rows use Tailwind CSS 3.4 and the React 19 rows use Tailwind CSS 4. Every row checks that the built CSS contains the component styles. See the [Tailwind CSS 4 guide](tailwind-4.md) for setup. The repository's own apps and component tests run on React 18 and Tailwind CSS 3.4.
 
 ## Server Components
 

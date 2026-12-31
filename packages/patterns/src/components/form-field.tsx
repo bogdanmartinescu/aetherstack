@@ -54,7 +54,7 @@ export function FormField({
 
   return (
     <FormFieldContext.Provider value={{ id, name, error, required }}>
-      <div className={cn("space-y-1.5", className)}>{children}</div>
+      <div className={cn("[&>*+*]:mt-1.5", className)}>{children}</div>
     </FormFieldContext.Provider>
   )
 }

@@ -79,7 +79,7 @@ export function AccountSettings({ defaultValues, onSave, className }: AccountSet
 
       <form onSubmit={handleSubmit} className="space-y-5">
         {/* Name */}
-        <div className="space-y-1.5">
+        <div className="[&>*+*]:mt-1.5">
           <Label htmlFor="account-name">Display name</Label>
           <Input
             id="account-name"
@@ -92,7 +92,7 @@ export function AccountSettings({ defaultValues, onSave, className }: AccountSet
         </div>
 
         {/* Email */}
-        <div className="space-y-1.5">
+        <div className="[&>*+*]:mt-1.5">
           <Label htmlFor="account-email">Email address</Label>
           <Input
             id="account-email"
@@ -105,7 +105,7 @@ export function AccountSettings({ defaultValues, onSave, className }: AccountSet
         </div>
 
         {/* Bio */}
-        <div className="space-y-1.5">
+        <div className="[&>*+*]:mt-1.5">
           <Label htmlFor="account-bio">
             Bio <span className="text-muted-foreground text-xs font-normal">(optional)</span>
           </Label>

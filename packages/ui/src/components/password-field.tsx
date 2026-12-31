@@ -74,7 +74,7 @@ function PasswordField({
   }
 
   return (
-    <div className="space-y-2">
+    <div className="[&>*+*]:mt-2">
       <label htmlFor={inputId} className="text-sm">
         {label}
       </label>
