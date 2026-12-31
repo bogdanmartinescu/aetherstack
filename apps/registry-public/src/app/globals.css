@@ -37,6 +37,11 @@
     --sidebar-accent-foreground: 265 62% 34%;
     --sidebar-border: 260 14% 88%;
     --sidebar-ring: 264 67% 50%;
+    --chart-1: 262 83% 58%;
+    --chart-2: 175 84% 32%;
+    --chart-3: 21 90% 48%;
+    --chart-4: 221 83% 53%;
+    --chart-5: 333 71% 51%;
     --radius: 0.625rem;
     --shadow-raised: 0 1px 2px 0 hsl(262 30% 10% / 0.06);
     --shadow-floating: 0 1px 2px 0 hsl(262 30% 10% / 0.05), 0 6px 16px -4px hsl(262 30% 10% / 0.12);
@@ -77,6 +82,11 @@
     --sidebar-accent-foreground: 263 90% 91%;
     --sidebar-border: 261 13% 19%;
     --sidebar-ring: 263 88% 75%;
+    --chart-1: 262 82% 68%;
+    --chart-2: 172 68% 38%;
+    --chart-3: 23 75% 52%;
+    --chart-4: 217 90% 63%;
+    --chart-5: 332 69% 61%;
     --shadow-raised: inset 0 1px 0 0 hsl(0 0% 100% / 0.04), 0 1px 2px 0 hsl(0 0% 0% / 0.4);
     --shadow-floating: inset 0 1px 0 0 hsl(0 0% 100% / 0.05), 0 8px 20px -4px hsl(0 0% 0% / 0.55);
     --shadow-overlay: inset 0 1px 0 0 hsl(0 0% 100% / 0.06), 0 24px 48px -12px hsl(0 0% 0% / 0.75);
