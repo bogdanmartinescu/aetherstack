@@ -99,7 +99,7 @@ export function FileDropzone({
       onDragOver={handleDragOver}
       onDrop={handleDrop}
       className={cn(
-        "border-border bg-muted/30 relative flex flex-col items-center justify-center gap-3 rounded-lg border-2 border-dashed p-8 text-center transition-colors",
+        "border-input/70 bg-muted/30 relative flex flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed p-8 text-center transition-colors",
         isDragging && "border-primary bg-primary/5",
         disabled
           ? "cursor-not-allowed opacity-50"

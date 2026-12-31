@@ -97,7 +97,7 @@ const PromptInput = React.forwardRef<HTMLTextAreaElement, PromptInputProps>(func
     <div
       data-disabled={disabled || undefined}
       className={cn(
-        "border-input bg-background flex flex-col gap-2 rounded-xl border px-3 py-2 shadow-sm",
+        "border-input bg-card flex flex-col gap-2 rounded-xl border px-3 py-2 shadow-sm",
         "ring-offset-background focus-within:ring-ring transition-shadow focus-within:ring-2 focus-within:ring-offset-2",
         "data-[disabled]:cursor-not-allowed data-[disabled]:opacity-60",
         className,

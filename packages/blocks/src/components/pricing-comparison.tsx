@@ -35,7 +35,7 @@ function FeatureValue({ value }: { value: boolean | string | React.ReactNode }) 
   if (value === false) {
     return (
       <span className="flex justify-center" aria-label="Not included">
-        <Minus className="text-muted-foreground/40 h-4 w-4" aria-hidden />
+        <Minus className="text-muted-foreground h-4 w-4" aria-hidden />
       </span>
     )
   }

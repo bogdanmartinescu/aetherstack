@@ -11,9 +11,9 @@ const LABELS = {
 const TONES = {
   idle: "bg-muted-foreground",
   busy: "bg-primary",
-  blocked: "bg-amber-500",
+  blocked: "bg-warning",
   failed: "bg-destructive",
-  finished: "bg-emerald-500",
+  finished: "bg-success",
 } as const
 
 export type StatusDotStatus = keyof typeof LABELS

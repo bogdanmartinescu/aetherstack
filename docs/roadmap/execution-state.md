@@ -282,3 +282,12 @@ Record milestone, all required task IDs, exact suite/results, known limitations,
 - Corrected install commands for breadcrumb, filter-toolbar and settings-section, which named items the registry does not have.
 - Evidence: format, typecheck, lint, test, build, `verify-docs-output` (172 routes) and `verify-registry-output` pass locally. A Playwright sweep of all 172 routes at 390px found no page overflow, clipped table or console error.
 - Open: select, drawer and combobox pages still show abridged manual-install source.
+
+### Checkpoint 2026-12-31 — light and dark themes, contrast and visual refresh
+
+- Requested by the owner; no backlog ID. Built on PRs 39, 42, 43 and 44.
+- Tokens: new light and dark values in `packages/tokens/src/colors.ts`, plus status colours and elevation shadows. Edit colours there and run `pnpm --filter @aetherstack/scripts sync-theme`, which copies them into the six stylesheets. A test fails when a stylesheet is out of date.
+- Contrast: tests in `packages/tokens` and `packages/themes` hold text to 4.5:1, and field borders and focus rings to 3:1, for all five presets in both modes.
+- Components: hardcoded palette colours replaced by `success`, `warning`, `info` and `destructive`; faded text removed; small controls raised to 24px; Sonner follows dark mode.
+- New `/themes` docs page and `themePresets` in `@aetherstack/themes`.
+- Rule for new components: use the theme colours only, never a Tailwind palette colour such as `emerald-500`, and never fade text with opacity.

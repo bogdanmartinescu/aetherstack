@@ -48,7 +48,7 @@ export function PriorityBars({ priority, decorative, className }: PriorityBarsPr
             key={index}
             aria-hidden="true"
             data-filled={index < filled ? "true" : "false"}
-            className={cn("w-1 rounded-sm", height, index < filled ? "bg-primary" : "bg-muted")}
+            className={cn("w-1 rounded-sm", height, index < filled ? "bg-primary" : "bg-border")}
           />
         ))
       )}

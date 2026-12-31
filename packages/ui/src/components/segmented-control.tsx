@@ -87,7 +87,7 @@ export function SegmentedControl({
   return (
     <RadioGroup
       aria-label={ariaLabel}
-      className={cn("relative inline-grid gap-0 p-1", className)}
+      className={cn("bg-muted relative inline-grid gap-0 rounded-lg p-1", className)}
       style={{ gridTemplateColumns: `repeat(${count}, minmax(0, 1fr))` }}
       onKeyDown={handleKeyDown}
       {...(resolvedValue !== undefined ? { value: resolvedValue } : {})}
@@ -99,7 +99,7 @@ export function SegmentedControl({
           data-index={String(thumbIndex)}
           aria-hidden="true"
           className={cn(
-            "bg-background pointer-events-none absolute inset-y-1 left-1 rounded-md",
+            "bg-card pointer-events-none absolute inset-y-1 left-1 rounded-md shadow-sm",
             "motion-safe:transition-transform",
           )}
           style={{
@@ -114,7 +114,7 @@ export function SegmentedControl({
           value={option.value}
           className={cn(
             "relative z-10 aspect-auto h-8 w-auto rounded-md border-0 bg-transparent px-3",
-            "text-sm font-medium shadow-none",
+            "text-muted-foreground hover:text-foreground text-sm font-medium shadow-none",
             "data-[state=checked]:text-foreground data-[state=checked]:bg-transparent",
             "[&>span[data-state]]:hidden",
           )}

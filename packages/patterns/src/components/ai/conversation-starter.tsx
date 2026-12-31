@@ -39,7 +39,7 @@ function ConversationStarter({
               key={i}
               onClick={() => onSuggestionClick?.(s.prompt)}
               className={cn(
-                "border-input bg-background flex items-center gap-2 rounded-lg border px-4 py-3 text-left text-sm",
+                "border-border bg-card flex items-center gap-2 rounded-lg border px-4 py-3 text-left text-sm shadow-sm",
                 "hover:bg-accent hover:text-accent-foreground transition-colors",
                 "focus-visible:ring-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
               )}

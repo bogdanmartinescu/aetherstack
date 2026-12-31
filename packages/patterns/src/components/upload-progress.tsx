@@ -41,10 +41,7 @@ export function UploadProgressItem({ file, onRemove }: UploadProgressItemProps) 
             <div className="flex shrink-0 items-center gap-1">
               {file.status === "uploading" && <Spinner size="sm" aria-label="Uploading" />}
               {file.status === "done" && (
-                <CheckCircle
-                  className="h-4 w-4 text-green-600 dark:text-green-400"
-                  aria-label="Upload complete"
-                />
+                <CheckCircle className="text-success h-4 w-4" aria-label="Upload complete" />
               )}
               {file.status === "error" && (
                 <XCircle className="text-destructive h-4 w-4" aria-label="Upload failed" />
@@ -53,7 +50,7 @@ export function UploadProgressItem({ file, onRemove }: UploadProgressItemProps) 
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="text-muted-foreground h-5 w-5"
+                  className="text-muted-foreground -my-1 h-6 w-6"
                   aria-label={`Remove ${file.name}`}
                   onClick={() => onRemove(file.id)}
                 >

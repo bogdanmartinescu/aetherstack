@@ -36,7 +36,7 @@ function DatePicker(props: DatePickerProps) {
           variant="outline"
           disabled={disabled}
           className={cn(
-            "w-[240px] justify-start text-left font-normal",
+            "border-input w-[240px] justify-start text-left font-normal",
             !value && "text-muted-foreground",
             className,
           )}

@@ -18,7 +18,7 @@ export function ErrorState({
   return (
     <div
       className={cn(
-        "border-destructive/20 bg-destructive/5 flex flex-col items-center justify-center rounded-lg border px-6 py-12 text-center",
+        "border-destructive/30 bg-destructive/5 flex flex-col items-center justify-center rounded-xl border px-6 py-12 text-center",
         className,
       )}
       role="alert"

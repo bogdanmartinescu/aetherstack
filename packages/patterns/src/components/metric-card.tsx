@@ -21,10 +21,7 @@ function TrendArrow({ trend }: { trend: MetricTrend }) {
   if (trend === "neutral") return null
   return (
     <svg
-      className={cn(
-        "h-3 w-3",
-        trend === "up" ? "rotate-0 text-emerald-500" : "text-destructive rotate-180",
-      )}
+      className={cn("h-3 w-3", trend === "up" ? "rotate-0" : "rotate-90")}
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 24 24"
       fill="none"
@@ -53,17 +50,16 @@ export function MetricCard({
       <CardContent className="p-5">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
-            <p className="text-muted-foreground text-xs font-medium uppercase tracking-wider">
-              {label}
+            <p className="text-muted-foreground text-sm font-medium">{label}</p>
+            <p className="text-foreground mt-1 text-2xl font-semibold tabular-nums tracking-tight">
+              {value}
             </p>
-            <p className="text-foreground mt-1.5 text-2xl font-semibold tracking-tight">{value}</p>
             {sublabel && <p className="text-muted-foreground mt-0.5 text-xs">{sublabel}</p>}
             {change && (
               <div
                 className={cn(
                   "mt-2 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium",
-                  trend === "up" &&
-                    "bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400",
+                  trend === "up" && "bg-success/10 text-success",
                   trend === "down" && "bg-destructive/10 text-destructive",
                   trend === "neutral" && "bg-muted text-muted-foreground",
                 )}

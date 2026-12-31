@@ -21,13 +21,13 @@ interface ToolCallSequenceProps {
 function StepStatusIcon({ status }: { status: Step["status"] }) {
   switch (status) {
     case "pending":
-      return <span className="border-muted-foreground/40 h-4 w-4 shrink-0 rounded-full border-2" />
+      return <span className="border-input h-4 w-4 shrink-0 rounded-full border-2" />
     case "running":
       return (
-        <span className="border-primary h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-t-transparent" />
+        <span className="border-primary h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-t-transparent motion-reduce:animate-none" />
       )
     case "done":
-      return <CheckCircle className="h-4 w-4 shrink-0 text-green-500" />
+      return <CheckCircle className="text-success h-4 w-4 shrink-0" />
     case "error":
       return <XCircle className="text-destructive h-4 w-4 shrink-0" />
   }
@@ -38,7 +38,7 @@ function StepRow({ step, index }: { step: Step; index: number }) {
   const hasDetails = step.args ?? step.result ?? step.error
 
   return (
-    <div className="border-border overflow-hidden rounded-lg border">
+    <div className="border-border bg-card overflow-hidden rounded-lg border shadow-sm">
       <button
         className="hover:bg-accent/50 flex w-full items-center gap-3 px-4 py-3 text-sm transition-colors"
         onClick={() => hasDetails && setOpen((o) => !o)}

@@ -61,7 +61,7 @@ export function StepperStep({
     "flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 text-sm font-semibold transition-colors",
     isCompleted && "border-primary bg-primary text-primary-foreground",
     isCurrent && "border-primary bg-background text-primary",
-    !isCompleted && !isCurrent && "border-muted-foreground/40 bg-background text-muted-foreground",
+    !isCompleted && !isCurrent && "border-input bg-background text-muted-foreground",
   )
 
   const labelClass = cn(

@@ -92,10 +92,18 @@ function ChatSidebar({
                   }}
                   className="flex-1 bg-transparent text-sm outline-none"
                 />
-                <button onClick={() => commitEdit(conv.id)} aria-label="Save">
+                <button
+                  onClick={() => commitEdit(conv.id)}
+                  aria-label="Save"
+                  className="flex h-6 w-6 items-center justify-center rounded"
+                >
                   <Check className="text-primary h-3.5 w-3.5" />
                 </button>
-                <button onClick={() => setEditingId(null)} aria-label="Cancel">
+                <button
+                  onClick={() => setEditingId(null)}
+                  aria-label="Cancel"
+                  className="flex h-6 w-6 items-center justify-center rounded"
+                >
                   <X className="text-muted-foreground h-3.5 w-3.5" />
                 </button>
               </div>
@@ -112,7 +120,7 @@ function ChatSidebar({
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <button
-                    className="opacity-0 transition-opacity group-hover:opacity-100"
+                    className="hover:bg-accent focus-visible:ring-ring flex h-6 w-6 items-center justify-center rounded transition-opacity focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 group-hover:opacity-100 data-[state=open]:opacity-100 [@media(hover:hover)]:opacity-0"
                     aria-label="More options"
                   >
                     <MoreHorizontal className="text-muted-foreground h-4 w-4" />

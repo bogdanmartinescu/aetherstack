@@ -51,7 +51,7 @@ export function SettingsSection({
   children,
 }: SettingsSectionProps) {
   return (
-    <section className={cn("border-border bg-card rounded-lg border", className)}>
+    <section className={cn("border-border bg-card rounded-xl border shadow-sm", className)}>
       {/* Header */}
       <div className="border-border border-b px-6 py-4">
         <SectionHeader
@@ -66,7 +66,7 @@ export function SettingsSection({
 
       {/* Footer */}
       {footer && (
-        <div className="border-border bg-muted/30 flex items-center justify-end gap-2 rounded-b-lg border-t px-6 py-3">
+        <div className="border-border bg-muted/30 flex items-center justify-end gap-2 rounded-b-xl border-t px-6 py-3">
           {footer}
         </div>
       )}

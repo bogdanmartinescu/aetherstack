@@ -74,7 +74,7 @@ export function OnboardingChecklist({
             key={step.id}
             className={cn(
               "flex items-start gap-3 rounded-lg border border-transparent p-3 transition-colors",
-              step.completed ? "opacity-60" : "hover:border-border hover:bg-muted/40",
+              !step.completed && "hover:border-border hover:bg-muted/40",
             )}
           >
             <Checkbox

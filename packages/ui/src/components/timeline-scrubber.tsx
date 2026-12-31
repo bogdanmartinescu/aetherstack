@@ -23,7 +23,7 @@ export function TimelineScrubber({
 
   return (
     <div {...(className !== undefined ? { className } : {})}>
-      <span className="text-muted-foreground text-sm">{value}</span>
+      <span className="text-muted-foreground text-sm font-medium tabular-nums">{value}</span>
       <input
         type="range"
         role="slider"
@@ -36,7 +36,7 @@ export function TimelineScrubber({
         step={stepValue}
         value={value}
         onChange={(event) => onValueChange(Number(event.target.value))}
-        className="w-full"
+        className="accent-primary focus-visible:ring-ring h-6 w-full cursor-pointer rounded-md focus-visible:outline-none focus-visible:ring-2"
       />
     </div>
   )

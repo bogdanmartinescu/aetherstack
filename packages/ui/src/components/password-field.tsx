@@ -64,7 +64,7 @@ function PasswordField({
     autoComplete,
     onKeyDown: syncCapsLockFromKeyboard,
     onKeyUp: syncCapsLockFromKeyboard,
-    className: cn("border-border bg-background pr-10", className),
+    className: cn("pr-10", className),
     ...(capsLockOn ? { "aria-describedby": statusId } : {}),
     ...(value !== undefined ? { value } : {}),
     ...(defaultValue !== undefined ? { defaultValue } : {}),

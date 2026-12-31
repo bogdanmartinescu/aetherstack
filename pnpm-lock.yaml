@@ -117,6 +117,9 @@ importers:
       '@aetherstack/patterns':
         specifier: workspace:*
         version: link:../../packages/patterns
+      '@aetherstack/themes':
+        specifier: workspace:*
+        version: link:../../packages/themes
       '@aetherstack/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens
@@ -474,7 +477,7 @@ importers:
         version: 18.3.28
       tsup:
         specifier: ^8.0.2
-        version: 8.5.1(jiti@1.21.7)(postcss@8.5.10)(tsx@4.21.0)(typescript@5.9.3)
+        version: 8.5.1(jiti@2.7.0)(postcss@8.5.10)(tsx@4.21.0)(typescript@5.9.3)
       typescript:
         specifier: ^5.4.5
         version: 5.9.3
@@ -607,7 +610,7 @@ importers:
         version: link:../config-typescript
       tsup:
         specifier: ^8.0.2
-        version: 8.5.1(jiti@1.21.7)(postcss@8.5.10)(tsx@4.21.0)(typescript@5.9.3)
+        version: 8.5.1(jiti@2.7.0)(postcss@8.5.10)(tsx@4.21.0)(typescript@5.9.3)
       typescript:
         specifier: ^5.4.5
         version: 5.9.3
@@ -626,10 +629,13 @@ importers:
         version: link:../config-typescript
       tsup:
         specifier: ^8.0.2
-        version: 8.5.1(jiti@1.21.7)(postcss@8.5.10)(tsx@4.21.0)(typescript@5.9.3)
+        version: 8.5.1(jiti@2.7.0)(postcss@8.5.10)(tsx@4.21.0)(typescript@5.9.3)
       typescript:
         specifier: ^5.4.5
         version: 5.9.3
+      vitest:
+        specifier: ^1.6.0
+        version: 1.6.1(@types/node@20.19.39)(jsdom@29.1.0)(lightningcss@1.33.0)
 
   packages/tokens:
     devDependencies:
@@ -864,6 +870,9 @@ importers:
       '@aetherstack/tailwind-config':
         specifier: workspace:*
         version: link:../../packages/config-tailwind
+      '@aetherstack/tokens':
+        specifier: workspace:*
+        version: link:../../packages/tokens
       '@aetherstack/typescript-config':
         specifier: workspace:*
         version: link:../../packages/config-typescript
@@ -876,6 +885,9 @@ importers:
       postcss:
         specifier: ^8.4.38
         version: 8.5.10
+      prettier:
+        specifier: ^3.2.5
+        version: 3.8.3
       tailwindcss:
         specifier: ^3.4.0
         version: 3.4.19(tsx@4.21.0)
@@ -9303,7 +9315,7 @@ snapshots:
 
   magic-string@0.30.21:
     dependencies:
-      '@jridgewell/sourcemap-codec': 1.5.5
+      '@jridgewell/sourcemap-codec': 1.6.0
 
   magic-string@1.5.4:
     dependencies:

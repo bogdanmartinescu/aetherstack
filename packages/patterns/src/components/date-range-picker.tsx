@@ -60,7 +60,7 @@ export function DateRangePicker(props: DateRangePickerProps) {
           variant="outline"
           disabled={disabled}
           className={cn(
-            "justify-start gap-2 text-left font-normal",
+            "border-input justify-start gap-2 text-left font-normal",
             !value?.from && "text-muted-foreground",
             className,
           )}

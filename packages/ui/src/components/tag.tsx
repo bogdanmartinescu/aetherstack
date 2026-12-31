@@ -11,7 +11,7 @@ export interface TagProps {
 }
 
 const chipClass =
-  "inline-flex items-center gap-1 rounded-md border border-border bg-muted px-2 py-0.5 text-xs"
+  "inline-flex items-center gap-1 rounded-md border border-border bg-muted px-2 py-0.5 text-xs font-medium"
 
 const focusRing =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
@@ -25,7 +25,10 @@ export function Tag({ label, onRemove, className }: TagProps) {
           type="button"
           aria-label={`Remove ${label}`}
           onClick={onRemove}
-          className={cn("rounded-sm opacity-70 hover:opacity-100", focusRing)}
+          className={cn(
+            "text-muted-foreground hover:bg-accent hover:text-accent-foreground -mr-1.5 inline-flex h-6 w-6 items-center justify-center rounded-md transition-colors",
+            focusRing,
+          )}
         >
           <X className="h-3 w-3" aria-hidden />
         </button>
@@ -122,7 +125,11 @@ export function TagGroup({
           onFocus={() => setActive(index)}
           onClick={() => handleItemClick(item.id)}
           onKeyDown={(event) => handleKeyDown(event, index)}
-          className={cn(chipClass, focusRing)}
+          className={cn(
+            chipClass,
+            "hover:border-input aria-pressed:border-primary aria-pressed:bg-accent aria-pressed:text-accent-foreground min-h-7 px-2.5 transition-colors",
+            focusRing,
+          )}
         >
           {item.label}
         </button>

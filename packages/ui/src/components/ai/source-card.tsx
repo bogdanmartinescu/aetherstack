@@ -35,7 +35,7 @@ function SourceCard({ title, url, excerpt, favicon, index, className }: SourceCa
       rel="noopener noreferrer"
       title={url}
       className={cn(
-        "border-border bg-card hover:bg-accent flex items-start gap-3 rounded-lg border p-3 text-sm transition-colors",
+        "border-border bg-card hover:bg-accent flex items-start gap-3 rounded-lg border p-3 text-sm shadow-sm transition-colors",
         "ring-offset-background focus-visible:ring-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
         className,
       )}

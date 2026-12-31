@@ -22,7 +22,7 @@ export function FilterPill({ label, onRemove, className }: FilterPillProps) {
         <button
           type="button"
           onClick={onRemove}
-          className="text-muted-foreground hover:bg-muted-foreground/20 hover:text-foreground ml-0.5 rounded-full p-0.5 transition-colors"
+          className="text-muted-foreground hover:bg-muted-foreground/20 hover:text-foreground -my-0.5 -mr-1.5 inline-flex h-6 w-6 items-center justify-center rounded-full transition-colors"
           aria-label={`Remove filter: ${label}`}
         >
           <svg

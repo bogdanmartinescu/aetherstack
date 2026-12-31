@@ -58,7 +58,7 @@ function AIErrorState({ type = "generic", message, onRetry, className }: AIError
   return (
     <div
       className={cn(
-        "border-border bg-card flex flex-col items-center gap-4 rounded-lg border p-8 text-center",
+        "border-border bg-card flex flex-col items-center gap-4 rounded-xl border p-8 text-center shadow-sm",
         className,
       )}
     >

@@ -1,6 +1,9 @@
+import { defaultTheme, generateCssVariables } from "@aetherstack/themes"
 import { CodeBlock } from "@/components/code-block"
 import { DocTabs } from "@/components/doc-tabs"
 import { REGISTRY_STATS } from "@/lib/registry-stats"
+
+const defaultThemeCss = generateCssVariables(defaultTheme).replace(/^(?=.)/gm, "  ")
 
 function Step({
   number,
@@ -121,11 +124,29 @@ const config: Config = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        success: {
+          DEFAULT: "hsl(var(--success))",
+          foreground: "hsl(var(--success-foreground))",
+        },
+        warning: {
+          DEFAULT: "hsl(var(--warning))",
+          foreground: "hsl(var(--warning-foreground))",
+        },
+        info: {
+          DEFAULT: "hsl(var(--info))",
+          foreground: "hsl(var(--info-foreground))",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+      },
+      boxShadow: {
+        sm: "var(--shadow-raised)",
+        md: "var(--shadow-floating)",
+        lg: "var(--shadow-overlay)",
+        xl: "var(--shadow-overlay)",
       },
       fontFamily: {
         sans: ["var(--font-sans)", ...fontFamily.sans],
@@ -148,50 +169,7 @@ export default config`}
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 274 66% 19%;
-    --card: 0 0% 100%;
-    --card-foreground: 274 66% 19%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 274 66% 19%;
-    --primary: 269 74% 57%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 0 0% 96%;
-    --secondary-foreground: 272 57% 32%;
-    --muted: 0 0% 96%;
-    --muted-foreground: 0 0% 43%;
-    --accent: 0 0% 96%;
-    --accent-foreground: 272 57% 32%;
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 0 0% 90%;
-    --input: 0 0% 90%;
-    --ring: 269 74% 57%;
-    --radius: 0.5rem;
-  }
-
-  .dark {
-    --background: 274 66% 4%;
-    --foreground: 0 0% 98%;
-    --card: 272 57% 9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 272 57% 9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 267 84% 65%;
-    --primary-foreground: 274 66% 4%;
-    --secondary: 0 0% 15%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 64%;
-    --accent: 0 0% 15%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 274 66% 4%;
-    --border: 0 0% 15%;
-    --input: 0 0% 15%;
-    --ring: 267 84% 65%;
-  }
+${defaultThemeCss}
 }
 
 @layer base {
@@ -421,11 +399,29 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        success: {
+          DEFAULT: "hsl(var(--success))",
+          foreground: "hsl(var(--success-foreground))",
+        },
+        warning: {
+          DEFAULT: "hsl(var(--warning))",
+          foreground: "hsl(var(--warning-foreground))",
+        },
+        info: {
+          DEFAULT: "hsl(var(--info))",
+          foreground: "hsl(var(--info-foreground))",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+      },
+      boxShadow: {
+        sm: "var(--shadow-raised)",
+        md: "var(--shadow-floating)",
+        lg: "var(--shadow-overlay)",
+        xl: "var(--shadow-overlay)",
       },
       fontFamily: {
         sans: ["var(--font-sans)", ...fontFamily.sans],
@@ -575,7 +571,7 @@ cd my-app
 npx astro add react tailwind`}
         filename="terminal"
       />
-      <p className="text-muted-forections mt-3 text-sm">
+      <p className="text-muted-foreground mt-3 text-sm">
         When prompted, accept adding the React and Tailwind integrations. Astro will configure both
         automatically.
       </p>
@@ -616,6 +612,12 @@ export default {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+      },
+      boxShadow: {
+        sm: "var(--shadow-raised)",
+        md: "var(--shadow-floating)",
+        lg: "var(--shadow-overlay)",
+        xl: "var(--shadow-overlay)",
       },
       fontFamily: { sans: ["var(--font-sans)", ...fontFamily.sans] },
     },

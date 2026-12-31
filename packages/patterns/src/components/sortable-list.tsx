@@ -52,7 +52,7 @@ export function SortableItem({ item, renderItem }: SortableItemProps) {
         aria-label="Drag to reorder"
         {...attributes}
         {...listeners}
-        className="text-muted-foreground hover:text-foreground focus-visible:ring-ring cursor-grab touch-none rounded p-0.5 transition-colors focus:outline-none focus-visible:ring-2 active:cursor-grabbing"
+        className="text-muted-foreground hover:text-foreground focus-visible:ring-ring inline-flex h-6 w-6 cursor-grab touch-none items-center justify-center rounded transition-colors focus:outline-none focus-visible:ring-2 active:cursor-grabbing"
       >
         <GripVertical className="h-4 w-4" aria-hidden="true" />
       </button>

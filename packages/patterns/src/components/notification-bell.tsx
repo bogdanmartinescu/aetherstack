@@ -66,7 +66,7 @@ export function NotificationBell({
             <button
               type="button"
               onClick={onMarkAllRead}
-              className="text-muted-foreground focus:ring-ring rounded text-xs underline-offset-2 hover:underline focus:outline-none focus:ring-1"
+              className="text-muted-foreground focus:ring-ring min-h-6 rounded px-1 text-xs underline-offset-2 hover:underline focus:outline-none focus:ring-1"
             >
               Mark all read
             </button>
@@ -83,7 +83,7 @@ export function NotificationBell({
                 onClick={() => onNotificationClick?.(notification.id)}
                 className={cn(
                   "focus:bg-accent flex cursor-pointer flex-col items-start gap-0.5 px-3 py-2.5",
-                  !notification.read && "bg-accent/40",
+                  !notification.read && "bg-primary/5",
                 )}
               >
                 <div className="flex w-full items-start justify-between gap-2">

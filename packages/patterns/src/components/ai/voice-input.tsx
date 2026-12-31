@@ -88,14 +88,16 @@ function VoiceInput({ onTranscript, disabled = false, className }: VoiceInputPro
           "focus-visible:ring-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
           "disabled:pointer-events-none disabled:opacity-40",
           isRecording
-            ? "border-destructive bg-destructive text-destructive-foreground animate-pulse"
-            : "border-input bg-background hover:bg-accent hover:text-accent-foreground",
+            ? "border-destructive bg-destructive text-destructive-foreground animate-pulse motion-reduce:animate-none"
+            : "border-input bg-card hover:bg-accent hover:text-accent-foreground",
         )}
       >
         {isRecording ? <MicOff className="h-5 w-5" /> : <Mic className="h-5 w-5" />}
       </button>
       {isRecording && (
-        <span className="text-muted-foreground animate-pulse text-xs">Recording…</span>
+        <span className="text-muted-foreground animate-pulse text-xs motion-reduce:animate-none">
+          Recording…
+        </span>
       )}
     </div>
   )

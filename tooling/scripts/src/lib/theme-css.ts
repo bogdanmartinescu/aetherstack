@@ -1,4 +1,4 @@
-import { baseRadius, semanticColors, semanticShadows } from "../../../../packages/tokens/src"
+import { baseRadius, semanticColors, semanticShadows } from "@aetherstack/tokens"
 
 /** Stylesheets that hold a copy of the theme variables, relative to the repo root. */
 export const THEME_STYLESHEETS = [

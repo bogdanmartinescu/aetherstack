@@ -33,13 +33,13 @@ interface AgentWorkspaceProps {
 function StepIcon({ status }: { status: AgentStep["status"] }) {
   switch (status) {
     case "pending":
-      return <span className="border-muted-foreground/40 h-4 w-4 shrink-0 rounded-full border-2" />
+      return <span className="border-input h-4 w-4 shrink-0 rounded-full border-2" />
     case "running":
       return (
         <span className="border-primary h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-t-transparent" />
       )
     case "done":
-      return <CheckCircle className="h-4 w-4 shrink-0 text-green-500" />
+      return <CheckCircle className="text-success h-4 w-4 shrink-0" />
     case "error":
       return <XCircle className="text-destructive h-4 w-4 shrink-0" />
   }

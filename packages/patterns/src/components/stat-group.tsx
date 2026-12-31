@@ -6,7 +6,7 @@ import { cn } from "@aetherstack/utils"
 export interface StatItemProps {
   label: string
   value: string | number
-  /** Positive = green, negative = red */
+  /** Positive = success colour, negative = destructive colour, zero = muted */
   delta?: number
   icon?: React.ReactNode
   className?: string
@@ -16,18 +16,20 @@ export function StatItem({ label, value, delta, icon, className }: StatItemProps
   const hasDelta = delta !== undefined
 
   return (
-    <div className={cn("border-border bg-card rounded-lg border p-5 shadow-sm", className)}>
+    <div className={cn("border-border bg-card rounded-xl border p-5 shadow-sm", className)}>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
-          <p className="text-muted-foreground text-xs font-medium uppercase tracking-wider">
-            {label}
+          <p className="text-muted-foreground text-sm font-medium">{label}</p>
+          <p className="text-foreground mt-1 text-2xl font-semibold tabular-nums tracking-tight">
+            {value}
           </p>
-          <p className="text-foreground mt-1.5 text-2xl font-semibold tracking-tight">{value}</p>
           {hasDelta && (
             <p
               className={cn(
                 "mt-1.5 text-xs font-medium",
-                delta > 0 ? "text-green-600 dark:text-green-400" : "text-red-500 dark:text-red-400",
+                delta > 0 && "text-success",
+                delta < 0 && "text-destructive",
+                delta === 0 && "text-muted-foreground",
               )}
             >
               {delta > 0 ? "+" : ""}

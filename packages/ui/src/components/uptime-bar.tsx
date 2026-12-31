@@ -18,10 +18,10 @@ export interface UptimeBarProps {
 }
 
 const TONES: Record<UptimeStatus, string> = {
-  up: "bg-emerald-500",
-  degraded: "bg-amber-500",
+  up: "bg-success",
+  degraded: "bg-warning",
   down: "bg-destructive",
-  unknown: "bg-muted",
+  unknown: "bg-border",
 }
 
 function uptimePercent(days: readonly UptimeDay[]): number {

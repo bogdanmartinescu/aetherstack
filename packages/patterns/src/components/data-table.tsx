@@ -118,7 +118,7 @@ export function DataTable<T extends Record<string, unknown>>({
         </div>
       )}
 
-      <div className="border-border overflow-x-auto rounded-md border">
+      <div className="border-border bg-card overflow-x-auto rounded-lg border shadow-sm">
         <Table>
           <TableHeader>
             <TableRow>
@@ -151,7 +151,7 @@ export function DataTable<T extends Record<string, unknown>>({
                             <ChevronDown className="h-3.5 w-3.5" />
                           )
                         ) : (
-                          <ChevronsUpDown className="h-3.5 w-3.5 opacity-50" />
+                          <ChevronsUpDown className="h-3.5 w-3.5" />
                         )}
                       </span>
                     )}

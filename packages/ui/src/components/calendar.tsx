@@ -20,11 +20,11 @@ function Calendar({ className, classNames, showOutsideDays = true, ...props }: C
         nav: "absolute inset-x-1 top-0 z-10 flex items-center justify-between",
         button_previous: cn(
           buttonVariants({ variant: "outline" }),
-          "h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100",
+          "text-muted-foreground h-7 w-7 p-0 shadow-none",
         ),
         button_next: cn(
           buttonVariants({ variant: "outline" }),
-          "h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100",
+          "text-muted-foreground h-7 w-7 p-0 shadow-none",
         ),
         month_grid: "w-full border-collapse space-y-1",
         weekdays: "flex",
@@ -40,8 +40,8 @@ function Calendar({ className, classNames, showOutsideDays = true, ...props }: C
           "rounded-md bg-primary text-primary-foreground [&>button:not(:disabled):hover]:bg-transparent [&>button:not(:disabled):hover]:text-inherit",
         today: "rounded-md bg-accent text-accent-foreground",
         outside:
-          "day-outside text-muted-foreground opacity-50 aria-selected:bg-accent/50 aria-selected:text-muted-foreground aria-selected:opacity-30",
-        disabled: "text-muted-foreground opacity-50",
+          "day-outside text-muted-foreground font-light aria-selected:bg-accent/50 aria-selected:text-muted-foreground",
+        disabled: "text-muted-foreground line-through opacity-60",
         range_middle:
           "aria-selected:rounded-none aria-selected:bg-accent aria-selected:text-accent-foreground",
         hidden: "invisible",
