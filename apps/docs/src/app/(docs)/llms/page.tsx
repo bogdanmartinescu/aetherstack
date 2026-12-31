@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import { CodeBlock } from "@/components/code-block"
 
 function SectionHeading({ children }: { children: React.ReactNode }) {

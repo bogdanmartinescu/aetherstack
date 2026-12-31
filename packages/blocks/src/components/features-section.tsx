@@ -34,7 +34,7 @@ export function FeaturesSection({
   className,
 }: FeaturesSectionProps) {
   return (
-    <section className={cn("w-full px-4 py-16", className)}>
+    <section className={cn("w-full px-4 py-10 [overflow-wrap:anywhere] sm:py-16", className)}>
       {(eyebrow || headline || subheading) && (
         <div className="mx-auto mb-12 max-w-2xl text-center">
           {eyebrow && (
@@ -43,7 +43,7 @@ export function FeaturesSection({
             </p>
           )}
           {headline && (
-            <h2 className="text-foreground text-3xl font-bold tracking-tight sm:text-4xl">
+            <h2 className="text-foreground text-balance text-3xl font-bold tracking-tight sm:text-4xl">
               {headline}
             </h2>
           )}

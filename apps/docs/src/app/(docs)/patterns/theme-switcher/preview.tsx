@@ -1,6 +1,6 @@
 "use client"
 
-import { ThemeSwitcher, ThemeSwitcherToggle, ThemeSwitcherDropdown } from "@aetherstack/patterns"
+import { ThemeSwitcherToggle, ThemeSwitcherDropdown } from "@aetherstack/patterns"
 
 export function ThemeSwitcherPreview() {
   return (

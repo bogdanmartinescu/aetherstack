@@ -1,6 +1,12 @@
-import { LoginBlock } from "@aetherstack/blocks"
+import {
+  AnnouncementBar,
+  FeatureTabs,
+  HowItWorks,
+  LoginBlock,
+  OrderSummary,
+} from "@aetherstack/blocks"
 import { ConversationStarter, MetricCard } from "@aetherstack/patterns"
-import { Badge, badgeVariants, Card, CardContent } from "@aetherstack/ui"
+import { Badge, badgeVariants, Card, CardContent, HorizontalBarChart } from "@aetherstack/ui"
 import { Button, buttonVariants } from "@aetherstack/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@aetherstack/ui/tabs"
 import { InteractiveDemo } from "./interactive-demo"
@@ -34,6 +40,30 @@ export default function Page() {
       <ConversationStarter
         title="Server starter"
         suggestions={[{ label: "Ask a question", prompt: "Hello" }]}
+      />
+      <AnnouncementBar>Free digital delivery</AnnouncementBar>
+      <HowItWorks
+        title="How to order"
+        steps={[{ id: "choose", title: "Choose a license", description: "Pick a size." }]}
+      />
+      <FeatureTabs
+        label="Orders"
+        features={[
+          {
+            id: "summary",
+            label: "Summary",
+            content: (
+              <OrderSummary
+                lines={[{ id: "license", label: "Team license", amount: "$68" }]}
+                total="$68"
+              />
+            ),
+          },
+        ]}
+      />
+      <HorizontalBarChart
+        aria-label="Order volume"
+        data={[{ label: "Online orders", value: 12 }]}
       />
       <InteractiveDemo />
       <div id="login">

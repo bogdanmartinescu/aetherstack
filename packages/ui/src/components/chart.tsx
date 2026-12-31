@@ -511,8 +511,8 @@ function ChartContainer({
   return (
     <div className={cn("border-border bg-card rounded-lg border p-4", className)} {...props}>
       {(title || description || actions) && (
-        <div className="mb-4 flex items-start justify-between gap-4">
-          <div>
+        <div className="mb-4 flex flex-wrap items-start justify-between gap-4">
+          <div className="min-w-0 [overflow-wrap:anywhere]">
             {title && <p className="text-sm font-semibold">{title}</p>}
             {description && <p className="text-muted-foreground text-xs">{description}</p>}
           </div>
@@ -525,3 +525,114 @@ function ChartContainer({
 }
 
 export { BarChart, LineChart, AreaChart, PieChart, DonutChart, ChartContainer }
+
+export interface CompactChartProps {
+  "aria-label": string
+  data: readonly { label: string; value: number }[]
+  className?: string
+  valueFormatter?: (value: number) => string
+  emptyMessage?: string
+}
+
+/** Equal intervals, in input order. The text equivalent includes every point. */
+export function Sparkline({
+  "aria-label": label,
+  data,
+  className,
+  valueFormatter = String,
+  emptyMessage = "No data",
+}: CompactChartProps) {
+  const points = data.filter((point) => Number.isFinite(point.value))
+  if (!points.length)
+    return <p className={cn("text-muted-foreground text-sm", className)}>{emptyMessage}</p>
+  const low = points.reduce((min, p) => Math.min(min, p.value), Infinity)
+  const high = points.reduce((max, p) => Math.max(max, p.value), -Infinity)
+  const path = points
+    .map(({ value }, index) => {
+      const x = points.length === 1 ? 50 : 1 + (index * 98) / (points.length - 1)
+      const y = high === low ? 16 : 30 - 28 * ((value - low) / (high - low))
+      return x + "," + y
+    })
+    .join(" ")
+  return (
+    <figure aria-label={label} className={cn("text-primary w-full", className)}>
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 100 32"
+        preserveAspectRatio="none"
+        className="h-full w-full"
+      >
+        {points.length === 1 ? (
+          <circle cx="50" cy="16" r="1.5" fill="currentColor" />
+        ) : (
+          <polyline
+            points={path}
+            fill="none"
+            stroke="currentColor"
+            strokeLinejoin="round"
+            strokeLinecap="round"
+            strokeWidth="2"
+            vectorEffect="non-scaling-stroke"
+          />
+        )}
+      </svg>
+      <figcaption className="sr-only">
+        {points.map((p) => p.label + ": " + valueFormatter(p.value)).join(", ")}
+      </figcaption>
+    </figure>
+  )
+}
+
+/** All bars share a zero baseline, including mixed positive and negative values. */
+export function HorizontalBarChart({
+  "aria-label": label,
+  data,
+  className,
+  valueFormatter = String,
+  emptyMessage = "No data",
+}: CompactChartProps) {
+  const points = data.filter((point) => Number.isFinite(point.value))
+  if (!points.length)
+    return <p className={cn("text-muted-foreground text-sm", className)}>{emptyMessage}</p>
+  const low = points.reduce((min, p) => Math.min(min, p.value), 0)
+  const high = points.reduce((max, p) => Math.max(max, p.value), 0)
+  const range = high - low || 1
+  return (
+    <figure aria-label={label} className={cn("w-full", className)}>
+      <dl className="space-y-4">
+        {points.map(({ label: name, value }, index) => (
+          <div
+            key={index}
+            className="flex flex-wrap justify-between gap-x-3 gap-y-1.5 text-sm [overflow-wrap:anywhere]"
+          >
+            <dt className="text-muted-foreground">{name}</dt>
+            <dd className="text-foreground ms-auto font-medium tabular-nums">
+              {valueFormatter(value)}
+            </dd>
+            <dd
+              aria-hidden="true"
+              className="bg-muted relative h-2 w-full overflow-hidden rounded-sm"
+            >
+              <span
+                className={cn(
+                  "absolute inset-y-0 rounded-sm",
+                  value < 0 ? "bg-destructive" : "bg-primary",
+                )}
+                style={{
+                  insetInlineStart: ((Math.min(0, value) - low) / range) * 100 + "%",
+                  width: (Math.abs(value) / range) * 100 + "%",
+                }}
+              />
+              {low < 0 && high > 0 && (
+                <span
+                  className="bg-foreground absolute inset-y-0 w-px"
+                  style={{ insetInlineStart: (-low / range) * 100 + "%" }}
+                />
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </figure>
+  )
+}

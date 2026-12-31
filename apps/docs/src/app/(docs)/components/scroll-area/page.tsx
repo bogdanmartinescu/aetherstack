@@ -33,7 +33,10 @@ export default function ScrollAreaPage() {
         "Forwards ref to the underlying Radix ScrollArea root",
       ]}
       preview={
-        <ScrollArea className="h-[200px] w-[350px] rounded-md border p-4">
+        <ScrollArea
+          viewportProps={{ tabIndex: 0, role: "region", "aria-label": "Scrollable items" }}
+          className="h-[200px] w-full max-w-[350px] rounded-md border p-4"
+        >
           <div className="space-y-2">
             {tags.map((tag) => (
               <div key={tag} className="text-muted-foreground text-sm">
@@ -49,7 +52,7 @@ const items = Array.from({ length: 20 }, (_, i) => \`Item \${i + 1}\`)
 
 export function ScrollAreaDemo() {
   return (
-    <ScrollArea className="h-[200px] w-[350px] rounded-md border p-4">
+    <ScrollArea viewportProps={{tabIndex:0,role:"region","aria-label":"Scrollable items"}} className="h-[200px] w-full max-w-[350px] rounded-md border p-4">
       <div className="space-y-2">
         {items.map((item) => (
           <div key={item} className="text-sm text-muted-foreground">
@@ -75,7 +78,10 @@ export function ScrollAreaDemo() {
           description:
             "Set a fixed height on ScrollArea and let content overflow naturally. The custom scrollbar appears automatically.",
           preview: (
-            <ScrollArea className="h-[180px] w-[300px] rounded-md border p-4">
+            <ScrollArea
+              viewportProps={{ tabIndex: 0, role: "region", "aria-label": "Scrollable items" }}
+              className="h-[180px] w-full max-w-[300px] rounded-md border p-4"
+            >
               <div className="space-y-2">
                 {tags.map((tag) => (
                   <div key={tag} className="bg-muted rounded px-2 py-1 text-sm">
@@ -85,7 +91,7 @@ export function ScrollAreaDemo() {
               </div>
             </ScrollArea>
           ),
-          code: `<ScrollArea className="h-[180px] w-[300px] rounded-md border p-4">
+          code: `<ScrollArea viewportProps={{tabIndex:0,role:"region","aria-label":"Scrollable items"}} className="h-[180px] w-full max-w-[300px] rounded-md border p-4">
   <div className="space-y-2">
     {items.map((item) => (
       <div key={item} className="rounded bg-muted px-2 py-1 text-sm">
@@ -100,7 +106,10 @@ export function ScrollAreaDemo() {
           description:
             'Add a ScrollBar with orientation="horizontal" for horizontal overflow. Use whitespace-nowrap to prevent wrapping.',
           preview: (
-            <ScrollArea className="w-[300px] rounded-md border">
+            <ScrollArea
+              viewportProps={{ tabIndex: 0, role: "region", "aria-label": "Scrollable items" }}
+              className="w-full max-w-[300px] rounded-md border"
+            >
               <div className="flex w-max gap-2 p-4">
                 {horizontalItems.map((item) => (
                   <div
@@ -116,7 +125,7 @@ export function ScrollAreaDemo() {
           ),
           code: `import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
 
-<ScrollArea className="w-[300px] rounded-md border">
+<ScrollArea viewportProps={{tabIndex:0,role:"region","aria-label":"Scrollable items"}} className="w-full max-w-[300px] rounded-md border">
   <div className="flex w-max gap-2 p-4">
     {items.map((item) => (
       <div key={item} className="shrink-0 w-24 h-10 ...">

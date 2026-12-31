@@ -1,7 +1,6 @@
 "use client"
 
 import { useState } from "react"
-import type { Metadata } from "next"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger, Button } from "@aetherstack/ui"
 import { ComponentPage } from "@/components/component-page"
 import { COLLAPSIBLE_SOURCE } from "@/lib/registry-source"

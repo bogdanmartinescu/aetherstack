@@ -79,11 +79,11 @@ export function DateRangePicker(props: DateRangePickerProps) {
           variant="outline"
           disabled={disabled}
           className={cn(
-            "border-input justify-start gap-2 text-left font-normal",
+            "border-input h-auto min-h-10 max-w-full justify-start gap-2 whitespace-normal py-2 text-start font-normal",
             !value?.from && "text-muted-foreground",
             className,
           )}
-          aria-label="Open date range picker"
+          aria-label={`${displayValue}, open date range picker`}
           aria-expanded={open}
           aria-haspopup="dialog"
         >

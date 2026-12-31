@@ -27,7 +27,7 @@ export function LandingHero({
   className,
 }: LandingHeroProps) {
   return (
-    <section className={cn("w-full px-4 py-20 sm:py-28", className)}>
+    <section className={cn("w-full px-4 py-12 [overflow-wrap:anywhere] sm:py-24", className)}>
       <div className="mx-auto max-w-4xl text-center">
         {eyebrow && (
           <div className="mb-6 flex justify-center">
@@ -37,7 +37,7 @@ export function LandingHero({
           </div>
         )}
 
-        <h1 className="text-foreground text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
+        <h1 className="text-foreground text-balance text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
           {headline}
         </h1>
 
@@ -46,14 +46,19 @@ export function LandingHero({
         )}
 
         {(primaryCta || secondaryCta) && (
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             {primaryCta && (
-              <Button asChild size="lg">
+              <Button className="h-auto min-h-11 whitespace-normal py-3" asChild size="lg">
                 <a href={primaryCta.href}>{primaryCta.label}</a>
               </Button>
             )}
             {secondaryCta && (
-              <Button asChild variant="outline" size="lg">
+              <Button
+                className="h-auto min-h-11 whitespace-normal py-3"
+                asChild
+                variant="outline"
+                size="lg"
+              >
                 <a href={secondaryCta.href}>{secondaryCta.label}</a>
               </Button>
             )}

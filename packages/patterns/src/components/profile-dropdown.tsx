@@ -50,7 +50,7 @@ export function ProfileDropdown({ user, items = [], onSignOut, className }: Prof
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        aria-label={`Open profile menu for ${user.name}`}
+        aria-label={`${getInitials(user.name)} – Open profile menu for ${user.name}`}
         className={cn(
           "ring-offset-background focus-visible:ring-ring rounded-full outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
           className,
@@ -63,7 +63,7 @@ export function ProfileDropdown({ user, items = [], onSignOut, className }: Prof
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56">
         <DropdownMenuLabel className="font-normal">
-          <div className="flex flex-col gap-0.5">
+          <div className="flex flex-col gap-0.5 [overflow-wrap:anywhere]">
             <span className="text-foreground font-semibold">{user.name}</span>
             <span className="text-muted-foreground text-xs">{user.email}</span>
             {user.role && <span className="text-muted-foreground text-xs">{user.role}</span>}

@@ -1,0 +1,38 @@
+{
+  "name": "order-summary",
+  "type": "registry:block",
+  "title": "Order Summary",
+  "description": "Review cart items, discounts, shipping and the final total supplied by your store.",
+  "author": "aetherstack",
+  "dependencies": [
+    "@aetherstack/utils"
+  ],
+  "files": [
+    {
+      "path": "packages/blocks/src/components/order-summary.tsx",
+      "type": "registry:block",
+      "target": "components/blocks/order-summary.tsx",
+      "content": "import type { ReactNode } from \"react\"\nimport { cn } from \"@aetherstack/utils\"\n\nexport interface OrderSummaryProps {\n  title?: string\n  lines: readonly { id: string; label: string; amount: ReactNode }[]\n  total: ReactNode\n  totalLabel?: string\n  children?: ReactNode\n  className?: string\n}\n\n/** The host supplies formatted amounts including tax and any discounts. */\nexport function OrderSummary({\n  title = \"Order summary\",\n  lines,\n  total,\n  totalLabel = \"Total\",\n  children,\n  className,\n}: OrderSummaryProps) {\n  return (\n    <section\n      aria-label={title}\n      className={cn(\n        \"bg-card text-card-foreground border-border min-w-0 space-y-5 rounded-xl border p-5 [overflow-wrap:anywhere]\",\n        className,\n      )}\n    >\n      <h2 className=\"text-lg font-semibold tracking-tight\">{title}</h2>\n      <dl className=\"space-y-3 text-sm\">\n        {lines.map((line) => (\n          <div key={line.id} className=\"flex flex-wrap justify-between gap-x-4 gap-y-1\">\n            <dt className=\"text-muted-foreground\">{line.label}</dt>\n            <dd className=\"ms-auto text-end tabular-nums\">{line.amount}</dd>\n          </div>\n        ))}\n        <div className=\"border-border flex flex-wrap justify-between gap-x-4 gap-y-1 border-t pt-4 text-base font-semibold\">\n          <dt>{totalLabel}</dt>\n          <dd aria-live=\"polite\" aria-atomic=\"true\" className=\"ms-auto text-end tabular-nums\">\n            {total}\n          </dd>\n        </div>\n      </dl>\n      {children}\n    </section>\n  )\n}\n"
+    }
+  ],
+  "ai": {
+    "intent": "Review cart items, discounts, shipping and the final total supplied by your store.",
+    "prompts": [
+      "add an order summary",
+      "build an e-commerce storefront",
+      "show a cart total before checkout",
+      "review cart items, discounts, shipping and the final total supplied by your store"
+    ],
+    "slots": [
+      "lines",
+      "total",
+      "title",
+      "totalLabel",
+      "children"
+    ],
+    "composition": [
+      "product-card",
+      "variant-picker"
+    ]
+  }
+}

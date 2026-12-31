@@ -1,6 +1,6 @@
 # @aetherstack/blocks
 
-> Aether UI — 34 full-section layout blocks for SaaS, marketing, and AI-powered products.
+> Aether UI — 40 full-section layout blocks for SaaS, marketing, and AI-powered products.
 
 Part of the [Aetherstack](https://aether-ui.dev) design system monorepo.
 
@@ -50,7 +50,11 @@ export default function SettingsPage() {
 }
 ```
 
-## Blocks (25)
+## Blocks (31)
+
+**Commerce** includes ProductCard, VariantPicker and OrderSummary. The store supplies prices and handles transactions.
+
+**Landing pages** also include AnnouncementBar, FeatureTabs and HowItWorks.
 
 **Dashboard:** DashboardShell, EmptyDashboard  
 **Auth:** LoginBlock, SignupBlock  
@@ -92,7 +96,7 @@ See [aether-ui.dev/blocks](https://aether-ui.dev/blocks).
 
 ## Documentation
 
-- [Block reference](https://aether-ui.dev/blocks) — all 34 blocks with props, usage, and examples
+- [Block reference](https://aether-ui.dev/blocks) — all 40 blocks with props, usage, and examples
 - [Pattern reference](https://aether-ui.dev/patterns) — composable patterns used inside blocks
 - [Installation guide](https://aether-ui.dev/installation) — project setup
 - [CLI reference](https://aether-ui.dev/cli) — `aether-ui add`, `init`, `generate`

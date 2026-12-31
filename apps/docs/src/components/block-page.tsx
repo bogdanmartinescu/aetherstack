@@ -1,3 +1,4 @@
+import { PreviewFrame } from "./preview-frame"
 import type { ReactNode } from "react"
 import { CodeBlock } from "./code-block"
 import { InstallCommand } from "./landing/install-command"
@@ -43,31 +44,18 @@ export function BlockPage({
             {category}
           </span>
         </div>
-        <h1 className="text-foreground mb-3 text-4xl font-bold tracking-tight">{name}</h1>
+        <h1 className="text-foreground mb-3 text-balance text-3xl font-semibold tracking-tight [overflow-wrap:anywhere] sm:text-4xl">
+          {name}
+        </h1>
         <p className="text-muted-foreground text-lg">{description}</p>
-        {cliInstall && <InstallCommand command={cliInstall} className="mt-5 flex" />}
+        {cliInstall && <InstallCommand command={cliInstall} className="mt-5 grid" />}
       </div>
 
       {/* Preview */}
       <section className="mb-10">
-        <div data-doc-preview className="border-border overflow-hidden rounded-lg border">
-          <div className="bg-muted/20 relative overflow-hidden" style={{ height: previewHeight }}>
-            {previewScale !== 1 ? (
-              <div
-                className="absolute left-0 top-0 origin-top-left"
-                style={{
-                  width: `${100 / previewScale}%`,
-                  height: `${100 / previewScale}%`,
-                  transform: `scale(${previewScale})`,
-                }}
-              >
-                {preview}
-              </div>
-            ) : (
-              <div className="h-full w-full overflow-auto">{preview}</div>
-            )}
-          </div>
-        </div>
+        <PreviewFrame scale={previewScale} height={previewHeight}>
+          {preview}
+        </PreviewFrame>
       </section>
 
       {/* Import */}

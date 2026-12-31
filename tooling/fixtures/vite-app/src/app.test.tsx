@@ -65,3 +65,10 @@ it("updates controlled state from a switch", async () => {
   await userEvent.setup().click(screen.getByRole("switch", { name: "Notifications" }))
   expect(screen.getByText("Notifications on")).toBeTruthy()
 })
+
+it("renders chart values and updates the price from a radio group", async () => {
+  expect(screen.getByRole("figure", { name: "Daily sales" }).textContent).toContain("Tue: 18")
+  expect(screen.getByText("$24")).toBeTruthy()
+  await userEvent.setup().click(screen.getByText("Team"))
+  expect(screen.getByText("$68")).toBeTruthy()
+})

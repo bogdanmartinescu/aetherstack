@@ -148,6 +148,7 @@ Aether UI uses a four-layer architecture:
 - Install: aether-ui add chart
 - Source: https://registry.aether-ui.dev/r/chart.json
 - Intent: Render a token-styled chart for dashboard metrics
+  Slots: data, series, valueFormatter, aria-label
   Prompts: add a chart | add a bar chart | add a line chart
 
 ## Chat Bubble
@@ -1034,7 +1035,7 @@ Aether UI uses a four-layer architecture:
 - Intent: A microphone button that captures speech using the browser's Web Speech API and returns a transcript string via the onTranscript callback.
   Prompts: add a voice input
 
-## Blocks (34)
+## Blocks (40)
 
 ## Account Settings
 - Name: account-settings
@@ -1079,6 +1080,15 @@ Aether UI uses a four-layer architecture:
 - Source: https://registry.aether-ui.dev/r/ai-usage-dashboard.json
 - Intent: A monitoring dashboard for AI API consumption.
   Prompts: add a ai usage dashboard
+
+## Announcement Bar
+- Name: announcement-bar
+- Install: aether-ui add announcement-bar
+- Source: https://registry.aether-ui.dev/r/announcement-bar.json
+- Intent: Display a site-wide update and an optional link to the details.
+  Slots: children, action
+  Often used with: feature-tabs, how-it-works
+  Prompts: add an announcement bar | build a product landing page | show a shipping announcement
 
 ## App Header
 - Name: app-header
@@ -1163,6 +1173,15 @@ Aether UI uses a four-layer architecture:
 - Intent: An FAQ accordion section with optional eyebrow, headline, and subheading.
   Prompts: add a faq section
 
+## Feature Tabs
+- Name: feature-tabs
+- Install: aether-ui add feature-tabs
+- Source: https://registry.aether-ui.dev/r/feature-tabs.json
+- Intent: Switch between product features and interactive previews with keyboard navigation.
+  Slots: label, features
+  Often used with: announcement-bar, how-it-works
+  Prompts: add feature tabs | build a product landing page | compare features in a tabbed demo
+
 ## Features Section
 - Name: features-section
 - Install: aether-ui add features-section
@@ -1176,6 +1195,15 @@ Aether UI uses a four-layer architecture:
 - Source: https://registry.aether-ui.dev/r/footer-section.json
 - Intent: A multi-column site footer with brand tagline, link columns, social links, legal links, and a copyright line.
   Prompts: add a footer section
+
+## How It Works
+- Name: how-it-works
+- Install: aether-ui add how-it-works
+- Source: https://registry.aether-ui.dev/r/how-it-works.json
+- Intent: Explain a workflow in a responsive ordered list of steps.
+  Slots: title, steps
+  Often used with: announcement-bar, feature-tabs
+  Prompts: add a how it works section | build a product landing page | explain onboarding steps
 
 ## Landing Hero
 - Name: landing-hero
@@ -1225,6 +1253,15 @@ Aether UI uses a four-layer architecture:
   Often used with: checkbox, progress, stepper
   Prompts: add an onboarding checklist | add a getting started guide | add setup steps
 
+## Order Summary
+- Name: order-summary
+- Install: aether-ui add order-summary
+- Source: https://registry.aether-ui.dev/r/order-summary.json
+- Intent: Review cart items, discounts, shipping and the final total supplied by your store.
+  Slots: lines, total, title, totalLabel, children
+  Often used with: product-card, variant-picker
+  Prompts: add an order summary | build an e-commerce storefront | show a cart total before checkout
+
 ## Pricing Comparison
 - Name: pricing-comparison
 - Install: aether-ui add pricing-comparison
@@ -1240,6 +1277,15 @@ Aether UI uses a four-layer architecture:
   Slots: tiers, title, description
   Often used with: badge, button, card
   Prompts: add a pricing section | add pricing plans | show subscription tiers
+
+## Product Card
+- Name: product-card
+- Install: aether-ui add product-card
+- Source: https://registry.aether-ui.dev/r/product-card.json
+- Intent: Show a product link, price, media and availability with separate purchase controls.
+  Slots: name, href, price, media, description, availability, actions
+  Often used with: variant-picker, order-summary
+  Prompts: add a product card | build an e-commerce storefront | display a product in a shop grid
 
 ## Prompt Library Page
 - Name: prompt-library-page
@@ -1286,6 +1332,15 @@ Aether UI uses a four-layer architecture:
 - Source: https://registry.aether-ui.dev/r/user-profile-page.json
 - Intent: A user profile block with a cover banner, avatar, bio, location/website/email meta, a stats row, and tabbed content sections.
   Prompts: add a user profile page
+
+## Variant Picker
+- Name: variant-picker
+- Install: aether-ui add variant-picker
+- Source: https://registry.aether-ui.dev/r/variant-picker.json
+- Intent: Select a product option with native radios and show unavailable variants.
+  Slots: name, label, options, value, defaultValue, onValueChange, required
+  Often used with: product-card, order-summary
+  Prompts: add a variant picker | build an e-commerce storefront | let a shopper select size or color
 
 ## Waitlist Block
 - Name: waitlist-block

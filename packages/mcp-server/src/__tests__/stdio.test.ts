@@ -152,6 +152,16 @@ describe("MCP stdio handshake (M0-05)", () => {
       const content = listed.content as Array<{ type: string; text?: string }>
       const text = content.map((c) => c.text ?? "").join("\n")
       expect(text).toMatch(new RegExp(`${expected.items.length} items?`))
+      for (const [description, names] of [
+        ["build an e-commerce storefront", ["product-card", "variant-picker", "order-summary"]],
+        ["build a product landing page", ["announcement-bar", "feature-tabs", "how-it-works"]],
+      ] as const) {
+        const plan = await client.callTool({ name: "compose_block", arguments: { description } })
+        expect(plan.isError).not.toBe(true)
+        const command = JSON.stringify(plan)
+        expect(command).toContain("npx @aetherstack/cli add")
+        for (const name of names) expect(command).toContain(name)
+      }
     })
   }, 30_000)
 })

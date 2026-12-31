@@ -1,3 +1,4 @@
+import { PreviewFrame } from "./preview-frame"
 import type { ReactNode } from "react"
 import { CodeBlock } from "./code-block"
 import { InstallCommand } from "./landing/install-command"
@@ -30,18 +31,16 @@ export function PatternPage({
     <div className="max-w-3xl">
       {/* Header */}
       <div className="mb-10">
-        <h1 className="text-foreground mb-3 text-4xl font-bold tracking-tight">{name}</h1>
+        <h1 className="text-foreground mb-3 text-balance text-3xl font-semibold tracking-tight [overflow-wrap:anywhere] sm:text-4xl">
+          {name}
+        </h1>
         <p className="text-muted-foreground text-lg">{description}</p>
-        {cliInstall && <InstallCommand command={cliInstall} className="mt-5 flex" />}
+        {cliInstall && <InstallCommand command={cliInstall} className="mt-5 grid" />}
       </div>
 
       {/* Preview */}
       <section className="mb-10">
-        <div data-doc-preview className="border-border overflow-hidden rounded-lg border">
-          <div className="bg-background/60 flex min-h-[180px] items-center justify-center p-4 sm:p-8">
-            {preview}
-          </div>
-        </div>
+        <PreviewFrame>{preview}</PreviewFrame>
       </section>
 
       {/* Import */}

@@ -3,7 +3,7 @@
 import * as React from "react"
 import { Menu } from "lucide-react"
 import { cn } from "@aetherstack/utils"
-import { Button, Sheet, SheetContent, SheetTitle, SheetTrigger } from "@aetherstack/ui"
+import { Button, Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@aetherstack/ui"
 
 export interface MarketingNavbarNavItem {
   label: string
@@ -40,9 +40,9 @@ export function MarketingNavbar({
     >
       <div className="mx-auto flex h-16 max-w-screen-xl items-center justify-between gap-4 px-4 sm:px-6">
         {/* Brand */}
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex min-w-0 items-center gap-2">
           {logo}
-          {brand && <span className="text-foreground text-base font-bold">{brand}</span>}
+          {brand && <span className="text-foreground truncate text-base font-bold">{brand}</span>}
         </div>
 
         {/* Desktop nav */}
@@ -87,19 +87,23 @@ export function MarketingNavbar({
                 <SheetTitle className="sr-only">Menu</SheetTitle>
                 <div className="flex items-center gap-2 pb-6">
                   {logo}
-                  {brand && <span className="text-foreground text-base font-bold">{brand}</span>}
+                  {brand && (
+                    <span className="text-foreground truncate text-base font-bold">{brand}</span>
+                  )}
                 </div>
                 {navItems.length > 0 && (
                   <nav aria-label="Mobile marketing navigation">
                     <ul className="space-y-1">
                       {navItems.map((item) => (
                         <li key={item.href}>
-                          <a
-                            href={item.href}
-                            className="text-muted-foreground hover:bg-accent hover:text-accent-foreground flex w-full items-center rounded-md px-3 py-2 text-sm transition-colors"
-                          >
-                            {item.label}
-                          </a>
+                          <SheetClose asChild>
+                            <a
+                              href={item.href}
+                              className="text-muted-foreground hover:bg-accent hover:text-accent-foreground flex w-full items-center rounded-md px-3 py-2 text-sm transition-colors"
+                            >
+                              {item.label}
+                            </a>
+                          </SheetClose>
                         </li>
                       ))}
                     </ul>
@@ -107,9 +111,11 @@ export function MarketingNavbar({
                 )}
                 {cta && (
                   <div className="mt-6">
-                    <Button asChild variant={cta.variant ?? "default"} className="w-full">
-                      <a href={cta.href}>{cta.label}</a>
-                    </Button>
+                    <SheetClose asChild>
+                      <Button asChild variant={cta.variant ?? "default"} className="w-full">
+                        <a href={cta.href}>{cta.label}</a>
+                      </Button>
+                    </SheetClose>
                   </div>
                 )}
               </SheetContent>

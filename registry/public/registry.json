@@ -910,7 +910,7 @@
       "name": "chart",
       "type": "registry:ui",
       "title": "Chart",
-      "description": "Recharts wrappers with token-based colors for bar, line, area, and pie charts.",
+      "description": "Plot trends, category comparisons and proportions with line, bar, area, pie, donut, sparkline and horizontal bar charts.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/utils",
@@ -929,10 +929,17 @@
           "add a chart",
           "add a bar chart",
           "add a line chart",
-          "add a pie chart"
+          "add a pie chart",
+          "show a sparkline",
+          "compare categories with a horizontal bar chart"
         ],
         "composition": [],
-        "slots": []
+        "slots": [
+          "data",
+          "series",
+          "valueFormatter",
+          "aria-label"
+        ]
       }
     },
     {
@@ -5319,6 +5326,224 @@
         "slots": [
           "separator",
           "renderLink"
+        ]
+      }
+    },
+    {
+      "name": "announcement-bar",
+      "type": "registry:block",
+      "title": "Announcement Bar",
+      "description": "Display a site-wide update and an optional link to the details.",
+      "author": "aetherstack",
+      "dependencies": [
+        "@aetherstack/utils"
+      ],
+      "files": [
+        {
+          "path": "packages/blocks/src/components/announcement-bar.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/announcement-bar.tsx"
+        }
+      ],
+      "ai": {
+        "intent": "Display a site-wide update and an optional link to the details.",
+        "prompts": [
+          "add an announcement bar",
+          "build a product landing page",
+          "show a shipping announcement",
+          "display a site-wide update and an optional link to the details"
+        ],
+        "slots": [
+          "children",
+          "action"
+        ],
+        "composition": [
+          "feature-tabs",
+          "how-it-works"
+        ]
+      }
+    },
+    {
+      "name": "feature-tabs",
+      "type": "registry:block",
+      "title": "Feature Tabs",
+      "description": "Switch between product features and interactive previews with keyboard navigation.",
+      "author": "aetherstack",
+      "dependencies": [
+        "@aetherstack/utils",
+        "@aetherstack/ui"
+      ],
+      "files": [
+        {
+          "path": "packages/blocks/src/components/feature-tabs.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/feature-tabs.tsx"
+        }
+      ],
+      "ai": {
+        "intent": "Switch between product features and interactive previews with keyboard navigation.",
+        "prompts": [
+          "add feature tabs",
+          "build a product landing page",
+          "compare features in a tabbed demo",
+          "switch between product features and interactive previews with keyboard navigation"
+        ],
+        "slots": [
+          "label",
+          "features"
+        ],
+        "composition": [
+          "announcement-bar",
+          "how-it-works"
+        ]
+      }
+    },
+    {
+      "name": "how-it-works",
+      "type": "registry:block",
+      "title": "How It Works",
+      "description": "Explain a workflow in a responsive ordered list of steps.",
+      "author": "aetherstack",
+      "dependencies": [
+        "@aetherstack/utils"
+      ],
+      "files": [
+        {
+          "path": "packages/blocks/src/components/how-it-works.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/how-it-works.tsx"
+        }
+      ],
+      "ai": {
+        "intent": "Explain a workflow in a responsive ordered list of steps.",
+        "prompts": [
+          "add a how it works section",
+          "build a product landing page",
+          "explain onboarding steps",
+          "explain a workflow in a responsive ordered list of steps"
+        ],
+        "slots": [
+          "title",
+          "steps"
+        ],
+        "composition": [
+          "announcement-bar",
+          "feature-tabs"
+        ]
+      }
+    },
+    {
+      "name": "product-card",
+      "type": "registry:block",
+      "title": "Product Card",
+      "description": "Show a product link, price, media and availability with separate purchase controls.",
+      "author": "aetherstack",
+      "dependencies": [
+        "@aetherstack/utils"
+      ],
+      "files": [
+        {
+          "path": "packages/blocks/src/components/product-card.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/product-card.tsx"
+        }
+      ],
+      "ai": {
+        "intent": "Show a product link, price, media and availability with separate purchase controls.",
+        "prompts": [
+          "add a product card",
+          "build an e-commerce storefront",
+          "display a product in a shop grid",
+          "show a product link, price, media and availability with separate purchase controls"
+        ],
+        "slots": [
+          "name",
+          "href",
+          "price",
+          "media",
+          "description",
+          "availability",
+          "actions"
+        ],
+        "composition": [
+          "variant-picker",
+          "order-summary"
+        ]
+      }
+    },
+    {
+      "name": "variant-picker",
+      "type": "registry:block",
+      "title": "Variant Picker",
+      "description": "Select a product option with native radios and show unavailable variants.",
+      "author": "aetherstack",
+      "dependencies": [
+        "@aetherstack/utils"
+      ],
+      "files": [
+        {
+          "path": "packages/blocks/src/components/variant-picker.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/variant-picker.tsx"
+        }
+      ],
+      "ai": {
+        "intent": "Select a product option with native radios and show unavailable variants.",
+        "prompts": [
+          "add a variant picker",
+          "build an e-commerce storefront",
+          "let a shopper select size or color",
+          "select a product option with native radios and show unavailable variants"
+        ],
+        "slots": [
+          "name",
+          "label",
+          "options",
+          "value",
+          "defaultValue",
+          "onValueChange",
+          "required"
+        ],
+        "composition": [
+          "product-card",
+          "order-summary"
+        ]
+      }
+    },
+    {
+      "name": "order-summary",
+      "type": "registry:block",
+      "title": "Order Summary",
+      "description": "Review cart items, discounts, shipping and the final total supplied by your store.",
+      "author": "aetherstack",
+      "dependencies": [
+        "@aetherstack/utils"
+      ],
+      "files": [
+        {
+          "path": "packages/blocks/src/components/order-summary.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/order-summary.tsx"
+        }
+      ],
+      "ai": {
+        "intent": "Review cart items, discounts, shipping and the final total supplied by your store.",
+        "prompts": [
+          "add an order summary",
+          "build an e-commerce storefront",
+          "show a cart total before checkout",
+          "review cart items, discounts, shipping and the final total supplied by your store"
+        ],
+        "slots": [
+          "lines",
+          "total",
+          "title",
+          "totalLabel",
+          "children"
+        ],
+        "composition": [
+          "product-card",
+          "variant-picker"
         ]
       }
     }

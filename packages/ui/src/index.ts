@@ -292,6 +292,8 @@ export {
   AreaChart,
   PieChart,
   DonutChart,
+  Sparkline,
+  HorizontalBarChart,
   ChartContainer,
 } from "./components/chart"
 export type {
@@ -302,6 +304,7 @@ export type {
   LineChartProps,
   AreaChartProps,
   DonutChartProps,
+  CompactChartProps,
 } from "./components/chart"
 
 export { DatePicker } from "./components/date-picker"

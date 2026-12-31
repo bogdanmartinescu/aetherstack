@@ -36,7 +36,38 @@ for (const route of routes) {
   assert.ok((await stat(file)).isFile(), `Missing static export for ${route}`)
 }
 
-for (const file of ["404.html", "llms.txt", "robots.txt", "sitemap.xml", "_headers", "_redirects"]) {
+// A public manifest entry must be usable from the exported site as well as the CLI.
+const registry = JSON.parse(await readFile(resolve("registry/public/registry.json"), "utf8"))
+const sections = new Map([
+  ["registry:ui", "components"],
+  ["registry:pattern", "patterns"],
+  ["registry:block", "blocks"],
+])
+for (const item of registry.items) {
+  const section = sections.get(item.type)
+  assert.ok(section, `Missing docs section for ${item.type}`)
+  const route = join(section, item.name, "index.html")
+  assert.ok(routes.includes(route), `No guide for ${item.name}`)
+  const html = await readFile(join(output, route), "utf8")
+  assert.ok(
+    html.includes("data-doc-preview") && html.includes('aria-label="Preview controls"'),
+    `Missing interactive preview on ${route}`,
+  )
+  assert.ok(
+    html.includes(`npx @aetherstack/cli add ${item.name}<`),
+    `Missing install command on ${route}`,
+  )
+}
+console.log(`Verified ${registry.items.length} registry guides, previews and install commands`)
+
+for (const file of [
+  "404.html",
+  "llms.txt",
+  "robots.txt",
+  "sitemap.xml",
+  "_headers",
+  "_redirects",
+]) {
   assert.ok((await stat(join(output, file))).isFile(), `Missing docs output ${file}`)
 }
 

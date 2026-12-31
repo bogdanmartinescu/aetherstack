@@ -118,3 +118,11 @@ See [aether-ui.dev/installation](https://aether-ui.dev/installation).
 ## License
 
 MIT — see [LICENSE](../../LICENSE)
+
+## Compact charts
+
+Import `Sparkline` or `HorizontalBarChart` from `@aetherstack/ui`. Both accept an
+`aria-label`, an ordered array of `{ label, value }` points in `data` and an optional
+`valueFormatter`. Non-finite values are omitted. Use `emptyMessage` to customize
+the fallback. The sparkline treats observations as equally spaced. Horizontal
+bars share a zero baseline for positive and negative values.

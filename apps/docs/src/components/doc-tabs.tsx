@@ -1,6 +1,7 @@
 "use client"
 
-import { useState } from "react"
+import { CodeBlock } from "./code-block"
+import { PreviewFrame } from "./preview-frame"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@aetherstack/ui"
 import { cn } from "@aetherstack/utils"
 
@@ -49,55 +50,12 @@ interface PreviewTabsProps {
 }
 
 export function PreviewTabs({ preview, code, filename }: PreviewTabsProps) {
-  const [active, setActive] = useState<"preview" | "code">("preview")
-  const [copied, setCopied] = useState(false)
-
-  const handleCopy = async () => {
-    await navigator.clipboard.writeText(code.trim())
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
-  }
-
   return (
-    <div className="border-border overflow-hidden rounded-lg border">
-      <div className="border-border bg-muted/50 flex items-center justify-between border-b px-4">
-        <div className="flex gap-1">
-          {(["preview", "code"] as const).map((tab) => (
-            <button
-              key={tab}
-              onClick={() => setActive(tab)}
-              className={cn(
-                "-mb-px border-b-2 px-3 py-2.5 text-sm font-medium capitalize transition-colors",
-                active === tab
-                  ? "border-primary text-foreground"
-                  : "text-muted-foreground hover:text-foreground border-transparent",
-              )}
-            >
-              {tab}
-            </button>
-          ))}
-        </div>
-        {active === "code" && (
-          <button
-            onClick={handleCopy}
-            className="text-muted-foreground hover:text-foreground text-xs transition-colors"
-          >
-            {copied ? "Copied!" : "Copy"}
-          </button>
-        )}
-      </div>
-      {active === "preview" ? (
-        <div className="bg-background flex min-h-[160px] items-center justify-center p-8">
-          {preview}
-        </div>
-      ) : (
-        <pre className="bg-muted/50 overflow-x-auto p-4 text-sm leading-relaxed">
-          {filename && (
-            <div className="text-muted-foreground mb-3 font-mono text-xs">{filename}</div>
-          )}
-          <code className="text-foreground font-mono">{code.trim()}</code>
-        </pre>
-      )}
-    </div>
+    <DocTabs
+      tabs={[
+        { id: "preview", label: "Preview", content: <PreviewFrame>{preview}</PreviewFrame> },
+        { id: "code", label: "Code", content: <CodeBlock code={code} filename={filename} /> },
+      ]}
+    />
   )
 }

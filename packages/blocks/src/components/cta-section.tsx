@@ -26,7 +26,7 @@ export function CTASection({
   return (
     <section
       className={cn(
-        "w-full px-4 py-16",
+        "w-full px-4 py-10 [overflow-wrap:anywhere] sm:py-16",
         variant === "primary" && "bg-primary text-primary-foreground",
         variant === "muted" && "bg-muted",
         variant === "default" && "border-border bg-background border-y",
@@ -36,7 +36,7 @@ export function CTASection({
       <div className="mx-auto max-w-3xl text-center">
         <h2
           className={cn(
-            "text-3xl font-bold tracking-tight sm:text-4xl",
+            "text-balance text-3xl font-bold tracking-tight sm:text-4xl",
             variant === "primary" ? "text-primary-foreground" : "text-foreground",
           )}
         >
@@ -53,9 +53,14 @@ export function CTASection({
           </p>
         )}
         {(primaryCta || secondaryCta) && (
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             {primaryCta && (
-              <Button asChild size="lg" variant={variant === "primary" ? "secondary" : "default"}>
+              <Button
+                className="h-auto min-h-11 whitespace-normal py-3"
+                asChild
+                size="lg"
+                variant={variant === "primary" ? "secondary" : "default"}
+              >
                 <a href={primaryCta.href}>{primaryCta.label}</a>
               </Button>
             )}
@@ -65,8 +70,9 @@ export function CTASection({
                 size="lg"
                 variant={variant === "primary" ? "ghost" : "outline"}
                 className={cn(
+                  "h-auto min-h-11 whitespace-normal py-3",
                   variant === "primary" &&
-                    "text-primary-foreground border-primary-foreground/60 hover:bg-primary-foreground/10 bg-transparent",
+                    "text-primary-foreground border-primary-foreground/60 hover:bg-primary-foreground/10 hover:text-primary-foreground bg-transparent",
                 )}
               >
                 <a href={secondaryCta.href}>{secondaryCta.label}</a>

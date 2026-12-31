@@ -1,4 +1,3 @@
-import { Toggle } from "@aetherstack/ui"
 import { ComponentPage } from "@/components/component-page"
 import { TOGGLE_SOURCE } from "@/lib/registry-source"
 import {

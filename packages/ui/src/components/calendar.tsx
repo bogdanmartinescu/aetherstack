@@ -1,16 +1,27 @@
 "use client"
 
-import { DayPicker, type DayPickerProps } from "react-day-picker"
+import { DayPicker, labelGridcell, type DayPickerProps } from "react-day-picker"
 import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react"
 import { cn } from "@aetherstack/utils"
 import { buttonVariants } from "./button"
 
 export type CalendarProps = DayPickerProps
 
-function Calendar({ className, classNames, showOutsideDays = true, ...props }: CalendarProps) {
+function Calendar({
+  className,
+  classNames,
+  labels,
+  showOutsideDays = true,
+  ...props
+}: CalendarProps) {
   return (
     <DayPicker
       showOutsideDays={showOutsideDays}
+      labels={{
+        // Keep the numeric day visible to speech input in read-only English grids.
+        labelGridcell: (...args) => labelGridcell(...args).replace(/(\d+)(?:st|nd|rd|th)\b/g, "$1"),
+        ...labels,
+      }}
       className={cn("p-3", className)}
       classNames={{
         months: "relative flex flex-col gap-4 sm:flex-row",

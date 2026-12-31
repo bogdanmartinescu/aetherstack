@@ -144,6 +144,11 @@ describe("ProfileDropdown", () => {
   const aliceUser = { name: "Alice", email: "alice@example.com" }
   const bobUser = { name: "Bob", email: "bob@example.com" }
 
+  it("includes the visible initials and full name in the menu trigger", () => {
+    render(<ProfileDropdown user={{ ...aliceUser, name: "Alice Green" }} />)
+    expect(screen.getByRole("button", { name: /AG .*Alice Green/ })).toHaveTextContent("AG")
+  })
+
   it("renders trigger button", () => {
     render(<ProfileDropdown user={aliceUser} />)
     expect(screen.getByRole("button")).toBeInTheDocument()
