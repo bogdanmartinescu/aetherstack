@@ -38,6 +38,13 @@ for (const expected of manifest.items) {
   assert.ok(Array.isArray(item.files) && item.files.length > 0, `Missing files for ${name}`)
 }
 
+const configSchema = await readJson("schema.json")
+assert.equal(configSchema.$id, "https://registry.aether-ui.dev/schema.json")
+assert.equal(configSchema.properties.registry.default, "https://registry.aether-ui.dev")
+const aliases = configSchema.properties.aliases.properties
+assert.equal(aliases.components.default, "src/components/ui")
+assert.equal(aliases.utils.default, "src/lib")
+
 const [llms, assetHeaders, index] = await Promise.all([
   readText("llms.txt"),
   readText("_headers"),

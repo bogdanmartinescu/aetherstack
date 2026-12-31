@@ -15,6 +15,9 @@ Custom Domain, and rollback procedures.
 - Preview URL: `https://aether-ui-registry.hi-5be.workers.dev`.
 - Production URL: `https://registry.aether-ui.dev`.
 - Public assets: `/r/registry.json`, `/r/button.json`, `/llms.txt`.
+- LIB-008 adds `/schema.json` for editors that read the CLI's `aether.json`.
+  This asset is missing from `9852615`. Verify its contents and CORS on both
+  hosts with `--expect-build` at the next registry deployment.
 - Headers: `apps/registry-public/public/_headers` (JSON CORS and cache policies).
 - Validation: `scripts/verify-registry-output.mjs` and `scripts/smoke-registry.mjs`.
 - Wrangler: exactly `4.165.0` installed by CI into a user-owned prefix.

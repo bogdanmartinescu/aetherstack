@@ -408,3 +408,12 @@ Record milestone, all required task IDs, exact suite/results, known limitations,
 - Chrome with reduced motion on the canonical domain passed landing and pricing checks, accent selection, copy, demo form validation and preview controls. The 168 guides passed 3,696 layout checks across 22 sizes and 344 automated axe checks. The full browser command exited nonzero on one additional page error, recorded as LIB-009. Other engines, manual screen readers and a controlled rollback rehearsal remain open.
 - LIB-008. The optional CLI editor schema at `https://registry.aether-ui.dev/schema.json` returned 404 before and after deployment. CLI installs still worked.
 - LIB-009. At 22:32 UTC on December 31 the static Calendar guide rendered December 2026. Chrome in Bucharest and Auckland rendered January 2027 on hydration and reported React error 418. New York and UTC matched the export. Month navigation worked in all four cases.
+
+### LIB-008 · CLI editor schema
+
+- **VERIFIED** locally. Added the missing static configuration schema and headers in the private registry app. The export check reproduced the missing file on the original build. The strict deployment smoke now compares the served schema with the local export and verifies headers. The CLI and registry manifest are unchanged.
+- Registry app build, typecheck, lint, `node scripts/verify-registry-output.mjs`, 74 CLI tests and two deployed-build tests passed. Ajv validated the Draft 7 schema and 29 inputs including the CLI-generated project, omitted settings, nested aliases, invalid URLs, absolute paths and traversal. Local Wrangler returned 200 with CORS, cache and noindex headers. Strict smoke against loopback and Wrangler dry-run passed. Pending separate approval and live verification.
+
+### LIB-009 · Calendar guide hydration
+
+- IN_PROGRESS. Reproduce the month boundary in the browser preview script and stabilize the date in the docs examples. Require matching initial markup in multiple time zones and working month navigation. Keep the reusable Calendar unchanged. Separate release approval required.

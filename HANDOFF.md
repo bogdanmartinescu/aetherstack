@@ -56,7 +56,7 @@ accessibility suites. Resolve registry changes in source and run `build-registry
 
 - Both Workers passed deployment smoke checks. The CLI installed 14 items into an
   isolated project. The editor schema URL written by CLI 0.1.3 still returns 404 (LIB-008).
-  Component installation and compilation work independently of editor schema discovery.
+  The schema fix passed on a local Worker and awaits deployment. CLI installs and compilation work.
 - The Calendar guide can switch months during hydration when the user's month differs from the
   exported month (LIB-009). Navigation works after React recovers.
 - The latest npm CLI is 0.1.3. UI 0.5.1 still declares React 18 only and lacks seven subpaths.
