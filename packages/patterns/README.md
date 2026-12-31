@@ -58,17 +58,17 @@ export function UsersPage() {
 
 ## Patterns (33)
 
-**Data display:** DataTable, DataGrid, MetricCard, StatGroup  
-**Commands:** CommandPalette  
-**Navigation:** PageHeader, Breadcrumb, SectionHeader (+ SettingsSection), SidebarNav (+ NavItem, NavGroup)  
-**Forms:** FormField, InlineEdit  
-**Filtering:** TableToolbar (+ FilterToolbar), FilterBuilder, BulkActionBar, MultiSelect, DateRangePicker, SearchInput  
-**State:** EmptyState, LoadingState, ErrorState  
-**Task management:** Kanban, Stepper, SortableList  
-**File handling:** FileDropzone, UploadProgress  
-**User:** ProfileDropdown, NotificationBell, ThemeSwitcher  
-**Styling:** ColorPicker  
-**Content:** ActivityFeed, ChatMessageList, ConfirmDialog, TimelineFeed
+- **Data display:** DataTable, DataGrid, MetricCard, StatGroup
+- **Commands:** CommandPalette
+- **Navigation:** PageHeader, Breadcrumb, SectionHeader (+ SettingsSection), SidebarNav (+ NavItem, NavGroup)
+- **Forms:** FormField, InlineEdit
+- **Filtering:** TableToolbar (+ FilterToolbar), FilterBuilder, BulkActionBar, MultiSelect, DateRangePicker, SearchInput
+- **State:** EmptyState, LoadingState, ErrorState
+- **Task management:** Kanban, Stepper, SortableList
+- **File handling:** FileDropzone, UploadProgress
+- **User:** ProfileDropdown, NotificationBell, ThemeSwitcher
+- **Styling:** ColorPicker
+- **Content:** ActivityFeed, ChatMessageList, ConfirmDialog, TimelineFeed
 
 ## AI-native patterns (10)
 
