@@ -1,6 +1,6 @@
 # @aetherstack/ui
 
-> Aether UI — 78 open-code, accessible UI primitives (64 core + 14 AI-native) for modern web products.
+> Aether UI — 83 open-code, accessible UI primitives (69 core + 14 AI-native) for modern web products.
 
 Part of the [Aetherstack](https://aether-ui.dev) design system monorepo.
 
@@ -45,9 +45,9 @@ import { Button } from "@aetherstack/ui/button"
 import { Dialog, DialogContent } from "@aetherstack/ui/dialog"
 ```
 
-## Components (64)
+## Components (69)
 
-**Accordion, Alert, AlertDialog, AnimatedNumber, AspectRatio, Avatar** (+ AvatarGroup)**, Badge, Button, ButtonGroup, Calendar, Card, Carousel, Chart, Checkbox, Collapsible, Combobox, ContextMenu, DatePicker, Dialog, Drawer, DropdownMenu, FloatingDock, Heatmap, HoverCard, Input, InputGroup, InputOTP, Kbd, Label, Menubar, NavigationMenu, Pagination, PasswordField, PasswordStrength, Popover, PriorityBars, Progress** (+ ProgressRing)**, RadioGroup, Resizable, ScrollArea, SegmentedControl, Select, Separator, Sheet, Sidebar, Skeleton, Slider, SocialButton, Sonner, Spinner, StatusDot, Switch, Table, Tabs, Tag** (+ TagGroup)**, Textarea, TimeSlots, TimelineScrubber, Toast** (+ `useToast`)**, Toggle, ToggleGroup, Tooltip, UptimeBar, VisuallyHidden**
+**Accordion, Alert, AlertDialog, AnimatedNumber, AspectRatio, Autocomplete, Avatar** (+ AvatarGroup)**, Badge, Button, ButtonGroup, Calendar, Card, Carousel, Chart, Checkbox, Collapsible, Combobox, ContextMenu, DatePicker, DescriptionList, Dialog, Drawer, DropdownMenu, FloatingDock, Heatmap, HoverCard, Input, InputGroup, InputOTP, Kbd, Label, Menubar, NavigationMenu, NumberInput, Pagination, PasswordField, PasswordStrength, Popover, PriorityBars, Progress** (+ ProgressRing)**, RadioGroup, Resizable, ScrollArea, SegmentedControl, Select, Separator, Sheet, Sidebar, Skeleton, Slider, SocialButton, Sonner, Spinner, StatusDot, Switch, Table, Tabs, Tag** (+ TagGroup)**, Textarea, TimePicker, TimeSlots, TimelineScrubber, Toast** (+ `useToast`)**, Toggle, ToggleGroup, Tooltip, Tree, UptimeBar, VisuallyHidden**
 
 ## AI-native primitives (14)
 
@@ -109,7 +109,7 @@ See [aether-ui.dev/installation](https://aether-ui.dev/installation).
 
 ## Documentation
 
-- [Component reference](https://aether-ui.dev/components) — all 78 primitives with props, usage, and examples
+- [Component reference](https://aether-ui.dev/components) — all 83 primitives with props, usage, and examples
 - [Installation guide](https://aether-ui.dev/installation) — Next.js, Vite, Remix, Astro setup
 - [CLI reference](https://aether-ui.dev/cli) — `aether-ui add`, `init`, `generate`
 - [AI & MCP](https://aether-ui.dev/llms) — MCP server setup, AI metadata, prompt recipes

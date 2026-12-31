@@ -27,12 +27,12 @@ is not built on top of shadcn/ui.
 
 ## What's shipped
 
-Counts match the public registry (`registry/public/registry.json` — **151** items):
+Counts match the public registry (`registry/public/registry.json` — **160** items):
 
 | Layer                              | Core | + AI-native | Total  |
 | ---------------------------------- | ---- | ----------- | ------ |
-| Primitives (`@aetherstack/ui`)     | 64   | 14          | **78** |
-| Patterns (`@aetherstack/patterns`) | 29   | 10          | **39** |
+| Primitives (`@aetherstack/ui`)     | 69   | 14          | **83** |
+| Patterns (`@aetherstack/patterns`) | 33   | 10          | **43** |
 | Blocks (`@aetherstack/blocks`)     | 25   | 9           | **34** |
 
 All items carry AI metadata, are installable via the CLI, and have per-item registry JSON. AI-native
@@ -57,6 +57,8 @@ CircleCI is the exclusive verification and deployment runner. See the
 - Preview endpoints: `aether-ui-docs.hi-5be.workers.dev` and
   `aether-ui-registry.hi-5be.workers.dev`.
 - The public npm release and clean published-CLI installation acceptance remain separate gates.
+
+**New here?** Read [HANDOFF.md](HANDOFF.md) for the current state, open work and next steps.
 
 **Continuous development:** [GOAL.md](GOAL.md) · [AGENTS.md](AGENTS.md) · [ROADMAP.md](ROADMAP.md) · [Task backlog](docs/roadmap/platform-backlog.md) · [Execution state](docs/roadmap/execution-state.md). Future platform features and monetization proposals are planning documents, not shipped functionality.
 
@@ -92,7 +94,7 @@ aetherstack/
 │   ├── config-typescript/
 │   ├── config-tailwind/
 │   ├── tokens/           — Design tokens (colors, spacing, typography, …)
-│   ├── ui/               — Core component library (64 + 14 AI primitives)
+│   ├── ui/               — Core component library (69 + 14 AI primitives)
 │   ├── patterns/         — Higher-level UI compositions (29 + 10 AI patterns)
 │   ├── blocks/           — Full page-section blocks (25 + 9 AI blocks)
 │   ├── themes/           — CSS variable theme collections
@@ -223,7 +225,7 @@ See [`apps/docs/src/app/(docs)/llms`](apps/docs/src/app/%28docs%29/llms) or your
 | Package                          | npm      | Description                                                      |
 | -------------------------------- | -------- | ---------------------------------------------------------------- |
 | `@aetherstack/tokens`            | ✅ 0.1.1 | Design tokens — colors, spacing, typography, radius, shadows     |
-| `@aetherstack/ui`                | ✅ 0.4.0 | Core UI components — 64 primitives + 14 AI-native primitives     |
+| `@aetherstack/ui`                | ✅ 0.4.0 | Core UI components — 69 primitives + 14 AI-native primitives     |
 | `@aetherstack/patterns`          | ✅ 0.3.0 | Higher-level compositions — 29 patterns + 10 AI-native patterns  |
 | `@aetherstack/blocks`            | ✅ 0.3.0 | Full page-section layout blocks — 25 blocks + 9 AI-native blocks |
 | `@aetherstack/themes`            | ✅ 0.0.3 | CSS variable theme collections                                   |

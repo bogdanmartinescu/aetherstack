@@ -210,6 +210,10 @@ npx @aetherstack/cli add input label --dry-run`}
 }`}
           filename="aether.json"
         />
+        <p className="text-muted-foreground mt-4 text-sm">
+          Primitives install into aliases.components. Patterns and blocks install into patterns and
+          blocks directories next to it, for example src/components/patterns.
+        </p>
       </section>
 
       <section className="mb-12">

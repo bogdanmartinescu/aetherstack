@@ -1,6 +1,6 @@
 # @aetherstack/patterns
 
-> Aether UI — 39 higher-level UI patterns built on `@aetherstack/ui` primitives.
+> Aether UI — 43 higher-level UI patterns built on `@aetherstack/ui` primitives.
 
 Part of the [Aetherstack](https://aether-ui.dev) design system monorepo.
 
@@ -56,19 +56,19 @@ export function UsersPage() {
 }
 ```
 
-## Patterns (29)
+## Patterns (33)
 
-**Data display:** DataTable, MetricCard, StatGroup  
-**Commands:** CommandPalette  
-**Navigation:** PageHeader (+ Breadcrumb), SectionHeader (+ SettingsSection), SidebarNav (+ NavItem, NavGroup)  
-**Forms:** FormField, InlineEdit  
-**Filtering:** TableToolbar (+ FilterToolbar), MultiSelect, DateRangePicker, SearchInput  
-**State:** EmptyState, LoadingState, ErrorState  
-**Task management:** Kanban, Stepper, SortableList  
-**File handling:** FileDropzone, UploadProgress  
-**User:** ProfileDropdown, NotificationBell, ThemeSwitcher  
-**Styling:** ColorPicker  
-**Content:** ActivityFeed, ChatMessageList, ConfirmDialog, TimelineFeed
+- **Data display:** DataTable, DataGrid, MetricCard, StatGroup
+- **Commands:** CommandPalette
+- **Navigation:** PageHeader, Breadcrumb, SectionHeader (+ SettingsSection), SidebarNav (+ NavItem, NavGroup)
+- **Forms:** FormField, InlineEdit
+- **Filtering:** TableToolbar (+ FilterToolbar), FilterBuilder, BulkActionBar, MultiSelect, DateRangePicker, SearchInput
+- **State:** EmptyState, LoadingState, ErrorState
+- **Task management:** Kanban, Stepper, SortableList
+- **File handling:** FileDropzone, UploadProgress
+- **User:** ProfileDropdown, NotificationBell, ThemeSwitcher
+- **Styling:** ColorPicker
+- **Content:** ActivityFeed, ChatMessageList, ConfirmDialog, TimelineFeed
 
 ## AI-native patterns (10)
 
@@ -102,7 +102,7 @@ See [aether-ui.dev/patterns](https://aether-ui.dev/patterns).
 
 ## Documentation
 
-- [Pattern reference](https://aether-ui.dev/patterns) — all 39 patterns with props, usage, and examples
+- [Pattern reference](https://aether-ui.dev/patterns) — all 43 patterns with props, usage, and examples
 - [Component reference](https://aether-ui.dev/components) — underlying UI primitives
 - [Installation guide](https://aether-ui.dev/installation) — project setup
 - [CLI reference](https://aether-ui.dev/cli) — `aether-ui add`, `init`, `generate`

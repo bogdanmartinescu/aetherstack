@@ -3,10 +3,10 @@
 Initialized 2026-11-20. Historical checkpoint entries below preserve prior observations; the most recent status is recorded at the end of this file.
 
 - Active milestone: M0 — truth, stability and public distribution.
-- Most recent deployment work: registry Worker PR #29 / CircleCI #11; docs Worker PR #31 / CircleCI #20; custom domains visible in Cloudflare.
-- Next task: fix the CLI install findings in the 2026-12-31 checkpoint (install directory, undeclared dependencies), then record production registry/docs smoke tests and re-evaluate M0-08/M0-10. Next Worker migrations: demo and access-restricted Studio.
-- Current infrastructure baseline: `main` at `dd9e3c6` (2026-11-21); registry and docs Workers deployed via approved CircleCI pipelines. Historical 2026-11-20 Vercel 404 is superseded.
-- Known remaining risks: the published CLI installs outside the configured directory, and `@aetherstack/ui` does not accept React 19 as a peer (M1-01). All public packages match npm as of 2026-12-31, including CLI 0.1.3. Cloudflare Workers + CircleCI supersede the old Vercel and GitHub Actions deployment paths.
+- INT-046 (IN_PROGRESS) reconciles PRs #46, #45 and #47 with main at `0e636ca`. Scope includes docs navigation, registry sources and generated output, component behaviour, themes, tests and HANDOFF.md.
+- Baseline on 2026-12-31: clean main, 151 registry items. CircleCI verify passed on main and the three original PR heads. Trial merges showed 5 conflicts for #46 against main, 3 for #45 against main and 6 for #47 against #45.
+- Acceptance requires a clean PR stack, all nine Wave 1 entries in navigation and the registry, deterministic generation, retained theme and interaction coverage, and passing release checks. No main merge, deployment or npm release.
+- M0-08 / M0-10 remain open. Deploy the corrected registry with approval, release the pending changesets with approval, then repeat the published CLI clean install against production and run `pnpm m0-rc-verify`.
 - Commercial status: M4 discovery only; paid kit implementation and M6 require explicit owner approval and demand evidence.
 - Publishing status: no release or external submission authority granted by this plan.
 
@@ -304,3 +304,17 @@ Record milestone, all required task IDs, exact suite/results, known limitations,
 - Not run: production smoke tests for `registry.aether-ui.dev` and `aether-ui.dev`, and a React 18 clean install outside the existing fixtures.
 - Status: M0-08 and M0-10 stay open.
 - Next: fix findings 1 and 2 with regression tests, release the CLI with owner approval, then repeat this install against the production registry.
+
+### Checkpoint 2026-12-31 — M1 component gaps, Wave 1: shared foundations
+
+- Branch: `claude/project-thread-o7fcrm`, based on `claude/m1-03-component-fixes` (PR #44).
+- Changes: new patterns `data-grid`, `filter-builder` and `bulk-action-bar`, with docs pages, registry entries and tests (registry 151 → 154). Then `number-input`, `time-picker`, `autocomplete`, `tree`, `description-list` and a standalone `breadcrumb` (154 → 160), which completes Wave 1. `data-table` headers sort from the keyboard, `checkbox` has an indeterminate look, and `table` checkbox columns keep their padding in right-to-left layouts.
+- Decision: `data-grid` depends only on `@tanstack/react-virtual`. TanStack Table 9 is ESM-only, and `@aetherstack/patterns` also ships CommonJS.
+- Next: Wave 2, SaaS, admin and CRM components.
+
+### Checkpoint 2026-12-31 — INT-046 / M0-08 / M0-10
+
+- Live checks passed with Node 26.15.1. `node scripts/smoke-registry.mjs https://registry.aether-ui.dev` reported 151 items. `node scripts/smoke-docs.mjs https://aether-ui.dev` checked nine HTML routes, JS, discovery, redirect and 404.
+- Public JSON still differs from main. Live `data-table` omits `@aetherstack/ui`. npm latest metadata shows CLI 0.1.3, UI 0.5.1 (React 18 only, seven missing subpaths) and source entry points for icons 0.0.1, themes 0.0.3 and registry-schema 0.0.2. PRs #40–42 fixed the source. No deployment, release or live clean install in this check.
+- #46 integrates main into `43d0daa`. Retained both checkpoint histories and moved Wave 1 links into the shared docs navigation. Corrected the standalone Breadcrumb install command. Registry validation initially failed on the missing `time-slots` dependency. Declared `@aetherstack/utils` and regenerated public files.
+- Node 22.24.0 and pnpm 9.1.0. Passed `pnpm install --frozen-lockfile`, `pnpm --filter @aetherstack/scripts validate-registry` (160 public items, existing Pro warnings), `pnpm --filter @aetherstack/scripts build-registry`, `pnpm typecheck` (16 tasks), `node scripts/verify-cli-docs.mjs`, targeted Prettier and a nine-entry navigation/route/manifest check. Included the icons build from #45 so standalone consumer checks can pack the compiled entry point. Check CircleCI on each new head for the full release matrix.

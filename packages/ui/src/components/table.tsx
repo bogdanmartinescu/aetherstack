@@ -101,7 +101,7 @@ const TableHead = React.forwardRef<
     ref={ref}
     scope={scope}
     className={cn(
-      "text-muted-foreground h-10 px-4 text-left align-middle font-medium group-data-[density=comfortable]/table:h-12 group-data-[density=compact]/table:h-8 group-data-[density=compact]/table:px-3 [&:has([role=checkbox])]:pr-0",
+      "text-muted-foreground h-10 px-4 text-left align-middle font-medium group-data-[density=comfortable]/table:h-12 group-data-[density=compact]/table:h-8 group-data-[density=compact]/table:px-3 [&:has([role=checkbox])]:pe-0",
       className,
     )}
     {...props}
@@ -116,7 +116,7 @@ const TableCell = React.forwardRef<
   <td
     ref={ref}
     className={cn(
-      "px-4 py-3 align-middle group-data-[density=comfortable]/table:py-4 group-data-[density=compact]/table:px-3 group-data-[density=compact]/table:py-1.5 [&:has([role=checkbox])]:pr-0",
+      "px-4 py-3 align-middle group-data-[density=comfortable]/table:py-4 group-data-[density=compact]/table:px-3 group-data-[density=compact]/table:py-1.5 [&:has([role=checkbox])]:pe-0",
       className,
     )}
     {...props}

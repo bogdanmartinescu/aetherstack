@@ -72,6 +72,11 @@ const COMPONENT_ENTRIES = [
   "src/components/sidebar.tsx",
   "src/components/sonner.tsx",
   "src/components/visually-hidden.tsx",
+  "src/components/autocomplete.tsx",
+  "src/components/description-list.tsx",
+  "src/components/number-input.tsx",
+  "src/components/time-picker.tsx",
+  "src/components/tree.tsx",
 ] as const
 
 const entry: Record<string, string> = {

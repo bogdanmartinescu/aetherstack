@@ -62,6 +62,11 @@ import kbd from "../../../registry-public/public/r/kbd.json"
 import scrollArea from "../../../registry-public/public/r/scroll-area.json"
 import table from "../../../registry-public/public/r/table.json"
 import card from "../../../registry-public/public/r/card.json"
+import autocomplete from "../../../registry-public/public/r/autocomplete.json"
+import descriptionList from "../../../registry-public/public/r/description-list.json"
+import numberInput from "../../../registry-public/public/r/number-input.json"
+import timePicker from "../../../registry-public/public/r/time-picker.json"
+import tree from "../../../registry-public/public/r/tree.json"
 
 interface RegistryItemJson {
   files: { content: string }[]
@@ -191,3 +196,8 @@ export const SCROLL_AREA_SOURCE = toManualSource(scrollArea)
 export const TABLE_SOURCE = toManualSource(table)
 
 export const CARD_SOURCE = toManualSource(card)
+export const AUTOCOMPLETE_SOURCE = toManualSource(autocomplete)
+export const DESCRIPTION_LIST_SOURCE = toManualSource(descriptionList)
+export const NUMBER_INPUT_SOURCE = toManualSource(numberInput)
+export const TIME_PICKER_SOURCE = toManualSource(timePicker)
+export const TREE_SOURCE = toManualSource(tree)

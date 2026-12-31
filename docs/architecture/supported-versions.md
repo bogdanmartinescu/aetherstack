@@ -1,6 +1,6 @@
 # Supported versions
 
-The published packages (`@aetherstack/ui`, `patterns`, `blocks` and `icons`) support React 18 and React 19, with Tailwind CSS 3.4 or 4.1 and later.
+The workspace packages (`@aetherstack/ui`, `patterns`, `blocks` and `icons`) support React 18 and React 19, with Tailwind CSS 3.4 or 4.1 and later.
 
 `pnpm consumer-install` packs `utils`, `icons`, `ui`, `patterns` and `blocks`, then installs them with npm into a clean app for each row below. CI runs it on every pull request. The rows are defined in `FIXTURE_VARIANTS` in [`tooling/scripts/src/consumer-install.ts`](../../tooling/scripts/src/consumer-install.ts).
 
@@ -17,7 +17,7 @@ The React 18 rows use Tailwind CSS 3.4 and the React 19 rows use Tailwind CSS 4.
 
 Packages can be imported directly from a Server Component. Files built from `"use client"` sources carry that directive, and the rest, such as `Button`, `Badge` and `Card`, also render on the server. Helpers such as `buttonVariants()` can be called on the server only when their component's source has no `"use client"` directive.
 
-`@aetherstack/icons` ships TypeScript source, so Next.js apps need to list it in `transpilePackages`. The matrix installs it everywhere but renders it only in the Vite apps.
+The consumer fixtures pack compiled `@aetherstack/icons`. The published 0.0.1 version still needs `transpilePackages` in Next.js. The matrix installs it everywhere but renders it only in the Vite apps.
 
 ## Not supported
 

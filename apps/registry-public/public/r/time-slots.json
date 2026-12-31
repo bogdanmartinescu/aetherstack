@@ -4,6 +4,9 @@
   "title": "Time Slots",
   "description": "Pick one bookable time and confirm it.",
   "author": "aetherstack",
+  "dependencies": [
+    "@aetherstack/utils"
+  ],
   "registryDependencies": [
     "label",
     "radio-group",
@@ -28,8 +31,5 @@
       "button"
     ],
     "slots": []
-  },
-  "dependencies": [
-    "@aetherstack/utils"
-  ]
+  }
 }

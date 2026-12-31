@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-**Current execution entry point:** Read [AGENTS.md](AGENTS.md), [GOAL.md](GOAL.md), [ROADMAP.md](ROADMAP.md) and the [execution state](docs/roadmap/execution-state.md) first. The historical phase context below is retained for reference; the new roadmap controls sequencing and supersedes prior Pro launch ordering. Existing engineering standards and package boundaries still apply.
+**Current execution entry point:** Read [HANDOFF.md](HANDOFF.md) for the current state, then [AGENTS.md](AGENTS.md), [GOAL.md](GOAL.md), [ROADMAP.md](ROADMAP.md) and the [execution state](docs/roadmap/execution-state.md). The historical phase context below is retained for reference; the new roadmap controls sequencing and supersedes prior Pro launch ordering. Existing engineering standards and package boundaries still apply.
 
 This file provides working rules for Claude in the Aetherstack monorepo.
 
@@ -124,7 +124,7 @@ Do not:
 
 ## Current Phase Context
 
-**Authoritative sequencing:** [ROADMAP.md](ROADMAP.md) and [docs/roadmap/execution-state.md](docs/roadmap/execution-state.md) supersede the historical phase notes below. As of M0, the public registry has **151** items (78 ui / 39 patterns / 34 blocks), matching source modules.
+**Authoritative sequencing:** [ROADMAP.md](ROADMAP.md) and [docs/roadmap/execution-state.md](docs/roadmap/execution-state.md) supersede the historical phase notes below. The public registry has **160** items (83 ui / 43 patterns / 34 blocks), matching source modules.
 
 **Phases 1–6 complete · Phase 7 / M0 in progress · Phase 7.5 tracks remain in the backlog**
 

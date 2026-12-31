@@ -4,6 +4,7 @@ import {
   validateRegistryItem,
   findMissingDependencies,
   findDependencyCycles,
+  findUndeclaredImports,
 } from "../validate"
 import type { Registry } from "@aetherstack/registry-schema"
 
@@ -129,5 +130,50 @@ describe("findDependencyCycles", () => {
     const cycles = findDependencyCycles(reg)
     expect(cycles).toHaveLength(1)
     expect(cycles[0]?.join(" → ")).toMatch(/a → b → a|b → a → b/)
+  })
+})
+
+describe("findUndeclaredImports", () => {
+  const item = (name: string, extra: Partial<Registry["items"][number]> = {}) => ({
+    name,
+    type: "registry:ui" as const,
+    title: name,
+    files: [{ path: `src/${name}.tsx`, type: "registry:ui" as const }],
+    ...extra,
+  })
+  const check = (items: Registry["items"], sources: Record<string, string>) =>
+    findUndeclaredImports({ ...VALID_REGISTRY, items }, (path) => sources[path] ?? null)
+
+  it("reports undeclared packages from single-line, multi-line and side-effect imports", () => {
+    const source = `import * as React from "react"
+import { cva } from "class-variance-authority"
+import {
+  Table,
+} from "@aetherstack/ui"
+import "some-styles/index.css"
+export { Row } from "row-kit"
+export const icon = "not-a-package"
+`
+    expect(check([item("table")], { "src/table.tsx": source })).toEqual([
+      "table → class-variance-authority",
+      "table → @aetherstack/ui",
+      "table → some-styles",
+      "table → row-kit",
+    ])
+  })
+
+  it("accepts declared packages, including subpath imports", () => {
+    const items = [item("table", { dependencies: ["@scope/pkg"] })]
+    expect(check(items, { "src/table.tsx": 'import x from "@scope/pkg/sub"\n' })).toEqual([])
+  })
+
+  it("requires relative imports to come from the item or its registry dependencies", () => {
+    const sources = { "src/a.tsx": 'import { B } from "./b"\n', "src/b.tsx": "" }
+    expect(check([item("a"), item("b")], sources)).toEqual(["a → ./b"])
+    expect(check([item("a", { registryDependencies: ["b"] }), item("b")], sources)).toEqual([])
+  })
+
+  it("reports files whose source is missing", () => {
+    expect(check([item("gone")], {})).toEqual(["gone → src/gone.tsx (source not found)"])
   })
 })
