@@ -58,7 +58,8 @@ accessibility suites. Resolve registry changes in source and run `build-registry
   isolated project. The editor schema URL written by CLI 0.1.3 still returns 404 (LIB-008).
   The schema fix passed on a local Worker and awaits deployment. CLI installs and compilation work.
 - The Calendar guide can switch months during hydration when the user's month differs from the
-  exported month (LIB-009). Navigation works after React recovers.
+  exported month (LIB-009). The fixed example date passed locally in four time zones. Both fixes
+  need separate approval and a live recheck after rollout.
 - The latest npm CLI is 0.1.3. UI 0.5.1 still declares React 18 only and lacks seven subpaths.
   Icons, themes and registry-schema still point to TypeScript. The fixes on main need a version bump.
 - After an approved release, install the published CLI in a clean app against the live registry.

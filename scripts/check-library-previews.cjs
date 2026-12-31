@@ -255,6 +255,13 @@ async function checkLanding(browser) {
     await preview.locator('a[href="/blocks/' + next + '/"]').click()
     await page.waitForURL(base + "blocks/" + next + "/")
   }
+  // Hydrate the exported Calendar with a browser clock outside the example month.
+  await page.clock.setFixedTime(new Date("2031-01-01T12:00:00Z"))
+  await page.goto(base + "components/calendar/")
+  const calendar = page.locator("[data-doc-preview]").first()
+  await calendar.getByRole("grid", { name: "May 2026" }).waitFor()
+  await calendar.getByRole("button", { name: /next month/i }).click()
+  await calendar.getByRole("grid", { name: "June 2026" }).waitFor()
   assert.deepEqual(errors, [])
   await page.close()
   console.log("Landing, accent and preview controls passed.")

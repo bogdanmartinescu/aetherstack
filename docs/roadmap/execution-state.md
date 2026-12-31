@@ -417,4 +417,6 @@ Record milestone, all required task IDs, exact suite/results, known limitations,
 
 ### LIB-009 · Calendar guide hydration
 
-- IN_PROGRESS. Reproduce the month boundary in the browser preview script and stabilize the date in the docs examples. Require matching initial markup in multiple time zones and working month navigation. Keep the reusable Calendar unchanged. Separate release approval required.
+- The Calendar guide uses a fixed local example date for the preview and code samples. The reusable Calendar is unchanged. The browser test sets the clock to January 2031 and checks navigation from the sample month into June. Production recheck requires a separately approved release.
+- The docs build, typecheck, lint, `node scripts/verify-docs-output.mjs` and strict local Worker smoke passed. At the same instant that failed on production, Chrome in UTC, Bucharest, New York and Auckland kept the May 2026 grid through hydration and advanced a month without errors.
+- **VERIFIED** locally. The complete `scripts/check-library-previews.cjs` rerun on the local Worker passed all 168 previews at 22 sizes, 344 axe checks, landing and preview controls, the new clock regression test and demo form flows. No page errors were reported.
