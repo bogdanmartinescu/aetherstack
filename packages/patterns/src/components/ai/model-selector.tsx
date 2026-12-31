@@ -25,9 +25,17 @@ interface ModelSelectorProps {
   value?: string
   onValueChange?: (id: string) => void
   className?: string
+  /** Accessible name of the dropdown. */
+  "aria-label"?: string
 }
 
-function ModelSelector({ models, value, onValueChange, className }: ModelSelectorProps) {
+function ModelSelector({
+  models,
+  value,
+  onValueChange,
+  className,
+  "aria-label": ariaLabel = "Model",
+}: ModelSelectorProps) {
   const grouped = React.useMemo(() => {
     const map = new Map<string, Model[]>()
     for (const model of models) {
@@ -43,7 +51,7 @@ function ModelSelector({ models, value, onValueChange, className }: ModelSelecto
       {...(value !== undefined ? { value } : {})}
       {...(onValueChange !== undefined ? { onValueChange } : {})}
     >
-      <SelectTrigger className={cn("w-full", className)}>
+      <SelectTrigger className={cn("w-full", className)} aria-label={ariaLabel}>
         <SelectValue placeholder="Select a model" />
       </SelectTrigger>
       <SelectContent>

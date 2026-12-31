@@ -28,13 +28,16 @@ export function MyDateRange() {
         {
           name: "value",
           type: "{ from?: Date; to?: Date }",
-          required: true,
-          description: "Controlled selected date range.",
+          description: "Controlled selected date range. Leave it out for an uncontrolled picker.",
+        },
+        {
+          name: "defaultValue",
+          type: "{ from?: Date; to?: Date }",
+          description: "Range selected at first when the picker is uncontrolled.",
         },
         {
           name: "onValueChange",
           type: "(value: { from?: Date; to?: Date }) => void",
-          required: true,
           description: "Callback fired when the range changes.",
         },
         {

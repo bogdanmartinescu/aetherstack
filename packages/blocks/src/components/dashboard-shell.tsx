@@ -17,7 +17,14 @@ import {
   HelpCircle,
 } from "lucide-react"
 import { cn } from "@aetherstack/utils"
-import { Input } from "@aetherstack/ui"
+import {
+  Input,
+  Sheet,
+  SheetContent,
+  SheetTitle,
+  SheetTrigger,
+  VisuallyHidden,
+} from "@aetherstack/ui"
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -91,7 +98,7 @@ function SidebarNavItem({ item }: { item: DashboardNavItem }) {
         "group flex items-center gap-2.5 rounded-md px-3 py-2 text-sm transition-colors",
         item.active
           ? "bg-sidebar-accent text-sidebar-accent-foreground font-medium"
-          : "text-sidebar-foreground/70 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground",
+          : "text-sidebar-foreground/75 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground",
       )}
     >
       {item.icon && (
@@ -121,88 +128,111 @@ export function DashboardShell({
 }: DashboardShellProps) {
   const [sidebarOpen, setSidebarOpen] = React.useState(true)
 
+  const sidebarContent = (expanded: boolean) => (
+    <>
+      {/* Logo / app name */}
+      <div className="border-sidebar-border flex h-14 items-center gap-2.5 border-b px-3">
+        <div className="bg-primary text-primary-foreground flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[11px] font-bold">
+          {appName.charAt(0)}
+        </div>
+        {expanded && (
+          <span className="text-sidebar-foreground truncate text-sm font-semibold">{appName}</span>
+        )}
+      </div>
+
+      {/* Navigation */}
+      <nav className="flex-1 space-y-4 overflow-y-auto px-2 py-3">
+        {navGroups.map((group, gi) => (
+          <div key={gi} className="space-y-0.5">
+            {group.label && expanded && (
+              <p className="text-sidebar-foreground/75 mb-1 px-3 text-[10px] font-semibold uppercase tracking-wider">
+                {group.label}
+              </p>
+            )}
+            {group.items.map((item) =>
+              expanded ? (
+                <SidebarNavItem key={item.href} item={item} />
+              ) : (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  title={item.label}
+                  aria-current={item.active ? "page" : undefined}
+                  className={cn(
+                    "mx-auto flex h-9 w-9 items-center justify-center rounded-md text-sm transition-colors",
+                    item.active
+                      ? "bg-sidebar-accent text-sidebar-accent-foreground"
+                      : "text-sidebar-foreground/75 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground",
+                  )}
+                >
+                  {item.icon}
+                </a>
+              ),
+            )}
+          </div>
+        ))}
+      </nav>
+
+      {/* User / bottom */}
+      <div className="border-sidebar-border border-t p-2">
+        {expanded ? (
+          <div className="hover:bg-sidebar-accent/50 flex cursor-pointer items-center gap-2.5 rounded-md px-2 py-2 transition-colors">
+            <div className="bg-primary/15 text-primary flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold">
+              {userName.charAt(0)}
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="text-sidebar-foreground truncate text-xs font-medium">{userName}</p>
+              <p className="text-sidebar-foreground/75 truncate text-[10px]">{userEmail}</p>
+            </div>
+            <LogOut className="text-sidebar-foreground/40 h-3.5 w-3.5 shrink-0" />
+          </div>
+        ) : (
+          <div className="bg-primary/15 text-primary mx-auto flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-xs font-semibold">
+            {userName.charAt(0)}
+          </div>
+        )}
+      </div>
+    </>
+  )
+
   return (
     <div className={cn("bg-background flex h-screen overflow-hidden", className)}>
       {/* ── Sidebar ──────────────────────────────────────────────────────── */}
       <aside
         className={cn(
-          "border-sidebar-border bg-sidebar-background flex shrink-0 flex-col border-r transition-all duration-200",
+          "border-sidebar-border bg-sidebar hidden shrink-0 flex-col border-r transition-all duration-200 md:flex",
           sidebarOpen ? "w-60" : "w-[60px]",
         )}
       >
-        {/* Logo / app name */}
-        <div className="border-sidebar-border flex h-14 items-center gap-2.5 border-b px-3">
-          <div className="bg-primary text-primary-foreground flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[11px] font-bold">
-            {appName.charAt(0)}
-          </div>
-          {sidebarOpen && (
-            <span className="text-sidebar-foreground truncate text-sm font-semibold">
-              {appName}
-            </span>
-          )}
-        </div>
-
-        {/* Navigation */}
-        <nav className="flex-1 space-y-4 overflow-y-auto px-2 py-3">
-          {navGroups.map((group, gi) => (
-            <div key={gi} className="space-y-0.5">
-              {group.label && sidebarOpen && (
-                <p className="text-sidebar-foreground/40 mb-1 px-3 text-[10px] font-semibold uppercase tracking-wider">
-                  {group.label}
-                </p>
-              )}
-              {group.items.map((item) =>
-                sidebarOpen ? (
-                  <SidebarNavItem key={item.href} item={item} />
-                ) : (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    title={item.label}
-                    aria-current={item.active ? "page" : undefined}
-                    className={cn(
-                      "mx-auto flex h-9 w-9 items-center justify-center rounded-md text-sm transition-colors",
-                      item.active
-                        ? "bg-sidebar-accent text-sidebar-accent-foreground"
-                        : "text-sidebar-foreground/60 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground",
-                    )}
-                  >
-                    {item.icon}
-                  </a>
-                ),
-              )}
-            </div>
-          ))}
-        </nav>
-
-        {/* User / bottom */}
-        <div className="border-sidebar-border border-t p-2">
-          {sidebarOpen ? (
-            <div className="hover:bg-sidebar-accent/50 flex cursor-pointer items-center gap-2.5 rounded-md px-2 py-2 transition-colors">
-              <div className="bg-primary/15 text-primary flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold">
-                {userName.charAt(0)}
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="text-sidebar-foreground truncate text-xs font-medium">{userName}</p>
-                <p className="text-sidebar-foreground/50 truncate text-[10px]">{userEmail}</p>
-              </div>
-              <LogOut className="text-sidebar-foreground/40 h-3.5 w-3.5 shrink-0" />
-            </div>
-          ) : (
-            <div className="bg-primary/15 text-primary mx-auto flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-xs font-semibold">
-              {userName.charAt(0)}
-            </div>
-          )}
-        </div>
+        {sidebarContent(sidebarOpen)}
       </aside>
 
       {/* ── Main ─────────────────────────────────────────────────────────── */}
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
         {/* Topbar */}
         <header className="border-border bg-background flex h-14 shrink-0 items-center gap-3 border-b px-4">
+          {/* On phones the sidebar opens over the page */}
+          <Sheet>
+            <SheetTrigger
+              className="text-muted-foreground hover:bg-muted hover:text-foreground flex h-8 w-8 items-center justify-center rounded-md transition-colors md:hidden"
+              aria-label="Open navigation"
+            >
+              <Menu className="h-4 w-4" />
+            </SheetTrigger>
+            <SheetContent
+              side="left"
+              className="border-sidebar-border bg-sidebar flex w-60 flex-col gap-0 p-0 md:hidden"
+              aria-describedby={undefined}
+            >
+              <VisuallyHidden>
+                <SheetTitle>Navigation</SheetTitle>
+              </VisuallyHidden>
+              {sidebarContent(true)}
+            </SheetContent>
+          </Sheet>
           <button
             onClick={() => setSidebarOpen((v) => !v)}
-            className="text-muted-foreground hover:bg-muted hover:text-foreground flex h-8 w-8 items-center justify-center rounded-md transition-colors"
+            className="text-muted-foreground hover:bg-muted hover:text-foreground hidden h-8 w-8 items-center justify-center rounded-md transition-colors md:flex"
             aria-label={sidebarOpen ? "Collapse sidebar" : "Expand sidebar"}
           >
             {sidebarOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}

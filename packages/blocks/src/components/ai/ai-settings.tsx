@@ -55,6 +55,7 @@ function AISettings({
   onSystemPromptChange,
   className,
 }: AISettingsProps) {
+  const modelId = React.useId()
   const [showKey, setShowKey] = React.useState(false)
 
   return (
@@ -87,12 +88,12 @@ function AISettings({
 
           {models.length > 0 && (
             <div className="flex flex-col gap-2">
-              <Label>Model</Label>
+              <Label htmlFor={modelId}>Model</Label>
               <Select
                 {...(model !== undefined ? { value: model } : {})}
                 {...(onModelChange !== undefined ? { onValueChange: onModelChange } : {})}
               >
-                <SelectTrigger>
+                <SelectTrigger id={modelId}>
                   <SelectValue placeholder="Select a model" />
                 </SelectTrigger>
                 <SelectContent>
@@ -121,6 +122,7 @@ function AISettings({
               </span>
             </div>
             <Slider
+              aria-label="Temperature"
               min={0}
               max={2}
               step={0.01}
@@ -140,6 +142,7 @@ function AISettings({
               <span className="text-muted-foreground font-mono text-sm">{maxTokens}</span>
             </div>
             <Slider
+              aria-label="Max tokens"
               min={256}
               max={8192}
               step={256}

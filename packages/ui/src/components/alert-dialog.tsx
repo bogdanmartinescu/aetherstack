@@ -28,24 +28,41 @@ AlertDialogOverlay.displayName = AlertDialogPrimitive.Overlay.displayName
 const AlertDialogContent = React.forwardRef<
   React.ElementRef<typeof AlertDialogPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Content>
->(({ className, ...props }, ref) => (
-  <AlertDialogPortal>
-    <AlertDialogOverlay />
-    <AlertDialogPrimitive.Content
-      ref={ref}
-      className={cn(
-        "border-border bg-background fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border p-6 shadow-lg duration-200 sm:rounded-lg",
-        "data-[state=open]:animate-in data-[state=closed]:animate-out",
-        "data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
-        "data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
-        "data-[state=closed]:slide-out-to-right-[var(--aether-dialog-slide-x,-50%)] data-[state=closed]:slide-out-to-bottom-[var(--aether-dialog-slide-y,-48%)]",
-        "data-[state=open]:slide-in-from-right-[var(--aether-dialog-slide-x,-50%)] data-[state=open]:slide-in-from-bottom-[var(--aether-dialog-slide-y,-48%)]",
-        className,
-      )}
-      {...props}
-    />
-  </AlertDialogPortal>
-))
+>(({ className, onOpenAutoFocus, onCloseAutoFocus, ...props }, ref) => {
+  // Radix only returns focus to a Trigger. Remember what had it, for dialogs opened from state.
+  const openerRef = React.useRef<Element | null>(null)
+
+  return (
+    <AlertDialogPortal>
+      <AlertDialogOverlay />
+      <AlertDialogPrimitive.Content
+        ref={ref}
+        className={cn(
+          "border-border bg-background fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border p-6 shadow-lg duration-200 sm:rounded-lg",
+          "data-[state=open]:animate-in data-[state=closed]:animate-out",
+          "data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+          "data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
+          "data-[state=closed]:slide-out-to-right-[var(--aether-dialog-slide-x,-50%)] data-[state=closed]:slide-out-to-bottom-[var(--aether-dialog-slide-y,-48%)]",
+          "data-[state=open]:slide-in-from-right-[var(--aether-dialog-slide-x,-50%)] data-[state=open]:slide-in-from-bottom-[var(--aether-dialog-slide-y,-48%)]",
+          className,
+        )}
+        {...props}
+        onOpenAutoFocus={(event) => {
+          openerRef.current = document.activeElement
+          onOpenAutoFocus?.(event)
+        }}
+        onCloseAutoFocus={(event) => {
+          onCloseAutoFocus?.(event)
+          const opener = openerRef.current
+          if (event.defaultPrevented || !(opener instanceof HTMLElement)) return
+          if (!opener.isConnected || opener === document.body) return
+          event.preventDefault()
+          opener.focus()
+        }}
+      />
+    </AlertDialogPortal>
+  )
+})
 AlertDialogContent.displayName = AlertDialogPrimitive.Content.displayName
 
 const AlertDialogHeader = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (

@@ -11,7 +11,10 @@ export interface DateRange {
 }
 
 export interface DateRangePickerProps {
-  value?: DateRange
+  /** The selected range. Leave it out to let the picker keep its own state. */
+  value?: DateRange | undefined
+  /** The range selected at first when `value` is left out. */
+  defaultValue?: DateRange
   onValueChange?: (range: DateRange | undefined) => void
   placeholder?: string
   disabled?: boolean
@@ -26,14 +29,23 @@ function formatDate(date: Date): string {
   })
 }
 
-export function DateRangePicker({
-  value,
-  onValueChange,
-  placeholder = "Pick a date range",
-  disabled = false,
-  className,
-}: DateRangePickerProps) {
+export function DateRangePicker(props: DateRangePickerProps) {
+  const {
+    defaultValue,
+    onValueChange,
+    placeholder = "Pick a date range",
+    disabled = false,
+    className,
+  } = props
   const [open, setOpen] = React.useState(false)
+  const [internalValue, setInternalValue] = React.useState(defaultValue)
+  // An empty controlled picker passes value={undefined}, so check for the prop itself.
+  const value = "value" in props ? props.value : internalValue
+
+  const handleSelect = (range: DateRange | undefined) => {
+    setInternalValue(range)
+    onValueChange?.(range)
+  }
 
   const displayValue = React.useMemo(() => {
     if (!value?.from) return placeholder
@@ -64,8 +76,11 @@ export function DateRangePicker({
         <Calendar
           mode="range"
           selected={value as { from: Date; to: Date }}
-          onSelect={(range) => onValueChange?.(range as DateRange | undefined)}
+          onSelect={(range) => handleSelect(range as DateRange | undefined)}
+          {...(value?.from ? { defaultMonth: value.from } : {})}
           numberOfMonths={2}
+          // Two stacked months are taller than a phone screen, so show one there.
+          classNames={{ month: "space-y-4 last:hidden sm:last:block" }}
           initialFocus
         />
       </PopoverContent>

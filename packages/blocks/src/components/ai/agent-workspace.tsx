@@ -126,15 +126,15 @@ function AgentWorkspace({
                     {doneCount} / {steps.length} steps
                   </span>
                 </div>
-                <Progress value={progress} className="h-1.5" />
+                <Progress value={progress} aria-label="Task progress" className="h-1.5" />
               </div>
             )}
           </CardContent>
         </Card>
       )}
 
-      <div className="flex gap-4">
-        <div className="flex flex-1 flex-col gap-3">
+      <div className="flex flex-col gap-4 md:flex-row">
+        <div className="flex min-w-0 flex-1 flex-col gap-3">
           <h3 className="text-muted-foreground text-sm font-medium uppercase tracking-wide">
             Tool calls
           </h3>
@@ -151,7 +151,7 @@ function AgentWorkspace({
         </div>
 
         {reasoning && (
-          <div className="w-64 shrink-0">
+          <div className="w-full md:w-64 md:shrink-0">
             <Card>
               <CardHeader className="pb-2">
                 <button

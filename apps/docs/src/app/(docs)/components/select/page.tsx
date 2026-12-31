@@ -67,7 +67,7 @@ export default function SelectPage() {
 export function SelectDemo() {
   return (
     <Select>
-      <SelectTrigger className="w-48">
+      <SelectTrigger className="w-48" aria-label="Framework">
         <SelectValue placeholder="Select a framework" />
       </SelectTrigger>
       <SelectContent>
@@ -117,7 +117,7 @@ export function SelectDemo() {
           description: "Use SelectGroup and SelectLabel to group related options.",
           preview: <SelectPreview />,
           code: `<Select>
-  <SelectTrigger className="w-48">
+  <SelectTrigger className="w-48" aria-label="Timezone">
     <SelectValue placeholder="Select timezone" />
   </SelectTrigger>
   <SelectContent>
@@ -146,7 +146,7 @@ export function ControlledSelect() {
   const [value, setValue] = useState("")
   return (
     <Select value={value} onValueChange={setValue}>
-      <SelectTrigger>
+      <SelectTrigger aria-label="Plan">
         <SelectValue placeholder="Select a plan" />
       </SelectTrigger>
       <SelectContent>
