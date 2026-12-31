@@ -35,6 +35,11 @@ it("runs on the React major this fixture was installed with", () => {
   expect(version.split(".")[0]).toBe(expected)
 })
 
+it("renders custom and Lucide icons", () => {
+  expect(screen.getByRole("img", { name: "Aether" })).toBeTruthy()
+  expect(screen.getByRole("img", { name: "Lucide check" })).toBeTruthy()
+})
+
 it("opens a dialog, closes it with Escape and restores focus", async () => {
   const user = userEvent.setup()
   const trigger = screen.getByRole("button", { name: "Open dialog" })

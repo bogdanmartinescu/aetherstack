@@ -30,8 +30,10 @@ const REPO_ROOT = resolve(__dirname, "../../..")
 const FIXTURES_DIR = join(REPO_ROOT, "tooling/fixtures")
 const REGISTRY_DIR = join(REPO_ROOT, "apps/registry-public/public/r")
 
-const PACKAGES_TO_PACK = ["utils", "ui", "patterns", "blocks", "cli"] as const
-const FIXTURE_PACKAGES = ["utils", "ui", "patterns", "blocks"].map((name) => `@aetherstack/${name}`)
+const PACKAGES_TO_PACK = ["utils", "icons", "ui", "patterns", "blocks", "cli"] as const
+const FIXTURE_PACKAGES = ["utils", "icons", "ui", "patterns", "blocks"].map(
+  (name) => `@aetherstack/${name}`,
+)
 
 interface FixtureVariant {
   label: string
@@ -126,7 +128,8 @@ function assertNoWorkspaceSpecs(tarballDir: string, artifacts: PackedArtifact[])
       if (pkg.publishConfig) {
         throw new Error(`${artifact.name}: packed package.json still has publishConfig`)
       }
-      if (pkg.main?.endsWith(".ts")) {
+      // icons has no build step yet and ships its TypeScript source.
+      if (pkg.main?.endsWith(".ts") && artifact.name !== "@aetherstack/icons") {
         throw new Error(
           `${artifact.name}: packed main still points at TypeScript source (${pkg.main})`,
         )

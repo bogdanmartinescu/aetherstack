@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { LoginBlock } from "@aetherstack/blocks"
+import { AetherMark, Check } from "@aetherstack/icons"
 import { MetricCard } from "@aetherstack/patterns"
 import {
   Dialog,
@@ -36,6 +37,8 @@ export function App() {
         <TabsContent value="first">First panel</TabsContent>
         <TabsContent value="second">Second panel</TabsContent>
       </Tabs>
+      <AetherMark aria-hidden={false} aria-label="Aether" />
+      <Check role="img" aria-label="Lucide check" />
       <MetricCard label="Revenue" value="42" />
       <LoginBlock />
     </main>
