@@ -30,6 +30,11 @@ import resizable from "../../../registry-public/public/r/resizable.json"
 import sheet from "../../../registry-public/public/r/sheet.json"
 import sidebar from "../../../registry-public/public/r/sidebar.json"
 import toast from "../../../registry-public/public/r/toast.json"
+import autocomplete from "../../../registry-public/public/r/autocomplete.json"
+import descriptionList from "../../../registry-public/public/r/description-list.json"
+import numberInput from "../../../registry-public/public/r/number-input.json"
+import timePicker from "../../../registry-public/public/r/time-picker.json"
+import tree from "../../../registry-public/public/r/tree.json"
 
 interface RegistryItemJson {
   files: { content: string }[]
@@ -95,3 +100,8 @@ export const SHEET_SOURCE = toManualSource(sheet)
 export const SIDEBAR_SOURCE = toManualSource(sidebar)
 
 export const TOAST_SOURCE = toManualSource(toast)
+export const AUTOCOMPLETE_SOURCE = toManualSource(autocomplete)
+export const DESCRIPTION_LIST_SOURCE = toManualSource(descriptionList)
+export const NUMBER_INPUT_SOURCE = toManualSource(numberInput)
+export const TIME_PICKER_SOURCE = toManualSource(timePicker)
+export const TREE_SOURCE = toManualSource(tree)

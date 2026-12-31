@@ -1,0 +1,35 @@
+{
+  "name": "breadcrumb",
+  "type": "registry:pattern",
+  "title": "Breadcrumb",
+  "description": "Shows where the current page sits, with a custom separator, router links and collapsing.",
+  "author": "aetherstack",
+  "dependencies": [
+    "@aetherstack/utils",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "packages/patterns/src/components/breadcrumb.tsx",
+      "type": "registry:pattern",
+      "target": "components/patterns/breadcrumb.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { ChevronRight } from \"lucide-react\"\nimport { cn } from \"@aetherstack/utils\"\n\nexport interface BreadcrumbItem {\n  label: string\n  href?: string\n}\n\nexport interface BreadcrumbLinkProps {\n  href: string\n  className: string\n  children: React.ReactNode\n}\n\nexport interface BreadcrumbProps {\n  /** From the top level to the current page. */\n  items: BreadcrumbItem[]\n  /** Shown between items. Defaults to a chevron that follows the reading direction. */\n  separator?: React.ReactNode\n  /** Hides the middle items behind a button when there are more than this. */\n  maxItems?: number\n  /** Renders links with your router, such as Next.js Link. */\n  renderLink?: (props: BreadcrumbLinkProps) => React.ReactNode\n  label?: string\n  expandLabel?: string\n  className?: string\n}\n\nconst linkClass =\n  \"hover:text-foreground focus-visible:ring-ring rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2\"\n\nexport function Breadcrumb({\n  items,\n  separator = <ChevronRight className=\"size-3.5 rtl:rotate-180\" />,\n  maxItems,\n  renderLink = ({ children, ...props }) => <a {...props}>{children}</a>,\n  label = \"Breadcrumb\",\n  expandLabel = \"Show hidden pages\",\n  className,\n}: BreadcrumbProps) {\n  const [expanded, setExpanded] = React.useState(false)\n  const listRef = React.useRef<HTMLOListElement>(null)\n  const limit = Math.max(2, maxItems ?? items.length)\n  const isCollapsed = !expanded && items.length > limit\n  // The first page always stays, next to the pages closest to the current one.\n  const tail = items.length - (limit - 1)\n\n  const expand = () => {\n    setExpanded(true)\n    // The button is about to disappear, so move focus to the first page it hid.\n    requestAnimationFrame(() => {\n      listRef.current?.querySelector<HTMLElement>('[data-index=\"1\"] a')?.focus()\n    })\n  }\n\n  return (\n    <nav aria-label={label} className={cn(\"mb-2\", className)}>\n      <ol\n        ref={listRef}\n        className=\"text-muted-foreground flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm\"\n      >\n        {items.map((item, index) => {\n          const isLast = index === items.length - 1\n          const isHidden = isCollapsed && index > 0 && index < tail\n          if (isHidden && index > 1) return null\n          return (\n            <React.Fragment key={index}>\n              <li data-index={index} className=\"min-w-0\">\n                {isHidden ? (\n                  <button\n                    type=\"button\"\n                    aria-label={expandLabel}\n                    onClick={expand}\n                    className={cn(linkClass, \"px-1\")}\n                  >\n                    …\n                  </button>\n                ) : item.href !== undefined && !isLast ? (\n                  renderLink({ href: item.href, className: linkClass, children: item.label })\n                ) : (\n                  <span\n                    aria-current={isLast ? \"page\" : undefined}\n                    className={cn(\"break-words\", isLast && \"text-foreground font-medium\")}\n                  >\n                    {item.label}\n                  </span>\n                )}\n              </li>\n              {!isLast && (\n                <li aria-hidden=\"true\" className=\"select-none\">\n                  {separator}\n                </li>\n              )}\n            </React.Fragment>\n          )\n        })}\n      </ol>\n    </nav>\n  )\n}\n"
+    }
+  ],
+  "ai": {
+    "intent": "Show the path to the current page",
+    "prompts": [
+      "add a breadcrumb",
+      "show the page hierarchy",
+      "collapse a long breadcrumb"
+    ],
+    "composition": [
+      "page-header",
+      "app-header"
+    ],
+    "slots": [
+      "separator",
+      "renderLink"
+    ]
+  }
+}

@@ -73,7 +73,12 @@
     "./sonner": "./src/components/sonner.tsx",
     "./visually-hidden": "./src/components/visually-hidden.tsx",
     "./ai": "./src/components/ai/index.ts",
-    "./tailwind.css": "./src/styles/tailwind.css"
+    "./tailwind.css": "./src/styles/tailwind.css",
+    "./autocomplete": "./src/components/autocomplete.tsx",
+    "./description-list": "./src/components/description-list.tsx",
+    "./number-input": "./src/components/number-input.tsx",
+    "./time-picker": "./src/components/time-picker.tsx",
+    "./tree": "./src/components/tree.tsx"
   },
   "publishConfig": {
     "main": "./dist/index.js",
@@ -376,7 +381,32 @@
         "types": "./dist/ai/index.d.ts"
       },
       "./globals.css": "./src/styles/globals.css",
-      "./tailwind.css": "./src/styles/tailwind.css"
+      "./tailwind.css": "./src/styles/tailwind.css",
+      "./autocomplete": {
+        "import": "./dist/autocomplete.mjs",
+        "require": "./dist/autocomplete.js",
+        "types": "./dist/autocomplete.d.ts"
+      },
+      "./description-list": {
+        "import": "./dist/description-list.mjs",
+        "require": "./dist/description-list.js",
+        "types": "./dist/description-list.d.ts"
+      },
+      "./number-input": {
+        "import": "./dist/number-input.mjs",
+        "require": "./dist/number-input.js",
+        "types": "./dist/number-input.d.ts"
+      },
+      "./time-picker": {
+        "import": "./dist/time-picker.mjs",
+        "require": "./dist/time-picker.js",
+        "types": "./dist/time-picker.d.ts"
+      },
+      "./tree": {
+        "import": "./dist/tree.mjs",
+        "require": "./dist/tree.js",
+        "types": "./dist/tree.d.ts"
+      }
     }
   },
   "files": [

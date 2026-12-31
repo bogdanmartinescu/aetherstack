@@ -140,6 +140,11 @@ const components = [
         description: "Selectable and removable chips with roving focus.",
       },
       {
+        name: "Description List",
+        href: "/components/description-list",
+        description: "Label and value pairs for detail pages.",
+      },
+      {
         name: "Table",
         href: "/components/table",
         description: "Semantic data table with 8 sub-components.",
@@ -159,6 +164,11 @@ const components = [
   {
     category: "Forms",
     items: [
+      {
+        name: "Autocomplete",
+        href: "/components/autocomplete",
+        description: "Text field with suggestions loaded while typing.",
+      },
       {
         name: "Calendar",
         href: "/components/calendar",
@@ -200,6 +210,11 @@ const components = [
         description: "Accessible form label via Radix UI.",
       },
       {
+        name: "Number Input",
+        href: "/components/number-input",
+        description: "Number field with steps, limits and formatting.",
+      },
+      {
         name: "Password Field",
         href: "/components/password-field",
         description: "Password input with a show/hide toggle and a Caps Lock warning.",
@@ -221,6 +236,11 @@ const components = [
       },
       { name: "Switch", href: "/components/switch", description: "On/off slide toggle." },
       { name: "Textarea", href: "/components/textarea", description: "Multi-line text field." },
+      {
+        name: "Time Picker",
+        href: "/components/time-picker",
+        description: "Type any time or choose it from a list.",
+      },
       {
         name: "Time Slots",
         href: "/components/time-slots",
@@ -260,6 +280,11 @@ const components = [
         name: "Sidebar",
         href: "/components/sidebar",
         description: "Collapsible sidebar with icon-only and full modes.",
+      },
+      {
+        name: "Tree",
+        href: "/components/tree",
+        description: "Nested folders, categories or permissions.",
       },
       {
         name: "Tabs",

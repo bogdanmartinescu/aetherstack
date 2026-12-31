@@ -24,8 +24,11 @@ export type {
 } from "./components/form-field"
 
 // Page structure
-export { PageHeader, Breadcrumb } from "./components/page-header"
-export type { PageHeaderProps, BreadcrumbProps, BreadcrumbItem } from "./components/page-header"
+export { PageHeader } from "./components/page-header"
+export type { PageHeaderProps } from "./components/page-header"
+
+export { Breadcrumb } from "./components/breadcrumb"
+export type { BreadcrumbItem, BreadcrumbLinkProps, BreadcrumbProps } from "./components/breadcrumb"
 
 export { SectionHeader, SettingsSection } from "./components/section-header"
 export type { SectionHeaderProps, SettingsSectionProps } from "./components/section-header"

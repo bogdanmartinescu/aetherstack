@@ -274,9 +274,9 @@ Record milestone, all required task IDs, exact suite/results, known limitations,
 - Owner decision needed: `/pricing` advertises paid Pro tiers and prices ($49–$199) for products that do not exist and contradicts the MIT licence. It is set to `noindex` and removed from the sitemap; its body copy is unchanged.
 - Not verified here: no install, build or test could run; CircleCI `verify` (including the new metadata assertions against the exported HTML) is the first real check. A Content-Security-Policy was not added because the site relies on inline scripts.
 
-### Checkpoint 2026-12-31 — M1 component gaps, Wave 1: data table set
+### Checkpoint 2026-12-31 — M1 component gaps, Wave 1: shared foundations
 
 - Branch: `claude/project-thread-o7fcrm`, based on `claude/m1-03-component-fixes` (PR #44).
-- Changes: new patterns `data-grid`, `filter-builder` and `bulk-action-bar`, with docs pages, registry entries and tests (registry 151 → 154). `data-table` headers sort from the keyboard, `checkbox` has an indeterminate look, and `table` checkbox columns keep their padding in right-to-left layouts.
+- Changes: new patterns `data-grid`, `filter-builder` and `bulk-action-bar`, with docs pages, registry entries and tests (registry 151 → 154). Then `number-input`, `time-picker`, `autocomplete`, `tree`, `description-list` and a standalone `breadcrumb` (154 → 160), which completes Wave 1. `data-table` headers sort from the keyboard, `checkbox` has an indeterminate look, and `table` checkbox columns keep their padding in right-to-left layouts.
 - Decision: `data-grid` depends only on `@tanstack/react-virtual`. TanStack Table 9 is ESM-only, and `@aetherstack/patterns` also ships CommonJS.
-- Next: the rest of Wave 1 (Number Input, Time Picker, Autocomplete, Tree, Description List, standalone Breadcrumb).
+- Next: Wave 2, SaaS, admin and CRM components.

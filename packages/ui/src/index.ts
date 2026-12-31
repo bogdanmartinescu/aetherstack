@@ -363,3 +363,26 @@ export type { TimeSlotsProps, TimeSlot } from "./components/time-slots"
 
 // AI-native UI primitives (Phase 7.5 Track D)
 export * from "./components/ai"
+
+export { Autocomplete } from "./components/autocomplete"
+export type {
+  AutocompleteLabels,
+  AutocompleteOption,
+  AutocompleteProps,
+} from "./components/autocomplete"
+
+export { NumberInput } from "./components/number-input"
+export type { NumberInputProps } from "./components/number-input"
+
+export { TimePicker } from "./components/time-picker"
+export type { TimePickerLabels, TimePickerProps } from "./components/time-picker"
+
+export {
+  DescriptionItem,
+  DescriptionList,
+  descriptionListVariants,
+} from "./components/description-list"
+export type { DescriptionItemProps, DescriptionListProps } from "./components/description-list"
+
+export { Tree } from "./components/tree"
+export type { TreeNode, TreeProps } from "./components/tree"

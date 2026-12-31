@@ -29,7 +29,7 @@ Aether UI uses a four-layer architecture:
 3. **Blocks** (registry:block) — full page-section assemblies
 4. **Tokens** — design tokens for colors, spacing, typography, and more
 
-## Primitives (78)
+## Primitives (83)
 
 ## Accordion
 - Name: accordion
@@ -74,6 +74,15 @@ Aether UI uses a four-layer architecture:
 - Source: https://registry.aether-ui.dev/r/attachment-chip.json
 - Intent: Show an attached file the user can remove or open
   Prompts: add an attachment chip | show a file attachment | add a prompt attachment
+
+## Autocomplete
+- Name: autocomplete
+- Install: aether-ui add autocomplete
+- Source: https://registry.aether-ui.dev/r/autocomplete.json
+- Intent: Suggest values from a server while someone types, and still allow any text
+  Slots: renderOption
+  Often used with: input, form-field
+  Prompts: add an autocomplete | add an address search field | load suggestions while typing
 
 ## Avatar
 - Name: avatar
@@ -196,6 +205,15 @@ Aether UI uses a four-layer architecture:
 - Intent: Let the user pick a single date from a calendar popover
   Prompts: add a date picker | add a calendar input | pick a date
 
+## Description List
+- Name: description-list
+- Install: aether-ui add description-list
+- Source: https://registry.aether-ui.dev/r/description-list.json
+- Intent: Show the fields of one record as label and value pairs
+  Slots: DescriptionItem
+  Often used with: card, badge
+  Prompts: add a description list | show customer details | add a details section
+
 ## Dialog
 - Name: dialog
 - Install: aether-ui add dialog
@@ -317,6 +335,14 @@ Aether UI uses a four-layer architecture:
 - Source: https://registry.aether-ui.dev/r/navigation-menu.json
 - Intent: Build the primary site or product navigation
   Prompts: add a navigation menu | add a navbar dropdown | add site navigation
+
+## Number Input
+- Name: number-input
+- Install: aether-ui add number-input
+- Source: https://registry.aether-ui.dev/r/number-input.json
+- Intent: Enter a number with steps, limits and formatting
+  Often used with: form-field, label
+  Prompts: add a number input | add a quantity stepper | add a currency field
 
 ## Pagination
 - Name: pagination
@@ -567,6 +593,14 @@ Aether UI uses a four-layer architecture:
 - Intent: Show that the assistant is thinking or generating
   Prompts: add a thinking indicator | show AI is thinking | add a generating state
 
+## Time Picker
+- Name: time-picker
+- Install: aether-ui add time-picker
+- Source: https://registry.aether-ui.dev/r/time-picker.json
+- Intent: Choose any time of day
+  Often used with: date-picker, form-field
+  Prompts: add a time picker | add a start time field | choose hours and minutes
+
 ## Time Slots
 - Name: time-slots
 - Install: aether-ui add time-slots
@@ -632,6 +666,15 @@ Aether UI uses a four-layer architecture:
   Often used with: button, badge
   Prompts: add a tooltip | show a hint on hover | add an icon with a tooltip
 
+## Tree
+- Name: tree
+- Install: aether-ui add tree
+- Source: https://registry.aether-ui.dev/r/tree.json
+- Intent: Browse, select or check items in a hierarchy
+  Slots: renderLabel
+  Often used with: sidebar, scroll-area
+  Prompts: add a tree view | add a folder tree | add a permission tree with checkboxes
+
 ## Uptime Bar
 - Name: uptime-bar
 - Install: aether-ui add uptime-bar
@@ -646,7 +689,7 @@ Aether UI uses a four-layer architecture:
 - Intent: Expose text to screen readers without showing it on screen
   Prompts: add visually hidden text | add a screen reader only label
 
-## Patterns (42)
+## Patterns (43)
 
 ## Activity Feed
 - Name: activity-feed
@@ -677,6 +720,15 @@ Aether UI uses a four-layer architecture:
 - Source: https://registry.aether-ui.dev/r/ai-settings-panel.json
 - Intent: Use the Ai Settings Panel component.
   Prompts: add a ai settings panel
+
+## Breadcrumb
+- Name: breadcrumb
+- Install: aether-ui add breadcrumb
+- Source: https://registry.aether-ui.dev/r/breadcrumb.json
+- Intent: Show the path to the current page
+  Slots: separator, renderLink
+  Often used with: page-header, app-header
+  Prompts: add a breadcrumb | show the page hierarchy | collapse a long breadcrumb
 
 ## Bulk Action Bar
 - Name: bulk-action-bar
