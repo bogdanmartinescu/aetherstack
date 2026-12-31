@@ -101,6 +101,9 @@ export const palette = {
  * Contrast is enforced by __tests__/contrast.test.ts (WCAG 2.2 AA): 4.5:1 for
  * text on every surface it is used on, 3:1 for input borders and focus rings.
  *
+ * The chart colours are an ordered set: neighbours stay apart for colour-blind
+ * readers and reach 3:1 on cards. They do not follow the theme's brand colour.
+ *
  * globals.css and tailwind.css in packages/ui, and each app's globals.css, hold
  * these values in their `:root` and `.dark` rules. Run
  * `pnpm --filter @aetherstack/scripts sync-theme` after changing them.
@@ -140,6 +143,11 @@ export const semanticColors = {
     "--sidebar-accent-foreground": "265 62% 34%",
     "--sidebar-border": "260 14% 88%",
     "--sidebar-ring": "264 67% 50%",
+    "--chart-1": "262 83% 58%",
+    "--chart-2": "175 84% 32%",
+    "--chart-3": "21 90% 48%",
+    "--chart-4": "221 83% 53%",
+    "--chart-5": "333 71% 51%",
   },
   dark: {
     "--background": "262 24% 6.5%",
@@ -175,6 +183,11 @@ export const semanticColors = {
     "--sidebar-accent-foreground": "263 90% 91%",
     "--sidebar-border": "261 13% 19%",
     "--sidebar-ring": "263 88% 75%",
+    "--chart-1": "262 82% 68%",
+    "--chart-2": "172 68% 38%",
+    "--chart-3": "23 75% 52%",
+    "--chart-4": "217 90% 63%",
+    "--chart-5": "332 69% 61%",
   },
 } as const
 

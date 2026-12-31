@@ -1,7 +1,14 @@
 "use client"
 
 import * as React from "react"
-import { themePresets, generateCssVariables, type ThemePreset } from "@aetherstack/themes"
+import {
+  accentColors,
+  applyAccent,
+  generateAccentCss,
+  generateCssVariables,
+  themePresets,
+  type ThemePreset,
+} from "@aetherstack/themes"
 import {
   Alert,
   AlertDescription,
@@ -194,7 +201,31 @@ export function ThemePanel({ preset, mode }: { preset: ThemePreset; mode: Mode }
 
 export function ThemeShowcase() {
   const [selected, setSelected] = React.useState(themePresets[0]!.id)
-  const preset = themePresets.find((item) => item.id === selected) ?? themePresets[0]!
+  const [accentId, setAccentId] = React.useState<string | null>(null)
+  const base = themePresets.find((item) => item.id === selected) ?? themePresets[0]!
+  const accent = accentColors.find((item) => item.id === accentId)
+  const preset = accent
+    ? {
+        ...base,
+        label: `${base.label} with ${accent.label.toLowerCase()}`,
+        theme: applyAccent(base.theme, accent),
+      }
+    : base
+  const switchable = accent ?? accentColors.find((item) => item.id === "teal")!
+  const accentOptions = [
+    {
+      id: null,
+      label: "Theme default",
+      light: base.theme.light["--primary"],
+      dark: base.theme.dark["--primary"],
+    },
+    ...accentColors.map((item) => ({
+      id: item.id,
+      label: item.label,
+      light: item.light.primary,
+      dark: item.dark.primary,
+    })),
+  ]
 
   return (
     <div className="space-y-8">
@@ -203,7 +234,7 @@ export function ThemeShowcase() {
           <button
             key={item.id}
             type="button"
-            aria-pressed={item.id === preset.id}
+            aria-pressed={item.id === base.id}
             onClick={() => setSelected(item.id)}
             className="border-border bg-card hover:border-input focus-visible:ring-ring aria-pressed:border-primary aria-pressed:ring-primary flex flex-col gap-2 rounded-lg border p-4 text-left shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 aria-pressed:ring-1"
           >
@@ -226,6 +257,34 @@ export function ThemeShowcase() {
         ))}
       </div>
 
+      <div className="space-y-3">
+        <h2 className="text-lg font-semibold tracking-tight">Accent color</h2>
+        <p className="text-muted-foreground max-w-2xl text-sm">
+          Changes buttons, links, selection and focus rings. Greys, status colors and corners stay
+          with the theme.
+        </p>
+        <div role="group" aria-label="Accent color" className="flex flex-wrap gap-2">
+          {accentOptions.map((item) => (
+            <button
+              key={item.label}
+              type="button"
+              aria-pressed={item.id === accentId}
+              onClick={() => setAccentId(item.id)}
+              className="border-border bg-card hover:border-input focus-visible:ring-ring aria-pressed:border-primary aria-pressed:ring-primary inline-flex h-9 items-center gap-2 rounded-full border pl-2 pr-3.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 aria-pressed:ring-1"
+            >
+              <span
+                aria-hidden="true"
+                className="border-border h-5 w-5 rounded-full border"
+                style={{
+                  background: `linear-gradient(135deg, hsl(${item.light}) 50%, hsl(${item.dark}) 50%)`,
+                }}
+              />
+              {item.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
       <div data-doc-preview className="grid gap-6 xl:grid-cols-2">
         <ThemePanel preset={preset} mode="light" />
         <ThemePanel preset={preset} mode="dark" />
@@ -240,6 +299,20 @@ export function ThemeShowcase() {
           code={generateCssVariables(preset.theme)}
           lang="css"
           filename="app/globals.css"
+        />
+      </div>
+
+      <div className="space-y-3">
+        <h2 className="text-xl font-semibold tracking-tight">Let people switch accent</h2>
+        <p className="text-muted-foreground max-w-2xl text-sm">
+          Add these rules after the theme, then set <code>data-accent</code> on the page or on one
+          section. <code>generateAccentCss()</code> from <code>@aetherstack/themes</code> writes the
+          rules for all {accentColors.length} accents.
+        </p>
+        <CodeBlock code={generateAccentCss([switchable])} lang="css" filename="app/globals.css" />
+        <CodeBlock
+          code={`document.documentElement.dataset.accent = "${switchable.id}"`}
+          lang="ts"
         />
       </div>
     </div>

@@ -1,13 +1,5 @@
+import { brandVariables, type ThemeBrand } from "./brand"
 import { defaultTheme, type Theme } from "./default"
-
-/** The colours that carry a brand, for one mode. Values are raw HSL, such as `"212 90% 42%"`. */
-export interface ThemeBrand {
-  primary: string
-  primaryForeground: string
-  /** Tinted fill for hover, selection and active navigation */
-  accent: string
-  accentForeground: string
-}
 
 export interface ThemePreset {
   id: string
@@ -39,21 +31,6 @@ const NEUTRALS = [
 function tint(hsl: string, hue: number, strength: number): string {
   const [, saturation = "0%", lightness = "0%"] = hsl.split(" ")
   return `${hue} ${Math.round(parseFloat(saturation) * strength * 10) / 10}% ${lightness}`
-}
-
-function brandVariables(brand: ThemeBrand): Record<string, string> {
-  return {
-    "--primary": brand.primary,
-    "--primary-foreground": brand.primaryForeground,
-    "--accent": brand.accent,
-    "--accent-foreground": brand.accentForeground,
-    "--ring": brand.primary,
-    "--sidebar-primary": brand.primary,
-    "--sidebar-primary-foreground": brand.primaryForeground,
-    "--sidebar-accent": brand.accent,
-    "--sidebar-accent-foreground": brand.accentForeground,
-    "--sidebar-ring": brand.primary,
-  }
 }
 
 /**
