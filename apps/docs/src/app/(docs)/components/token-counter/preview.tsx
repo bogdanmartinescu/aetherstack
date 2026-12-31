@@ -12,6 +12,7 @@ export function TokenCounterPreview() {
     <div className="flex w-full max-w-sm flex-col gap-4">
       <TokenCounter used={used} max={MAX} />
       <Slider
+        aria-label="Tokens used"
         min={0}
         max={MAX}
         step={1000}

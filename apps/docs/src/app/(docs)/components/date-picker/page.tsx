@@ -55,7 +55,12 @@ export function DatePickerDemo() {
         {
           name: "value",
           type: "Date | undefined",
-          description: "Controlled selected date value.",
+          description: "Controlled selected date value. Leave it out for an uncontrolled picker.",
+        },
+        {
+          name: "defaultValue",
+          type: "Date",
+          description: "Date selected at first when the picker is uncontrolled.",
         },
         {
           name: "onValueChange",

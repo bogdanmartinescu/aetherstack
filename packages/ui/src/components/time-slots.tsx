@@ -1,7 +1,9 @@
 "use client"
 
 import * as React from "react"
+import { cn } from "@aetherstack/utils"
 import { Button } from "./button"
+import { Label } from "./label"
 import { RadioGroup, RadioGroupItem } from "./radio-group"
 
 export interface TimeSlot {
@@ -29,6 +31,7 @@ export function TimeSlots({
   confirmLabel = "Confirm",
   className,
 }: TimeSlotsProps) {
+  const id = React.useId()
   const [internal, setInternal] = React.useState<string | undefined>(undefined)
 
   const resolvedValue = value !== undefined ? value : (internal ?? "")
@@ -59,14 +62,19 @@ export function TimeSlots({
         onValueChange={handleValueChange}
       >
         {slots.map((slot) => (
-          <RadioGroupItem
-            key={slot.id}
-            value={slot.id}
-            className="flex items-center gap-2 text-sm font-medium leading-none"
-            {...(slot.disabled === true ? { disabled: true } : {})}
-          >
-            {slot.label}
-          </RadioGroupItem>
+          <div key={slot.id} className="flex items-center gap-2">
+            <RadioGroupItem
+              id={`${id}-${slot.id}`}
+              value={slot.id}
+              {...(slot.disabled === true ? { disabled: true } : {})}
+            />
+            <Label
+              htmlFor={`${id}-${slot.id}`}
+              className={cn(slot.disabled === true && "cursor-not-allowed opacity-50")}
+            >
+              {slot.label}
+            </Label>
+          </div>
         ))}
       </RadioGroup>
       <Button type="button" className="mt-4" disabled={confirmDisabled} onClick={handleConfirm}>

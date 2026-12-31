@@ -54,6 +54,7 @@ function AISettingsPanel({
               </span>
             </div>
             <Slider
+              aria-label="Temperature"
               min={0}
               max={2}
               step={0.01}
@@ -71,6 +72,7 @@ function AISettingsPanel({
               <span className="text-muted-foreground font-mono text-sm">{maxTokens}</span>
             </div>
             <Slider
+              aria-label="Max tokens"
               min={256}
               max={8192}
               step={256}

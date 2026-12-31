@@ -10,21 +10,35 @@ import { cn } from "@/lib/utils"
 const Slider = React.forwardRef<
   React.ElementRef<typeof SliderPrimitive.Root>,
   React.ComponentPropsWithoutRef<typeof SliderPrimitive.Root>
->(({ className, ...props }, ref) => (
-  <SliderPrimitive.Root
-    ref={ref}
-    className={cn(
-      "relative flex w-full touch-none select-none items-center",
+>(
+  (
+    {
       className,
-    )}
-    {...props}
-  >
-    <SliderPrimitive.Track className="relative h-2 w-full grow overflow-hidden rounded-full bg-secondary">
-      <SliderPrimitive.Range className="absolute h-full bg-primary" />
-    </SliderPrimitive.Track>
-    <SliderPrimitive.Thumb className="block h-5 w-5 rounded-full border-2 border-primary bg-background ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50" />
-  </SliderPrimitive.Root>
-))
+      "aria-label": ariaLabel,
+      "aria-labelledby": ariaLabelledby,
+      "aria-describedby": ariaDescribedby,
+      ...props
+    },
+    ref,
+  ) => (
+    <SliderPrimitive.Root
+      ref={ref}
+      className={cn("relative flex w-full touch-none select-none items-center", className)}
+      {...props}
+    >
+      <SliderPrimitive.Track className="bg-secondary relative h-2 w-full grow overflow-hidden rounded-full">
+        <SliderPrimitive.Range className="bg-primary absolute h-full" />
+      </SliderPrimitive.Track>
+      {/* The thumb has the slider role, so the name belongs here and not on the root. */}
+      <SliderPrimitive.Thumb
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledby}
+        aria-describedby={ariaDescribedby}
+        className="border-primary bg-background ring-offset-background focus-visible:ring-ring block h-5 w-5 rounded-full border-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50"
+      />
+    </SliderPrimitive.Root>
+  ),
+)
 Slider.displayName = "Slider"
 
 export { Slider }`
@@ -46,13 +60,13 @@ export default function SliderPage() {
       ]}
       preview={
         <div className="w-full max-w-sm">
-          <Slider defaultValue={[50]} />
+          <Slider aria-label="Volume" defaultValue={[50]} />
         </div>
       }
       previewCode={`import { Slider } from "@/components/ui/slider"
 
 export function SliderDemo() {
-  return <Slider defaultValue={[50]} />
+  return <Slider aria-label="Volume" defaultValue={[50]} />
 }`}
       cliInstall={`npx @aetherstack/cli add slider`}
       manualInstallCode={MANUAL_SOURCE}
@@ -70,10 +84,10 @@ export function SliderDemo() {
             "A basic slider with a default value. The thumb can be dragged or controlled via keyboard.",
           preview: (
             <div className="w-full max-w-sm">
-              <Slider defaultValue={[33]} />
+              <Slider aria-label="Volume" defaultValue={[33]} />
             </div>
           ),
-          code: `<Slider defaultValue={[33]} />`,
+          code: `<Slider aria-label="Volume" defaultValue={[33]} />`,
         },
         {
           title: "With steps",
@@ -81,10 +95,10 @@ export function SliderDemo() {
             "Set step to snap the thumb to discrete values. Useful for quantity selectors or rating inputs.",
           preview: (
             <div className="w-full max-w-sm">
-              <Slider defaultValue={[40]} min={0} max={100} step={10} />
+              <Slider aria-label="Volume" defaultValue={[40]} min={0} max={100} step={10} />
             </div>
           ),
-          code: `<Slider defaultValue={[40]} min={0} max={100} step={10} />`,
+          code: `<Slider aria-label="Volume" defaultValue={[40]} min={0} max={100} step={10} />`,
         },
         {
           title: "Range",
@@ -92,20 +106,20 @@ export function SliderDemo() {
             "Passing two values in the defaultValue array creates two thumbs for selecting a range.",
           preview: (
             <div className="w-full max-w-sm">
-              <Slider defaultValue={[25, 75]} />
+              <Slider aria-label="Volume" defaultValue={[25, 75]} />
             </div>
           ),
-          code: `<Slider defaultValue={[25, 75]} />`,
+          code: `<Slider aria-label="Volume" defaultValue={[25, 75]} />`,
         },
         {
           title: "Disabled",
           description: "The disabled prop prevents interaction and reduces opacity.",
           preview: (
             <div className="w-full max-w-sm">
-              <Slider defaultValue={[50]} disabled />
+              <Slider aria-label="Volume" defaultValue={[50]} disabled />
             </div>
           ),
-          code: `<Slider defaultValue={[50]} disabled />`,
+          code: `<Slider aria-label="Volume" defaultValue={[50]} disabled />`,
         },
       ]}
       props={[
