@@ -9,9 +9,9 @@ export default function FeatureTabsPage() {
       description="Switch between product features and interactive previews with keyboard navigation."
       cliInstall="npx @aetherstack/cli add feature-tabs"
       previewHeight="230px"
-      importCode={'import { FeatureTabs } from "@aetherstack/blocks"'}
+      importCode={'import { FeatureTabs } from "@/components/blocks/feature-tabs"'}
       usageCode={
-        'import { FeatureTabs } from "@aetherstack/blocks"\n\nexport function Example() {\n  return (\n    <FeatureTabs label="Product features" features={[{id:"search",label:"Search",content:<p>Find components by name or purpose.</p>},{id:"install",label:"Install",content:<p>Copy source files into your project with the CLI.</p>}]} />\n  )\n}'
+        'import { FeatureTabs } from "@/components/blocks/feature-tabs"\n\nexport function Example() {\n  return (\n    <FeatureTabs label="Product features" features={[{id:"search",label:"Search",content:<p>Find components by name or purpose.</p>},{id:"install",label:"Install",content:<p>Copy source files into your project with the CLI.</p>}]} />\n  )\n}'
       }
       preview={
         <div className="mx-auto w-full p-5">
@@ -46,7 +46,7 @@ export default function FeatureTabsPage() {
               ]}
             />
           ),
-          code: `import { FeatureTabs } from "@aetherstack/blocks"
+          code: `import { FeatureTabs } from "@/components/blocks/feature-tabs"
 
 export function Example() {
   return (

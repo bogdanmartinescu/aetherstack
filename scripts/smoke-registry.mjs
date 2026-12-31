@@ -1,7 +1,12 @@
 import assert from "node:assert/strict"
 import { setTimeout as sleep } from "node:timers/promises"
+import { readFile } from "node:fs/promises"
+import { assertRegistryBuild } from "./deployed-build.mjs"
 
-const input = process.argv[2] ?? process.env.REGISTRY_SMOKE_BASE_URL
+const expectBuild = process.argv.includes("--expect-build")
+const input =
+  process.argv.slice(2).find((arg) => arg !== "--expect-build") ??
+  process.env.REGISTRY_SMOKE_BASE_URL
 assert.ok(input, "Pass the registry preview URL or set REGISTRY_SMOKE_BASE_URL")
 
 const base = new URL(input)
@@ -51,7 +56,31 @@ const buttonResponse = await check("/r/button.json")
 assert.equal(buttonResponse.headers.get("access-control-allow-origin"), "*")
 assert.equal((await buttonResponse.json()).name, "button")
 const llmsResponse = await check("/llms.txt")
-assert.match(await llmsResponse.text(), /Aether UI/)
+const discovery = await llmsResponse.text()
+assert.match(discovery, /Aether UI/)
+if (expectBuild) {
+  for (const response of [manifestResponse, buttonResponse, llmsResponse]) {
+    assert.equal(response.headers.get("x-content-type-options"), "nosniff", response.url)
+  }
+  assertRegistryBuild(
+    manifest,
+    JSON.parse(await readFile("apps/registry-public/out/r/registry.json", "utf8")),
+  )
+  // Check the individual files fetched by the CLI as well as the search index.
+  for (const name of ["data-table", "feature-tabs", "plan-pricing-table", "usage-pricing-table"]) {
+    const response = await check(`/r/${name}.json`)
+    assert.equal(response.headers.get("access-control-allow-origin"), "*")
+    assert.deepEqual(
+      await response.json(),
+      manifest.items.find((item) => item.name === name),
+      `Stale registry item: ${name}`,
+    )
+  }
+  assert.ok(
+    discovery === (await readFile("apps/registry-public/out/llms.txt", "utf8")),
+    "Deployed registry discovery text differs from the build",
+  )
+}
 await check("/")
 await check("/r/aether-ui-nonexistent-component.json", 404)
 

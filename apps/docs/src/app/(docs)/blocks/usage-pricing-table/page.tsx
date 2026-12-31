@@ -13,8 +13,8 @@ export default function Page() {
         </div>
       }
       previewHeight="auto"
-      importCode={`import { UsagePricingTable } from "@aetherstack/blocks"`}
-      usageCode={`import { UsagePricingTable } from "@aetherstack/blocks"
+      importCode={`import { UsagePricingTable } from "@/components/blocks/usage-pricing-table"`}
+      usageCode={`import { UsagePricingTable } from "@/components/blocks/usage-pricing-table"
 
 export function Example() {
   return (

@@ -1,4 +1,4 @@
-import { SignupBlock } from "@aetherstack/blocks"
+import { AuthPreview } from "@/components/auth-preview"
 import { BlockPage } from "@/components/block-page"
 
 export default function SignupBlockPage() {
@@ -8,25 +8,24 @@ export default function SignupBlockPage() {
       category="Auth"
       description="A centered sign-up form with full name, email, and password fields. Includes inline validation, a terms/privacy footer, and a link back to the login page."
       cliInstall="npx @aetherstack/cli add signup-block"
-      previewHeight="520px"
+      previewHeight="auto"
       importCode={`import { SignupBlock } from "@aetherstack/blocks"`}
-      usageCode={`import { SignupBlock } from "@aetherstack/blocks"
+      usageCode={`import type { ComponentProps } from "react"
+import { SignupBlock } from "@aetherstack/blocks"
 
-export default function SignupPage() {
+export default function SignupPage({ onSubmit }: Required<Pick<ComponentProps<typeof SignupBlock>, "onSubmit">>) {
   return (
     <SignupBlock
       appName="Acme"
       tagline="Create your account to get started."
-      onSubmit={async ({ name, email, password }) => {
-        await createAccount({ name, email, password })
-      }}
+      onSubmit={onSubmit}
       signInHref="/login"
       termsHref="/terms"
       privacyHref="/privacy"
     />
   )
 }`}
-      preview={<SignupBlock appName="Acme" tagline="Create your account to get started." />}
+      preview={<AuthPreview signup />}
       props={[
         {
           name: "appName",

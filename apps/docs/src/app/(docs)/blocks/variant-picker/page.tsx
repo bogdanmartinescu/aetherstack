@@ -9,9 +9,9 @@ export default function VariantPickerPage() {
       description="Select a product option with native radios and show unavailable variants."
       cliInstall="npx @aetherstack/cli add variant-picker"
       previewHeight="180px"
-      importCode={'import { VariantPicker } from "@aetherstack/blocks"'}
+      importCode={'import { VariantPicker } from "@/components/blocks/variant-picker"'}
       usageCode={
-        'import { VariantPicker } from "@aetherstack/blocks"\n\nexport function Example() {\n  return (\n    <VariantPicker name="size" label="Notebook size" defaultValue="a5" options={[{value:"a6",label:"A6"},{value:"a5",label:"A5"},{value:"a4",label:"A4",disabled:true}]} />\n  )\n}'
+        'import { VariantPicker } from "@/components/blocks/variant-picker"\n\nexport function Example() {\n  return (\n    <VariantPicker name="size" label="Notebook size" defaultValue="a5" options={[{value:"a6",label:"A6"},{value:"a5",label:"A5"},{value:"a4",label:"A4",disabled:true}]} />\n  )\n}'
       }
       preview={
         <div className="mx-auto w-full max-w-sm p-5">

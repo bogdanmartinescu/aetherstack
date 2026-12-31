@@ -9,9 +9,9 @@ export default function AnnouncementBarPage() {
       description="Display a site-wide update and an optional link to the details."
       cliInstall="npx @aetherstack/cli add announcement-bar"
       previewHeight="144px"
-      importCode={'import { AnnouncementBar } from "@aetherstack/blocks"'}
+      importCode={'import { AnnouncementBar } from "@/components/blocks/announcement-bar"'}
       usageCode={
-        'import { AnnouncementBar } from "@aetherstack/blocks"\n\nexport function Example() {\n  return (\n    <AnnouncementBar action={{href:"/charts",label:"Explore charts"}}>New chart examples are available.</AnnouncementBar>\n  )\n}'
+        'import { AnnouncementBar } from "@/components/blocks/announcement-bar"\n\nexport function Example() {\n  return (\n    <AnnouncementBar action={{href:"/charts",label:"Explore charts"}}>New chart examples are available.</AnnouncementBar>\n  )\n}'
       }
       preview={
         <div className="mx-auto w-full p-5">
@@ -31,7 +31,7 @@ export default function AnnouncementBarPage() {
               </AnnouncementBar>
             </div>
           ),
-          code: `import { AnnouncementBar } from "@aetherstack/blocks"
+          code: `import { AnnouncementBar } from "@/components/blocks/announcement-bar"
 
 export function Example() {
   return (

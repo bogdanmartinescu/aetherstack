@@ -9,9 +9,9 @@ export default function HowItWorksPage() {
       description="Explain a workflow in a responsive ordered list of steps."
       cliInstall="npx @aetherstack/cli add how-it-works"
       previewHeight="450px"
-      importCode={'import { HowItWorks } from "@aetherstack/blocks"'}
+      importCode={'import { HowItWorks } from "@/components/blocks/how-it-works"'}
       usageCode={
-        'import { HowItWorks } from "@aetherstack/blocks"\n\nexport function Example() {\n  return (\n    <HowItWorks title="From preview to project" steps={[{id:"choose",title:"Choose a block",description:"Try the controls in a live example."},{id:"install",title:"Install the source",description:"Run the install command in your project."},{id:"edit",title:"Make it yours",description:"Edit the copied file and apply your theme."}]} />\n  )\n}'
+        'import { HowItWorks } from "@/components/blocks/how-it-works"\n\nexport function Example() {\n  return (\n    <HowItWorks title="From preview to project" steps={[{id:"choose",title:"Choose a block",description:"Try the controls in a live example."},{id:"install",title:"Install the source",description:"Run the install command in your project."},{id:"edit",title:"Make it yours",description:"Edit the copied file and apply your theme."}]} />\n  )\n}'
       }
       preview={
         <div className="mx-auto w-full p-5">

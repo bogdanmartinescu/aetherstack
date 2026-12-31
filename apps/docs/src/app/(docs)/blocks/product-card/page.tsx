@@ -9,9 +9,9 @@ export default function ProductCardPage() {
       description="Show a product link, price, media and availability with separate purchase controls."
       cliInstall="npx @aetherstack/cli add product-card"
       previewHeight="320px"
-      importCode={'import { ProductCard } from "@aetherstack/blocks"'}
+      importCode={'import { ProductCard } from "@/components/blocks/product-card"'}
       usageCode={
-        'import { ProductCard } from "@aetherstack/blocks"\n\nexport function Example() {\n  return (\n    <ProductCard name="Studio notebook" href="#details" price="$24.00" description="A5 format, 160 dotted pages." availability="In stock" actions={<details id="details"><summary className="cursor-pointer">Product details</summary>Recycled paper with a linen cover.</details>} />\n  )\n}'
+        'import { ProductCard } from "@/components/blocks/product-card"\n\nexport function Example() {\n  return (\n    <ProductCard name="Studio notebook" href="#details" price="$24.00" description="A5 format, 160 dotted pages." availability="In stock" actions={<details id="details"><summary className="cursor-pointer">Product details</summary>Recycled paper with a linen cover.</details>} />\n  )\n}'
       }
       preview={
         <div className="mx-auto w-full max-w-sm p-5">
@@ -53,7 +53,7 @@ export default function ProductCardPage() {
               availability="Ships in two days"
             />
           ),
-          code: `import { ProductCard } from "@aetherstack/blocks"
+          code: `import { ProductCard } from "@/components/blocks/product-card"
 
 export function Example() {
   return (

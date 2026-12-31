@@ -232,6 +232,29 @@ async function checkLanding(browser) {
   assert.ok(await page.getByRole("radio", { name: "A6" }).isChecked())
   await controls.getByText("Reset").click()
   assert.ok(await page.getByRole("radio", { name: "A5" }).isChecked())
+  await page.goto(base + "blocks/login-block/")
+  const preview = page.locator("[data-doc-preview]")
+  for (const signup of [false, true]) {
+    const submit = preview.locator('button[type="submit"]')
+    await submit.click()
+    await preview.getByText("Email is required").waitFor()
+    if (signup) await preview.locator('input[type="text"]').fill("Sample User")
+    const email = preview.locator('input[type="email"]')
+    await email.fill("demo@example.com")
+    await preview.locator('input[type="password"]').fill("sample-only")
+    await submit.click()
+    const status = preview.getByRole("status").filter({ hasText: "Validation passed" })
+    await status.waitFor()
+    await email.clear()
+    await status.waitFor({ state: "hidden" })
+    for (const id of signup ? ["terms-link", "privacy-link"] : ["password-link"]) {
+      await preview.locator('a[href="#' + id + '"]').click()
+      await preview.locator("#" + id).waitFor()
+    }
+    const next = signup ? "login-block" : "signup-block"
+    await preview.locator('a[href="/blocks/' + next + '/"]').click()
+    await page.waitForURL(base + "blocks/" + next + "/")
+  }
   assert.deepEqual(errors, [])
   await page.close()
   console.log("Landing, accent and preview controls passed.")

@@ -1,6 +1,16 @@
 import { DashboardShell } from "@aetherstack/blocks"
 import { MetricCard } from "@aetherstack/patterns"
-import { DollarSign, Users, TrendingUp, Activity } from "lucide-react"
+import {
+  DollarSign,
+  Users,
+  TrendingUp,
+  Activity,
+  LayoutDashboard,
+  CreditCard,
+  Settings,
+  HelpCircle,
+  FileText,
+} from "lucide-react"
 import { BlockPage } from "@/components/block-page"
 
 function DemoContent() {
@@ -63,7 +73,46 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   )
 }`}
       preview={
-        <DashboardShell pageTitle="Dashboard" appName="Acme">
+        <DashboardShell
+          pageTitle="Dashboard"
+          appName="Acme"
+          navGroups={[
+            {
+              label: "Explore examples",
+              items: [
+                {
+                  label: "Dashboard",
+                  href: "/blocks/dashboard-shell/",
+                  active: true,
+                  icon: <LayoutDashboard size={16} />,
+                },
+                { label: "Team", href: "/blocks/team-settings/", icon: <Users size={16} /> },
+                { label: "Analytics", href: "/charts/", icon: <TrendingUp size={16} /> },
+                {
+                  label: "Billing",
+                  href: "/blocks/billing-overview/",
+                  icon: <CreditCard size={16} />,
+                },
+                {
+                  label: "Reports",
+                  href: "/blocks/ai-usage-dashboard/",
+                  icon: <FileText size={16} />,
+                },
+              ],
+            },
+            {
+              label: "Settings",
+              items: [
+                {
+                  label: "Account",
+                  href: "/blocks/account-settings/",
+                  icon: <Settings size={16} />,
+                },
+                { label: "FAQ", href: "/blocks/faq-section/", icon: <HelpCircle size={16} /> },
+              ],
+            },
+          ]}
+        >
           <DemoContent />
         </DashboardShell>
       }

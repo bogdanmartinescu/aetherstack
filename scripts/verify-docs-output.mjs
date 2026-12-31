@@ -1,6 +1,7 @@
 import assert from "node:assert/strict"
 import { readFile, readdir, stat } from "node:fs/promises"
 import { join, relative, resolve, sep } from "node:path"
+import { assertDocsBuild } from "./deployed-build.mjs"
 
 const app = resolve("apps/docs/src/app")
 const output = resolve("apps/docs/out")
@@ -35,6 +36,11 @@ for (const route of routes) {
   const file = join(output, route)
   assert.ok((await stat(file)).isFile(), `Missing static export for ${route}`)
 }
+
+assertDocsBuild(
+  await readFile(join(output, "index.html"), "utf8"),
+  await readFile("apps/docs/.next/BUILD_ID", "utf8"),
+)
 
 // A public manifest entry must be usable from the exported site as well as the CLI.
 const registry = JSON.parse(await readFile(resolve("registry/public/registry.json"), "utf8"))
@@ -86,6 +92,13 @@ assert.ok(sitemapXml.includes("https://aether-ui.dev/"), "Sitemap must link to t
 
 // Technical SEO: every exported page needs unique, canonical, share-ready metadata.
 const SITE = "https://aether-ui.dev"
+const routePath = (route) =>
+  "/" +
+  route
+    .split(sep)
+    .join("/")
+    .replace(/index\.html$/, "")
+const publicPaths = new Set(routes.map(routePath))
 const ENTITIES = { "&amp;": "&", "&quot;": '"', "&#x27;": "'", "&lt;": "<" }
 const decode = (value) => value.replace(/&(?:amp|quot|#x27|lt);/g, (entity) => ENTITIES[entity])
 function metaContent(html, attribute, name) {
@@ -97,7 +110,16 @@ const seenTitles = new Map()
 const seenDescriptions = new Map()
 for (const route of routes) {
   const html = await readFile(join(output, route), "utf8")
-  const where = `/${route.replace(/index\.html$/, "")}`
+  const where = routePath(route)
+  // Demo links must work on this site, even when snippets show example application URLs.
+  for (const [, href] of html.matchAll(/<a\b[^>]*?\shref="(\/(?!\/)[^"]*)"/g)) {
+    const { pathname } = new URL(href, SITE)
+    const directory = pathname.endsWith("/") ? pathname : pathname + "/"
+    if (publicPaths.has(directory)) continue
+    const asset = await stat(join(output, pathname)).catch(() => null)
+    assert.ok(asset?.isFile(), `Broken internal link on ${route} to ${href}`)
+  }
+
   const title = html.match(/<title>([^<]*)<\/title>/)?.[1]
   assert.ok(title, `Missing <title> on ${where}`)
   assert.ok(title.length <= 70, `Title too long (${title.length}) on ${where}`)

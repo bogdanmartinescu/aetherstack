@@ -9,9 +9,9 @@ export default function OrderSummaryPage() {
       description="Review cart items, discounts, shipping and the final total supplied by your store."
       cliInstall="npx @aetherstack/cli add order-summary"
       previewHeight="320px"
-      importCode={'import { OrderSummary } from "@aetherstack/blocks"'}
+      importCode={'import { OrderSummary } from "@/components/blocks/order-summary"'}
       usageCode={
-        'import { OrderSummary } from "@aetherstack/blocks"\n\nexport function Example() {\n  return (\n    <OrderSummary lines={[{id:"item",label:"Studio notebook × 2",amount:"$48.00"},{id:"shipping",label:"Shipping",amount:"$5.00"},{id:"discount",label:"Member discount",amount:"−$8.00"}]} total="$45.00" />\n  )\n}'
+        'import { OrderSummary } from "@/components/blocks/order-summary"\n\nexport function Example() {\n  return (\n    <OrderSummary lines={[{id:"item",label:"Studio notebook × 2",amount:"$48.00"},{id:"shipping",label:"Shipping",amount:"$5.00"},{id:"discount",label:"Member discount",amount:"−$8.00"}]} total="$45.00" />\n  )\n}'
       }
       preview={
         <div className="mx-auto w-full max-w-sm p-5">

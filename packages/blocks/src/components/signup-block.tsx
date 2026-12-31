@@ -113,11 +113,11 @@ export function SignupBlock({
 
         <p className="text-muted-foreground mt-4 text-center text-xs">
           By creating an account you agree to our{" "}
-          <a href={termsHref} className="text-primary underline-offset-4 hover:underline">
+          <a href={termsHref} className="text-primary underline underline-offset-4">
             Terms
           </a>{" "}
           and{" "}
-          <a href={privacyHref} className="text-primary underline-offset-4 hover:underline">
+          <a href={privacyHref} className="text-primary underline underline-offset-4">
             Privacy Policy
           </a>
           .

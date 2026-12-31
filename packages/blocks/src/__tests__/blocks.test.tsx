@@ -290,6 +290,8 @@ describe("SignupBlock", () => {
       "href",
       "/privacy-policy",
     )
+    expect(screen.getByRole("link", { name: /terms/i })).toHaveClass("underline")
+    expect(screen.getByRole("link", { name: /privacy policy/i })).toHaveClass("underline")
     expect(screen.getByRole("link", { name: /sign in/i })).toHaveAttribute("href", "/login-page")
   })
 })

@@ -47,3 +47,6 @@ pnpm-debug.log*
 
 # Local git worktrees
 .worktrees/
+
+# Local Cloudflare Worker state and temporary bundles
+.wrangler/

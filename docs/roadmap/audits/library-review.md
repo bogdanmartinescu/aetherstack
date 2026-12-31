@@ -1,6 +1,6 @@
 # Public library review · 2026-12-31
 
-LIB-001 through LIB-005 cover the public catalog on `feat/library-review-commerce` based on PR #48.
+LIB-001 through LIB-006 cover the public catalog on `feat/library-review-commerce` based on PR #48.
 The owner requested the selected marketing and store components ahead of the remaining waves.
 M0 still needs release and production evidence.
 
@@ -105,6 +105,31 @@ states and both pricing guides passed at 390 × 844 and 1366 × 900.
 The complete LIB-005 scan passed 3,696 preview checks across the 168 guides at 22 sizes. The
 two axe sizes covered 168 defaults and four additional examples each for 344 scans. Full-page
 and syntax-specific checks on the homepage are separate. All 7,030 workspace tests passed.
+
+## Deployment review · LIB-006
+
+- The docs export now rejects missing root-relative link destinations. The dashboard preview
+  opens seven existing examples. The login and signup guides link to each other and explain how
+  to supply password reset, terms and privacy destinations. The browser flow verifies validation
+  errors, recovery and local demo feedback that clears when the form changes.
+- The signup preview exposed a color-only distinction for inline legal links in both themes.
+  SignupBlock now underlines both links. Activation by keyboard, computed underlines and axe
+  checks passed on the expanded help states at 320, 390 and 1366 pixels.
+- The published CLI 0.1.3 installed the eight new blocks and chart module from the local
+  registry in an isolated React 18 consumer. With UI 0.5.1 the first Feature Tabs copy failed
+  typechecking because it passed newer props to TabsList. The corrected copy uses className
+  and a client boundary. All 11 usage and variation examples extracted from those eight block
+  guides compiled with strict TypeScript 5.9.3, React 18.3.1, utils 0.1.1 and Recharts 2.15.4.
+  The examples assume `@/` resolves to the parent of the CLI's actual `components/` directory.
+  CLI 0.1.3 wrote the files under the project root even when configured for `src/`.
+- Wrangler 4.165.0 dry runs read 216 registry files and 2,243 docs files. Local Worker testing
+  made 493 requests covering docs routes, scripts, stylesheets, the public catalog, redirects,
+  discovery, sitemap, robots and missing paths. All passed after removing duplicate header
+  rules. Both strict smoke tests passed against these local responses.
+- The health checks passed on both public hostnames for each Worker. Build matching correctly
+  rejected the previous docs build and the live 151-item registry. The deployment jobs now
+  use `--expect-build` with their own build outputs. See [deployment and rollback](../../deployment/README.md)
+  before approval. Production acceptance remains open.
 
 ## Repeating the checks
 
