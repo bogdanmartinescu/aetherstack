@@ -118,7 +118,7 @@
       "name": "agent-workspace",
       "type": "registry:block",
       "title": "Agent Workspace",
-      "description": "Agent Workspace component.",
+      "description": "A visual workspace that tracks agent task execution in real time.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/ui",
@@ -139,7 +139,7 @@
         }
       ],
       "ai": {
-        "intent": "Use the Agent Workspace component.",
+        "intent": "A visual workspace that tracks agent task execution in real time.",
         "prompts": [
           "add a agent workspace"
         ],
@@ -150,8 +150,8 @@
     {
       "name": "ai-assistant-panel",
       "type": "registry:block",
-      "title": "Ai Assistant Panel",
-      "description": "Ai Assistant Panel component.",
+      "title": "AI Assistant Panel",
+      "description": "A 420 px wide slide-over Sheet panel for embedding an AI chat assistant alongside any page content.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/ui",
@@ -168,7 +168,7 @@
         }
       ],
       "ai": {
-        "intent": "Use the Ai Assistant Panel component.",
+        "intent": "A 420 px wide slide-over Sheet panel for embedding an AI chat assistant alongside any page content.",
         "prompts": [
           "add a ai assistant panel"
         ],
@@ -179,8 +179,8 @@
     {
       "name": "ai-error-state",
       "type": "registry:pattern",
-      "title": "Ai Error State",
-      "description": "Ai Error State component.",
+      "title": "AI Error State",
+      "description": "A contextual error display for AI-specific failure modes.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/ui",
@@ -198,7 +198,7 @@
         }
       ],
       "ai": {
-        "intent": "Use the Ai Error State component.",
+        "intent": "A contextual error display for AI-specific failure modes.",
         "prompts": [
           "add a ai error state"
         ],
@@ -209,8 +209,8 @@
     {
       "name": "ai-onboarding",
       "type": "registry:block",
-      "title": "Ai Onboarding",
-      "description": "Ai Onboarding component.",
+      "title": "AI Onboarding",
+      "description": "A multi-step onboarding flow built on the Stepper pattern.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/patterns",
@@ -230,7 +230,7 @@
         }
       ],
       "ai": {
-        "intent": "Use the Ai Onboarding component.",
+        "intent": "A multi-step onboarding flow built on the Stepper pattern.",
         "prompts": [
           "add a ai onboarding"
         ],
@@ -241,8 +241,8 @@
     {
       "name": "ai-response-card",
       "type": "registry:pattern",
-      "title": "Ai Response Card",
-      "description": "Ai Response Card component.",
+      "title": "AI Response Card",
+      "description": "A self-contained card that displays an AI-generated response.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/ui",
@@ -262,7 +262,7 @@
         }
       ],
       "ai": {
-        "intent": "Use the Ai Response Card component.",
+        "intent": "A self-contained card that displays an AI-generated response.",
         "prompts": [
           "add a ai response card"
         ],
@@ -273,8 +273,8 @@
     {
       "name": "ai-settings",
       "type": "registry:block",
-      "title": "Ai Settings",
-      "description": "Ai Settings component.",
+      "title": "AI Settings",
+      "description": "A fully controlled settings panel with three cards: API Configuration (key with show/hide toggle and model selector), Generation Parameters (temperature and max-tokens sliders), and System Prompt (resizable textarea).",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/ui",
@@ -298,7 +298,7 @@
         }
       ],
       "ai": {
-        "intent": "Use the Ai Settings component.",
+        "intent": "A fully controlled settings panel with three cards: API Configuration (key with show/hide toggle and model selector), Generation Parameters (temperature and max-tokens sliders), and System Prompt (resizable textarea).",
         "prompts": [
           "add a ai settings"
         ],
@@ -309,8 +309,8 @@
     {
       "name": "ai-settings-panel",
       "type": "registry:pattern",
-      "title": "Ai Settings Panel",
-      "description": "Ai Settings Panel component.",
+      "title": "AI Settings Panel",
+      "description": "A settings panel for controlling AI generation parameters.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/ui",
@@ -331,7 +331,7 @@
         }
       ],
       "ai": {
-        "intent": "Use the Ai Settings Panel component.",
+        "intent": "A settings panel for controlling AI generation parameters.",
         "prompts": [
           "add a ai settings panel"
         ],
@@ -342,8 +342,8 @@
     {
       "name": "ai-usage-dashboard",
       "type": "registry:block",
-      "title": "Ai Usage Dashboard",
-      "description": "Ai Usage Dashboard component.",
+      "title": "AI Usage Dashboard",
+      "description": "A monitoring dashboard for AI API consumption.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/ui",
@@ -360,7 +360,7 @@
         }
       ],
       "ai": {
-        "intent": "Use the Ai Usage Dashboard component.",
+        "intent": "A monitoring dashboard for AI API consumption.",
         "prompts": [
           "add a ai usage dashboard"
         ],
@@ -461,7 +461,7 @@
       "name": "app-header",
       "type": "registry:block",
       "title": "App Header",
-      "description": "App Header component.",
+      "description": "A sticky application top navigation bar with logo, nav links that highlight the active route, and a right-side actions slot.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/ui",
@@ -480,7 +480,7 @@
         }
       ],
       "ai": {
-        "intent": "Use the App Header component.",
+        "intent": "A sticky application top navigation bar with logo, nav links that highlight the active route, and a right-side actions slot.",
         "prompts": [
           "add a app header"
         ],
@@ -880,7 +880,7 @@
       "name": "changelog-block",
       "type": "registry:block",
       "title": "Changelog Block",
-      "description": "Changelog Block component.",
+      "description": "A release notes timeline with version badge, date, title, optional description, tags, and grouped change lists (added, changed, fixed, removed).",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/ui",
@@ -898,7 +898,7 @@
         }
       ],
       "ai": {
-        "intent": "Use the Changelog Block component.",
+        "intent": "A release notes timeline with version badge, date, title, optional description, tags, and grouped change lists (added, changed, fixed, removed).",
         "prompts": [
           "add a changelog block"
         ],
@@ -966,7 +966,7 @@
       "name": "chat-layout",
       "type": "registry:block",
       "title": "Chat Layout",
-      "description": "Chat Layout component.",
+      "description": "A full-page chat shell that composes a persistent desktop sidebar, a sticky header bar, a scrollable main content area, and an optional footer slot.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/ui",
@@ -985,7 +985,7 @@
         }
       ],
       "ai": {
-        "intent": "Use the Chat Layout component.",
+        "intent": "A full-page chat shell that composes a persistent desktop sidebar, a sticky header bar, a scrollable main content area, and an optional footer slot.",
         "prompts": [
           "add a chat layout"
         ],
@@ -997,7 +997,7 @@
       "name": "chat-message-list",
       "type": "registry:pattern",
       "title": "Chat Message List",
-      "description": "Chat Message List component.",
+      "description": "A chat message list with user and assistant bubbles, avatars, and timestamps.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/ui",
@@ -1014,7 +1014,7 @@
         }
       ],
       "ai": {
-        "intent": "Use the Chat Message List component.",
+        "intent": "A chat message list with user and assistant bubbles, avatars, and timestamps.",
         "prompts": [
           "add a chat message list"
         ],
@@ -1026,7 +1026,7 @@
       "name": "chat-sidebar",
       "type": "registry:block",
       "title": "Chat Sidebar",
-      "description": "Chat Sidebar component.",
+      "description": "A conversation list sidebar with a new-chat button, live search filter, inline rename editing, and per-item delete via a dropdown menu.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/ui",
@@ -1046,7 +1046,7 @@
         }
       ],
       "ai": {
-        "intent": "Use the Chat Sidebar component.",
+        "intent": "A conversation list sidebar with a new-chat button, live search filter, inline rename editing, and per-item delete via a dropdown menu.",
         "prompts": [
           "add a chat sidebar"
         ],
@@ -1266,7 +1266,7 @@
       "name": "compare-output",
       "type": "registry:block",
       "title": "Compare Output",
-      "description": "Compare Output component.",
+      "description": "A responsive grid for placing two or more AI model responses side by side.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/ui",
@@ -1284,7 +1284,7 @@
         }
       ],
       "ai": {
-        "intent": "Use the Compare Output component.",
+        "intent": "A responsive grid for placing two or more AI model responses side by side.",
         "prompts": [
           "add a compare output"
         ],
@@ -1296,7 +1296,7 @@
       "name": "confirm-dialog",
       "type": "registry:pattern",
       "title": "Confirm Dialog",
-      "description": "Confirm Dialog component.",
+      "description": "A reusable confirmation dialog for destructive or irreversible actions.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/ui",
@@ -1315,7 +1315,7 @@
         }
       ],
       "ai": {
-        "intent": "Use the Confirm Dialog component.",
+        "intent": "A reusable confirmation dialog for destructive or irreversible actions.",
         "prompts": [
           "add a confirm dialog"
         ],
@@ -1364,7 +1364,7 @@
       "name": "conversation-starter",
       "type": "registry:pattern",
       "title": "Conversation Starter",
-      "description": "Conversation Starter component.",
+      "description": "An empty-state component shown before a conversation begins.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/utils"
@@ -1377,7 +1377,7 @@
         }
       ],
       "ai": {
-        "intent": "Use the Conversation Starter component.",
+        "intent": "An empty-state component shown before a conversation begins.",
         "prompts": [
           "add a conversation starter"
         ],
@@ -1389,7 +1389,7 @@
       "name": "conversation-thread",
       "type": "registry:pattern",
       "title": "Conversation Thread",
-      "description": "Conversation Thread component.",
+      "description": "A scrollable message thread that renders user and assistant messages.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/utils"
@@ -1402,7 +1402,7 @@
         }
       ],
       "ai": {
-        "intent": "Use the Conversation Thread component.",
+        "intent": "A scrollable message thread that renders user and assistant messages.",
         "prompts": [
           "add a conversation thread"
         ],
@@ -1413,8 +1413,8 @@
     {
       "name": "cta-section",
       "type": "registry:block",
-      "title": "Cta Section",
-      "description": "Cta Section component.",
+      "title": "CTA Section",
+      "description": "A full-width call-to-action banner with headline, subheading, and primary and secondary CTA buttons.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/ui",
@@ -1431,7 +1431,7 @@
         }
       ],
       "ai": {
-        "intent": "Use the Cta Section component.",
+        "intent": "A full-width call-to-action banner with headline, subheading, and primary and secondary CTA buttons.",
         "prompts": [
           "add a cta section"
         ],
@@ -1608,7 +1608,7 @@
       "name": "date-range-picker",
       "type": "registry:pattern",
       "title": "Date Range Picker",
-      "description": "Date Range Picker component.",
+      "description": "A date range selector composing Calendar in range mode with a Popover trigger.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/ui",
@@ -1628,7 +1628,7 @@
         }
       ],
       "ai": {
-        "intent": "Use the Date Range Picker component.",
+        "intent": "A date range selector composing Calendar in range mode with a Popover trigger.",
         "prompts": [
           "add a date range picker"
         ],
@@ -1823,7 +1823,7 @@
       "name": "error-page",
       "type": "registry:block",
       "title": "Error Page",
-      "description": "Error Page component.",
+      "description": "A full-page error state for 404, 500, or any custom error code.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/ui",
@@ -1840,7 +1840,7 @@
         }
       ],
       "ai": {
-        "intent": "Use the Error Page component.",
+        "intent": "A full-page error state for 404, 500, or any custom error code.",
         "prompts": [
           "add a error page"
         ],
@@ -1885,8 +1885,8 @@
     {
       "name": "faq-section",
       "type": "registry:block",
-      "title": "Faq Section",
-      "description": "Faq Section component.",
+      "title": "FAQ Section",
+      "description": "An FAQ accordion section with optional eyebrow, headline, and subheading.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/ui",
@@ -1903,7 +1903,7 @@
         }
       ],
       "ai": {
-        "intent": "Use the Faq Section component.",
+        "intent": "An FAQ accordion section with optional eyebrow, headline, and subheading.",
         "prompts": [
           "add a faq section"
         ],
@@ -1915,7 +1915,7 @@
       "name": "features-section",
       "type": "registry:block",
       "title": "Features Section",
-      "description": "Features Section component.",
+      "description": "A features showcase with optional eyebrow, headline, and subheading, followed by a responsive card grid.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/ui",
@@ -1932,7 +1932,7 @@
         }
       ],
       "ai": {
-        "intent": "Use the Features Section component.",
+        "intent": "A features showcase with optional eyebrow, headline, and subheading, followed by a responsive card grid.",
         "prompts": [
           "add a features section"
         ],
@@ -2071,7 +2071,7 @@
       "name": "footer-section",
       "type": "registry:block",
       "title": "Footer Section",
-      "description": "Footer Section component.",
+      "description": "A multi-column site footer with brand tagline, link columns, social links, legal links, and a copyright line.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/ui",
@@ -2088,7 +2088,7 @@
         }
       ],
       "ai": {
-        "intent": "Use the Footer Section component.",
+        "intent": "A multi-column site footer with brand tagline, link columns, social links, legal links, and a copyright line.",
         "prompts": [
           "add a footer section"
         ],
@@ -2209,7 +2209,7 @@
       "name": "inline-edit",
       "type": "registry:pattern",
       "title": "Inline Edit",
-      "description": "Inline Edit component.",
+      "description": "Click-to-edit text field with save on Enter and cancel on Escape.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/ui",
@@ -2227,7 +2227,7 @@
         }
       ],
       "ai": {
-        "intent": "Use the Inline Edit component.",
+        "intent": "Click-to-edit text field with save on Enter and cancel on Escape.",
         "prompts": [
           "add a inline edit"
         ],
@@ -2437,7 +2437,7 @@
       "name": "landing-hero",
       "type": "registry:block",
       "title": "Landing Hero",
-      "description": "Landing Hero component.",
+      "description": "A hero section with headline, subheading, dual CTAs, and an optional media slot.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/ui",
@@ -2455,7 +2455,7 @@
         }
       ],
       "ai": {
-        "intent": "Use the Landing Hero component.",
+        "intent": "A hero section with headline, subheading, dual CTAs, and an optional media slot.",
         "prompts": [
           "add a landing hero"
         ],
@@ -2552,7 +2552,7 @@
       "name": "logo-cloud",
       "type": "registry:block",
       "title": "Logo Cloud",
-      "description": "Logo Cloud component.",
+      "description": "A partner or trusted-by logo grid with an optional headline and configurable greyscale filter.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/utils"
@@ -2565,7 +2565,7 @@
         }
       ],
       "ai": {
-        "intent": "Use the Logo Cloud component.",
+        "intent": "A partner or trusted-by logo grid with an optional headline and configurable greyscale filter.",
         "prompts": [
           "add a logo cloud"
         ],
@@ -2608,7 +2608,7 @@
       "name": "marketing-navbar",
       "type": "registry:block",
       "title": "Marketing Navbar",
-      "description": "Marketing Navbar component.",
+      "description": "A sticky marketing site navigation bar with logo, centred nav links, and a CTA button.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/ui",
@@ -2627,7 +2627,7 @@
         }
       ],
       "ai": {
-        "intent": "Use the Marketing Navbar component.",
+        "intent": "A sticky marketing site navigation bar with logo, centred nav links, and a CTA button.",
         "prompts": [
           "add a marketing navbar"
         ],
@@ -2742,7 +2742,7 @@
       "name": "model-selector",
       "type": "registry:pattern",
       "title": "Model Selector",
-      "description": "Model Selector component.",
+      "description": "A dropdown component for selecting an AI model from a list.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/ui",
@@ -2760,7 +2760,7 @@
         }
       ],
       "ai": {
-        "intent": "Use the Model Selector component.",
+        "intent": "A dropdown component for selecting an AI model from a list.",
         "prompts": [
           "add a model selector"
         ],
@@ -2772,7 +2772,7 @@
       "name": "multi-select",
       "type": "registry:pattern",
       "title": "Multi Select",
-      "description": "Multi Select component.",
+      "description": "A combobox-style multi-select with removable tag chips and search.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/ui",
@@ -2793,7 +2793,7 @@
         }
       ],
       "ai": {
-        "intent": "Use the Multi Select component.",
+        "intent": "A combobox-style multi-select with removable tag chips and search.",
         "prompts": [
           "add a multi select"
         ],
@@ -2873,7 +2873,7 @@
       "name": "notification-bell",
       "type": "registry:pattern",
       "title": "Notification Bell",
-      "description": "Notification Bell component.",
+      "description": "A bell icon with an unread count badge and a dropdown notification panel.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/ui",
@@ -2893,7 +2893,7 @@
         }
       ],
       "ai": {
-        "intent": "Use the Notification Bell component.",
+        "intent": "A bell icon with an unread count badge and a dropdown notification panel.",
         "prompts": [
           "add a notification bell"
         ],
@@ -3160,7 +3160,7 @@
       "name": "pricing-comparison",
       "type": "registry:block",
       "title": "Pricing Comparison",
-      "description": "Pricing Comparison component.",
+      "description": "A feature comparison table across pricing tiers.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/ui",
@@ -3179,7 +3179,7 @@
         }
       ],
       "ai": {
-        "intent": "Use the Pricing Comparison component.",
+        "intent": "A feature comparison table across pricing tiers.",
         "prompts": [
           "add a pricing comparison"
         ],
@@ -3255,7 +3255,7 @@
       "name": "profile-dropdown",
       "type": "registry:pattern",
       "title": "Profile Dropdown",
-      "description": "Profile Dropdown component.",
+      "description": "A user avatar trigger with name, role, and a dropdown of nav links and a sign-out action.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/ui",
@@ -3274,7 +3274,7 @@
         }
       ],
       "ai": {
-        "intent": "Use the Profile Dropdown component.",
+        "intent": "A user avatar trigger with name, role, and a dropdown of nav links and a sign-out action.",
         "prompts": [
           "add a profile dropdown"
         ],
@@ -3320,7 +3320,7 @@
       "name": "prompt-builder",
       "type": "registry:pattern",
       "title": "Prompt Builder",
-      "description": "Prompt Builder component.",
+      "description": "An interactive multi-turn prompt editor that lets users construct system, user, and assistant conversation turns.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/ui",
@@ -3341,7 +3341,7 @@
         }
       ],
       "ai": {
-        "intent": "Use the Prompt Builder component.",
+        "intent": "An interactive multi-turn prompt editor that lets users construct system, user, and assistant conversation turns.",
         "prompts": [
           "add a prompt builder"
         ],
@@ -3381,7 +3381,7 @@
       "name": "prompt-library",
       "type": "registry:pattern",
       "title": "Prompt Library",
-      "description": "Prompt Library component.",
+      "description": "A searchable, filterable library of reusable prompts.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/ui",
@@ -3402,7 +3402,7 @@
         }
       ],
       "ai": {
-        "intent": "Use the Prompt Library component.",
+        "intent": "A searchable, filterable library of reusable prompts.",
         "prompts": [
           "add a prompt library"
         ],
@@ -3414,7 +3414,7 @@
       "name": "prompt-library-page",
       "type": "registry:block",
       "title": "Prompt Library Page",
-      "description": "Prompt Library Page component.",
+      "description": "A full-page layout for managing a prompt library.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/ui",
@@ -3438,7 +3438,7 @@
         }
       ],
       "ai": {
-        "intent": "Use the Prompt Library Page component.",
+        "intent": "A full-page layout for managing a prompt library.",
         "prompts": [
           "add a prompt library page"
         ],
@@ -3608,7 +3608,7 @@
       "name": "search-input",
       "type": "registry:pattern",
       "title": "Search Input",
-      "description": "Search Input component.",
+      "description": "An enhanced search field with a clear button, loading spinner, and optional keyboard shortcut hint.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/ui",
@@ -3627,7 +3627,7 @@
         }
       ],
       "ai": {
-        "intent": "Use the Search Input component.",
+        "intent": "An enhanced search field with a clear button, loading spinner, and optional keyboard shortcut hint.",
         "prompts": [
           "add a search input"
         ],
@@ -4034,7 +4034,7 @@
       "name": "sortable-list",
       "type": "registry:pattern",
       "title": "Sortable List",
-      "description": "Sortable List component.",
+      "description": "A drag-and-drop sortable list with keyboard accessibility powered by dnd-kit.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/utils",
@@ -4051,7 +4051,7 @@
         }
       ],
       "ai": {
-        "intent": "Use the Sortable List component.",
+        "intent": "A drag-and-drop sortable list with keyboard accessibility powered by dnd-kit.",
         "prompts": [
           "add a sortable list"
         ],
@@ -4154,7 +4154,7 @@
       "name": "stats-section",
       "type": "registry:block",
       "title": "Stats Section",
-      "description": "Stats Section component.",
+      "description": "A marketing statistics row displaying large bold numbers with labels and optional descriptions.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/utils"
@@ -4167,7 +4167,7 @@
         }
       ],
       "ai": {
-        "intent": "Use the Stats Section component.",
+        "intent": "A marketing statistics row displaying large bold numbers with labels and optional descriptions.",
         "prompts": [
           "add a stats section"
         ],
@@ -4493,7 +4493,7 @@
       "name": "testimonials-section",
       "type": "registry:block",
       "title": "Testimonials Section",
-      "description": "Testimonials Section component.",
+      "description": "A social proof grid of customer quotes with star rating, blockquote, avatar, name, and role.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/ui",
@@ -4512,7 +4512,7 @@
         }
       ],
       "ai": {
-        "intent": "Use the Testimonials Section component.",
+        "intent": "A social proof grid of customer quotes with star rating, blockquote, avatar, name, and role.",
         "prompts": [
           "add a testimonials section"
         ],
@@ -4561,7 +4561,7 @@
       "name": "theme-switcher",
       "type": "registry:pattern",
       "title": "Theme Switcher",
-      "description": "Theme Switcher component.",
+      "description": "A light/dark/system theme toggle.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/ui",
@@ -4581,7 +4581,7 @@
         }
       ],
       "ai": {
-        "intent": "Use the Theme Switcher component.",
+        "intent": "A light/dark/system theme toggle.",
         "prompts": [
           "add a theme switcher"
         ],
@@ -4648,16 +4648,13 @@
           "button"
         ],
         "slots": []
-      },
-      "dependencies": [
-        "@aetherstack/utils"
-      ]
+      }
     },
     {
       "name": "timeline-feed",
       "type": "registry:pattern",
       "title": "Timeline Feed",
-      "description": "Timeline Feed component.",
+      "description": "A vertical timeline with date markers and event entries.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/utils"
@@ -4670,7 +4667,7 @@
         }
       ],
       "ai": {
-        "intent": "Use the Timeline Feed component.",
+        "intent": "A vertical timeline with date markers and event entries.",
         "prompts": [
           "add a timeline feed"
         ],
@@ -4888,7 +4885,7 @@
       "name": "tool-call-sequence",
       "type": "registry:pattern",
       "title": "Tool Call Sequence",
-      "description": "Tool Call Sequence component.",
+      "description": "A collapsible step list that visualises the status and details of sequential AI tool calls.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/utils",
@@ -4902,7 +4899,7 @@
         }
       ],
       "ai": {
-        "intent": "Use the Tool Call Sequence component.",
+        "intent": "A collapsible step list that visualises the status and details of sequential AI tool calls.",
         "prompts": [
           "add a tool call sequence"
         ],
@@ -4950,7 +4947,7 @@
       "name": "upload-progress",
       "type": "registry:pattern",
       "title": "Upload Progress",
-      "description": "Upload Progress component.",
+      "description": "File upload progress display with status icons and a remove action.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/ui",
@@ -4970,7 +4967,7 @@
         }
       ],
       "ai": {
-        "intent": "Use the Upload Progress component.",
+        "intent": "File upload progress display with status icons and a remove action.",
         "prompts": [
           "add a upload progress"
         ],
@@ -5009,7 +5006,7 @@
       "name": "user-profile-page",
       "type": "registry:block",
       "title": "User Profile Page",
-      "description": "User Profile Page component.",
+      "description": "A user profile block with a cover banner, avatar, bio, location/website/email meta, a stats row, and tabbed content sections.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/ui",
@@ -5030,7 +5027,7 @@
         }
       ],
       "ai": {
-        "intent": "Use the User Profile Page component.",
+        "intent": "A user profile block with a cover banner, avatar, bio, location/website/email meta, a stats row, and tabbed content sections.",
         "prompts": [
           "add a user profile page"
         ],
@@ -5068,7 +5065,7 @@
       "name": "voice-input",
       "type": "registry:pattern",
       "title": "Voice Input",
-      "description": "Voice Input component.",
+      "description": "A microphone button that captures speech using the browser's Web Speech API and returns a transcript string via the onTranscript callback.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/utils",
@@ -5082,7 +5079,7 @@
         }
       ],
       "ai": {
-        "intent": "Use the Voice Input component.",
+        "intent": "A microphone button that captures speech using the browser's Web Speech API and returns a transcript string via the onTranscript callback.",
         "prompts": [
           "add a voice input"
         ],
@@ -5094,7 +5091,7 @@
       "name": "waitlist-block",
       "type": "registry:block",
       "title": "Waitlist Block",
-      "description": "Waitlist Block component.",
+      "description": "An email waitlist signup section with headline, subheading, email input, and submit button.",
       "author": "aetherstack",
       "dependencies": [
         "@aetherstack/ui",
@@ -5113,7 +5110,7 @@
         }
       ],
       "ai": {
-        "intent": "Use the Waitlist Block component.",
+        "intent": "An email waitlist signup section with headline, subheading, email input, and submit button.",
         "prompts": [
           "add a waitlist block"
         ],

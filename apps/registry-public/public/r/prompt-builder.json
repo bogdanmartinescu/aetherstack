@@ -2,7 +2,7 @@
   "name": "prompt-builder",
   "type": "registry:pattern",
   "title": "Prompt Builder",
-  "description": "Prompt Builder component.",
+  "description": "An interactive multi-turn prompt editor that lets users construct system, user, and assistant conversation turns.",
   "author": "aetherstack",
   "dependencies": [
     "@aetherstack/ui",
@@ -24,7 +24,7 @@
     }
   ],
   "ai": {
-    "intent": "Use the Prompt Builder component.",
+    "intent": "An interactive multi-turn prompt editor that lets users construct system, user, and assistant conversation turns.",
     "prompts": [
       "add a prompt builder"
     ],

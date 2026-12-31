@@ -1,8 +1,8 @@
 {
   "name": "ai-assistant-panel",
   "type": "registry:block",
-  "title": "Ai Assistant Panel",
-  "description": "Ai Assistant Panel component.",
+  "title": "AI Assistant Panel",
+  "description": "A 420 px wide slide-over Sheet panel for embedding an AI chat assistant alongside any page content.",
   "author": "aetherstack",
   "dependencies": [
     "@aetherstack/ui",
@@ -20,7 +20,7 @@
     }
   ],
   "ai": {
-    "intent": "Use the Ai Assistant Panel component.",
+    "intent": "A 420 px wide slide-over Sheet panel for embedding an AI chat assistant alongside any page content.",
     "prompts": [
       "add a ai assistant panel"
     ],

@@ -1,8 +1,8 @@
 {
   "name": "ai-response-card",
   "type": "registry:pattern",
-  "title": "Ai Response Card",
-  "description": "Ai Response Card component.",
+  "title": "AI Response Card",
+  "description": "A self-contained card that displays an AI-generated response.",
   "author": "aetherstack",
   "dependencies": [
     "@aetherstack/ui",
@@ -23,7 +23,7 @@
     }
   ],
   "ai": {
-    "intent": "Use the Ai Response Card component.",
+    "intent": "A self-contained card that displays an AI-generated response.",
     "prompts": [
       "add a ai response card"
     ],

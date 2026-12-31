@@ -2,7 +2,7 @@
   "name": "conversation-thread",
   "type": "registry:pattern",
   "title": "Conversation Thread",
-  "description": "Conversation Thread component.",
+  "description": "A scrollable message thread that renders user and assistant messages.",
   "author": "aetherstack",
   "dependencies": [
     "@aetherstack/utils"
@@ -16,7 +16,7 @@
     }
   ],
   "ai": {
-    "intent": "Use the Conversation Thread component.",
+    "intent": "A scrollable message thread that renders user and assistant messages.",
     "prompts": [
       "add a conversation thread"
     ],

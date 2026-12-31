@@ -72,11 +72,10 @@ export default function LlmsPage() {
       <div className="mb-10">
         <h1 className="text-foreground mb-3 text-4xl font-bold tracking-tight">AI &amp; LLMs</h1>
         <p className="text-muted-foreground text-lg">
-          Aether UI is designed to be the most LLM-friendly design system in the ecosystem. Every
-          component ships with machine-readable AI metadata, the registry exposes a{" "}
+          Every component ships with machine-readable AI metadata, the registry exposes a{" "}
           <code className="bg-muted rounded px-1.5 py-0.5 font-mono text-base">llms.txt</code>{" "}
-          index, and an MCP server lets agents browse and install components directly from Cursor,
-          Claude Desktop, or any MCP-compatible tool. The system also ships{" "}
+          index, and an MCP server lets agents browse components and get install commands from
+          Cursor, Claude Desktop, or any MCP-compatible tool. The system also ships{" "}
           <strong className="text-foreground">33 AI-native components</strong> — streaming text,
           chat bubbles, prompt inputs, conversation threads, and full chat layouts — all
           SDK-agnostic and installable via the same CLI.
@@ -393,7 +392,7 @@ llms.txt: https://aether-ui.dev/llms.txt
 Docs: https://aether-ui.dev
 
 Key facts:
-- Install components with: aether-ui add <name>
+- Install components with: npx @aetherstack/cli add <name>
 - 51 UI primitives + 14 AI-native primitives, 29 patterns + 10 AI patterns, 25 blocks + 9 AI blocks
 - AI-native components use prefix "ai-" (e.g. ai-chat-layout, ai-prompt-input, ai-streaming-text)
 - AI components accept string and AsyncIterable<string>; wire your own AI SDK

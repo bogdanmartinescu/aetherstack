@@ -1,8 +1,8 @@
 {
   "name": "cta-section",
   "type": "registry:block",
-  "title": "Cta Section",
-  "description": "Cta Section component.",
+  "title": "CTA Section",
+  "description": "A full-width call-to-action banner with headline, subheading, and primary and secondary CTA buttons.",
   "author": "aetherstack",
   "dependencies": [
     "@aetherstack/ui",
@@ -20,7 +20,7 @@
     }
   ],
   "ai": {
-    "intent": "Use the Cta Section component.",
+    "intent": "A full-width call-to-action banner with headline, subheading, and primary and secondary CTA buttons.",
     "prompts": [
       "add a cta section"
     ],

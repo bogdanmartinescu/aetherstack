@@ -2,7 +2,7 @@
   "name": "marketing-navbar",
   "type": "registry:block",
   "title": "Marketing Navbar",
-  "description": "Marketing Navbar component.",
+  "description": "A sticky marketing site navigation bar with logo, centred nav links, and a CTA button.",
   "author": "aetherstack",
   "dependencies": [
     "@aetherstack/ui",
@@ -22,7 +22,7 @@
     }
   ],
   "ai": {
-    "intent": "Use the Marketing Navbar component.",
+    "intent": "A sticky marketing site navigation bar with logo, centred nav links, and a CTA button.",
     "prompts": [
       "add a marketing navbar"
     ],

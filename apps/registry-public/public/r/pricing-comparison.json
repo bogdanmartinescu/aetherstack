@@ -2,7 +2,7 @@
   "name": "pricing-comparison",
   "type": "registry:block",
   "title": "Pricing Comparison",
-  "description": "Pricing Comparison component.",
+  "description": "A feature comparison table across pricing tiers.",
   "author": "aetherstack",
   "dependencies": [
     "@aetherstack/ui",
@@ -22,7 +22,7 @@
     }
   ],
   "ai": {
-    "intent": "Use the Pricing Comparison component.",
+    "intent": "A feature comparison table across pricing tiers.",
     "prompts": [
       "add a pricing comparison"
     ],

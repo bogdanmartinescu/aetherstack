@@ -108,6 +108,27 @@ describe("MCP stdio handshake (M0-05)", () => {
       const text = JSON.stringify(listed)
       expect(text).toContain("button")
       expect(text).toContain("card")
+      expect(text).toContain("npx @aetherstack/cli add button")
+      const search = await client.callTool({
+        name: "list_components",
+        arguments: { query: "  AcTion  BUTTON " },
+      })
+      expect(JSON.stringify(search)).toContain("1 item")
+      const install = await client.callTool({
+        name: "install_component",
+        arguments: { names: ["button", "button", "card"] },
+      })
+      expect(JSON.stringify(install)).toContain("npx @aetherstack/cli add button card")
+      for (const [name, args] of [
+        ["install_component", { names: [] }],
+        ["install_component", { names: ["unknown"] }],
+        ["compose_block", { description: "   " }],
+        ["compose_block", { description: "xyzzy" }],
+      ] as const) {
+        const result = await client.callTool({ name, arguments: args })
+        expect(result.isError).toBe(true)
+        expect(JSON.stringify(result)).not.toContain("cli add")
+      }
 
       const missing = await client.callTool({
         name: "get_component",

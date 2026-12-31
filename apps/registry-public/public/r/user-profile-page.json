@@ -2,7 +2,7 @@
   "name": "user-profile-page",
   "type": "registry:block",
   "title": "User Profile Page",
-  "description": "User Profile Page component.",
+  "description": "A user profile block with a cover banner, avatar, bio, location/website/email meta, a stats row, and tabbed content sections.",
   "author": "aetherstack",
   "dependencies": [
     "@aetherstack/ui",
@@ -24,7 +24,7 @@
     }
   ],
   "ai": {
-    "intent": "Use the User Profile Page component.",
+    "intent": "A user profile block with a cover banner, avatar, bio, location/website/email meta, a stats row, and tabbed content sections.",
     "prompts": [
       "add a user profile page"
     ],

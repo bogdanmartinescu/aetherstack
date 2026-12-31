@@ -2,7 +2,7 @@
   "name": "tool-call-sequence",
   "type": "registry:pattern",
   "title": "Tool Call Sequence",
-  "description": "Tool Call Sequence component.",
+  "description": "A collapsible step list that visualises the status and details of sequential AI tool calls.",
   "author": "aetherstack",
   "dependencies": [
     "@aetherstack/utils",
@@ -17,7 +17,7 @@
     }
   ],
   "ai": {
-    "intent": "Use the Tool Call Sequence component.",
+    "intent": "A collapsible step list that visualises the status and details of sequential AI tool calls.",
     "prompts": [
       "add a tool call sequence"
     ],

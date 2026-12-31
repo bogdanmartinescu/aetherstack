@@ -2,7 +2,7 @@
   "name": "inline-edit",
   "type": "registry:pattern",
   "title": "Inline Edit",
-  "description": "Inline Edit component.",
+  "description": "Click-to-edit text field with save on Enter and cancel on Escape.",
   "author": "aetherstack",
   "dependencies": [
     "@aetherstack/ui",
@@ -21,7 +21,7 @@
     }
   ],
   "ai": {
-    "intent": "Use the Inline Edit component.",
+    "intent": "Click-to-edit text field with save on Enter and cancel on Escape.",
     "prompts": [
       "add a inline edit"
     ],

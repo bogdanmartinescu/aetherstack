@@ -2,7 +2,7 @@
   "name": "chat-layout",
   "type": "registry:block",
   "title": "Chat Layout",
-  "description": "Chat Layout component.",
+  "description": "A full-page chat shell that composes a persistent desktop sidebar, a sticky header bar, a scrollable main content area, and an optional footer slot.",
   "author": "aetherstack",
   "dependencies": [
     "@aetherstack/ui",
@@ -22,7 +22,7 @@
     }
   ],
   "ai": {
-    "intent": "Use the Chat Layout component.",
+    "intent": "A full-page chat shell that composes a persistent desktop sidebar, a sticky header bar, a scrollable main content area, and an optional footer slot.",
     "prompts": [
       "add a chat layout"
     ],

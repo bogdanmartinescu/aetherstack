@@ -2,7 +2,7 @@
   "name": "notification-bell",
   "type": "registry:pattern",
   "title": "Notification Bell",
-  "description": "Notification Bell component.",
+  "description": "A bell icon with an unread count badge and a dropdown notification panel.",
   "author": "aetherstack",
   "dependencies": [
     "@aetherstack/ui",
@@ -23,7 +23,7 @@
     }
   ],
   "ai": {
-    "intent": "Use the Notification Bell component.",
+    "intent": "A bell icon with an unread count badge and a dropdown notification panel.",
     "prompts": [
       "add a notification bell"
     ],

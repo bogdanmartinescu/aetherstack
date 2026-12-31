@@ -2,7 +2,7 @@
   "name": "date-range-picker",
   "type": "registry:pattern",
   "title": "Date Range Picker",
-  "description": "Date Range Picker component.",
+  "description": "A date range selector composing Calendar in range mode with a Popover trigger.",
   "author": "aetherstack",
   "dependencies": [
     "@aetherstack/ui",
@@ -23,7 +23,7 @@
     }
   ],
   "ai": {
-    "intent": "Use the Date Range Picker component.",
+    "intent": "A date range selector composing Calendar in range mode with a Popover trigger.",
     "prompts": [
       "add a date range picker"
     ],

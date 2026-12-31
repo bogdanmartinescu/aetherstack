@@ -2,7 +2,7 @@
   "name": "features-section",
   "type": "registry:block",
   "title": "Features Section",
-  "description": "Features Section component.",
+  "description": "A features showcase with optional eyebrow, headline, and subheading, followed by a responsive card grid.",
   "author": "aetherstack",
   "dependencies": [
     "@aetherstack/ui",
@@ -20,7 +20,7 @@
     }
   ],
   "ai": {
-    "intent": "Use the Features Section component.",
+    "intent": "A features showcase with optional eyebrow, headline, and subheading, followed by a responsive card grid.",
     "prompts": [
       "add a features section"
     ],

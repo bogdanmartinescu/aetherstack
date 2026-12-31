@@ -1,8 +1,8 @@
 {
   "name": "faq-section",
   "type": "registry:block",
-  "title": "Faq Section",
-  "description": "Faq Section component.",
+  "title": "FAQ Section",
+  "description": "An FAQ accordion section with optional eyebrow, headline, and subheading.",
   "author": "aetherstack",
   "dependencies": [
     "@aetherstack/ui",
@@ -20,7 +20,7 @@
     }
   ],
   "ai": {
-    "intent": "Use the Faq Section component.",
+    "intent": "An FAQ accordion section with optional eyebrow, headline, and subheading.",
     "prompts": [
       "add a faq section"
     ],

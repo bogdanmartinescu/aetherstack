@@ -61,20 +61,24 @@ server.tool(
     }
 
     if (query) {
-      const q = query.toLowerCase()
-      items = items.filter(
-        (i) =>
-          i.name.includes(q) ||
-          i.title?.toLowerCase().includes(q) ||
-          i.description?.toLowerCase().includes(q) ||
-          i.ai?.intent?.toLowerCase().includes(q) ||
-          i.ai?.prompts?.some((p) => p.toLowerCase().includes(q)),
-      )
+      const terms = query.toLowerCase().trim().split(/\s+/)
+      items = items.filter((item) => {
+        const text = [
+          item.name,
+          item.title,
+          item.description,
+          item.ai?.intent,
+          ...(item.ai?.prompts ?? []),
+        ]
+          .join(" ")
+          .toLowerCase()
+        return terms.every((term) => text.includes(term))
+      })
     }
 
     const lines = items.map((item) => {
       const intent = item.ai?.intent ?? item.description ?? ""
-      return `- **${item.title ?? item.name}** (\`${item.name}\`) — ${intent}\n  Install: \`aether-ui add ${item.name}\``
+      return `- **${item.title ?? item.name}** (\`${item.name}\`) — ${intent}\n  Install: \`npx @aetherstack/cli add ${item.name}\``
     })
 
     return {
@@ -130,7 +134,7 @@ server.tool(
       lines.push(`**Intent:** ${item.ai.intent}`, "")
     }
 
-    lines.push(`## Install`, "", "```bash", `aether-ui add ${item.name}`, "```", "")
+    lines.push(`## Install`, "", "```bash", `npx @aetherstack/cli add ${item.name}`, "```", "")
 
     if (item.ai?.prompts?.length) {
       lines.push(`## Example Prompts`, "", ...item.ai.prompts.map((p) => `- "${p}"`), "")
@@ -154,11 +158,17 @@ server.tool(
     }
 
     if (item.dependencies?.length) {
+      // Only offer a shell command for plain package names and simple version pins.
+      const safe = item.dependencies.every((dep) =>
+        /^(?:@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*(?:@[~^]?[a-zA-Z0-9.-]+)?$/.test(dep),
+      )
       lines.push(
         `## npm Dependencies`,
         "",
         "```bash",
-        `pnpm add ${item.dependencies.join(" ")}`,
+        safe
+          ? `pnpm add ${item.dependencies.join(" ")}`
+          : "Review the package specifications in the registry before installing.",
         "```",
         "",
       )
@@ -179,7 +189,8 @@ server.tool(
   "Get the install command for one or more Aether UI components.",
   {
     names: z
-      .array(z.string())
+      .array(z.string().trim().min(1))
+      .min(1)
       .describe('One or more registry names to install (e.g. ["button", "card"]).'),
   },
   async ({ names }) => {
@@ -188,7 +199,7 @@ server.tool(
     const found: string[] = []
     const notFound: string[] = []
 
-    for (const name of names) {
+    for (const name of new Set(names)) {
       const item = registry.items.find((i) => i.name === name)
       if (item) found.push(name)
       else notFound.push(name)
@@ -197,7 +208,14 @@ server.tool(
     const lines: string[] = []
 
     if (found.length > 0) {
-      lines.push(`## Install`, "", "```bash", `aether-ui add ${found.join(" ")}`, "```", "")
+      lines.push(
+        `## Install`,
+        "",
+        "```bash",
+        `npx @aetherstack/cli add ${found.join(" ")}`,
+        "```",
+        "",
+      )
     }
 
     if (notFound.length > 0) {
@@ -211,6 +229,7 @@ server.tool(
     }
 
     return {
+      isError: found.length === 0,
       content: [{ type: "text" as const, text: lines.join("\n") }],
     }
   },
@@ -226,6 +245,8 @@ server.tool(
   {
     description: z
       .string()
+      .trim()
+      .min(1)
       .describe(
         'Natural-language description of the UI you want to build, e.g. "a SaaS dashboard with a sidebar and KPI cards".',
       ),
@@ -233,6 +254,17 @@ server.tool(
   async ({ description }) => {
     const registry = await loadRegistry()
     const plan = resolveGenerate(description, registry)
+    if (!plan.components.length) {
+      return {
+        isError: true,
+        content: [
+          {
+            type: "text" as const,
+            text: "No matching components. Try list_components with a shorter query.",
+          },
+        ],
+      }
+    }
 
     const lines: string[] = [
       `## Composition Plan`,
@@ -242,7 +274,7 @@ server.tool(
       `**Install:**`,
       "",
       "```bash",
-      `aether-ui add ${plan.components.join(" ")}`,
+      `npx @aetherstack/cli add ${plan.components.join(" ")}`,
       "```",
       "",
     ]

@@ -1,8 +1,8 @@
 {
   "name": "ai-settings-panel",
   "type": "registry:pattern",
-  "title": "Ai Settings Panel",
-  "description": "Ai Settings Panel component.",
+  "title": "AI Settings Panel",
+  "description": "A settings panel for controlling AI generation parameters.",
   "author": "aetherstack",
   "dependencies": [
     "@aetherstack/ui",
@@ -24,7 +24,7 @@
     }
   ],
   "ai": {
-    "intent": "Use the Ai Settings Panel component.",
+    "intent": "A settings panel for controlling AI generation parameters.",
     "prompts": [
       "add a ai settings panel"
     ],

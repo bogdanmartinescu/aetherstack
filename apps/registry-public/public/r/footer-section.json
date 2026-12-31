@@ -2,7 +2,7 @@
   "name": "footer-section",
   "type": "registry:block",
   "title": "Footer Section",
-  "description": "Footer Section component.",
+  "description": "A multi-column site footer with brand tagline, link columns, social links, legal links, and a copyright line.",
   "author": "aetherstack",
   "dependencies": [
     "@aetherstack/ui",
@@ -20,7 +20,7 @@
     }
   ],
   "ai": {
-    "intent": "Use the Footer Section component.",
+    "intent": "A multi-column site footer with brand tagline, link columns, social links, legal links, and a copyright line.",
     "prompts": [
       "add a footer section"
     ],

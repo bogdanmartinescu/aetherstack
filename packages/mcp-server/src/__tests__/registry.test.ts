@@ -56,6 +56,16 @@ describe("loadRegistry", () => {
     expect(registry.items[0]?.name).toBe("button")
   })
 
+  it.each(["button", "bad name"])("rejects duplicate or unsafe item names (%s)", async (name) => {
+    const file = resolve(tmp, "registry.json")
+    writeFileSync(
+      file,
+      JSON.stringify({ ...VALID, items: [...VALID.items, { ...VALID.items[0], name }] }),
+    )
+    process.env["AETHER_REGISTRY_FILE"] = file
+    await expect(loadRegistry()).rejects.toThrow("unsafe or duplicate")
+  })
+
   it("throws when the registry file is missing", async () => {
     process.env["AETHER_REGISTRY_FILE"] = resolve(tmp, "missing.json")
     await expect(loadRegistry()).rejects.toThrow(/not found/i)
@@ -89,6 +99,15 @@ describe("loadRegistry", () => {
 
     const registry = await loadRegistry()
     expect(registry.items[0]?.name).toBe("button")
+  })
+
+  it("keeps registry query credentials out of network errors", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("network error")))
+    process.env["AETHER_REGISTRY_URL"] = "https://registry.example.com/index?key=private-value"
+    await expect(loadRegistry()).rejects.toThrow(
+      "Failed to reach registry at https://registry.example.com",
+    )
+    await expect(loadRegistry()).rejects.not.toThrow("private-value")
   })
 
   it("throws on remote HTTP errors", async () => {

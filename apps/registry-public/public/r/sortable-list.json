@@ -2,7 +2,7 @@
   "name": "sortable-list",
   "type": "registry:pattern",
   "title": "Sortable List",
-  "description": "Sortable List component.",
+  "description": "A drag-and-drop sortable list with keyboard accessibility powered by dnd-kit.",
   "author": "aetherstack",
   "dependencies": [
     "@aetherstack/utils",
@@ -20,7 +20,7 @@
     }
   ],
   "ai": {
-    "intent": "Use the Sortable List component.",
+    "intent": "A drag-and-drop sortable list with keyboard accessibility powered by dnd-kit.",
     "prompts": [
       "add a sortable list"
     ],

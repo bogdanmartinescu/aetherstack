@@ -2,7 +2,7 @@
   "name": "stats-section",
   "type": "registry:block",
   "title": "Stats Section",
-  "description": "Stats Section component.",
+  "description": "A marketing statistics row displaying large bold numbers with labels and optional descriptions.",
   "author": "aetherstack",
   "dependencies": [
     "@aetherstack/utils"
@@ -16,7 +16,7 @@
     }
   ],
   "ai": {
-    "intent": "Use the Stats Section component.",
+    "intent": "A marketing statistics row displaying large bold numbers with labels and optional descriptions.",
     "prompts": [
       "add a stats section"
     ],

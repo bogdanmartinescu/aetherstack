@@ -2,7 +2,7 @@
   "name": "agent-workspace",
   "type": "registry:block",
   "title": "Agent Workspace",
-  "description": "Agent Workspace component.",
+  "description": "A visual workspace that tracks agent task execution in real time.",
   "author": "aetherstack",
   "dependencies": [
     "@aetherstack/ui",
@@ -24,7 +24,7 @@
     }
   ],
   "ai": {
-    "intent": "Use the Agent Workspace component.",
+    "intent": "A visual workspace that tracks agent task execution in real time.",
     "prompts": [
       "add a agent workspace"
     ],

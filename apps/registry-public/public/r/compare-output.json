@@ -2,7 +2,7 @@
   "name": "compare-output",
   "type": "registry:block",
   "title": "Compare Output",
-  "description": "Compare Output component.",
+  "description": "A responsive grid for placing two or more AI model responses side by side.",
   "author": "aetherstack",
   "dependencies": [
     "@aetherstack/ui",
@@ -21,7 +21,7 @@
     }
   ],
   "ai": {
-    "intent": "Use the Compare Output component.",
+    "intent": "A responsive grid for placing two or more AI model responses side by side.",
     "prompts": [
       "add a compare output"
     ],

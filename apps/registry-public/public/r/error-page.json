@@ -2,7 +2,7 @@
   "name": "error-page",
   "type": "registry:block",
   "title": "Error Page",
-  "description": "Error Page component.",
+  "description": "A full-page error state for 404, 500, or any custom error code.",
   "author": "aetherstack",
   "dependencies": [
     "@aetherstack/ui",
@@ -20,7 +20,7 @@
     }
   ],
   "ai": {
-    "intent": "Use the Error Page component.",
+    "intent": "A full-page error state for 404, 500, or any custom error code.",
     "prompts": [
       "add a error page"
     ],

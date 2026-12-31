@@ -2,7 +2,7 @@
   "name": "landing-hero",
   "type": "registry:block",
   "title": "Landing Hero",
-  "description": "Landing Hero component.",
+  "description": "A hero section with headline, subheading, dual CTAs, and an optional media slot.",
   "author": "aetherstack",
   "dependencies": [
     "@aetherstack/ui",
@@ -21,7 +21,7 @@
     }
   ],
   "ai": {
-    "intent": "Use the Landing Hero component.",
+    "intent": "A hero section with headline, subheading, dual CTAs, and an optional media slot.",
     "prompts": [
       "add a landing hero"
     ],
