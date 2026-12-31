@@ -30,7 +30,8 @@ interface AIUsageDashboardProps {
 }
 
 function formatNumber(n: number): string {
-  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`
+  // 999,950 and up would round to "1000.0K".
+  if (n >= 999_950) return `${(n / 1_000_000).toFixed(1)}M`
   if (n >= 1_000) return `${(n / 1_000).toFixed(1)}K`
   return n.toString()
 }
@@ -41,10 +42,11 @@ function formatCost(n: number): string {
 
 interface MiniBarChartProps {
   data: { label: string; value: number }[]
+  label: string
   color?: string
 }
 
-function MiniBarChart({ data, color = "hsl(var(--primary))" }: MiniBarChartProps) {
+function MiniBarChart({ data, label, color = "hsl(var(--primary))" }: MiniBarChartProps) {
   const max = Math.max(...data.map((d) => d.value), 1)
   const height = 80
   const barWidth = 100 / Math.max(data.length, 1)
@@ -56,7 +58,8 @@ function MiniBarChart({ data, color = "hsl(var(--primary))" }: MiniBarChartProps
         preserveAspectRatio="none"
         className="w-full"
         style={{ height: `${height}px` }}
-        aria-label="Bar chart"
+        role="img"
+        aria-label={`${label}: ${data.map((d) => `${d.label} ${formatNumber(d.value)}`).join(", ")}`}
       >
         {data.map((d, i) => {
           const barH = (d.value / max) * (height - 4)
@@ -155,7 +158,7 @@ function AIUsageDashboard({
             <CardTitle className="text-base">Requests over time</CardTitle>
           </CardHeader>
           <CardContent>
-            <MiniBarChart data={chartData} />
+            <MiniBarChart data={chartData} label="Requests over time" />
           </CardContent>
         </Card>
       )}

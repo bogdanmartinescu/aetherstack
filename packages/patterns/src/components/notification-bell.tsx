@@ -63,13 +63,15 @@ export function NotificationBell({
         <div className="flex items-center justify-between px-2 py-1.5">
           <DropdownMenuLabel className="p-0 font-semibold">Notifications</DropdownMenuLabel>
           {onMarkAllRead && hasUnread && (
-            <button
-              type="button"
-              onClick={onMarkAllRead}
-              className="text-muted-foreground focus:ring-ring min-h-6 rounded px-1 text-xs underline-offset-2 hover:underline focus:outline-none focus:ring-1"
+            <DropdownMenuItem
+              onSelect={(event) => {
+                event.preventDefault()
+                onMarkAllRead()
+              }}
+              className="text-muted-foreground min-h-6 px-1.5 py-0.5 text-xs"
             >
               Mark all read
-            </button>
+            </DropdownMenuItem>
           )}
         </div>
         <DropdownMenuSeparator />

@@ -27,14 +27,14 @@ export interface PricingComparisonProps {
 function FeatureValue({ value }: { value: boolean | string | React.ReactNode }) {
   if (value === true) {
     return (
-      <span className="flex justify-center" aria-label="Included">
+      <span role="img" className="flex justify-center" aria-label="Included">
         <Check className="text-primary h-4 w-4" aria-hidden />
       </span>
     )
   }
   if (value === false) {
     return (
-      <span className="flex justify-center" aria-label="Not included">
+      <span role="img" className="flex justify-center" aria-label="Not included">
         <Minus className="text-muted-foreground h-4 w-4" aria-hidden />
       </span>
     )
@@ -61,10 +61,13 @@ export function PricingComparison({ tiers, features, className }: PricingCompari
         {/* Header */}
         <thead>
           <tr>
-            <th className="text-muted-foreground w-48 pb-4 text-left text-sm font-medium" />
+            <th scope="col" className="w-48 pb-4">
+              <span className="sr-only">Feature</span>
+            </th>
             {tiers.map((tier) => (
               <th
                 key={tier.id}
+                scope="col"
                 className={cn("pb-4 text-center", tier.highlight && "bg-primary/5 rounded-t-lg")}
               >
                 <div
@@ -121,7 +124,12 @@ export function PricingComparison({ tiers, features, className }: PricingCompari
               )}
               {group.items.map((feature, fi) => (
                 <tr key={fi} className="border-border/50 group border-t">
-                  <td className="text-foreground py-3 pr-4 text-sm">{feature.label}</td>
+                  <th
+                    scope="row"
+                    className="text-foreground py-3 pr-4 text-left text-sm font-normal"
+                  >
+                    {feature.label}
+                  </th>
                   {tiers.map((tier) => (
                     <td
                       key={tier.id}

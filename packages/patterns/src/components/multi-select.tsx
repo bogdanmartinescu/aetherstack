@@ -99,7 +99,11 @@ export function MultiSelect({
             />
           </Button>
         </PopoverTrigger>
-        <PopoverContent className="w-[var(--radix-popover-trigger-width)] p-0" align="start">
+        <PopoverContent
+          aria-label="Options"
+          className="w-[var(--radix-popover-trigger-width)] p-0"
+          align="start"
+        >
           <CommandPrimitive>
             <div className="border-border flex items-center border-b px-3">
               <CommandPrimitive.Input

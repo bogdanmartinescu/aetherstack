@@ -35,11 +35,14 @@ function StepStatusIcon({ status }: { status: Step["status"] }) {
 
 function StepRow({ step, index }: { step: Step; index: number }) {
   const [open, setOpen] = React.useState(false)
-  const hasDetails = step.args ?? step.result ?? step.error
+  const hasDetails =
+    step.args !== undefined || step.result !== undefined || step.error !== undefined
 
   return (
     <div className="border-border bg-card overflow-hidden rounded-lg border shadow-sm">
       <button
+        type="button"
+        aria-expanded={hasDetails ? open : undefined}
         className="hover:bg-accent/50 flex w-full items-center gap-3 px-4 py-3 text-sm transition-colors"
         onClick={() => hasDetails && setOpen((o) => !o)}
         disabled={!hasDetails}

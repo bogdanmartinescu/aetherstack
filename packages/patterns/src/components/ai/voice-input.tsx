@@ -31,13 +31,16 @@ function getSpeechRecognition(): SpeechRecognitionConstructor | null {
 
 function VoiceInput({ onTranscript, disabled = false, className }: VoiceInputProps) {
   const [isRecording, setIsRecording] = React.useState(false)
+  const [isUnsupported, setIsUnsupported] = React.useState(false)
   const recognitionRef = React.useRef<InstanceType<SpeechRecognitionConstructor> | null>(null)
+
+  React.useEffect(() => () => recognitionRef.current?.stop(), [])
 
   function startRecording() {
     const SpeechRecognitionCtor = getSpeechRecognition()
 
     if (!SpeechRecognitionCtor) {
-      onTranscript?.("[Voice input not supported in this browser]")
+      setIsUnsupported(true)
       return
     }
 
@@ -80,6 +83,7 @@ function VoiceInput({ onTranscript, disabled = false, className }: VoiceInputPro
   return (
     <div className={cn("flex flex-col items-center gap-2", className)}>
       <button
+        type="button"
         onClick={toggle}
         disabled={disabled}
         aria-label={isRecording ? "Stop recording" : "Start recording"}
@@ -94,6 +98,11 @@ function VoiceInput({ onTranscript, disabled = false, className }: VoiceInputPro
       >
         {isRecording ? <MicOff className="h-5 w-5" /> : <Mic className="h-5 w-5" />}
       </button>
+      {isUnsupported && (
+        <span role="alert" className="text-muted-foreground text-xs">
+          Voice input is not supported in this browser.
+        </span>
+      )}
       {isRecording && (
         <span className="text-muted-foreground animate-pulse text-xs motion-reduce:animate-none">
           Recording…

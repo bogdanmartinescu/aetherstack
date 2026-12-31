@@ -47,6 +47,11 @@ function normalizeHex(raw: string): string {
   return v
 }
 
+/** The browser's color input only takes the six digit form. */
+function toSixDigits(hex: string): string {
+  return hex.length === 4 ? hex.replace(/[0-9a-f]/gi, "$&$&") : hex
+}
+
 function isValidHex(value: string): boolean {
   return /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(value)
 }
@@ -83,30 +88,30 @@ export function ColorPicker({ value, onChange, presets, className }: ColorPicker
     }
   }
 
+  const typed = normalizeHex(inputText)
+  const shown = isValidHex(typed) ? typed : value
+
   return (
     <div className={cn("flex flex-col gap-3", className)}>
       {/* Preview + native color input trigger */}
-      <div className="flex items-center gap-3">
+      <div className="relative flex items-center gap-3">
         <button
           type="button"
           onClick={() => nativeInputRef.current?.click()}
           className="border-input focus-visible:ring-ring hover:border-primary relative h-9 w-9 cursor-pointer rounded-md border-2 shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1"
-          style={{
-            backgroundColor: isValidHex(normalizeHex(inputText)) ? normalizeHex(inputText) : value,
-          }}
+          style={{ backgroundColor: shown }}
           title="Open color picker"
           aria-label="Open native color picker"
-        >
-          <input
-            ref={nativeInputRef}
-            type="color"
-            value={isValidHex(normalizeHex(inputText)) ? normalizeHex(inputText) : value}
-            onChange={handleNativeChange}
-            className="sr-only"
-            tabIndex={-1}
-            aria-hidden="true"
-          />
-        </button>
+        />
+        <input
+          ref={nativeInputRef}
+          type="color"
+          value={toSixDigits(shown)}
+          onChange={handleNativeChange}
+          className="sr-only bottom-0 left-0"
+          tabIndex={-1}
+          aria-hidden="true"
+        />
 
         <Input
           value={inputText}
@@ -126,7 +131,7 @@ export function ColorPicker({ value, onChange, presets, className }: ColorPicker
             <ColorSwatch
               key={preset}
               color={preset}
-              selected={normalizeHex(inputText).toLowerCase() === preset.toLowerCase()}
+              selected={toSixDigits(typed).toLowerCase() === toSixDigits(preset).toLowerCase()}
               onClick={() => {
                 setInputText(preset)
                 onChange(preset)

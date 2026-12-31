@@ -12,14 +12,15 @@ export interface StatsSectionProps {
   className?: string
 }
 
-const colsMap: Record<2 | 3 | 4, string> = {
+const colsMap: Record<1 | 2 | 3 | 4, string> = {
+  1: "grid-cols-1",
   2: "grid-cols-1 sm:grid-cols-2",
   3: "grid-cols-1 sm:grid-cols-3",
   4: "grid-cols-2 sm:grid-cols-4",
 }
 
 export function StatsSection({ stats, cols = 4, className }: StatsSectionProps) {
-  const effectiveCols = (stats.length <= 4 ? stats.length : cols) as 2 | 3 | 4
+  const effectiveCols = (stats.length <= 4 ? Math.max(1, stats.length) : cols) as 1 | 2 | 3 | 4
 
   return (
     <section className={cn("w-full px-4 py-12", className)}>

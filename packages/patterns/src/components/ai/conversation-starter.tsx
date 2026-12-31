@@ -37,6 +37,7 @@ function ConversationStarter({
           {suggestions.map((s, i) => (
             <button
               key={i}
+              type="button"
               onClick={() => onSuggestionClick?.(s.prompt)}
               className={cn(
                 "border-border bg-card flex items-center gap-2 rounded-lg border px-4 py-3 text-left text-sm shadow-sm",

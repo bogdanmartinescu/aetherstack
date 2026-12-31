@@ -55,8 +55,11 @@ export function WaitlistBlock({
         {subheading && <p className="text-muted-foreground mt-3 text-sm">{subheading}</p>}
 
         {success ? (
-          <div className="border-border bg-card mt-8 flex flex-col items-center gap-3 rounded-lg border p-6">
-            <CheckCircle2 className="text-primary h-8 w-8" />
+          <div
+            role="status"
+            className="border-border bg-card mt-8 flex flex-col items-center gap-3 rounded-lg border p-6"
+          >
+            <CheckCircle2 className="text-primary h-8 w-8" aria-hidden />
             <p className="text-foreground text-sm font-medium">{successMessage}</p>
           </div>
         ) : (

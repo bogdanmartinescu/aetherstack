@@ -35,8 +35,9 @@ function getInitials(name: string): string {
 
 function formatRelativeTime(timestamp: Date | string): string {
   const date = timestamp instanceof Date ? timestamp : new Date(timestamp)
-  const now = Date.now()
-  const diffMs = now - date.getTime()
+  // Not a date, so already worded by the caller ("Yesterday").
+  if (Number.isNaN(date.getTime())) return typeof timestamp === "string" ? timestamp : ""
+  const diffMs = Date.now() - date.getTime()
   const diffSeconds = Math.floor(diffMs / 1000)
   const diffMinutes = Math.floor(diffSeconds / 60)
   const diffHours = Math.floor(diffMinutes / 60)

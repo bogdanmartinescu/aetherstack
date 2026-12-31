@@ -78,6 +78,7 @@ function AIResponseCard({
                 }}
                 disabled={thumbs === "down"}
                 aria-label="Thumbs up"
+                aria-pressed={thumbs === "up"}
               >
                 <ThumbsUp
                   aria-hidden="true"
@@ -94,6 +95,7 @@ function AIResponseCard({
                 }}
                 disabled={thumbs === "up"}
                 aria-label="Thumbs down"
+                aria-pressed={thumbs === "down"}
               >
                 <ThumbsDown
                   aria-hidden="true"
